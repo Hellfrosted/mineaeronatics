@@ -1,0 +1,271 @@
+[16Nov2026 06:17:53.796] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.266, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui]
+[16Nov2026 06:17:53.798] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Debian OpenJDK 64-Bit Server VM 21.0.13+9-1-deb13u2-Debian
+[16Nov2026 06:17:53.800] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Debian; OS Linux arch amd64 version 6.12.117+deb13-amd64
+[16Nov2026 06:17:53.970] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[16Nov2026 06:17:54.020] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/tmp/minea-compat-relocated/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER
+[16Nov2026 06:17:54.235] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.266:server]
+[16Nov2026 06:17:54.255] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.266-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-universal.jar]], reader: mod manifest]
+[16Nov2026 06:17:54.264] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aether-1.21.1-1.5.10-neoforge.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.267] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aether_ores-1.0.0-neoforge-1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.276] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-1.21.1-6.0.10.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.279] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-aeronautics-bundled-1.21.1-1.3.2.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.282] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_connected-1.3.3-mc1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.284] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "curios-neoforge-9.5.1+1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.286] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi-1.1.24+1.21.1+neoforge.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.288] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi_ores-1.3+1.21.1+neoforge.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.290] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emirecipesharing-neoforge-1.21.1-1.0.4.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.298] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ferritecore-7.0.3-neoforge.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.300] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "geckolib-neoforge-1.21.1-4.9.3.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.302] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_lib-1.21.1-2.3.0.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.308] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_spellbooks-1.21.1-3.16.3.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.310] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "joc-1.2.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.312] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinforforge-5.13.0-all.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.315] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithium-neoforge-0.15.4+mc1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.317] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithostitched-1.8.1-neoforge-21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.319] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "modernfix-neoforge-5.27.27+mc1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.321] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "OpenLoader-neoforge-1.21.1-21.1.5.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.324] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.325] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "player-animation-lib-forge-2.0.4+1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.327] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "prickle-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.330] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-neoforge-1.21.1-2.0.6.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.332] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "servercore-neoforge-1.5.19+1.21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.334] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "spark-1.10.124-neoforge.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.336] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sparsestructures-neoforge-1.21.1-3.0.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:54.338] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tectonic-3.0.28-neoforge-21.1.jar" [locator: {mods folder locator at /tmp/minea-compat-relocated/mods}, reader: mod manifest]
+[16Nov2026 06:17:55.166] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 38 dependencies adding them to mods collection
+[16Nov2026 06:17:55.166] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-ext-snakeyaml-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "gson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-api-base-0.4.42+d1308dedd1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "dev.ryanhcode.sable.sable-sable_rapier-1.21.1-2.0.6.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "glsl-processor-0.2.3.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ponder-neoforge-1.0.82+mc1.21.1.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "json5-java-3.0.0.jar" [parent: apollib-1.1.6-neoforge-21.1.jar, locator: jarinjar]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.266.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "thedarkcolour.kfflang-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "thedarkcolour.kfflib-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.eriksonn.aeronautics.aeronautics-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "apollib-1.2.0-neoforge-21.1.jar" [parent: lithostitched-1.8.1-neoforge-21.1.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "thedarkcolour.kffmod-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-reflect-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "flywheel-neoforge-1.21.1-1.0.6.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-companion-common-1.21.1-1.6.0.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.168] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "netty-0.1.4.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-core-jvm-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "endec-0.1.8.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "veil-neoforge-1.21.1-4.3.2.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "accessories-neoforge-1.1.0-beta.48+1.21.1.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-jdk8-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cumulus_menus-1.21.1-2.0.7-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk7-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.169] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk8-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-core-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "molang-compiler-3.1.1.19.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "nitrogen_internals-1.21.1-1.1.25-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-core-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "Registrate-MC1.21-1.3.0+67.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-json-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.ryanhcode.offroad.offroad-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "snakeyaml-2.6.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar]
+[16Nov2026 06:17:55.170] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-1.2.2.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar]
+[16Nov2026 06:17:55.174] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Accessories 1.1.0-beta.48+1.21.1 (accessories)
+		Aeronautics: Joy of creation 1.2.1 (joc)
+		Aether: Basic Ores 1.0.0 (aether_ores)
+		Apollib 1.2.0 (apollib)
+		Create 6.0.10 (create)
+		Create Aeronautics 1.3.2 (aeronautics)
+		Create Aeronautics 1.3.2 (aeronautics_bundled)
+		Create Offroad 1.3.2 (offroad)
+		Create Simulated 1.3.2 (simulated)
+		Create: Connected 1.3.3-mc1.21.1 (create_connected)
+		Cumulus 2.0.7 (cumulus_menus)
+		Curios API 9.5.1+1.21.1 (curios)
+		EMI 1.1.24+1.21.1+neoforge (emi)
+		EMI Ores 1.3+1.21.1+neoforge (emi_ores)
+		EMI Recipe Sharing (EMIRS) 1.21.1-1.0.4 (emirecipesharing)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		Forgified Fabric API Base 0.4.42+d1308dedd1 (fabric_api_base)
+		GeckoLib 4 4.9.3 (geckolib)
+		Iron's Lib 1.21.1-2.3.0 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.3 (irons_spellbooks)
+		Kotlin For Forge 5.13.0 (kotlinforforge)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Lithostitched 1.8.1 (lithostitched)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.27.27+mc1.21.1 (modernfix)
+		NeoForge 21.1.266 (neoforge)
+		Nitrogen 1.1.25 (nitrogen_internals)
+		OpenLoader 21.1.5 (openloader)
+		oωo 0.12.15.6-beta.1+1.21 (owo)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		PrickleMC 21.1.11 (prickle)
+		Sable 2.0.6 (sable)
+		Sable Companion 1.6.0 (sablecompanion)
+		ServerCore 1.5.19+1.21.1 (servercore)
+		spark 1.10.124 (spark)
+		SparseStructures 3.0 (sparsestructures)
+		Tectonic 3.0.28 (tectonic)
+		The Aether 1.5.10 (aether)
+		Veil 4.3.2 (veil)
+[16Nov2026 06:17:56.098] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[16Nov2026 06:17:56.106] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[16Nov2026 06:17:56.176] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[16Nov2026 06:17:56.210] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.213] [main/WARN] [mixin/]: Reference map 'aether.refmap.json' for aether.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.214] [main/WARN] [mixin/]: Reference map 'irons_lib.refmap.json' for irons_lib.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.236] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'.
+[16Nov2026 06:17:56.237] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'.
+[16Nov2026 06:17:56.237] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'.
+[16Nov2026 06:17:56.237] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'.
+[16Nov2026 06:17:56.237] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 4 override(s) found
+[16Nov2026 06:17:56.244] [main/WARN] [mixin/]: Reference map 'aeronautics.refmap.json' for aeronautics.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.323] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.324] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.330] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.333] [main/INFO] [dev.ryanhcode.sable.mixin.AbstractSableMixinPlugin/]: Using Vanilla renderer mixins
+[16Nov2026 06:17:56.334] [main/INFO] [dev.ryanhcode.sable.mixin.AbstractSableMixinPlugin/]: Using Vanilla renderer mixins
+[16Nov2026 06:17:56.395] [main/INFO] [ModernFix/]: Loaded configuration file for ModernFix 5.27.27+mc1.21.1: 89 options available, 0 override(s) found
+[16Nov2026 06:17:56.395] [main/INFO] [ModernFix/]: Applying Nashorn fix
+[16Nov2026 06:17:56.400] [main/WARN] [mixin/]: Reference map 'irons_spellbooks.refmap.json' for irons_spellbooks.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.408] [main/WARN] [mixin/]: Reference map '' for accessories-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.409] [main/WARN] [mixin/]: Reference map '' for accessories-forge.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.410] [main/WARN] [mixin/]: Reference map 'simulated.refmap.json' for simulated.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.410] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.410] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.421] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.422] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.423] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.424] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.425] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.425] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.426] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.427] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.428] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.429] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.429] [main/WARN] [mixin/]: Reference map 'prickle.refmap.json' for prickle.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.429] [main/WARN] [mixin/]: Reference map 'nitrogen_internals.refmap.json' for nitrogen_internals.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.430] [main/WARN] [mixin/]: Reference map 'sparsestructures.refmap.json' for sparsestructures.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.430] [main/WARN] [mixin/]: Reference map 'offroad.refmap.json' for offroad.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.431] [main/WARN] [mixin/]: Reference map 'openloader.refmap.json' for openloader.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.490] [main/WARN] [mixin/]: Reference map 'create_connected.refmap.json' for create_connected.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.490] [main/WARN] [mixin/]: Reference map 'joc.refmap.json' for joc.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.492] [main/WARN] [mixin/]: Reference map 'joc.refmap.json' for joc.createthrusters.mixins.json could not be read. If this is a development environment you can ignore this message
+[16Nov2026 06:17:56.514] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/components/ChatComponent (java.lang.ClassNotFoundException: net.minecraft.client.gui.components.ChatComponent)
+[16Nov2026 06:17:56.515] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.components.ChatComponent was not found emirecipesharing.mixins.json:ChatComponentMixin from mod emirecipesharing
+[16Nov2026 06:17:56.518] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/components/ChatComponent (java.lang.ClassNotFoundException: net.minecraft.client.gui.components.ChatComponent)
+[16Nov2026 06:17:56.518] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.components.ChatComponent was not found emirecipesharing.mixins.json:InvokerChatComponent from mod emirecipesharing
+[16Nov2026 06:17:56.852] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntityMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.853] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntitySectionMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.853] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntitySelectorMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.854] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.LivingEntityMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.872] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.ChunkHolderMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.873] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.GenerationChunkHolderAccessor' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.873] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.LevelMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.874] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.ServerChunkCacheMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.875] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_ticking.spread_ice.BiomeMixin' as rule 'mixin.world.chunk_ticking' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:56.879] [main/INFO] [Lithium/]: Force-disabling mixin 'world.tick_scheduler.LevelChunkTicksMixin' as rule 'mixin.world.tick_scheduler' (added by mods [sable]) disables it and children
+[16Nov2026 06:17:57.363] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/slab/CopycatSlabBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock)
+[16Nov2026 06:17:57.363] [main/WARN] [mixin/]: @Mixin target com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock was not found create_connected.mixins.json:compat.CopycatBlockMixin from mod create_connected
+[16Nov2026 06:17:57.364] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/board/CopycatBoardBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock)
+[16Nov2026 06:17:57.364] [main/WARN] [mixin/]: @Mixin target com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock was not found create_connected.mixins.json:compat.CopycatBlockMixin from mod create_connected
+[16Nov2026 06:17:57.367] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithium.common.ai.pathing.PathNodeDefaults)
+[16Nov2026 06:17:57.477] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[16Nov2026 06:17:57.611] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[16Nov2026 06:17:58.047] [main/INFO] [net.minecraft.server.Bootstrap/]: ModernFix reached bootstrap stage (5.324 s after launch)
+[16Nov2026 06:17:59.900] [main/WARN] [mixin/]: Method overwrite conflict for getTemperature in modernfix-modernfix.mixins.json:perf.remove_biome_temperature_cache.BiomeMixin from mod modernfix, previously written by net.caffeinemc.mods.lithium.mixin.world.temperature_cache.BiomeMixin. Skipping method.
+[16Nov2026 06:18:02.384] [main/INFO] [net.minecraft.server.Bootstrap/]: Vanilla bootstrap took 4334 milliseconds
+[16Nov2026 06:18:02.479] [modloading-worker-0/INFO] [owo/]: i ate moss and i died
+[16Nov2026 06:18:02.525] [modloading-worker-0/INFO] [Veil/]: Veil is initializing.
+[16Nov2026 06:18:02.525] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.266, for MC 1.21.1
+[16Nov2026 06:18:02.527] [modloading-worker-0/INFO] [com.simibubi.create.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[16Nov2026 06:18:02.582] [modloading-worker-0/INFO] [me.wesley1808.servercore.common.ServerCore/]: [ServerCore] Loaded V1.5.19+1.21.1!
+[16Nov2026 06:18:02.845] [modloading-worker-0/INFO] [thedarkcolour.kotlinforforge.neoforge.test.KotlinForForge/]: Kotlin For Forge Enabled!
+[16Nov2026 06:18:04.303] [modloading-worker-0/INFO] [dev.ryanhcode.sable.Sable/]: Sable loaded!
+[16Nov2026 06:18:05.426] [modloading-worker-0/INFO] [io.redspace.ironsspellbooks.IronsSpellbooks/]: Got IMC []
+[16Nov2026 06:18:05.440] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [aether] Starting version check at https://github.com/The-Aether-Team/The-Aether/raw/1.21.1-develop/update.json
+[16Nov2026 06:18:05.583] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[16Nov2026 06:18:05.666] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/tmp/minea-compat-relocated/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23144!/assets/.mcassetsroot' uses unexpected schema
+[16Nov2026 06:18:05.667] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/tmp/minea-compat-relocated/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23144!/data/.mcassetsroot' uses unexpected schema
+[16Nov2026 06:18:05.764] [main/INFO] [com.simibubi.create.Create/]: Created 170 recipes which will be injected into the game
+[16Nov2026 06:18:05.770] [main/INFO] [com.simibubi.create.Create/]: Created 0 tags which will be injected into the game
+[16Nov2026 06:18:05.851] [main/INFO] [Open Loader/]: Scan started for SERVER_DATA.
+[16Nov2026 06:18:05.865] [main/INFO] [Open Loader/]: Located 1 packs. Took 13.64ms.
+[16Nov2026 06:18:05.869] [main/WARN] [net.minecraft.server.MinecraftServer/]: Missing data pack openloader//tmp/minea-compat-delivery/config/openloader/packs/minea-compat.zip
+[16Nov2026 06:18:05.869] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack builtin/aether_accessories, loading it automatically
+[16Nov2026 06:18:05.869] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack openloader//tmp/minea-compat-relocated/config/openloader/packs/minea-compat.zip, loading it automatically
+[16Nov2026 06:18:06.081] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [aether] Found status: UP_TO_DATE Current: 1.5.10 Target: null
+[16Nov2026 06:18:06.082] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[16Nov2026 06:18:06.255] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[16Nov2026 06:18:06.255] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [prickle] Starting version check at https://updates.blamejared.com/get?n=prickle&gv=1.21.1&ml=neoforge
+[16Nov2026 06:18:06.869] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [prickle] Found status: BETA Current: 21.1.11 Target: 21.1.11
+[16Nov2026 06:18:06.870] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [openloader] Starting version check at https://updates.blamejared.com/get?n=openloader&gv=1.21.1&ml=neoforge
+[16Nov2026 06:18:07.077] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [openloader] Found status: BETA Current: 21.1.5 Target: 21.1.5
+[16Nov2026 06:18:07.077] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create_connected] Starting version check at https://raw.githubusercontent.com/hlysine/create_connected/main/update.json
+[16Nov2026 06:18:07.107] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create_connected] Found status: UP_TO_DATE Current: 1.3.3-mc1.21.1 Target: null
+[16Nov2026 06:18:07.139] [Worker-Main-7/WARN] [net.neoforged.neoforge.registries.DataMapLoader/]: Found data map file for non-existent data map type 'create_dragons_plus:fan_processing_catalysts/coloring' on registry 'minecraft:block'.
+[16Nov2026 06:18:07.427] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 3723 recipes
+[16Nov2026 06:18:07.638] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 3179 advancements
+[16Nov2026 06:18:07.645] [main/INFO] [Curios API/]: Loaded 11 curio slots
+[16Nov2026 06:18:07.647] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[16Nov2026 06:18:07.798] [main/WARN] [ModernFix/]: Initial datapack load took 1.971 s
+[16Nov2026 06:18:07.869] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[16Nov2026 06:18:07.869] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[16Nov2026 06:18:07.869] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[16Nov2026 06:18:07.869] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[16Nov2026 06:18:07.929] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25635
+[16Nov2026 06:18:08.011] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Adding UDP server channel future
+[16Nov2026 06:18:08.051] [Netty Epoll Server IO #0/WARN] [io.netty.channel.AbstractChannel/]: A non-root user can't receive a broadcast packet if the socket is not bound to a wildcard address; binding to a non-wildcard address (/127.0.0.1:25635) anyway as requested.
+[16Nov2026 06:18:08.052] [Netty Epoll Server IO #0/INFO] [dev.ryanhcode.sable.Sable/]: Server UDP channel active
+[16Nov2026 06:18:08.053] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[16Nov2026 06:18:08.059] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16Nov2026 06:18:08.059] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[16Nov2026 06:18:08.059] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16Nov2026 06:18:08.060] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[16Nov2026 06:18:08.257] [Server thread/INFO] [spark/]: Starting background profiler...
+[16Nov2026 06:18:08.427] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "new-world"
+[16Nov2026 06:18:08.531] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:overworld] using RapierPhysicsPipelineProvider
+[16Nov2026 06:18:08.545] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Using game directory relative Sable Rapier native directory /tmp/minea-compat-relocated/.sable/natives
+[16Nov2026 06:18:09.154] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:the_end] using RapierPhysicsPipelineProvider
+[16Nov2026 06:18:09.186] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / irons_spellbooks:pocket_dimension] using RapierPhysicsPipelineProvider
+[16Nov2026 06:18:09.200] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / aether:the_aether] using RapierPhysicsPipelineProvider
+[16Nov2026 06:18:09.214] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:the_nether] using RapierPhysicsPipelineProvider
+[16Nov2026 06:18:09.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[16Nov2026 06:18:09.233] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in modernfix-modernfix.mixins.json:bugfix.paper_chunk_patches.SortedArraySetMixin from mod modernfix, previously written by net.caffeinemc.mods.lithium.mixin.collections.chunk_tickets.SortedArraySetMixin. Skipping method.
+[16Nov2026 06:18:09.590] [Worker-Main-7/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16Nov2026 06:18:09.773] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 543 ms
+[16Nov2026 06:18:09.774] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (1.697s)! For help, type "help"
+[16Nov2026 06:18:09.856] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[16Nov2026 06:18:09.862] [Server thread/INFO] [io.redspace.ironslib.IronsLib/]: Successfully loaded Cache
+[16Nov2026 06:18:09.896] [Server thread/WARN] [ModernFix/]: Dedicated server took 17.174 seconds to load
+[16Nov2026 06:18:16.012] [Server thread/INFO] [Open Loader/]: Scan started for SERVER_DATA.
+[16Nov2026 06:18:16.013] [Server thread/INFO] [Open Loader/]: Located 1 packs. Took 0.77ms.
+[16Nov2026 06:18:16.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: There are 5 data pack(s) enabled: [create:dynamic_data (built-in)], [vanilla (built-in)], [mod_data], [tectonic (built-in)], [openloader//tmp/minea-compat-relocated/config/openloader/packs/minea-compat.zip]
+[16Nov2026 06:18:16.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[16Nov2026 06:18:16.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[16Nov2026 06:18:16.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[16Nov2026 06:18:16.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[16Nov2026 06:18:16.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[new-world]'/minecraft:overworld
+[16Nov2026 06:18:16.123] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Saving sub-levels for level 'ServerLevel[new-world]'/minecraft:overworld
+[16Nov2026 06:18:16.176] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[new-world]'/minecraft:the_end
+[16Nov2026 06:18:16.176] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Saving sub-levels for level 'ServerLevel[new-world]'/minecraft:the_end
+[16Nov2026 06:18:16.178] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[new-world]'/irons_spellbooks:pocket_dimension
+[16Nov2026 06:18:16.178] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Saving sub-levels for level 'ServerLevel[new-world]'/irons_spellbooks:pocket_dimension
+[16Nov2026 06:18:16.179] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[new-world]'/aether:the_aether
+[16Nov2026 06:18:16.179] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Saving sub-levels for level 'ServerLevel[new-world]'/aether:the_aether
+[16Nov2026 06:18:16.181] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[new-world]'/minecraft:the_nether
+[16Nov2026 06:18:16.181] [Server thread/INFO] [dev.ryanhcode.sable.Sable/]: Saving sub-levels for level 'ServerLevel[new-world]'/minecraft:the_nether
+[16Nov2026 06:18:16.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (new-world): All chunks are saved
+[16Nov2026 06:18:16.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16Nov2026 06:18:16.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+[16Nov2026 06:18:16.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (the_aether): All chunks are saved
+[16Nov2026 06:18:16.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16Nov2026 06:18:16.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

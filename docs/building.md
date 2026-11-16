@@ -1,0 +1,16 @@
+# Building experimental packs
+
+The builder snapshots and validates the Packwiz index and every indexed file; it never refreshes or edits `pack/`. Use Python 3.11+ and the tested Packwiz revision (Go 1.24+ is needed to install it):
+
+```sh
+go install github.com/packwiz/packwiz@v0.0.0-20261014010756-170b22d78595
+python3 tools/build-pack.py --packwiz "$(go env GOPATH)/bin/packwiz" --output /path/to/build-output
+```
+
+The output directory must be outside `pack/`. The command overwrites `client.mrpack` and `server.mrpack` there. Packwiz needs network access or a populated cache: it downloads mod files to obtain sizes and SHA-1 hashes. The builder verifies every exported reference against the indexed SHA-512 and URL, fails on missing or unexpected files, and refuses JAR overrides instead of redistributing mods. The result has stable ZIP order, metadata and JSON for identical inputs and resolved artifact metadata. Store a source revision and both archive hashes with any build; a changing working tree can produce a different valid snapshot. Network availability, Packwiz behavior and third-party file availability remain external dependencies.
+
+The client archive includes client and both-side mods; the server archive includes server and both-side mods. Each includes shared indexed files under `pack/` and its own files from `side-overrides/client/` or `side-overrides/server/` at game-relative paths. Each archive also includes the repository license texts and generated-configuration notices under `mineaeronatics-licenses/`. Conflicting destinations fail. Side overrides are independently maintained source files, so review their history, licenses and intended side. Neither archive includes the other side's overrides. The builder only supports direct Modrinth CDN mod URLs with SHA-512, and rejects optional mods, unsupported download formats and embedded JARs; add support deliberately rather than bypassing these checks.
+
+Import the client `.mrpack` into a compatible launcher. The server `.mrpack` is a side-filtered Modrinth pack, **not** a bootable server or a NeoForge installer: use a server-capable mrpack installer that verifies hashes and handles NeoForge, then follow its setup instructions and independently accept the Minecraft EULA if appropriate. A specific server archive was installed with mrpack-install and booted in a fresh world; [the evidence](../server-baseline/evidence/mrpack-server-validation.md) records the archive hash, existing data errors and limits of that test. A separate [client installation and headless startup check](../research/client-mrpack-check.md) reached the main menu, and the [frozen-archive gate](release-snapshot.md) installed the current server archive fresh, booted it, accepted a headless client join and stopped cleanly. Real-GPU play, signed-in accounts, flight, shaders and 10–15-player load remain unverified. Inspect archives and test both environments before any release. This process references mods rather than bundling their JARs, but does not itself grant permission to distribute included overrides or establish platform-specific terms; see the [distribution review](../research/distribution-review.md).
+
+Run the offline builder tests with `python3 -m unittest discover -s tests -v`. CI runs these and the metadata check; it does not publish packs or download third-party mods.

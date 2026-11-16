@@ -1,0 +1,11 @@
+# Generated game installations and local test data
+/run/
+/server-baseline/runtime/
+/server-baseline/compatibility-trial/
+*.log
+!server-baseline/evidence/*.log
+crash-reports/
+world/
+world_nether/
+world_the_end/
+/dist/

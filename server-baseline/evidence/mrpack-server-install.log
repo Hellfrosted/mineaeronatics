@@ -1,0 +1,62 @@
+Installing from mrpack file: /tmp/minea-server-validation-build/server.mrpack
+Installing "Mineaeronatics" from "/tmp/minea-server-validation-build/server.mrpack" to "/tmp/minea-mrpack-test-server"
+Modrinth lookup failed, packstate.json records no ids: http status 404
+Downloading 25 dependencies...
+Downloading file from: https://cdn.modrinth.com/data/sG4TqDb8/versions/V2MXZKsX/emi_ores-1.3%2B1.21.1%2Bneoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/oWaK0Q19/versions/44pLdPGg/create-aeronautics-bundled-1.21.1-1.3.2.jar
+Downloading file from: https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar
+Downloading file from: https://cdn.modrinth.com/data/XrpsNJah/versions/KhqgoxtV/aether_ores-1.0.0-neoforge-1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/vvuO3ImH/versions/yohfFbgD/curios-neoforge-9.5.1%2B1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/YhmgMVyu/versions/K5X5qMwG/aether-1.21.1-1.5.10-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/Vg5TIO6d/versions/Xe7EqzfQ/create_connected-1.3.3-mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/aether_ores-1.0.0-neoforge-1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/hAwuJJg9/versions/1ZPkYzR8/emirecipesharing-neoforge-1.21.1-1.0.4.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/emi_ores-1.3+1.21.1+neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/emirecipesharing-neoforge-1.21.1-1.0.4.jar
+Downloading file from: https://cdn.modrinth.com/data/8BmcQJ2H/versions/Grwn5rUB/geckolib-neoforge-1.21.1-4.9.3.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/geckolib-neoforge-1.21.1-4.9.3.jar
+Downloading file from: https://cdn.modrinth.com/data/9nfaJPtX/versions/dgH7P81J/irons_lib-1.21.1-2.3.0.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/curios-neoforge-9.5.1+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/s4OWxYQQ/versions/slKLosTb/irons_spellbooks-1.21.1-3.16.3.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/ferritecore-7.0.3-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/9hwV1OSS/versions/Z7bLLekT/joc-1.2.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/emi-1.1.24+1.21.1+neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/irons_lib-1.21.1-2.3.0.jar
+Downloading file from: https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/create_connected-1.3.3-mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/lithium-neoforge-0.15.4+mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/nmDcB62a/versions/ZDZENbHH/modernfix-neoforge-5.27.27%2Bmc1.21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/kotlinforforge-5.13.0-all.jar
+Downloading file from: https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/lithostitched-1.8.1-neoforge-21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/joc-1.2.1.jar
+Downloading file from: https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/modernfix-neoforge-5.27.27+mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/4WWQxlQP/versions/6N9hXiRa/servercore-neoforge-1.5.19%2B1.21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar
+Downloading file from: https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/player-animation-lib-forge-2.0.4+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/qwvI41y9/versions/MoJZpi20/sparsestructures-neoforge-1.21.1-3.0.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/sparsestructures-neoforge-1.21.1-3.0.jar
+Downloading file from: https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/servercore-neoforge-1.5.19+1.21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/tectonic-3.0.28-neoforge-21.1.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/spark-1.10.124-neoforge.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/sable-neoforge-1.21.1-2.0.6.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/create-1.21.1-6.0.10.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/irons_spellbooks-1.21.1-3.16.3.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/create-aeronautics-bundled-1.21.1-1.3.2.jar
+Downloaded: /tmp/minea-mrpack-test-server/.mrpack-install-staging/mods/aether-1.21.1-1.5.10-neoforge.jar
+Downloading file from: https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-installer.jar
+Installer downloaded to: /tmp/minea-mrpack-test-server/neoforge-21.1.266-installer.jar
+Executing command: /usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /tmp/minea-mrpack-test-server/neoforge-21.1.266-installer.jar --install-server /tmp/minea-mrpack-test-server
+Extracting overrides...
+Override: /tmp/minea-mrpack-test-server/config/create_connected-common.toml
+Override: /tmp/minea-mrpack-test-server/config/sparsestructures.json5
+Override: /tmp/minea-mrpack-test-server/config/tectonic.json
+Installation done :) Have a nice day ✌️

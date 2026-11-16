@@ -1,0 +1,491 @@
+candidate,source,url,user_constraint,metadata,version,version_url,release_date,review
+automodpack,user direct link,https://modrinth.com/mod/automodpack,Synchronization,API lists NeoForge 1.21.1; release type beta; dependencies not verified,5.0.0-rc.7,https://modrinth.com/project/automodpack/version/s49Ma0rZ,2026-10-24T19:09:35.979998Z,pending
+createloconautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/createloconautics,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.1.3 beta,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-deep-seas,user direct link,https://modrinth.com/mod/create-deep-seas,,API lists NeoForge 1.21.1; release type beta; dependencies not verified,3.4.8,https://modrinth.com/project/create-deep-seas/version/ZL3n46XL,2026-11-13T22:42:27.768217Z,feature overlap triage in research/flight.md; compatibility and performance pending
+ssrd,user direct link,https://modrinth.com/mod/ssrd,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.8.8,https://modrinth.com/project/ssrd/version/Zdhm9p2k,2026-11-05T01:08:42.143433Z,pending
+chunksmith,user direct link,https://modrinth.com/plugin/chunksmith,"NeoForge mod artifact needed, not a plugin bridge",API lists NeoForge 1.21.1; release type release; dependencies not verified,4.9.0+1.21.1-neoforge,https://modrinth.com/project/chunksmith/version/Po0AayNO,2026-11-13T18:45:37.605866Z,pending
+c2me-neoforge,user direct link,https://modrinth.com/mod/c2me-neoforge,,API lists NeoForge 1.21.1; release type alpha; dependencies not verified,0.4.0-alpha.0.124+1.21.1,https://modrinth.com/project/c2me-neoforge/version/VACgDPOc,2026-10-27T17:03:23.507477Z,pending
+fastasyncbackups,user direct link,https://modrinth.com/mod/fastasyncbackups,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.0.0,https://modrinth.com/project/fastasyncbackups/version/9MexhgnS,2026-06-04T04:17:17.743837Z,pending
+aether,user direct link,https://modrinth.com/mod/aether,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.21.1-1.5.10-neoforge,https://modrinth.com/project/aether/version/K5X5qMwG,2025-09-28T19:55:02.428101Z,pending
+deep-aether,user direct link,https://modrinth.com/mod/deep-aether,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.21.1-1.1.5.1,https://modrinth.com/project/deep-aether/version/MSW5emg8,2026-03-29T22:46:25.503617Z,pending
+aether-basic-ores,user direct link,https://modrinth.com/mod/aether-basic-ores,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.0.0,https://modrinth.com/project/aether-basic-ores/version/KhqgoxtV,2025-03-01T16:06:20.459971Z,pending
+alltheleaks,user direct link,https://www.curseforge.com/minecraft/mc-mods/alltheleaks,,pending,,,,pending
+create-bits-n-bobs,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-bits-n-bobs,,pending,,,,pending
+comforts,user direct link,https://modrinth.com/mod/comforts,,API lists NeoForge 1.21.1; release type release; dependencies not verified,9.0.5+1.21.1,https://modrinth.com/project/comforts/version/3kpPjcTc,2026-01-24T04:53:24.006527Z,pending
+create-aeronautics-compatability,user direct link,https://modrinth.com/mod/create-aeronautics-compatability,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.1.3,https://modrinth.com/project/create-aeronautics-compatability/version/j10zlI9h,2026-07-10T13:17:09.576624Z,pending
+another-furniture,user direct link,https://www.curseforge.com/minecraft/mc-mods/another-furniture,,pending,,,,pending
+etched,user direct link,https://modrinth.com/mod/etched,,API lists NeoForge 1.21.1; release type release; dependencies not verified,5.1.0,https://modrinth.com/project/etched/version/h6eJfwiW,2026-06-06T20:34:45.047983Z,pending
+cc-tweaked,user direct link,https://modrinth.com/mod/cc-tweaked,,API lists NeoForge 1.21.1; release type beta; dependencies not verified,1.121.0,https://modrinth.com/project/cc-tweaked/version/KNdTEfUA,2026-11-03T21:05:28.597349Z,feature overlap triage in research/flight.md; compatibility and performance pending
+create-avionics,user direct link,https://modrinth.com/mod/create-avionics,,API lists NeoForge 1.21.1; release type alpha; dependencies not verified,0.7.0,https://modrinth.com/project/create-avionics/version/5ONoEedX,2026-10-27T22:52:34.275979Z,feature overlap triage in research/flight.md; compatibility and performance pending
+create-ccbr,user direct link,https://modrinth.com/mod/create-ccbr,,API lists NeoForge 1.21.1; release type alpha; dependencies not verified,1.2.1,https://modrinth.com/project/create-ccbr/version/zRhaiENu,2026-08-18T21:13:59.552267Z,feature overlap triage in research/flight.md; compatibility and performance pending
+weightworks,user direct link,https://www.curseforge.com/minecraft/mc-mods/weightworks,,pending,,,,pending
+copycats,user direct link,https://www.curseforge.com/minecraft/mc-mods/copycats,,pending,,,,pending
+create-morefix,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-morefix,,pending,,,,pending
+create-copycats-plus-additions,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-copycats-plus-additions,,pending,,,,pending
+create-copyfoxes,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-copyfoxes,,pending,,,,pending
+aeronautics-military-structures,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-military-structures,Loot and progression audit,pending,,,,pending
+hots-aerostuff,user direct link,https://www.curseforge.com/minecraft/mc-mods/hots-aerostuff,,pending,,,,pending
+create-blueprinted,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-blueprinted,,pending,,,,pending
+create-pattern-schematics,user direct link,https://modrinth.com/mod/create-pattern-schematics,,API lists NeoForge 1.21.1; release type release; dependencies not verified,2.0.10,https://modrinth.com/project/create-pattern-schematics/version/VSJhIkG2,2025-10-27T09:23:07.774594Z,pending
+create-aerofreight,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aerofreight,Compare delivery contract options and performance,pending,,,,pending
+create-aeronautics-automated-logistics,user direct link,https://modrinth.com/mod/create-aeronautics-automated-logistics,Compare route automation and performance,"Modrinth project 73ZXeRfx, MIT (jar metadata says ARR); declares Create >=6.0.10 and aeronautics_bundled >=1.3.0",0.7.0,https://modrinth.com/project/73ZXeRfx/version/ESwTkggq,2026-10-14T00:00:00Z,"added 2026-11-16 as trial; boot, client join and all 6 blocks placed; route/dock/cargo gameplay untested"
+create-aeronautics-delivery-required,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-delivery-required,Heavy evaluation; compare currency and contract alternatives,pending,,,,pending
+numismatics,user direct link,https://modrinth.com/mod/numismatics,Currency and economy balance,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.1.0+neoforge-mc1.21.1,https://modrinth.com/project/numismatics/version/kVi3TESX,2026-08-27T09:37:54.534466Z,pending
+aeronautics-camera-sync,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-camera-sync,,pending,,,,pending
+create-coasters-simulated,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-coasters-simulated,Optional; possible performance concerns,pending,,,,pending
+coasters-engineered,user direct link,https://www.curseforge.com/minecraft/mc-mods/coasters-engineered,Addon to optional Coasters,pending,,,,pending
+create-aeroworks,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeroworks,,pending,,,,pending
+create-aeronautics-x-curios-api-compat,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-x-curios-api-compat,,pending,,,,pending
+aeronautics-claims,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-claims,,pending,,,,pending
+irons-spells-n-spellbooks-aeronautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-aeronautics,Use Iron's Spells; no Ars Nouveau,pending,,,,pending
+create-kinetic-grip,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-kinetic-grip,Optional,pending,,,,pending
+bits-n-tracks-ce,user direct link,https://www.curseforge.com/minecraft/mc-mods/bits-n-tracks-ce,,pending,,,,pending
+create-aeronautics-shield-generator-force-field,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-shield-generator-force-field,,pending,,,,pending
+create-big-cannons,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-big-cannons,Investigate fitting addons,pending,,,,pending
+create-rolling-tones,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-rolling-tones,Check overlap with Aeronautics Wind Sound,pending,,,,pending
+aeronautics-wind-sound,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-wind-sound,Check overlap with Rolling Tones,pending,,,,pending
+create-simulated-missiles-create-aeronautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-simulated-missiles-create-aeronautics,,pending,,,,pending
+absolute-kinematics,user direct link,https://www.curseforge.com/minecraft/mc-mods/absolute-kinematics,,pending,,,,pending
+create-aeronautics-lift-patch,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-lift-patch,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,1.1.0,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-aerowarptics,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aerowarptics,,pending,,,,pending
+create-towed,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-towed,Check if still needed,pending,,,,pending
+create-cosmonautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-cosmonautics,Compare Northstar compatibility and Interstellar Expansion,pending,,,,pending
+aeronautics-interstellar-expansion,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-interstellar-expansion,Compare Northstar compatibility and Cosmonautics,pending,,,,pending
+aeroengine,user direct link,https://modrinth.com/mod/aeroengine,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.3.0,https://modrinth.com/project/aeroengine/version/eqi1VZul,2026-08-18T16:38:28.026816Z,feature overlap triage in research/flight.md; compatibility and performance pending
+create-dragons-plus,user direct link,https://modrinth.com/mod/create-dragons-plus,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.11.9,https://modrinth.com/project/create-dragons-plus/version/b0u9vk8C,2026-09-17T01:16:15.484691Z,pending
+create-enchantment-industry,user direct link,https://modrinth.com/mod/create-enchantment-industry,,API lists NeoForge 1.21.1; release type beta; dependencies not verified,2.5.4b,https://modrinth.com/project/create-enchantment-industry/version/L6VSDdC4,2026-10-09T04:17:40.641650Z,pending
+create-odometer,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-odometer,Review source for performance,pending,,,,pending
+cgs,user direct link,https://www.curseforge.com/minecraft/mc-mods/cgs,Compare Aeronautics combat compatibility candidates,pending,,,,pending
+create-gunsmithing-aeronautics-combat,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-gunsmithing-aeronautics-combat,Baseline CGS compatibility,pending,,,,pending
+create-gunsmithing-aero-compat,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-gunsmithing-aero-compat,Source review; compare baseline CGS compatibility and performance,pending,,,,pending
+create-aeronautics-ship-front-decorations,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-ship-front-decorations/,,pending,,,,pending
+create-the-air-war,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-the-air-war,Evaluate prior to adding,pending,,,,pending
+vs-hose-connectors,user direct link,https://www.curseforge.com/minecraft/mc-mods/vs-hose-connectors,Compare Aero Cables,pending,,,,pending
+create-aero-cables,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aero-cables,Compare VS Hose Connectors,pending,,,,pending
+aeronautics-propeller-blur,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-propeller-blur,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,1.0a,,,feature overlap triage in research/flight.md; compatibility and performance pending
+simulated-gauges,user direct link,https://www.curseforge.com/minecraft/mc-mods/simulated-gauges,Balance accessibility versus satisfying vehicle engineering,pending,,,,pending
+create-creative-assembly,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-creative-assembly,,pending,,,,pending
+create-aeronautics-discovery,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-discovery,Audit loot and structure salvage for Create progression skips,pending,,,,pending
+create-hostile-skies,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-hostile-skies,,pending,,,,pending
+create-aero-offroad-addon-stickywheels,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aero-offroad-addon-stickywheels,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.0.3,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-cyber-goggles,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-cyber-goggles/files/7014987,"Optional; user named file, check latest compatible",pending,,,,pending
+schematicians-goggles,user direct link,https://www.curseforge.com/minecraft/mc-mods/schematicians-goggles,Possible official inclusion after source review,pending,,,,pending
+euphoria-patches,user direct link,https://modrinth.com/mod/euphoria-patches,Match current Complementary version; shaders optional,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.10.5-r5.9.3-neoforge,https://modrinth.com/project/euphoria-patches/version/QMsRXtSJ,2026-09-15T06:48:58.550268Z,pending
+create-offroad-narrow-roads,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-offroad-narrow-roads,,pending,,,,pending
+create-aeronautics-burner-fuel,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-burner-fuel,,pending,,,,pending
+create-aeronautics-compact-controls,user direct link,https://modrinth.com/mod/create-aeronautics-compact-controls,"Evaluate overlap, features and performance",API lists NeoForge 1.21.1; release type beta; dependencies not verified,1.0-pre-release,https://modrinth.com/project/create-aeronautics-compact-controls/version/o6WSuJTg,2026-09-13T12:18:55.332003Z,feature overlap triage in research/flight.md; compatibility and performance pending
+aeronautics-simulated-copycats,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-simulated-copycats,,pending,,,,pending
+sable-floaters,user direct link,https://modrinth.com/mod/sable-floaters,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.0.1,https://modrinth.com/project/sable-floaters/version/PjmCUp0h,2026-09-27T11:29:33.534506Z,feature overlap triage in research/flight.md; compatibility and performance pending
+create-linear-bearing,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-linear-bearing,,pending,,,,pending
+create-aeronautics-structures,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-structures,Audit structures and loot,pending,,,,pending
+create-aeronautics-throwable-rope-connector,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-throwable-rope-connector,,pending,,,,pending
+create-walking-steel,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-walking-steel,Review source for performance,pending,,,,pending
+vista-aeronautics-fix,user direct link,https://www.curseforge.com/minecraft/mc-mods/vista-aeronautics-fix,Requires Vista,pending,,,,pending
+create-aeronautics-covers,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-covers,,pending,,,,pending
+create-aeronautics-climbable-ropes,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-climbable-ropes,,pending,,,,pending
+create-aeronautics-dyeable-components,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-dyeable-components,,pending,,,,pending
+crafting-station-jei-edition-updated,user direct link,https://www.curseforge.com/minecraft/mc-mods/crafting-station-jei-edition-updated,Explicitly no JEI; check EMI compatibility,pending,,,,pending
+emi-create-schematics,user direct link,https://www.curseforge.com/minecraft/mc-mods/emi-create-schematics,,pending,,,,pending
+aether-emissivity,user direct link,https://www.curseforge.com/minecraft/mc-mods/aether-emissivity,,pending,,,,pending
+big-tires,user direct link,https://www.curseforge.com/minecraft/mc-mods/big-tires,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,1.0.0-beta3,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-tilting-controls,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-tilting-controls,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.9.0,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-wings-plus,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-wings-plus,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,1.4.5,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-aeronautics-ship-manager,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-ship-manager,,pending,,,,pending
+create-autonavigation,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-autonavigation,,pending,,,,pending
+create-assembly-animations,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-assembly-animations,,pending,,,,pending
+create-docking-connectors-plus,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-docking-connectors-plus,,pending,,,,pending
+create-step-up,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-step-up,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.2.171 beta,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-connected,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-connected,"Disable six-sided gearboxes, redstone link wildcards, and fan catalysts",pending,,,,pending
+create-radars,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-radars,,pending,,,,pending
+synaxis,user direct link,https://www.curseforge.com/minecraft/mc-mods/synaxis,,pending,,,,pending
+create-manned-cannons-an-ambush-addon,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-manned-cannons-an-ambush-addon,,pending,,,,pending
+ambush,user direct link,https://www.curseforge.com/minecraft/mc-mods/ambush,,pending,,,,pending
+create-propeller,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-propeller,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.4.0 beta,,,feature overlap triage in research/flight.md; compatibility and performance pending
+sable-trees-aeronautics-falling-trees,user direct link,https://www.curseforge.com/minecraft/mc-mods/sable-trees-aeronautics-falling-trees,,pending,,,,pending
+create-modular-propellers,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-modular-propellers,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.2.1 beta,,,feature overlap triage in research/flight.md; compatibility and performance pending
+aeronautical-explorations,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautical-explorations,,pending,,,,pending
+parcoolxsable,user direct link,https://www.curseforge.com/minecraft/mc-mods/parcoolxsable,,pending,,,,pending
+create-aeronautics-more-envelopes,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-more-envelopes,,pending,,,,pending
+thaumic-aeronautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumic-aeronautics,,pending,,,,pending
+thaumaturge,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumaturge,,pending,,,,pending
+thaumaturge-null-field,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumaturge-null-field,,pending,,,,pending
+thaumaturge-casters-gauntlet,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumaturge-casters-gauntlet,,pending,,,,pending
+thaumtinkerer,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumtinkerer,,pending,,,,pending
+thaumic-bases-unofficial,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumic-bases-unofficial,,pending,,,,pending
+thaumaturge-additions,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumaturge-additions,,pending,,,,pending
+thaumaturge-optimization,user direct link,https://www.curseforge.com/minecraft/mc-mods/thaumaturge-optimization,Source and performance review,pending,,,,pending
+create-cablecars,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-cablecars,,pending,,,,pending
+aeronautics-preflight-checklist,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-preflight-checklist,,pending,,,,pending
+aeronautics-mecanumwheels,user direct link,https://www.curseforge.com/minecraft/mc-mods/aeronautics-mecanumwheels,,pending,,,,pending
+create-deco,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-deco,,pending,,,,pending
+create-big-cannons-going-ballistic,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-big-cannons-going-ballistic,,pending,,,,pending
+create-railways-navigator,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-railways-navigator,,pending,,,,pending
+create-dual-gauge-tracks,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-dual-gauge-tracks,Compare Parallel Tracks,pending,,,,pending
+create-parallel-tracks,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-parallel-tracks,Compare Dual Gauge Tracks,pending,,,,pending
+create-design-n-decor,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-design-n-decor,,pending,,,,pending
+sophisticated-storage,user direct link,https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage,Compare storage overlap and inventory bloat,pending,,,,pending
+functional-storage-create-aero,user direct link,https://modrinth.com/mod/functional-storage-create-aero,,API lists NeoForge 1.21.1; release type beta; dependencies not verified,1.21-1.0.0,https://modrinth.com/project/functional-storage-create-aero/version/3x3kSOMY,2026-08-21T14:24:48.511935Z,pending
+functional-storage,user direct link,https://modrinth.com/mod/functional-storage,Compare storage overlap and inventory bloat,API lists NeoForge 1.21.1; release type beta; dependencies not verified,1.21-1.5.7,https://modrinth.com/project/functional-storage/version/FWnouoF2,2026-06-01T09:33:33.656572Z,pending
+handcrafted,user direct link,https://www.curseforge.com/minecraft/mc-mods/handcrafted,,pending,,,,pending
+create-alloyed,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-alloyed,,pending,,,,pending
+let-it-walk,user direct link,https://www.curseforge.com/minecraft/mc-mods/let-it-walk,,pending,,,,pending
+create-vibrant-vaults,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-vibrant-vaults,,pending,,,,pending
+create-big-cannons-advanced-technologies,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-big-cannons-advanced-technologies,,pending,,,,pending
+torchmaster,user direct link,https://createmod.com/mods/torchmaster,Verify canonical project and compatibility,pending,,,,pending
+connected-glass,user direct link,https://www.curseforge.com/minecraft/mc-mods/connected-glass,,pending,,,,pending
+create-pantographs-and-wires,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-pantographs-and-wires,,pending,,,,pending
+rechiseled-create,user direct link,https://www.curseforge.com/minecraft/mc-mods/rechiseled-create,,pending,,,,pending
+diagonal-fences,user direct link,https://www.curseforge.com/minecraft/mc-mods/diagonal-fences,,pending,,,,pending
+visual-workbench,user direct link,https://www.curseforge.com/minecraft/mc-mods/visual-workbench,,pending,,,,pending
+rolled-homongenous-forked,user direct link,https://www.curseforge.com/minecraft/mc-mods/rolled-homongenous-forked,,pending,,,,pending
+create-train-lights,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-train-lights,,pending,,,,pending
+create-tweaked-controllers,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-tweaked-controllers,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,1.2.7,,,feature overlap triage in research/flight.md; compatibility and performance pending
+create-armored-constructs,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-armored-constructs,,pending,,,,pending
+cooking-for-blockheads,user direct link,https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads,,pending,,,,pending
+slice-and-dice,user direct link,https://www.curseforge.com/minecraft/mc-mods/slice-and-dice,,pending,,,,pending
+create-central-kitchen,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-central-kitchen,,pending,,,,pending
+create-food,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-food,,pending,,,,pending
+delightful-creators-forge,user direct link,https://www.curseforge.com/minecraft/mc-mods/delightful-creators-forge,,pending,,,,pending
+farmersdelight-extended,user direct link,https://www.curseforge.com/minecraft/mc-mods/farmersdelight-extended,,pending,,,,pending
+create-more-girder,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-more-girder,,pending,,,,pending
+create-sound-of-steam,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-sound-of-steam,,pending,,,,pending
+create-fantasizing-again,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-fantasizing-again,,pending,,,,pending
+create-modern-train-parts,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-modern-train-parts,,pending,,,,pending
+create-aeronautics-ballast,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-ballast,,pending,,,,pending
+raws-visual-keybinder,user direct link,https://www.curseforge.com/minecraft/mc-mods/raws-visual-keybinder,,pending,,,,pending
+resourcify,user direct link,https://modrinth.com/mod/resourcify,,API lists NeoForge 1.21.1; release type release; dependencies not verified,1.8.7,https://modrinth.com/project/resourcify/version/5KyUPNjh,2026-09-28T16:15:01.843716Z,pending
+observable,user direct link,https://www.curseforge.com/minecraft/mc-mods/observable,,pending,,,,pending
+spark,user direct link,https://www.curseforge.com/minecraft/mc-mods/spark,,pending,,,,pending
+long-nbt-killer,user direct link,https://www.curseforge.com/minecraft/mc-mods/long-nbt-killer,,pending,,,,pending
+streamotes,user direct link,https://www.curseforge.com/minecraft/mc-mods/streamotes,,pending,,,,pending
+servercore,user direct link,https://www.curseforge.com/minecraft/mc-mods/servercore,Use optimized config as baseline with behavior audit,pending,,,,pending
+shtreimel-sable-server-utility,user direct link,https://www.curseforge.com/minecraft/mc-mods/shtreimel-sable-server-utility,,pending,,,,pending
+trashslot,user direct link,https://www.curseforge.com/minecraft/mc-mods/trashslot,Compare Trash Cans,pending,,,,pending
+trash-cans,user direct link,https://www.curseforge.com/minecraft/mc-mods/trash-cans,Compare TrashSlot,pending,,,,pending
+vanillabackport,user direct link,https://www.curseforge.com/minecraft/mc-mods/vanillabackport,,pending,,,,pending
+geophilic-backport-vanilla-backport-compact,user direct link,https://www.curseforge.com/minecraft/mc-mods/geophilic-backport-vanilla-backport-compact,,pending,,,,pending
+vanillabackport-x-farmers-delight-compat,user direct link,https://www.curseforge.com/minecraft/mc-mods/vanillabackport-x-farmers-delight-compat,,pending,,,,pending
+vanilla-backport-x-not-enough-trials,user direct link,https://www.curseforge.com/minecraft/mc-mods/vanilla-backport-x-not-enough-trials,,pending,,,,pending
+create-continuum-vanilla-backport-integration,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-continuum-vanilla-backport-integration,,pending,,,,pending
+vanilla-backport-extras,user direct link,https://www.curseforge.com/minecraft/mc-mods/vanilla-backport-extras,,pending,,,,pending
+backported-spells-irons-spells-x-vanilla-backport,user direct link,https://www.curseforge.com/minecraft/mc-mods/backported-spells-irons-spells-x-vanilla-backport,,pending,,,,pending
+create-aeronautics-tournament,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-tournament,Heavy evaluation before inclusion,pending,,,,pending
+create-better-fps,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-better-fps,Source review and test,pending,,,,pending
+flerovium,user direct link,https://www.curseforge.com/minecraft/mc-mods/flerovium,Source review and test,pending,,,,pending
+immediatelyfast,user direct link,https://www.curseforge.com/minecraft/mc-mods/immediatelyfast,Source review and test,pending,,,,pending
+colorwheel,user direct link,https://www.curseforge.com/minecraft/mc-mods/colorwheel,Consider addons,pending,,,,pending
+notenoughrecipebook,user direct link,https://www.curseforge.com/minecraft/mc-mods/notenoughrecipebook,,pending,,,,pending
+tmrv,user direct link,https://modrinth.com/mod/tmrv,EMI; no JEI,API lists NeoForge 1.21.1; release type release; dependencies not verified,0.9.0+mc.21.1,https://modrinth.com/project/tmrv/version/pEhG9g9P,2026-06-28T20:48:09.478880Z,pending
+emi-recipe-sharing,user direct link,https://www.curseforge.com/minecraft/mc-mods/emi-recipe-sharing,,pending,,,,pending
+extra-mod-integrations,user direct link,https://www.curseforge.com/minecraft/mc-mods/extra-mod-integrations,,pending,,,,pending
+Steam 'n' Rails,user named,,NeoForge release,not queried: project identification required,,,,pending
+Create: Northstar-Aeronautics Compatibility,user named,,Compare Cosmonautics and Interstellar Expansion,not queried: project identification required,,,,pending
+Vista,user named,,Required base for Vista Aeronautics Fix,not queried: project identification required,,,,pending
+Complementary Shaders,user named,,Latest version compatible with Euphoria Patches; optional and off by default,not queried: project identification required,,,,pending
+Sodium Extra,user named,,,not queried: project identification required,,,,pending
+Jade,user named,,,not queried: project identification required,,,,pending
+Jade Addons,user named,,,not queried: project identification required,,,,pending
+Cubes Without Borders,user named,,,not queried: project identification required,,,,pending
+Chat Heads,user named,,,not queried: project identification required,,,,pending
+Create: Deep Seas Lava Fix,user named,,,not queried: project identification required,,,,pending
+Crawl,user named,,,not queried: project identification required,,,,pending
+Extreme Sound Muffler,user named,,,not queried: project identification required,,,,pending
+Emojiful,user named,,,not queried: project identification required,,,,pending
+Balm,user named,,,not queried: project identification required,,,,pending
+Iron's Spells 'n Spellbooks,user named,,Use as magic pillar; no Ars Nouveau,not queried: project identification required,,,,pending
+EMI,user named,,Use as recipe viewer; no JEI,not queried: project identification required,,,,pending
+EMI item groups / stack grouping,user named,,Find compatible plugin and sensible defaults,not queried: project identification required,,,,pending
+EMI ore generation data,user named,,Find compatible plugin,not queried: project identification required,,,,pending
+EMI villager trades,user named,,Find compatible plugin,not queried: project identification required,,,,pending
+EMIffect,user named,,Status Effects EMI Plugin,not queried: project identification required,,,,pending
+Tectonic,user named,,Custom config: slightly higher mountains,not queried: project identification required,,,,pending
+Sparse Structures,user named,,Set user-requested 1.25 only after verifying semantics and exact config,not queried: project identification required,,,,pending
+YUNG's projects,user named,,Evaluate all projects individually; inventory is not exhaustive until enumerated,not queried: project identification required,,,,pending
+Thaumcraft classic-style addons,user named,,Discover compatible 1.21.1 ports and evaluate each,not queried: project identification required,,,,pending
+Create Big Cannons addons,user named,,Discover and assess fitting addons individually,not queried: project identification required,,,,pending
+Mod-specific optimizations,user named,,"Discover, review source and benchmark",not queried: project identification required,,,,pending
+General optimizations,user named,,"Discover, review source and benchmark",not queried: project identification required,,,,pending
+"Pillar-mod addons, datapacks and resource packs",user named,,"Discover, assess overlap and coherence",not queried: project identification required,,,,pending
+Cross-mod compatibility addons,user named,,"Discover, assess overlap and need",not queried: project identification required,,,,pending
+Ars Nouveau,user named,,Explicitly excluded,not queried: project identification required,,,,excluded by user
+JEI,user named,,Explicitly excluded; EMI only,not queried: project identification required,,,,excluded by user
+3D Maps,pastebin line 1,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+3d-Skin-Layers,pastebin line 2,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+AI-Improvements,pastebin line 3,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Abnormals Delight,pastebin line 4,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Alex Mobs: Tweaks,pastebin line 5,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Alex's Caves,pastebin line 6,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Alex's Mobs,pastebin line 7,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Alexs Delight,pastebin line 8,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Almanac,pastebin line 9,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Alternate Current,pastebin line 10,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+AmbientEnvironment,pastebin line 11,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+AmbientSounds,pastebin line 12,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Amendments,pastebin line 13,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Ancient Remnants,pastebin line 14,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Apotheosis,pastebin line 15,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Apothic Attributes,pastebin line 16,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Apothic Enchanting,pastebin line 17,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Apothic Spawners,pastebin line 18,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+AppleSkin,pastebin line 19,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Architectury,pastebin line 20,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Artifacts,pastebin line 21,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Atmospheric,pastebin line 22,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+AttributeFix,pastebin line 23,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Axiom,pastebin line 24,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+BBE,pastebin line 25,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+BCLib,pastebin line 26,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Balm,pastebin line 27,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better Advancements,pastebin line 28,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better Archeology,pastebin line 29,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better End,pastebin line 30,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better ModList,pastebin line 31,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better Nether,pastebin line 32,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better Statistics Screen,pastebin line 33,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Better Third Person,pastebin line 34,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+BetterF3,pastebin line 35,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+BetterGrassify,pastebin line 36,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Birds,pastebin line 37,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Blueprint,pastebin line 38,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Boat Item View,pastebin line 39,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Boids,pastebin line 40,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Bookshelf,pastebin line 41,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Born in Chaos,pastebin line 42,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Bountiful,pastebin line 43,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Caelus API,pastebin line 44,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Carry On,pastebin line 45,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Charm of Undying,pastebin line 46,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Cherished Worlds,pastebin line 47,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Chunky,pastebin line 48,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Citadel,pastebin line 49,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Citadel,pastebin line 50,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CleanCut,pastebin line 51,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Cloth Config v15 API,pastebin line 52,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Collective,pastebin line 53,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Colorwheel,pastebin line 54,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Comforts,pastebin line 55,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Concurrent Chunk Management Engine,pastebin line 56,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Configured,pastebin line 57,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Connector Extras,pastebin line 58,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Controlling,pastebin line 59,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Corail Tombstone,pastebin line 60,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CorgiLib,pastebin line 61,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CosmeticArmorReworked,pastebin line 62,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CraftPresence,pastebin line 63,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Crafting On A Stick,pastebin line 64,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Crafting Tweaks,pastebin line 65,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Crash Assistant,pastebin line 66,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Create,pastebin line 67,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Create Aeronautics,pastebin line 68,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Create Slice & Dice,pastebin line 69,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Create: Dynamic Village,pastebin line 70,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CreateBetterFps,pastebin line 71,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CreativeCore,pastebin line 72,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Creeper Overhaul,pastebin line 73,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Cristel Lib,pastebin line 74,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+CullLeaves,pastebin line 75,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Cupboard mod,pastebin line 76,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Curios API,pastebin line 77,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Data Anchor,pastebin line 78,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Dawn Of Time,pastebin line 79,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Distant Horizons,pastebin line 80,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Do a Barrel Roll,pastebin line 81,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+DoesPotatoTick,pastebin line 82,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Double Doors,pastebin line 83,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Dungeons and Taverns,pastebin line 84,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Duplicationless,pastebin line 85,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Durability Tooltip,pastebin line 86,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Dynamic Surroundings,pastebin line 87,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+EMI,pastebin line 88,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Easy Anvils,pastebin line 89,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Easy Shulker Boxes,pastebin line 90,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Effective,pastebin line 91,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Elysium-API,pastebin line 92,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Elytra Slot,pastebin line 93,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+EnchantmentDescriptions,pastebin line 94,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Enderman Overhaul,pastebin line 95,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Enhanced Celestials 2: Core,pastebin line 96,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Enhanced Celestials 2: Default Lunar Events,pastebin line 97,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Enhanced Celestials 2: Shaders,pastebin line 98,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+EntityCulling,pastebin line 99,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Environmental,pastebin line 100,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Equipment Compare,pastebin line 101,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Euphoria Patcher,pastebin line 102,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Every Compat,pastebin line 103,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Explorer's Compass,pastebin line 104,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Exposure,pastebin line 105,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Farmer's Delight,pastebin line 106,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+FarmersStructures,pastebin line 107,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Fast Noise Mod,pastebin line 108,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Fast Suite,pastebin line 109,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Fast Workbench,pastebin line 110,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+FastFurnace,pastebin line 111,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+FastLeafDecay,pastebin line 112,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Ferrite Core,pastebin line 113,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Forbidden Arcanus,pastebin line 114,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Forgified Fabric API,pastebin line 115,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Fragmentum,pastebin line 116,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Framework,pastebin line 117,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Friends&Foes,pastebin line 118,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Friends&Foes - Beekeeper Hut,pastebin line 119,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Friends&Foes - Flowery Mooblooms,pastebin line 120,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Fzzy Config,pastebin line 121,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Galosphere,pastebin line 122,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Gateways To Eternity,pastebin line 123,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+GeckoLib 4,pastebin line 124,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Geophilic,pastebin line 125,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Geophilic Backport,pastebin line 126,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Gnetum,pastebin line 127,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Goblin Traders,pastebin line 128,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Guard Villagers,pastebin line 129,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Highlight,pastebin line 130,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Iceberg,pastebin line 131,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+ImmediatelyFast,pastebin line 132,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Incubation,pastebin line 133,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated API,pastebin line 134,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Dungeons Arise,pastebin line 135,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Dungeons and Structures,pastebin line 136,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Patches,pastebin line 137,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Seven Seas,pastebin line 138,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Stronghold,pastebin line 139,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Integrated Villages,pastebin line 140,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Inventory Essentials,pastebin line 141,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Iris,pastebin line 142,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Iron Chests,pastebin line 143,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+It Takes a Pillage Continuation,pastebin line 144,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Ixeris,pastebin line 145,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Jade,pastebin line 146,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Jaden's Nether Expansion,pastebin line 147,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+JamLib,pastebin line 148,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Just Enough Breeding,pastebin line 149,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Just Enough Items,pastebin line 150,https://pastebin.com/kp0rVbiX,Conflicts with later explicit no-JEI instruction,not queried: project identification required,,,,excluded by user
+Just Enough Professions (JEP),pastebin line 151,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Just Enough Resources,pastebin line 152,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Just Hammers,pastebin line 153,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Just Zoom,pastebin line 154,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Kambrik,pastebin line 155,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+KleeSlabs,pastebin line 156,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Konkrete,pastebin line 157,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Kotlin for Forge,pastebin line 158,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Legendary Tooltips,pastebin line 159,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+LetMeDespawn,pastebin line 160,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Lightspeed,pastebin line 161,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Lithium,pastebin line 162,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Lithostitched,pastebin line 163,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Load My F***ing Tags,pastebin line 164,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Lodestone,pastebin line 165,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Make Bubbles Pop,pastebin line 166,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+MezzConfig,pastebin line 167,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+MidnightLib,pastebin line 168,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+MmmMmmMmmMmm,pastebin line 169,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Model Gap Fix,pastebin line 170,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+ModernFix,pastebin line 171,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Moonlight Lib,pastebin line 172,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+More Culling,pastebin line 173,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Mouse Tweaks,pastebin line 174,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Nature's Compass,pastebin line 175,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Nature's Delight,pastebin line 176,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Nature's Spirit,pastebin line 177,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+NetherPortalFix,pastebin line 178,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Nomadic Tents,pastebin line 179,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Not Enough Recipe Book,pastebin line 180,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+OctoLib,pastebin line 181,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Open Parties and Claims,pastebin line 182,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Outline N' Stuff - Enchantments (bundle),pastebin line 183,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+OverloadedArmorBar,pastebin line 184,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Particle Core,pastebin line 185,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Patchouli,pastebin line 186,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Pillager Caravans,pastebin line 187,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Placebo,pastebin line 188,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Platform,pastebin line 189,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Player Animator,pastebin line 190,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Polymorph,pastebin line 191,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Presence Footsteps (NeoForge),pastebin line 192,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+PrickleMC,pastebin line 193,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Prism,pastebin line 194,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Project: Vibrant Journeys,pastebin line 195,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Punchy,pastebin line 196,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Puzzles Lib,pastebin line 197,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Quark,pastebin line 198,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Reese's Sodium Options,pastebin line 199,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Regions Unexplored,pastebin line 200,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Relics,pastebin line 201,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Resourceful Lib,pastebin line 202,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Resourcefulconfig,pastebin line 203,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Right Click Harvest,pastebin line 204,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sable,pastebin line 205,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Searchables,pastebin line 206,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Simple Datapacks,pastebin line 207,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sinytra Connector,pastebin line 208,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sodium,pastebin line 209,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sodium Extra,pastebin line 210,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sophisticated Backpacks,pastebin line 211,https://pastebin.com/kp0rVbiX,User prefers vanilla-inspired storage over backpack proliferation,not queried: project identification required,,,,pending
+Sophisticated Core,pastebin line 212,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sophisticated Storage,pastebin line 213,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sophisticated Storage Create Integration,pastebin line 214,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sophisticated Storage In Motion,pastebin line 215,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Sound Physics Remastered,pastebin line 216,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+SparseStructures,pastebin line 217,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Spice of Life: Carrot Edition,pastebin line 218,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+StreamsReflowing,pastebin line 219,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Structory,pastebin line 220,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Structure Essentials mod,pastebin line 221,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Structure Generation Improver,pastebin line 222,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+SuperMartijn642's Config Library,pastebin line 223,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Supplementaries,pastebin line 224,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+TCD Commons API,pastebin line 225,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Tax' Tree Giant,pastebin line 226,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Tectonic,pastebin line 227,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Terralith,pastebin line 228,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Terraphilic,pastebin line 229,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Tidal Towns,pastebin line 230,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Tips,pastebin line 231,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Toast Control,pastebin line 232,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Towns and Towers,pastebin line 233,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+TrashSlot,pastebin line 234,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+UniLib,pastebin line 235,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Valhelsia Core,pastebin line 236,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+VanillaBackport,pastebin line 237,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Vein Mining,pastebin line 238,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Visual Workbench,pastebin line 239,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+When Dungeons Arise,pastebin line 240,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+When Dungeons Arise: Seven Seas,pastebin line 241,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Wits,pastebin line 242,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+WorldWeaver,pastebin line 243,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+WunderLib,pastebin line 244,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+XP From Harvest,pastebin line 245,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+XP Tome,pastebin line 246,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Xaero's Minimap,pastebin line 247,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Xaero's World Map,pastebin line 248,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Yeetus Experimentus,pastebin line 249,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+YetAnotherConfigLib,pastebin line 250,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Zeta,pastebin line 251,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+chunksending mod,pastebin line 252,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+clientcrafting mod,pastebin line 253,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+data,pastebin line 254,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+fastasyncworldsave mod,pastebin line 255,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+recipeessentials mod,pastebin line 256,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+reliquified_artifacts,pastebin line 257,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+spark,pastebin line 258,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
+Paxi,YUNG Modrinth profile,https://modrinth.com/mod/paxi,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.3,https://modrinth.com/mod/paxi/version/CLZfFbCx,2025-05-01T22:51:41.753214Z,"first-pass assessment; code, compatibility and performance pending"
+Ribbits,YUNG Modrinth profile,https://modrinth.com/mod/ribbits,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,4.1.6,https://modrinth.com/mod/ribbits/version/XrUKaWrw,2025-12-19T22:23:30.360081Z,"first-pass assessment; code, compatibility and performance pending"
+"The First City ($50,000 MrBeast Mod)",YUNG Modrinth profile,https://modrinth.com/mod/the-first-city,Evaluate individually; see research/yung.md,No matching Modrinth 1.21.1 NeoForge result; other platforms not checked,,,,exclude: author says not to use on SMP
+Traveler's Titles,YUNG Modrinth profile,https://modrinth.com/mod/travelers-titles,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.3,https://modrinth.com/mod/travelers-titles/version/2y01mBUy,2025-03-11T23:30:37.610149Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's API,YUNG Modrinth profile,https://modrinth.com/mod/yungs-api,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.9,https://modrinth.com/mod/yungs-api/version/2prKITKh,2026-09-16T11:24:46.968948Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Caves,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-caves,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.6,https://modrinth.com/mod/yungs-better-caves/version/Feo6YOjN,2026-09-04T10:46:34.044577Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Desert Temples,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-desert-temples,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-4.1.5,https://modrinth.com/mod/yungs-better-desert-temples/version/GQ9iNWkI,2025-03-07T22:28:41.372038Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Dungeons,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-dungeons,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.4,https://modrinth.com/mod/yungs-better-dungeons/version/D6aZn0Em,2024-12-01T22:09:34.329782Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better End Island,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-end-island,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.2,https://modrinth.com/mod/yungs-better-end-island/version/I52NZ1qK,2025-03-13T19:56:29.775018Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Jungle Temples,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-jungle-temples,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.2,https://modrinth.com/mod/yungs-better-jungle-temples/version/P00i2hJn,2024-11-21T04:34:30.071936Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Mineshafts,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-mineshafts,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.1,https://modrinth.com/mod/yungs-better-mineshafts/version/Go3nbneL,2024-10-14T18:45:00.790338Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Nether Fortresses,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-nether-fortresses,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.5,https://modrinth.com/mod/yungs-better-nether-fortresses/version/iopJiJQp,2025-06-01T23:34:40.452930Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Ocean Monuments,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-ocean-monuments,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-4.1.2,https://modrinth.com/mod/yungs-better-ocean-monuments/version/yFjEcj2g,2024-11-21T04:35:45.546340Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Strongholds,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-strongholds,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.3,https://modrinth.com/mod/yungs-better-strongholds/version/8U0dIfSM,2025-03-06T20:03:51.120457Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Better Witch Huts,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-witch-huts,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-4.1.1,https://modrinth.com/mod/yungs-better-witch-huts/version/AvedwcIe,2024-10-14T20:29:19.767506Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Bridges,YUNG Modrinth profile,https://modrinth.com/mod/yungs-bridges,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.1,https://modrinth.com/mod/yungs-bridges/version/urkCzBf6,2024-10-14T20:39:23.498316Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Cave Biomes,YUNG Modrinth profile,https://modrinth.com/mod/yungs-cave-biomes,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.1,https://modrinth.com/mod/yungs-cave-biomes/version/HYGqXWqQ,2025-08-21T23:39:05.292362Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Extras,YUNG Modrinth profile,https://modrinth.com/mod/yungs-extras,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.1,https://modrinth.com/mod/yungs-extras/version/N2EpMhR7,2024-10-14T20:35:03.915159Z,"first-pass assessment; code, compatibility and performance pending"
+YUNG's Menu Tweaks,YUNG Modrinth profile,https://modrinth.com/mod/yungs-menu-tweaks,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-2.1.2,https://modrinth.com/mod/yungs-menu-tweaks/version/OB9hQTpQ,2025-02-04T20:17:35.468763Z,"first-pass assessment; code, compatibility and performance pending"
+Repurposed Structures (NeoForge/Forge),YUNG CurseForge profile,https://www.curseforge.com/minecraft/mc-mods/repurposed-structures,Profile collaborator; see research/yung.md,1.21.1 NeoForge artifact not verified,,,,first-pass assessment; compatibility and performance pending
+Visual Traveler's Titles,YUNG CurseForge profile,https://www.curseforge.com/minecraft/texture-packs/visual-travelers-titles,Profile collaborator; see research/yung.md,CurseForge recent files lists resource pack for 1.21.1,Visual Titles 1.1,,,first-pass assessment; compatibility and performance pending
+YUNG's HyDungeons,YUNG CurseForge profile,https://www.curseforge.com/hytale/mods/yungs-hydungeons,Profile collaborator; see research/yung.md,"Hytale project, not Minecraft",,,,out of scope: Hytale
