@@ -1,5 +1,7 @@
 # Joy of Creation 1.2.1: local server verification
 
+Later joined-client checks, including rendering two Joy assets and completion of `joc:root` after giving the player a seeker, are recorded in the [baseline README](../server-baseline/README.md) and [multiplayer smoke test](multiplayer-smoke.md). Those tests used an earlier manifest; organic progression, other advancement triggers, machine operation, flight, and shader rendering remain unverified.
+
 Snapshot 2026-11-16. Exact [Modrinth release](https://modrinth.com/mod/aeronautics-joy-of-creation/version/Z7bLLekT), JAR SHA-512 `c001fa514007988b3f986f33436da7193798a8691be0b8f34b054c1b91d33bb8e4c78b77f568495083dd23ae53cec56fe4e6eb25af0bbacd4ebac20c690b7eee`, matches the pack manifest. This was an isolated Linux Java 21 / NeoForge 21.1.266 dedicated server on loopback; no user or client joined and no workstation was touched. It included the previous Aether/magic/optimization selection and a local compatibility-trial datapack. The datapack contains modified third-party resources and is not approved for redistribution; this test is not proof of a complete, distributable pack.
 
 ## In-world server tests

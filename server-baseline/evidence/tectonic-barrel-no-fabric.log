@@ -1,0 +1,423 @@
+[32m[16:15:31.924] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.266, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[16:15:31.926] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Debian OpenJDK 64-Bit Server VM 21.0.13+9-1-deb13u2-Debian 
+[m[32m[16:15:31.927] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Debian; OS Linux arch amd64 version 6.12.117+deb13-amd64 
+[m[32m[16:15:32.223] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[16:15:32.273] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[16:15:32.493] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.266:server] 
+[m[32m[16:15:32.515] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.266-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-universal.jar]], reader: mod manifest] 
+[m[32m[16:15:32.527] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "AeroEngine-1.3.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.531] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aeronauticscompat-1.1.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.535] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aether-1.21.1-1.5.10-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.545] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "appleskin-neoforge-mc1.21-3.0.9.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.548] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "architectury-13.0.12-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.551] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "artifacts-neoforge-13.2.5.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.553] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "balm-neoforge-1.21.1-21.0.67.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.556] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bookshelf-neoforge-1.21.1-21.1.81.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.558] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bountiful-neoforge-8.0.0-beta.2.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.561] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.563] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "caelus-neoforge-7.0.1+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.564] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "carryon-neoforge-1.21.1-2.2.6.13.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.568] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cc-tweaked-1.21.1-forge-1.121.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.570] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "charmofundying-neoforge-9.1.0+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.574] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "chunksmith-4.9.0+1.21.1-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.577] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "citadel-2.7.1-1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.579] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cloth-config-15.0.140-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.581] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "comforts-neoforge-9.0.5+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.583] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "craftingtweaks-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.592] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-1.21.1-6.0.10.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.595] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-aeronautics-bundled-1.21.1-1.3.2.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.599] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-enchantment-industry-2.5.4b.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.602] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_aeronautics_automated_logistics-0.7.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.604] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_aeronautics_throwable_rope_connector-0.4.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.606] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_avionics-neoforge-1.21.1-0.7.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.610] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_connected-1.3.3-mc1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.613] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_pattern_schematics-2.0.10.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.619] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_submarine-3.4.8.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.623] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_tilting_control-0.9.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.625] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_walking_steel-1.0.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.628] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CreateDragonsPlus-1.11.9.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.632] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.634] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "curios-neoforge-9.5.1+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.638] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "deep_aether-1.21.1-1.1.5.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.640] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "do_a_barrel_roll-neoforge-3.7.3+1.21.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.642] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "elytraslot-neoforge-9.0.2+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.643] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi-1.1.24+1.21.1+neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.645] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi_ores-1.3+1.21.1+neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.646] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emirecipesharing-neoforge-1.21.1-1.0.4.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.649] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "enchdesc-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.652] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "etched-5.1.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.655] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "exposure-neoforge-1.21.1-1.9.21.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.658] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "FarmersDelight-1.21.1-1.3.4.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.665] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ferritecore-7.0.3-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.668] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "functionalstorage-1.21.1-1.5.7.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.669] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "geckolib-neoforge-1.21.1-4.9.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.673] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Geophilic v3.7.mod.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.675] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "guardvillagers-2.4.12-1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.683] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "handcrafted-neoforge-1.21.1-4.0.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.685] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Iceberg-1.21.1-neoforge-1.3.2.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.687] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "inventoryessentials-neoforge-1.21.1-21.1.20.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.689] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_lib-1.21.1-2.3.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.694] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_spellbooks-1.21.1-3.16.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.695] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Jade-1.21.1-NeoForge-15.10.6.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.697] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "joc-1.2.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.699] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "kambrik-neoforge-8.0.0-beta.2.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.700] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinforforge-5.13.0-all.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.701] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithium-neoforge-0.15.4+mc1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.703] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithostitched-1.8.1-neoforge-21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.706] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "modernfix-neoforge-5.27.27+mc1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.708] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "moonlight-1.21.1-3.8.3-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.710] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "observable-5.4.4.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.711] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "OpenLoader-neoforge-1.21.1-21.1.5.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.713] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.715] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Patchouli-1.21.1-93-NEOFORGE.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.716] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "player-animation-lib-forge-2.0.4+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.717] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "polymorph-neoforge-1.2.0+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.719] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "prickle-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.720] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.722] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "resourcefullib-neoforge-1.21-3.0.12.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.724] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-neoforge-1.21.1-2.0.6.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.726] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sablefloaters-1.0.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.728] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "servercore-neoforge-1.5.19+1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.730] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedbackpacks-1.21.1-3.26.21.2249.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.732] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedcore-1.21.1-1.5.38.2484.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.735] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedstorage-1.21.1-1.6.19.2234.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.736] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "spark-1.10.124-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.738] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sparsestructures-neoforge-1.21.1-3.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.739] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "structures-1.3.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.741] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "submarinefix-1.0.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.746] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "supplementaries-1.21.1-4.1.1-neoforge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.748] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tectonic-3.0.28-neoforge-21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.750] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "titanium-1.21-4.0.56.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.751] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "towed-1.2.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.753] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "trashslot-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.754] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.756] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.758] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "worldbackup-3.0.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.760] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaerominimap-neoforge-1.21.1-26.6.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:32.761] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaeroworldmap-neoforge-1.21.1-1.47.0.jar" [locator: {mods folder locator at /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods}, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 81 dependencies adding them to mods collection 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-ext-snakeyaml-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-worldgen-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "kuma-api-neoforge-21.0.8+1.21.jar" [parent: balm-neoforge-1.21.1-21.0.67.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-threading-lighting-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "codecui-neoforge-1.21.1-1.4.10.jar" [parent: moonlight-1.21.1-3.8.3-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "glsl-processor-0.2.3.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ponder-neoforge-1.0.82+mc1.21.1.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.266.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "json5-java-3.0.0.jar" [parent: apollib-1.1.6-neoforge-21.1.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaerolib-neoforge-1.21.1-1.7.3.jar" [parent: xaeroworldmap-neoforge-1.21.1-1.47.0.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.eriksonn.aeronautics.aeronautics-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "MixinSquared-0.3.8.jar" [parent: mixinsquared-forge-0.3.8.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "cobalt-0.9.9.jar" [parent: cc-tweaked-1.21.1-forge-1.121.0.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-natives-math-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "apollib-1.2.0-neoforge-21.1.jar" [parent: lithostitched-1.8.1-neoforge-21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-general-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "netty-0.1.4.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-core-jvm-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "endec-0.1.8.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "yabn-1.0.3.jar" [parent: resourcefullib-neoforge-1.21-3.0.12.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jctools-core-4.0.5.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "veil-neoforge-1.21.1-4.3.2.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-neoforge-0.3.7-beta.1.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-math-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.102] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-jdk8-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-rewrites-chunk-system-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "rxjava-3.1.12.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk7-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk8-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-core-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "reactive-streams-1.0.4.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "p19vrgc2-1.2.12-neoforge-mc1.21.1.jar" [parent: create_submarine-3.4.8.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "molang-compiler-3.1.1.19.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-base-mc1.21.1-0.4.0-alpha.0.124-all.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-worldgen-vanilla-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-worldgen-vanilla-bugs-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-json-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "bytecodecs-1.1.2.jar" [parent: resourcefullib-neoforge-1.21-3.0.12.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-scheduling-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.ryanhcode.offroad.offroad-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "exp4j-0.4.8.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "snakeyaml-2.6.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-1.2.2.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "gson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jzlib-1.1.3.jar" [parent: cc-tweaked-1.21.1-forge-1.121.0.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-api-base-0.4.42+d1308dedd1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "TerraBlender-neoforge-1.21.1-4.1.0.3.jar" [parent: deep_aether-1.21.1-1.1.5.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-chunkio-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jlayer-1.0.3.jar" [parent: etched-5.1.0.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "dev.ryanhcode.sable.sable-sable_rapier-1.21.1-2.0.6.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-client-uncapvd-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-server-utils-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "thedarkcolour.kfflang-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "spectrelib-neoforge-0.17.2+1.21.jar" [parent: charmofundying-neoforge-9.1.0+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "thedarkcolour.kfflib-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aeroblender-1.21.1-1.0.0-neoforge.jar" [parent: deep_aether-1.21.1-1.1.5.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "thedarkcolour.kffmod-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-dfc-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-reflect-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-companion-common-1.21.1-1.6.0.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "flywheel-neoforge-1.21.1-1.0.6.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-notickvd-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-worldgen-general-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-chunkio-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "accessories-neoforge-1.1.0-beta.48+1.21.1.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cumulus_menus-1.21.1-2.0.7-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.103] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-forge-0.3.8.jar" [parent: supplementaries-1.21.1-4.1.1-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "conditional-mixin-neoforge-0.6.4.jar" [parent: CreateDragonsPlus-1.11.9.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "nitrogen_internals-1.21.1-1.1.25-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-core-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "caffeine-3.2.1.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "Registrate-MC1.21-1.3.0+67.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-rewrites-chunkio-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "expandability-neoforge-12.0.0.jar" [parent: artifacts-neoforge-13.2.5.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-allocs-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "asyncutil-0.1.0.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[16:15:34.104] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "percale-neoforge-1.0.0-beta.1.jar" [parent: kambrik-neoforge-8.0.0-beta.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:15:34.107] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Accessories 1.1.0-beta.48+1.21.1 (accessories)
+		AeroBlender 1.0.0 (aeroblender)
+		AeroEngine 1.0.2 (aeroengineering)
+		Aeronautics: Joy of creation 1.2.1 (joc)
+		AeronauticsCompat 1.1.3 (aeronauticscompat)
+		Apollib 1.2.0 (apollib)
+		AppleSkin 3.0.9+mc1.21 (appleskin)
+		Architectury 13.0.12 (architectury)
+		Artifacts 13.2.5 (artifacts)
+		Balm 21.0.67 (balm)
+		Bookshelf 21.1.81 (bookshelf)
+		Bountiful 8.0.0-beta.2 (bountiful)
+		Caelus API 7.0.1+1.21.1 (caelus)
+		Carry On 2.2.6 (carryon)
+		CC: Tweaked 1.121.0 (computercraft)
+		Charm of Undying 9.1.0+1.21.1 (charmofundying)
+		Chunksmith 4.9.0 (chunksmith)
+		Citadel 2.7.1 (citadel)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		CodecUI 1.21.1-1.4.10 (codecui)
+		Comforts 9.0.5+1.21.1 (comforts)
+		Concurrent Chunk Management Engine 0.4.0-alpha.0.124+1.21.1 (c2me)
+		Concurrent Chunk Management Engine (Base) 0.4.0-alpha.0.124+1.21.1 (c2me_base)
+		Concurrent Chunk Management Engine (Client/Uncap View Distance) 0.4.0-alpha.0.124+1.21.1 (c2me_client_uncapvd)
+		Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_chunkio_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/General/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_general_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_worldgen_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_worldgen_vanilla_bugs)
+		Concurrent Chunk Management Engine (No Tick View Distance) 0.4.0-alpha.0.124+1.21.1 (c2me_notickvd)
+		Concurrent Chunk Management Engine (Optimizations/Chunk IO) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_chunkio)
+		Concurrent Chunk Management Engine (Optimizations/Density Function Compiler) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_dfc)
+		Concurrent Chunk Management Engine (Optimizations/General WorldGen) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_worldgen_general)
+		Concurrent Chunk Management Engine (Optimizations/Math) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_math)
+		Concurrent Chunk Management Engine (Optimizations/Memory Allocations) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_allocs)
+		Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_natives_math)
+		Concurrent Chunk Management Engine (Optimizations/Scheduling) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_scheduling)
+		Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_worldgen_vanilla)
+		Concurrent Chunk Management Engine (Rewrites/Chunk IO) 0.4.0-alpha.0.124+1.21.1 (c2me_rewrites_chunkio)
+		Concurrent Chunk Management Engine (Rewrites/Chunk System) 0.4.0-alpha.0.124+1.21.1 (c2me_rewrites_chunk_system)
+		Concurrent Chunk Management Engine (Server Utils) 0.4.0-alpha.0.124+1.21.1 (c2me_server_utils)
+		Concurrent Chunk Management Engine (Threading/Lighting) 0.4.0-alpha.0.124+1.21.1 (c2me_threading_lighting)
+		conditional mixin 0.6.4 (conditional_mixin)
+		Crafting Tweaks 21.1.11 (craftingtweaks)
+		Create 6.0.10 (create)
+		Create Aeronautics 1.3.2 (aeronautics_bundled)
+		Create Aeronautics 1.3.2 (aeronautics)
+		Create Aeronautics: Automated Logistics 0.7.0 (create_aeronautics_automated_logistics)
+		Create Aeronautics: Throwable Rope Connector 0.4.3 (create_aeronautics_throwable_rope_connector)
+		Create Deep Seas 3.4.8 (create_submarine)
+		Create Offroad 1.3.2 (offroad)
+		Create Simulated 1.3.2 (simulated)
+		Create: Avionics 0.7.0 (create_avionics)
+		Create: Connected 1.3.3-mc1.21.1 (create_connected)
+		Create: Deep Seas - Lava Fix 1.0.1 (submarinefix)
+		Create: Dragons Plus 1.11.9 (create_dragons_plus)
+		Create: Enchantment Industry 2.5.4b (create_enchantment_industry)
+		Create: Numismatics 1.1.0+neoforge-mc1.21.1 (numismatics)
+		Create: Pattern Schematics 2.0.10 (create_pattern_schematics)
+		Create: Tilting Control 0.9.0 (create_tilting_control)
+		Create: Towed 1.2.0 (towed)
+		Create: Walking Steel 1.0.0 (create_walking_steel)
+		Cumulus 2.0.7 (cumulus_menus)
+		Curios API 9.5.1+1.21.1 (curios)
+		Deep Aether 1.21.1-1.1.5.1 (deep_aether)
+		Do a Barrel Roll 3.7.3 (do_a_barrel_roll)
+		Elytra Slot 9.0.2+1.21.1 (elytraslot)
+		EMI 1.1.24+1.21.1+neoforge (emi)
+		EMI Ores 1.3+1.21.1+neoforge (emi_ores)
+		EMI Recipe Sharing (EMIRS) 1.21.1-1.0.4 (emirecipesharing)
+		EnchantmentDescriptions 21.1.11 (enchdesc)
+		Etched 5.1.0 (etched)
+		ExpandAbility 12.0.0 (expandability)
+		Exposure 1.9.21 (exposure)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		Forgified Fabric API Base 0.4.42+d1308dedd1 (fabric_api_base)
+		Functional Storage 1.21.1-1.5.7 (functionalstorage)
+		Fusion 1.2.12 (fusion)
+		GeckoLib 4 4.9.3 (geckolib)
+		Geophilic 3.7 (geophilic)
+		Guard Villagers 2.4.12 (guardvillagers)
+		Handcrafted 4.0.3 (handcrafted)
+		Iceberg 1.3.2 (iceberg)
+		Inventory Essentials 21.1.20 (inventoryessentials)
+		Iron's Lib 1.21.1-2.3.0 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.3 (irons_spellbooks)
+		Jade 15.10.6+neoforge (jade)
+		Kambrik 8.0.0-beta.2 (kambrik)
+		Kotlin For Forge 5.13.0 (kotlinforforge)
+		KumaAPI 21.0.8 (kuma_api)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Lithostitched 1.8.1 (lithostitched)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.27.27+mc1.21.1 (modernfix)
+		Moonlight Lib 1.21.1-3.8.3 (moonlight)
+		NeoForge 21.1.266 (neoforge)
+		Nitrogen 1.1.25 (nitrogen_internals)
+		Observable 5.4.4 (observable)
+		OpenLoader 21.1.5 (openloader)
+		oωo 0.12.15.6-beta.1+1.21 (owo)
+		Patchouli 1.21.1-93-NEOFORGE (patchouli)
+		Percale 1.0.0-beta.1 (percale)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Polymorph 1.2.0+1.21.1 (polymorph)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		PrickleMC 21.1.11 (prickle)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		Resourceful Lib 3.0.12 (resourcefullib)
+		Sable 2.0.6 (sable)
+		Sable Companion 1.6.0 (sablecompanion)
+		Sable: Floaters 1.0.0 (sablefloaters)
+		ServerCore 1.5.19+1.21.1 (servercore)
+		Sophisticated Backpacks 3.26.21 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.38 (sophisticatedcore)
+		Sophisticated Storage 1.6.19 (sophisticatedstorage)
+		spark 1.10.124 (spark)
+		SparseStructures 3.0 (sparsestructures)
+		SpectreLib 0.17.2+1.21 (spectrelib)
+		Structures 1.3 (structures)
+		Supplementaries 1.21.1-4.1.1 (supplementaries)
+		Tectonic 3.0.28 (tectonic)
+		TerraBlender 4.1.0.3 (terrablender)
+		The Aether 1.5.10 (aether)
+		Titanium 4.0.56 (titanium)
+		TrashSlot 21.1.11 (trashslot)
+		Veil 4.3.2 (veil)
+		Visual Workbench 21.1.2 (visualworkbench)
+		VS Sable Hose Connectors 0.2.2 (vsfluidlink)
+		World Backup 1.0.0 (worldbackup)
+		Xaero's Minimap 26.6.0 (xaerominimap)
+		Xaero's World Map 1.47.0 (xaeroworldmap)
+		XaeroLib 1.7.3 (xaerolib) 
+[m[1;31m[16:15:34.259] [main/ERROR] [loading.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'fabric_api', Requested by: 'do_a_barrel_roll', Expected range: ' ', Actual version: '[MISSING]' 
+[m[32m[16:15:34.574] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[mWARN StatusConsoleListener Advanced terminal features are not available in this environment
+[16:15:35] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[16:15:39] [main/FATAL] [ne.ne.fm.ModLoader/CORE]: Error during pre-loading phase: Mod do_a_barrel_roll requires fabric_api any
+Currently, fabric_api is not installed
+Reason for the dependency: This is Forgified Fabric API
+[16:15:39] [main/ERROR] [minecraft/CrashReport]: Negative index in crash report handler (0/18)
+[16:15:39] [main/FATAL] [ne.ne.ne.se.lo.ServerModLoader/]: Crash report saved to ./crash-reports/crash-2026-11-16_16.15.39-fml.txt
+---- Minecraft Crash Report ----
+// Why did you do that?
+
+Time: 2026-11-16 16:15:39
+Description: Mod loading failures have occurred; consult the issue messages for more details
+
+net.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Mod loading issue for: do_a_barrel_roll --
+Details:
+	Mod file: /home/debian/.t3/projects/mineaeronatics/run/barrel-no-fabric/mods/do_a_barrel_roll-neoforge-3.7.3+1.21.jar
+	Failure message: Mod do_a_barrel_roll requires fabric_api any
+		Currently, fabric_api is not installed
+		Reason for the dependency: This is Forgified Fabric API
+	Mod version: 3.7.3
+	Mod issues URL: https://github.com/enjarai/do-a-barrel-roll/issues
+	Exception message: <No associated exception found>
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Linux (amd64) version 6.12.117+deb13-amd64
+	Java Version: 21.0.13, Debian
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Debian
+	Memory: 188692464 bytes (179 MiB) / 754974720 bytes (720 MiB) up to 4294967296 bytes (4096 MiB)
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: 12th Gen Intel(R) Core(TM) i9-12900HK
+	Identifier: Intel64 Family 6 Model 154 Stepping 3
+	Microarchitecture: Alder Lake
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 10
+	Number of logical CPUs: 10
+	Graphics card #0 name: Device
+	Graphics card #0 vendor: Vendor (0x1234)
+	Graphics card #0 VRAM (MiB): 16.00
+	Graphics card #0 deviceId: 0x1111
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 12016.76
+	Virtual memory used (MiB): 16556.66
+	Swap memory total (MiB): 0.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 995.98, total: 12016.76
+	Space in storage for workdir (MiB): available: 724907.19, total: 1019815.38
+	JVM Flags: 3 total; -Xms512M -Xmx4G -XX:ActiveProcessorCount=8
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeserver
+	ModLauncher services: 
+		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		kotlinforforge@5.13.0
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		server-1.21.1-20240808.144430-srg.jar             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		neoforge-21.1.266-universal.jar                   |NeoForge                      |neoforge                      |21.1.266            |Manifest: NOSIGNATURE
+[16:15:39] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+net.neoforged.fml.ModLoadingException: Loading errors encountered:
+	- Mod do_a_barrel_roll requires fabric_api any
+	  Currently, fabric_api is not installed
+	  Reason for the dependency: This is Forgified Fabric API
+
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.gatherAndInitializeMods(ModLoader.java:110) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at TRANSFORMER/neoforge@21.1.266/net.neoforged.neoforge.internal.CommonModLoader.begin(CommonModLoader.java:49) ~[neoforge-21.1.266-universal.jar%23208!/:?] {re:classloading}
+	at TRANSFORMER/neoforge@21.1.266/net.neoforged.neoforge.server.loading.ServerModLoader.load(ServerModLoader.java:34) ~[neoforge-21.1.266-universal.jar%23208!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:124) ~[server-1.21.1-20240808.144430-srg.jar%23207!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonServerLaunchHandler.runService(CommonServerLaunchHandler.java:32) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}

@@ -47,6 +47,8 @@ for entry in index.get("files", []):
     check_hash(path, entry.get("hash-format", index.get("hash-format", "")), entry.get("hash"))
     if entry.get("metafile"):
         mod = read_toml(path)
+        if mod.get("update", {}).get("modrinth", {}).get("mod-id") == "u6dRKJwZ":
+            errors.append(f"{name}: actual JEI is excluded; use EMI and the TMRV compatibility layer")
         if mod.get("side") not in ("client", "server", "both"):
             errors.append(f"{name}: specify client, server, or both side")
         download = mod.get("download", {})

@@ -1,0 +1,13 @@
+name = "Create: Tilting Controls"
+filename = "create_tilting_control-0.9.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Q6i1uFzc/versions/JA0tWO5a/create_tilting_control-0.9.0.jar"
+hash-format = "sha512"
+hash = "fb6f86fc5bdab6202f6b67804fd76f9710a0aeb4c8aa2c6f3871a79657bb573fff3b4e0cff8df15ac163965d50fcb9e294d32969e5e2b254dbc5e0d9e9589f15"
+
+[update]
+[update.modrinth]
+mod-id = "Q6i1uFzc"
+version = "JA0tWO5a"

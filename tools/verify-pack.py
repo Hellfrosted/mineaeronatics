@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Verify packwiz metadata and downloaded file hashes; does not prove compatibility."""
-from pathlib import Path
 import hashlib
 import sys
 import tomllib
+import urllib.error
 import urllib.request
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'pack'
 
@@ -39,7 +40,7 @@ for entry in index['files']:
             errors.append(f"download hash mismatch: {mod['name']}")
         else:
             print(f"OK {mod['name']}: {mod['filename']}")
-    except Exception as exc:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         errors.append(f"download failed: {mod['name']}: {exc}")
 if errors:
     print('\n'.join(errors), file=sys.stderr)

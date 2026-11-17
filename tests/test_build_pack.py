@@ -1,15 +1,21 @@
 """Offline integration tests for the side-aware pack builder."""
 import hashlib
+import importlib.util
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'tools' / 'build-pack.py'
+spec = importlib.util.spec_from_file_location('build_pack', BUILD)
+build_pack = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build_pack)
 
 
 def sha256(data):
@@ -50,6 +56,8 @@ def fake_packwiz(path, bundled=False):
     # Exported hashes are structurally realistic, with no network access.
     path.write_text('''#!/usr/bin/env python3
 import json, pathlib, sys, zipfile
+if sys.argv[1:] == ['refresh']:
+    sys.exit(0)
 assert sys.argv[1:3] == ['modrinth', 'export'] and sys.argv[3] == '-o'
 assert pathlib.Path(sys.argv[4]).is_absolute()
 files = []
@@ -81,7 +89,7 @@ class BuildPackTest(unittest.TestCase):
         self.output = self.root / 'dist'
         self.notices = self.root / 'notices'
         self.notices.mkdir()
-        for name in ('OVERRIDE-NOTICES.md', 'Create-Connected-AGPL-3.0.txt', 'SparseStructures-MIT.txt', 'GPL-3.0.txt'):
+        for name in ('OVERRIDE-NOTICES.md', 'Create-Connected-AGPL-3.0.txt', 'SparseStructures-MIT.txt', 'ServerCore-MIT.txt', 'GPL-3.0.txt'):
             (self.notices / name).write_text(name)
         self.project_license = self.root / 'LICENSE'
         self.project_license.write_text('project license')
@@ -107,6 +115,7 @@ class BuildPackTest(unittest.TestCase):
                 self.assertIn('overrides/config/shared.toml', names)
                 self.assertIn('overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md', names)
                 self.assertIn('overrides/mineaeronatics-licenses/SparseStructures-MIT.txt', names)
+                self.assertIn('overrides/mineaeronatics-licenses/ServerCore-MIT.txt', names)
                 self.assertIn(f'overrides/config/{included}.toml', names)
                 self.assertNotIn(f'overrides/config/{excluded}.toml', names)
         other = self.root / 'dist-again'
@@ -126,6 +135,56 @@ class BuildPackTest(unittest.TestCase):
     def test_rejects_bundled_jar(self):
         fake_packwiz(self.packwiz, bundled=True)
         self.assertNotEqual(self.run_build().returncode, 0)
+
+    def test_fork_reference_is_client_only_and_unbundled(self):
+        data = (f'name = "TMRV Updated"\nfilename = "toomanyrecipeviewers-0.9.4-mc.21.1.jar"\nside = "client"\n'
+                f'[download]\nurl = "{build_pack.FORK_URL}"\nhash-format = "sha512"\nhash = "{build_pack.FORK_SHA512}"\n').encode()
+        (self.pack / 'mods' / 'fork.pw.toml').write_bytes(data)
+        index_path = self.pack / 'index.toml'
+        old = index_path.read_bytes()
+        new = old + f'\n[[files]]\nfile = "mods/fork.pw.toml"\nhash = "{sha256(data)}"\nmetafile = true\n'.encode()
+        index_path.write_bytes(new)
+        pack_path = self.pack / 'pack.toml'
+        pack_path.write_text(pack_path.read_text().replace(sha256(old), sha256(new)))
+        args = type('Args', (), {'pack': self.pack, 'overrides': self.overrides, 'output': self.output,
+                                 'notices': self.notices, 'project_license': self.project_license,
+                                 'packwiz': str(self.packwiz)})()
+        ref = {'path': 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar',
+               'hashes': {'sha1': 'b' * 40, 'sha512': build_pack.FORK_SHA512},
+               'downloads': [build_pack.FORK_URL], 'fileSize': build_pack.FORK_SIZE}
+        with mock.patch.object(build_pack, 'fork_reference', return_value=ref):
+            build_pack.build(args)
+        for side in ('client', 'server'):
+            with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
+                entries = json.loads(archive.read('modrinth.index.json'))['files']
+                found = [item for item in entries if item['path'] == ref['path']]
+                self.assertEqual(len(found), int(side == 'client'))
+                if found:
+                    self.assertEqual(found[0]['downloads'], [build_pack.FORK_URL])
+                    self.assertEqual(found[0]['hashes']['sha512'], build_pack.FORK_SHA512)
+                self.assertFalse(any(name.endswith('.jar') for name in archive.namelist()))
+
+    def test_fork_download_checks_size_hash_and_redirect(self):
+        data = b'pinned test data'
+        opener = mock.Mock()
+        opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(data)
+        with mock.patch.object(build_pack, 'build_opener', return_value=opener), \
+             mock.patch.object(build_pack, 'FORK_SIZE', len(data)), \
+             mock.patch.object(build_pack, 'FORK_SHA512', hashlib.sha512(data).hexdigest()):
+            ref = build_pack.fork_reference('mods/fork.jar')
+            self.assertEqual(ref['hashes']['sha1'], hashlib.sha1(data).hexdigest())
+        with mock.patch.object(build_pack, 'build_opener', return_value=opener), \
+             mock.patch.object(build_pack, 'FORK_SIZE', len(data)), \
+             mock.patch.object(build_pack, 'FORK_SHA512', '0' * 128):
+            with self.assertRaisesRegex(ValueError, 'SHA-512 mismatch'):
+                build_pack.fork_reference('mods/fork.jar')
+        redirects = build_pack.ForkRedirects()
+        for url in ('http://edge.forgecdn.net/file',
+                    'https://example.com/file',
+                    'https://edge.forgecdn.net:8443/file',
+                    'https://user@edge.forgecdn.net/file'):
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'unexpected fork download redirect'):
+                redirects.redirect_request(None, None, 302, '', {}, url)
 
 
 if __name__ == '__main__':

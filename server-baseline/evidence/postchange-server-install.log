@@ -1,0 +1,218 @@
+Installing from mrpack file: /home/debian/.t3/projects/mineaeronatics/run/postchange-artifacts/server.mrpack
+Installing "Mineaeronatics" from "/home/debian/.t3/projects/mineaeronatics/run/postchange-artifacts/server.mrpack" to "/home/debian/.t3/projects/mineaeronatics/run/postchange-server"
+Modrinth lookup failed, packstate.json records no ids: http status 404
+Downloading 91 dependencies...
+Downloading file from: https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar
+Downloading file from: https://cdn.modrinth.com/data/dzb1a5WV/versions/b0u9vk8C/CreateDragonsPlus-1.11.9.jar
+Downloading file from: https://cdn.modrinth.com/data/Jdbbtt0i/versions/kVi3TESX/CreateNumismatics-1.1.0%2Bneoforge-mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/CRh10iJF/versions/eqi1VZul/AeroEngine-1.3.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/FarmersDelight-1.21.1-1.3.4.jar
+Downloading file from: https://cdn.modrinth.com/data/hl5OLM95/versions/5kFV8CEz/Geophilic%20v3.7.mod.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/Geophilic v3.7.mod.jar
+Downloading file from: https://cdn.modrinth.com/data/5faXoLqX/versions/IMssx9du/Iceberg-1.21.1-neoforge-1.3.2.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/Iceberg-1.21.1-neoforge-1.3.2.jar
+Downloading file from: https://cdn.modrinth.com/data/nvQzSEkH/versions/eYz2YBGT/Jade-1.21.1-NeoForge-15.10.6.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/Jade-1.21.1-NeoForge-15.10.6.jar
+Downloading file from: https://cdn.modrinth.com/data/KwWsINvD/versions/Szobbnyh/OpenLoader-neoforge-1.21.1-21.1.5.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/AeroEngine-1.3.0.jar
+Downloading file from: https://cdn.modrinth.com/data/nU0bVIaL/versions/BIogJv2D/Patchouli-1.21.1-93-NEOFORGE.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/Patchouli-1.21.1-93-NEOFORGE.jar
+Downloading file from: https://cdn.modrinth.com/data/YaZEkFmd/versions/2UHpqeLs/VS-Sable-HoseConnectors-0.2.2-1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/OpenLoader-neoforge-1.21.1-21.1.5.jar
+Downloading file from: https://cdn.modrinth.com/data/kfqD1JRw/versions/3646RfLS/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/CreateDragonsPlus-1.11.9.jar
+Downloading file from: https://cdn.modrinth.com/data/aLVC5usA/versions/j10zlI9h/aeronauticscompat-1.1.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar
+Downloading file from: https://cdn.modrinth.com/data/YhmgMVyu/versions/K5X5qMwG/aether-1.21.1-1.5.10-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/aeronauticscompat-1.1.3.jar
+Downloading file from: https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/appleskin-neoforge-mc1.21-3.0.9.jar
+Downloading file from: https://cdn.modrinth.com/data/P0Mu4wcQ/versions/lMfuK0o7/artifacts-neoforge-13.2.5.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/architectury-13.0.12-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/MBAkmtvl/versions/gMedgtzL/balm-neoforge-1.21.1-21.0.67.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/VS-Sable-HoseConnectors-0.2.2-1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/uy4Cnpcm/versions/1sdJl7J1/bookshelf-neoforge-1.21.1-21.1.81.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/bookshelf-neoforge-1.21.1-21.1.81.jar
+Downloading file from: https://cdn.modrinth.com/data/BpwWFOVM/versions/swTb6NU9/bountiful-neoforge-8.0.0-beta.2.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/artifacts-neoforge-13.2.5.jar
+Downloading file from: https://cdn.modrinth.com/data/COlSi5iR/versions/VACgDPOc/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/balm-neoforge-1.21.1-21.0.67.jar
+Downloading file from: https://cdn.modrinth.com/data/40FYwb4z/versions/KsfI4QsR/caelus-neoforge-7.0.1%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/caelus-neoforge-7.0.1+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/joEfVgkn/versions/PV8oLZ1q/carryon-neoforge-1.21.1-2.2.6.13.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/carryon-neoforge-1.21.1-2.2.6.13.jar
+Downloading file from: https://cdn.modrinth.com/data/gu7yAYhd/versions/KNdTEfUA/cc-tweaked-1.21.1-forge-1.121.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/bountiful-neoforge-8.0.0-beta.2.jar
+Downloading file from: https://cdn.modrinth.com/data/b5GyyYkp/versions/bfg1ghkD/charmofundying-neoforge-9.1.0%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/charmofundying-neoforge-9.1.0+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/4BeAEBIb/versions/Po0AayNO/chunksmith-4.9.0%2B1.21.1-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+Downloading file from: https://cdn.modrinth.com/data/jJfV67b1/versions/ZkgKf4xj/citadel-2.7.1-1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/chunksmith-4.9.0+1.21.1-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/9s6osm5g/versions/izKINKFg/cloth-config-15.0.140-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/citadel-2.7.1-1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/SaCpeal4/versions/3kpPjcTc/comforts-neoforge-9.0.5%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/cloth-config-15.0.140-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/DMu0oBKf/versions/IhkQpEve/craftingtweaks-neoforge-1.21.1-21.1.11.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/comforts-neoforge-9.0.5+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/cc-tweaked-1.21.1-forge-1.121.0.jar
+Downloading file from: https://cdn.modrinth.com/data/oWaK0Q19/versions/44pLdPGg/create-aeronautics-bundled-1.21.1-1.3.2.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/craftingtweaks-neoforge-1.21.1-21.1.11.jar
+Downloading file from: https://cdn.modrinth.com/data/JWGBpFUP/versions/L6VSDdC4/create-enchantment-industry-2.5.4b.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create-enchantment-industry-2.5.4b.jar
+Downloading file from: https://cdn.modrinth.com/data/73ZXeRfx/versions/ESwTkggq/create_aeronautics_automated_logistics-0.7.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_aeronautics_automated_logistics-0.7.0.jar
+Downloading file from: https://cdn.modrinth.com/data/9xiCbKmM/versions/EDzeTV17/create_aeronautics_throwable_rope_connector-0.4.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_aeronautics_throwable_rope_connector-0.4.3.jar
+Downloading file from: https://cdn.modrinth.com/data/h4nsLvjf/versions/5ONoEedX/create_avionics-neoforge-1.21.1-0.7.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_avionics-neoforge-1.21.1-0.7.0.jar
+Downloading file from: https://cdn.modrinth.com/data/Vg5TIO6d/versions/Xe7EqzfQ/create_connected-1.3.3-mc1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_connected-1.3.3-mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/cpqKG67r/versions/VSJhIkG2/create_pattern_schematics-2.0.10.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_pattern_schematics-2.0.10.jar
+Downloading file from: https://cdn.modrinth.com/data/mva5q4qZ/versions/ZL3n46XL/create_submarine-3.4.8.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create-1.21.1-6.0.10.jar
+Downloading file from: https://cdn.modrinth.com/data/Q6i1uFzc/versions/JA0tWO5a/create_tilting_control-0.9.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create-aeronautics-bundled-1.21.1-1.3.2.jar
+Downloading file from: https://cdn.modrinth.com/data/YDfSQUPe/versions/QcrDonC0/create_walking_steel-1.0.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_walking_steel-1.0.0.jar
+Downloading file from: https://cdn.modrinth.com/data/vvuO3ImH/versions/yohfFbgD/curios-neoforge-9.5.1%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/curios-neoforge-9.5.1+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/gcHIih5B/versions/MSW5emg8/deep_aether-1.21.1-1.1.5.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_submarine-3.4.8.jar
+Downloading file from: https://cdn.modrinth.com/data/6FtRfnLg/versions/Zj604q5O/do_a_barrel_roll-neoforge-3.7.3%2B1.21.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/create_tilting_control-0.9.0.jar
+Downloading file from: https://cdn.modrinth.com/data/mSQF1NpT/versions/RX6A02W1/elytraslot-neoforge-9.0.2%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/do_a_barrel_roll-neoforge-3.7.3+1.21.jar
+Downloading file from: https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/elytraslot-neoforge-9.0.2+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/sG4TqDb8/versions/V2MXZKsX/emi_ores-1.3%2B1.21.1%2Bneoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/emi-1.1.24+1.21.1+neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/hAwuJJg9/versions/1ZPkYzR8/emirecipesharing-neoforge-1.21.1-1.0.4.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/emirecipesharing-neoforge-1.21.1-1.0.4.jar
+Downloading file from: https://cdn.modrinth.com/data/UVtY3ZAC/versions/IktklYWh/enchdesc-neoforge-1.21.1-21.1.11.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/emi_ores-1.3+1.21.1+neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/zi3Fnfmc/versions/h6eJfwiW/etched-5.1.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/enchdesc-neoforge-1.21.1-21.1.11.jar
+Downloading file from: https://cdn.modrinth.com/data/hB899VmG/versions/tjX0GpFW/exposure-neoforge-1.21.1-1.9.21.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/exposure-neoforge-1.21.1-1.9.21.jar
+Downloading file from: https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/etched-5.1.0.jar
+Downloading file from: https://cdn.modrinth.com/data/Aqlf1Shp/versions/C4eskNuR/forgified-fabric-api-0.116.15%2B2.3.6%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/ferritecore-7.0.3-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/cO40ZIg3/versions/FWnouoF2/functionalstorage-1.21.1-1.5.7.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/functionalstorage-1.21.1-1.5.7.jar
+Downloading file from: https://cdn.modrinth.com/data/8BmcQJ2H/versions/Grwn5rUB/geckolib-neoforge-1.21.1-4.9.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/geckolib-neoforge-1.21.1-4.9.3.jar
+Downloading file from: https://cdn.modrinth.com/data/H1sntfo8/versions/JyXugpy2/guardvillagers-2.4.12-1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/guardvillagers-2.4.12-1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/pJmCFF0p/versions/JfqnpP2Z/handcrafted-neoforge-1.21.1-4.0.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/Boon8xwi/versions/B2gBjJSj/inventoryessentials-neoforge-1.21.1-21.1.20.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/handcrafted-neoforge-1.21.1-4.0.3.jar
+Downloading file from: https://cdn.modrinth.com/data/9nfaJPtX/versions/dgH7P81J/irons_lib-1.21.1-2.3.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/irons_lib-1.21.1-2.3.0.jar
+Downloading file from: https://cdn.modrinth.com/data/s4OWxYQQ/versions/slKLosTb/irons_spellbooks-1.21.1-3.16.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/inventoryessentials-neoforge-1.21.1-21.1.20.jar
+Downloading file from: https://cdn.modrinth.com/data/9hwV1OSS/versions/Z7bLLekT/joc-1.2.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/irons_spellbooks-1.21.1-3.16.3.jar
+Downloading file from: https://cdn.modrinth.com/data/zfbCkvdZ/versions/rCSmCZpX/kambrik-neoforge-8.0.0-beta.2.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/joc-1.2.1.jar
+Downloading file from: https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/kambrik-neoforge-8.0.0-beta.2.jar
+Downloading file from: https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/lithium-neoforge-0.15.4+mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/lithostitched-1.8.1-neoforge-21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/nmDcB62a/versions/ZDZENbHH/modernfix-neoforge-5.27.27%2Bmc1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/modernfix-neoforge-5.27.27+mc1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/twkfQtEc/versions/yBea1yLM/moonlight-1.21.1-3.8.3-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/kotlinforforge-5.13.0-all.jar
+Downloading file from: https://cdn.modrinth.com/data/VYRu7qmG/versions/f8lSH3bs/observable-5.4.4.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/observable-5.4.4.jar
+Downloading file from: https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/moonlight-1.21.1-3.8.3-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar
+Downloading file from: https://cdn.modrinth.com/data/tagwiZkJ/versions/9yWvrF5o/polymorph-neoforge-1.2.0%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/player-animation-lib-forge-2.0.4+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/aaRl8GiW/versions/EE1FHDyD/prickle-neoforge-1.21.1-21.1.11.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/aether-1.21.1-1.5.10-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/prickle-neoforge-1.21.1-21.1.11.jar
+Downloading file from: https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/resourcefullib-neoforge-1.21-3.0.12.jar
+Downloading file from: https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/polymorph-neoforge-1.2.0+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/kjqs1O8F/versions/PjmCUp0h/sablefloaters-1.0.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/4WWQxlQP/versions/6N9hXiRa/servercore-neoforge-1.5.19%2B1.21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sablefloaters-1.0.1.jar
+Downloading file from: https://cdn.modrinth.com/data/TyCTlI4b/versions/tJnK2DE1/sophisticatedbackpacks-1.21.1-3.26.21.2249.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sophisticatedbackpacks-1.21.1-3.26.21.2249.jar
+Downloading file from: https://cdn.modrinth.com/data/nmoqTijg/versions/hhok4NTk/sophisticatedcore-1.21.1-1.5.38.2484.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/servercore-neoforge-1.5.19+1.21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/hMlaZH8f/versions/acJAaBrG/sophisticatedstorage-1.21.1-1.6.19.2234.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sophisticatedcore-1.21.1-1.5.38.2484.jar
+Downloading file from: https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sophisticatedstorage-1.21.1-1.6.19.2234.jar
+Downloading file from: https://cdn.modrinth.com/data/qwvI41y9/versions/MoJZpi20/sparsestructures-neoforge-1.21.1-3.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sparsestructures-neoforge-1.21.1-3.0.jar
+Downloading file from: https://cdn.modrinth.com/data/PZIWeQhv/versions/lwgkR66t/structures-1.3.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/spark-1.10.124-neoforge.jar
+Downloading file from: https://cdn.modrinth.com/data/NgqP2RZb/versions/9LUKMhCi/submarinefix-1.0.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/structures-1.3.jar
+Downloading file from: https://cdn.modrinth.com/data/fFEIiSDQ/versions/ry2Njtnv/supplementaries-1.21.1-4.1.1-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/submarinefix-1.0.1.jar
+Downloading file from: https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/tectonic-3.0.28-neoforge-21.1.jar
+Downloading file from: https://cdn.modrinth.com/data/1Ro7m06l/versions/ipoFMkfv/titanium-1.21-4.0.56.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/titanium-1.21-4.0.56.jar
+Downloading file from: https://cdn.modrinth.com/data/TAs7EWEs/versions/lyPZNTBl/towed-1.2.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/towed-1.2.0.jar
+Downloading file from: https://cdn.modrinth.com/data/vRYk0bv7/versions/HY8Ybozd/trashslot-neoforge-1.21.1-21.1.11.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/sable-neoforge-1.21.1-2.0.6.jar
+Downloading file from: https://cdn.modrinth.com/data/dv7rPmU8/versions/9MexhgnS/worldbackup-3.0.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/trashslot-neoforge-1.21.1-21.1.11.jar
+Downloading file from: https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/worldbackup-3.0.0.jar
+Downloading file from: https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/xaerominimap-neoforge-1.21.1-26.6.0.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/supplementaries-1.21.1-4.1.1-neoforge.jar
+Downloaded: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/.mrpack-install-staging/mods/deep_aether-1.21.1-1.1.5.1.jar
+Downloading file from: https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-installer.jar
+Installer downloaded to: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/neoforge-21.1.266-installer.jar
+Executing command: /usr/lib/jvm/java-21-openjdk-amd64/bin/java -jar /home/debian/.t3/projects/mineaeronatics/run/postchange-server/neoforge-21.1.266-installer.jar --install-server /home/debian/.t3/projects/mineaeronatics/run/postchange-server
+Extracting overrides...
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/create_connected-common.toml
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_aqua_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_beige_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_coral_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_forest_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_ginger_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_indigo_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_maroon_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_mint_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_navy_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_olive_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_rose_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_slate_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_tan_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_teal_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_verdant_fan_dyeing_catalyst.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/openloader/packs/minea-connected/pack.mcmeta
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/servercore-config.yml
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/servercore-optimizations.yml
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/sparsestructures.json5
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/config/tectonic.json
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/mineaeronatics-licenses/Create-Connected-AGPL-3.0.txt
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/mineaeronatics-licenses/GPL-3.0.txt
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/mineaeronatics-licenses/LGPL-3.0.txt
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+Override: /home/debian/.t3/projects/mineaeronatics/run/postchange-server/mineaeronatics-licenses/SparseStructures-MIT.txt
+Installation done :) Have a nice day ✌️

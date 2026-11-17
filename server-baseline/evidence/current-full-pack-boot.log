@@ -1,0 +1,927 @@
+[32m[10:48:32.125] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.266, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[10:48:32.128] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS 
+[m[32m[10:48:32.129] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Linux arch amd64 version 6.12.117+deb13-amd64 
+[m[32m[10:48:32.369] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[10:48:32.419] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/tmp/mineaeronatics-runtime-clean2/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[10:48:32.589] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.266:server] 
+[m[32m[10:48:32.606] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.266-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-universal.jar]], reader: mod manifest] 
+[m[32m[10:48:32.615] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "AeroEngine-1.3.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.618] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aeronauticscompat-1.1.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.622] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aether-1.21.1-1.5.10-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.629] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "appleskin-neoforge-mc1.21-3.0.9.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.632] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "architectury-13.0.12-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.634] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "artifacts-neoforge-13.2.5.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.636] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "balm-neoforge-1.21.1-21.0.67.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.638] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bookshelf-neoforge-1.21.1-21.1.81.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.640] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bountiful-neoforge-8.0.0-beta.2.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.642] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.644] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "caelus-neoforge-7.0.1+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.646] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "carryon-neoforge-1.21.1-2.2.6.13.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.648] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cc-tweaked-1.21.1-forge-1.121.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.650] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "charmofundying-neoforge-9.1.0+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.652] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "chunksmith-4.9.0+1.21.1-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.655] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "citadel-2.7.1-1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.656] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cloth-config-15.0.140-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.658] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "comforts-neoforge-9.0.5+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.660] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "craftingtweaks-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.668] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-1.21.1-6.0.10.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.670] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-aeronautics-bundled-1.21.1-1.3.2.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.672] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-enchantment-industry-2.5.4b.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.675] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_aeronautics_automated_logistics-0.7.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.677] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_aeronautics_throwable_rope_connector-0.4.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.679] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_avionics-neoforge-1.21.1-0.7.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.681] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_connected-1.3.3-mc1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.683] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_pattern_schematics-2.0.10.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.686] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_submarine-3.4.8.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.689] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_tilting_control-0.9.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.690] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create_walking_steel-1.0.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.693] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CreateDragonsPlus-1.11.9.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.695] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.697] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "curios-neoforge-9.5.1+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.701] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "deep_aether-1.21.1-1.1.5.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.702] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "do_a_barrel_roll-neoforge-3.7.3+1.21.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.704] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "elytraslot-neoforge-9.0.2+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.705] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi-1.1.24+1.21.1+neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.707] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emi_ores-1.3+1.21.1+neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.708] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "emirecipesharing-neoforge-1.21.1-1.0.4.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.709] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "enchdesc-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.711] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "etched-5.1.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.713] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "exposure-neoforge-1.21.1-1.9.21.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.715] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "FarmersDelight-1.21.1-1.3.4.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.721] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ferritecore-7.0.3-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.722] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.724] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "functionalstorage-1.21.1-1.5.7.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.726] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "geckolib-neoforge-1.21.1-4.9.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.727] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Geophilic v3.7.mod.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.729] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "guardvillagers-2.4.12-1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.768] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "handcrafted-neoforge-1.21.1-4.0.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.770] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Iceberg-1.21.1-neoforge-1.3.2.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.771] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "inventoryessentials-neoforge-1.21.1-21.1.20.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.774] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_lib-1.21.1-2.3.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.778] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "irons_spellbooks-1.21.1-3.16.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.780] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Jade-1.21.1-NeoForge-15.10.6.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.782] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "jei-1.21.1-neoforge-19.70.0.469.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.784] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "joc-1.2.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.786] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "kambrik-neoforge-8.0.0-beta.2.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.788] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinforforge-5.13.0-all.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.790] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithium-neoforge-0.15.4+mc1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.792] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithostitched-1.8.1-neoforge-21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.792] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.794] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "modernfix-neoforge-5.27.27+mc1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.796] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "moonlight-1.21.1-3.8.3-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.797] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "observable-5.4.4.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.799] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "OpenLoader-neoforge-1.21.1-21.1.5.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.801] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.802] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Patchouli-1.21.1-93-NEOFORGE.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.804] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "player-animation-lib-forge-2.0.4+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.805] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "polymorph-neoforge-1.2.0+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.806] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "prickle-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.808] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.809] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "resourcefullib-neoforge-1.21-3.0.12.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.811] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-neoforge-1.21.1-2.0.6.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.812] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sablefloaters-1.0.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.814] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "servercore-neoforge-1.5.19+1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.816] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedbackpacks-1.21.1-3.26.21.2249.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.818] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedcore-1.21.1-1.5.38.2484.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.820] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedstorage-1.21.1-1.6.19.2234.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.822] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "spark-1.10.124-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.824] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sparsestructures-neoforge-1.21.1-3.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.826] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "structures-1.3.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.830] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "supplementaries-1.21.1-4.1.1-neoforge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.832] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tectonic-3.0.28-neoforge-21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.833] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "titanium-1.21-4.0.56.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.835] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "towed-1.2.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.837] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "trashslot-neoforge-1.21.1-21.1.11.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.838] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.841] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.842] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "worldbackup-3.0.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.844] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaerominimap-neoforge-1.21.1-26.6.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:32.845] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaeroworldmap-neoforge-1.21.1-1.47.0.jar" [locator: {mods folder locator at /tmp/mineaeronatics-runtime-clean2/mods}, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 126 dependencies adding them to mods collection 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-worldgen-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "kuma-api-neoforge-21.0.8+1.21.jar" [parent: balm-neoforge-1.21.1-21.0.67.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-renderer-api-v1-3.4.1+9125b6dc19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "codecui-neoforge-1.21.1-1.4.10.jar" [parent: moonlight-1.21.1-3.8.3-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "glsl-processor-0.2.3.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ponder-neoforge-1.0.82+mc1.21.1.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-item-api-v1-11.3.0+b24c12f719.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-rendering-fluids-v1-3.1.6+ddc51b4719.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "MixinSquared-0.3.8.jar" [parent: mixinsquared-forge-0.3.8.jar, locator: jarinjar] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "apollib-1.2.0-neoforge-21.1.jar" [parent: lithostitched-1.8.1-neoforge-21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-natives-math-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-general-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "netty-0.1.4.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-convention-tags-v1-2.1.7+7f945d5b19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-core-jvm-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "endec-0.1.8.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[10:48:34.242] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-block-view-api-v2-1.0.11+e9036fd419.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-command-api-v2-2.2.28+36d727be19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-convention-tags-v2-2.12.0+75d3639619.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-data-attachment-api-v1-1.4.7+26d408aa19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jctools-core-4.0.5.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "veil-neoforge-1.21.1-4.3.2.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-math-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk7-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk8-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-screen-api-v1-2.0.26+9991ca2f19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-core-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "reactive-streams-1.0.4.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-base-mc1.21.1-0.4.0-alpha.0.124-all.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "forgified-fabric-loader-2.5.68+0.18.4+1.21.1-full.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-worldgen-vanilla-bugs-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-json-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "bytecodecs-1.1.2.jar" [parent: resourcefullib-neoforge-1.21-3.0.12.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-content-registries-v0-8.0.19+5e0d320019.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "exp4j-0.4.8.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "snakeyaml-2.6.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-game-rule-api-v1-1.0.53+36d727be19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-api-lookup-api-v1-1.6.72+6244b11119.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-fixes-chunkio-threading-issues-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "dev.ryanhcode.sable.sable-sable_rapier-1.21.1-2.0.6.jar" [parent: sable-neoforge-1.21.1-2.0.6.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-client-uncapvd-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-dfc-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-entity-events-v1-1.8.0+e46a02ca19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.243] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "accessories-neoforge-1.1.0-beta.48+1.21.1.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cumulus_menus-1.21.1-2.0.7-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-loot-api-v2-3.0.15+a3ee712d19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-forge-0.3.8.jar" [parent: supplementaries-1.21.1-4.1.1-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "conditional-mixin-neoforge-0.6.4.jar" [parent: create-enchantment-industry-2.5.4b.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-loot-api-v3-1.0.3+333dfad919.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-rendering-data-attachment-v1-0.3.49+73761d2e19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "nitrogen_internals-1.21.1-1.1.25-neoforge.jar" [parent: aether-1.21.1-1.5.10-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-networking-api-v1-4.3.1+204211bf19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-core-jvm-1.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "caffeine-3.2.1.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "Registrate-MC1.21-1.3.0+67.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-rewrites-chunkio-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-lifecycle-events-v1-2.6.0+e40d8add19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-allocs-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "mezz_config-1.21.1-neoforge-0.7.1.jar" [parent: mezz_config-1.21.1-neoforge-0.7.1-standalone.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "asyncutil-0.1.0.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "percale-neoforge-1.0.0-beta.1.jar" [parent: kambrik-neoforge-8.0.0-beta.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-key-binding-api-v1-1.0.47+62cc7ce119.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-client-tags-api-v1-1.2.0+5adff2d719.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-transfer-api-v1-5.4.4+6244b11119.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "dazzleconf-ext-snakeyaml-1.3.0-M2.jar" [parent: servercore-neoforge-1.5.19+1.21.1.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-threading-lighting-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.266.jar" [parent: neoforge-21.1.266-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "json5-java-3.0.0.jar" [parent: apollib-1.1.6-neoforge-21.1.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-model-loading-api-v1-2.1.0+6e8f52c719.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.eriksonn.aeronautics.aeronautics-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "xaerolib-neoforge-1.21.1-1.7.3.jar" [parent: xaeroworldmap-neoforge-1.21.1-1.47.0.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-screen-handler-api-v1-1.3.91+8dbc56dd19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "cobalt-0.9.9.jar" [parent: cc-tweaked-1.21.1-forge-1.121.0.jar, locator: jarinjar] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-resource-loader-v0-1.3.1+4ea8954419.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.244] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-rendering-v1-5.1.0+1a09bd5a19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-renderer-indigo-1.7.1+9125b6dc19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "yabn-1.0.3.jar" [parent: resourcefullib-neoforge-1.21-3.0.12.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-neoforge-0.3.7-beta.1.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-jdk8-1.11.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-rewrites-chunk-system-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "rxjava-3.1.12.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "p19vrgc2-1.2.12-neoforge-mc1.21.1.jar" [parent: create_submarine-3.4.8.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "molang-compiler-3.1.1.19.jar" [parent: veil-neoforge-1.21.1-4.3.2.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-particles-v1-4.0.2+824f924c19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-worldgen-vanilla-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-scheduling-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-transitive-access-wideners-v1-6.2.0+6c854b6f19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "dev.ryanhcode.offroad.offroad-neoforge-1.21.1-1.3.2.jar" [parent: create-aeronautics-bundled-1.21.1-1.3.2.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jankson-1.2.2.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "gson-0.1.5.1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jzlib-1.1.3.jar" [parent: cc-tweaked-1.21.1-forge-1.121.0.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "TerraBlender-neoforge-1.21.1-4.1.0.3.jar" [parent: deep_aether-1.21.1-1.1.5.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-api-base-0.4.42+d1308dedd1.jar" [parent: owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-renderer-registries-v1-3.2.69+df3654b319.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "jlayer-1.0.3.jar" [parent: etched-5.1.0.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-blockrenderlayer-v1-1.1.52+c290471319.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "thedarkcolour.kfflang-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-server-utils-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "spectrelib-neoforge-0.17.2+1.21.jar" [parent: charmofundying-neoforge-9.1.0+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-block-api-v1-1.1.0+b0c22bb819.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "thedarkcolour.kfflib-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-resource-conditions-api-v1-4.3.0+5bdd099819.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "aeroblender-1.21.1-1.0.0-neoforge.jar" [parent: deep_aether-1.21.1-1.1.5.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "thedarkcolour.kffmod-5.13.0.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-reflect-2.4.21.jar" [parent: kotlinforforge-5.13.0-all.jar, locator: jarinjar] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-companion-common-1.21.1-1.6.0.jar" [parent: create_submarine-3.4.8.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "flywheel-neoforge-1.21.1-1.0.6.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-item-group-api-v1-4.1.7+e324903319.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-gametest-api-v1-2.0.5+29f188ce19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.245] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-notickvd-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-biome-api-v1-13.0.31+1e62d33c19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-worldgen-general-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "c2me-neoforge-opts-chunkio-mc1.21.1-0.4.0-alpha.0.124.jar" [parent: c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-registry-sync-v0-5.3.2+f9aace1619.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-recipe-api-v1-5.0.16+59440bcc19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-object-builder-api-v1-15.2.1+cc242efd19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-sound-api-v1-1.0.23+10b84f8419.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-message-api-v1-6.0.14+6a754fce19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "expandability-neoforge-12.0.0.jar" [parent: artifacts-neoforge-13.2.5.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-tag-api-v1-1.3.0+3e2bcb4b19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-data-generation-api-v1-20.3.0+3e2bcb4b19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.246] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "fabric-events-interaction-v0-0.7.14+057f5afd19.jar" [parent: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[10:48:34.251] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Accessories 1.1.0-beta.48+1.21.1 (accessories)
+		AeroBlender 1.0.0 (aeroblender)
+		AeroEngine 1.0.2 (aeroengineering)
+		Aeronautics: Joy of creation 1.2.1 (joc)
+		AeronauticsCompat 1.1.3 (aeronauticscompat)
+		Apollib 1.2.0 (apollib)
+		AppleSkin 3.0.9+mc1.21 (appleskin)
+		Architectury 13.0.12 (architectury)
+		Artifacts 13.2.5 (artifacts)
+		Balm 21.0.67 (balm)
+		Bookshelf 21.1.81 (bookshelf)
+		Bountiful 8.0.0-beta.2 (bountiful)
+		Caelus API 7.0.1+1.21.1 (caelus)
+		Carry On 2.2.6 (carryon)
+		CC: Tweaked 1.121.0 (computercraft)
+		Charm of Undying 9.1.0+1.21.1 (charmofundying)
+		Chunksmith 4.9.0 (chunksmith)
+		Citadel 2.7.1 (citadel)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		CodecUI 1.21.1-1.4.10 (codecui)
+		Comforts 9.0.5+1.21.1 (comforts)
+		Concurrent Chunk Management Engine 0.4.0-alpha.0.124+1.21.1 (c2me)
+		Concurrent Chunk Management Engine (Base) 0.4.0-alpha.0.124+1.21.1 (c2me_base)
+		Concurrent Chunk Management Engine (Client/Uncap View Distance) 0.4.0-alpha.0.124+1.21.1 (c2me_client_uncapvd)
+		Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_chunkio_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/General/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_general_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_worldgen_threading_issues)
+		Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs) 0.4.0-alpha.0.124+1.21.1 (c2me_fixes_worldgen_vanilla_bugs)
+		Concurrent Chunk Management Engine (No Tick View Distance) 0.4.0-alpha.0.124+1.21.1 (c2me_notickvd)
+		Concurrent Chunk Management Engine (Optimizations/Chunk IO) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_chunkio)
+		Concurrent Chunk Management Engine (Optimizations/Density Function Compiler) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_dfc)
+		Concurrent Chunk Management Engine (Optimizations/General WorldGen) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_worldgen_general)
+		Concurrent Chunk Management Engine (Optimizations/Math) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_math)
+		Concurrent Chunk Management Engine (Optimizations/Memory Allocations) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_allocs)
+		Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_natives_math)
+		Concurrent Chunk Management Engine (Optimizations/Scheduling) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_scheduling)
+		Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_worldgen_vanilla)
+		Concurrent Chunk Management Engine (Rewrites/Chunk IO) 0.4.0-alpha.0.124+1.21.1 (c2me_rewrites_chunkio)
+		Concurrent Chunk Management Engine (Rewrites/Chunk System) 0.4.0-alpha.0.124+1.21.1 (c2me_rewrites_chunk_system)
+		Concurrent Chunk Management Engine (Server Utils) 0.4.0-alpha.0.124+1.21.1 (c2me_server_utils)
+		Concurrent Chunk Management Engine (Threading/Lighting) 0.4.0-alpha.0.124+1.21.1 (c2me_threading_lighting)
+		conditional mixin 0.6.4 (conditional_mixin)
+		Crafting Tweaks 21.1.11 (craftingtweaks)
+		Create 6.0.10 (create)
+		Create Aeronautics 1.3.2 (aeronautics_bundled)
+		Create Aeronautics 1.3.2 (aeronautics)
+		Create Aeronautics: Automated Logistics 0.7.0 (create_aeronautics_automated_logistics)
+		Create Aeronautics: Throwable Rope Connector 0.4.3 (create_aeronautics_throwable_rope_connector)
+		Create Deep Seas 3.4.8 (create_submarine)
+		Create Offroad 1.3.2 (offroad)
+		Create Simulated 1.3.2 (simulated)
+		Create: Avionics 0.7.0 (create_avionics)
+		Create: Connected 1.3.3-mc1.21.1 (create_connected)
+		Create: Dragons Plus 1.11.9 (create_dragons_plus)
+		Create: Enchantment Industry 2.5.4b (create_enchantment_industry)
+		Create: Numismatics 1.1.0+neoforge-mc1.21.1 (numismatics)
+		Create: Pattern Schematics 2.0.10 (create_pattern_schematics)
+		Create: Tilting Control 0.9.0 (create_tilting_control)
+		Create: Towed 1.2.0 (towed)
+		Create: Walking Steel 1.0.0 (create_walking_steel)
+		Cumulus 2.0.7 (cumulus_menus)
+		Curios API 9.5.1+1.21.1 (curios)
+		Deep Aether 1.21.1-1.1.5.1 (deep_aether)
+		Do a Barrel Roll 3.7.3 (do_a_barrel_roll)
+		Elytra Slot 9.0.2+1.21.1 (elytraslot)
+		EMI 1.1.24+1.21.1+neoforge (emi)
+		EMI Ores 1.3+1.21.1+neoforge (emi_ores)
+		EMI Recipe Sharing (EMIRS) 1.21.1-1.0.4 (emirecipesharing)
+		EnchantmentDescriptions 21.1.11 (enchdesc)
+		Etched 5.1.0 (etched)
+		ExpandAbility 12.0.0 (expandability)
+		Exposure 1.9.21 (exposure)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		Forgified Fabric API 0.116.15+2.3.6+1.21.1 (fabric_api)
+		Forgified Fabric API Base 0.4.42+d1308dedd1 (fabric_api_base)
+		Forgified Fabric API Lookup API (v1) 1.6.72+6244b11119 (fabric_api_lookup_api_v1)
+		Forgified Fabric Biome API (v1) 13.0.31+1e62d33c19 (fabric_biome_api_v1)
+		Forgified Fabric Block API (v1) 1.1.0+b0c22bb819 (fabric_block_api_v1)
+		Forgified Fabric BlockRenderLayer Registration (v1) 1.1.52+c290471319 (fabric_blockrenderlayer_v1)
+		Forgified Fabric BlockView API (v2) 1.0.11+e9036fd419 (fabric_block_view_api_v2)
+		Forgified Fabric Client Tags 1.2.0+5adff2d719 (fabric_client_tags_api_v1)
+		Forgified Fabric Command API (v2) 2.2.28+36d727be19 (fabric_command_api_v2)
+		Forgified Fabric Content Registries (v0) 8.0.19+5e0d320019 (fabric_content_registries_v0)
+		Forgified Fabric Convention Tags 2.1.7+7f945d5b19 (fabric_convention_tags_v1)
+		Forgified Fabric Convention Tags (v2) 2.12.0+75d3639619 (fabric_convention_tags_v2)
+		Forgified Fabric Data Attachment API (v1) 1.4.7+26d408aa19 (fabric_data_attachment_api_v1)
+		Forgified Fabric Data Generation API (v1) 20.3.0+3e2bcb4b19 (fabric_data_generation_api_v1)
+		Forgified Fabric Entity Events (v1) 1.8.0+e46a02ca19 (fabric_entity_events_v1)
+		Forgified Fabric Events Interaction (v0) 0.7.14+057f5afd19 (fabric_events_interaction_v0)
+		Forgified Fabric Game Rule API (v1) 1.0.53+36d727be19 (fabric_game_rule_api_v1)
+		Forgified Fabric Game Test API (v1) 2.0.5+29f188ce19 (fabric_gametest_api_v1)
+		Forgified Fabric Item API (v1) 11.3.0+b24c12f719 (fabric_item_api_v1)
+		Forgified Fabric Item Group API (v1) 4.1.7+e324903319 (fabric_item_group_api_v1)
+		Forgified Fabric Key Binding API (v1) 1.0.47+62cc7ce119 (fabric_key_binding_api_v1)
+		Forgified Fabric Lifecycle Events (v1) 2.6.0+e40d8add19 (fabric_lifecycle_events_v1)
+		Forgified Fabric Loot API (v2) 3.0.15+a3ee712d19 (fabric_loot_api_v2)
+		Forgified Fabric Loot API (v3) 1.0.3+333dfad919 (fabric_loot_api_v3)
+		Forgified Fabric Message API (v1) 6.0.14+6a754fce19 (fabric_message_api_v1)
+		Forgified Fabric Model Loading API (v1) 2.1.0+6e8f52c719 (fabric_model_loading_api_v1)
+		Forgified Fabric Networking API (v1) 4.3.1+204211bf19 (fabric_networking_api_v1)
+		Forgified Fabric Object Builder API (v1) 15.2.1+cc242efd19 (fabric_object_builder_api_v1)
+		Forgified Fabric Particles (v1) 4.0.2+824f924c19 (fabric_particles_v1)
+		Forgified Fabric Recipe API (v1) 5.0.16+59440bcc19 (fabric_recipe_api_v1)
+		Forgified Fabric Registry Sync (v0) 5.3.2+f9aace1619 (fabric_registry_sync_v0)
+		Forgified Fabric Renderer - Indigo 1.7.1+9125b6dc19 (fabric_renderer_indigo)
+		Forgified Fabric Renderer API (v1) 3.4.1+9125b6dc19 (fabric_renderer_api_v1)
+		Forgified Fabric Renderer Registries (v1) 3.2.69+df3654b319 (fabric_renderer_registries_v1)
+		Forgified Fabric Rendering (v1) 5.1.0+1a09bd5a19 (fabric_rendering_v1)
+		Forgified Fabric Rendering Data Attachment (v1) 0.3.49+73761d2e19 (fabric_rendering_data_attachment_v1)
+		Forgified Fabric Rendering Fluids (v1) 3.1.6+ddc51b4719 (fabric_rendering_fluids_v1)
+		Forgified Fabric Resource Conditions API (v1) 4.3.0+5bdd099819 (fabric_resource_conditions_api_v1)
+		Forgified Fabric Resource Loader (v0) 1.3.1+4ea8954419 (fabric_resource_loader_v0)
+		Forgified Fabric Screen API (v1) 2.0.26+9991ca2f19 (fabric_screen_api_v1)
+		Forgified Fabric Screen Handler API (v1) 1.3.91+8dbc56dd19 (fabric_screen_handler_api_v1)
+		Forgified Fabric Sound API (v1) 1.0.23+10b84f8419 (fabric_sound_api_v1)
+		Forgified Fabric Tag API (v1) 1.3.0+3e2bcb4b19 (fabric_tag_api_v1)
+		Forgified Fabric Transfer API (v1) 5.4.4+6244b11119 (fabric_transfer_api_v1)
+		Forgified Fabric Transitive Access Wideners (v1) 6.2.0+6c854b6f19 (fabric_transitive_access_wideners_v1)
+		Functional Storage 1.21.1-1.5.7 (functionalstorage)
+		Fusion 1.2.12 (fusion)
+		GeckoLib 4 4.9.3 (geckolib)
+		Geophilic 3.7 (geophilic)
+		Guard Villagers 2.4.12 (guardvillagers)
+		Handcrafted 4.0.3 (handcrafted)
+		Iceberg 1.3.2 (iceberg)
+		Inventory Essentials 21.1.20 (inventoryessentials)
+		Iron's Lib 1.21.1-2.3.0 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.3 (irons_spellbooks)
+		Jade 15.10.6+neoforge (jade)
+		Just Enough Items 19.70.0.469 (jei)
+		Kambrik 8.0.0-beta.2 (kambrik)
+		Kotlin For Forge 5.13.0 (kotlinforforge)
+		KumaAPI 21.0.8 (kuma_api)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Lithostitched 1.8.1 (lithostitched)
+		MezzConfig 0.7.1 (mezz_config)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.27.27+mc1.21.1 (modernfix)
+		Moonlight Lib 1.21.1-3.8.3 (moonlight)
+		NeoForge 21.1.266 (neoforge)
+		Nitrogen 1.1.25 (nitrogen_internals)
+		Observable 5.4.4 (observable)
+		OpenLoader 21.1.5 (openloader)
+		oωo 0.12.15.6-beta.1+1.21 (owo)
+		Patchouli 1.21.1-93-NEOFORGE (patchouli)
+		Percale 1.0.0-beta.1 (percale)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Polymorph 1.2.0+1.21.1 (polymorph)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		PrickleMC 21.1.11 (prickle)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		Resourceful Lib 3.0.12 (resourcefullib)
+		Sable 2.0.6 (sable)
+		Sable Companion 1.6.0 (sablecompanion)
+		Sable: Floaters 1.0.0 (sablefloaters)
+		ServerCore 1.5.19+1.21.1 (servercore)
+		Sophisticated Backpacks 3.26.21 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.38 (sophisticatedcore)
+		Sophisticated Storage 1.6.19 (sophisticatedstorage)
+		spark 1.10.124 (spark)
+		SparseStructures 3.0 (sparsestructures)
+		SpectreLib 0.17.2+1.21 (spectrelib)
+		Structures 1.3 (structures)
+		Supplementaries 1.21.1-4.1.1 (supplementaries)
+		Tectonic 3.0.28 (tectonic)
+		TerraBlender 4.1.0.3 (terrablender)
+		The Aether 1.5.10 (aether)
+		Titanium 4.0.56 (titanium)
+		TrashSlot 21.1.11 (trashslot)
+		Veil 4.3.2 (veil)
+		Visual Workbench 21.1.2 (visualworkbench)
+		VS Sable Hose Connectors 0.2.2 (vsfluidlink)
+		World Backup 1.0.0 (worldbackup)
+		Xaero's Minimap 26.6.0 (xaerominimap)
+		Xaero's World Map 1.47.0 (xaeroworldmap)
+		XaeroLib 1.7.3 (xaerolib) 
+[m[32m[10:48:34.660] [main/INFO] [loading.FMLServiceProvider/CORE]: Loading coremod script-engine for [xaeroworldmap, xaerominimap] 
+[m[32m[10:48:36.504] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[m[32m[10:48:36.647] [main/INFO] [impl.bootstrap.FabricLoaderBootstrap/]: Propagating FML mod list to Fabric Loader 
+[m[32m[10:48:36.665] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[m[32m[10:48:36.743] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.fixes.worldgen.threading_issues.mixin 
+[m[33m[10:48:36.759] [main/WARN] [mixin/]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.761] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.763] [main/WARN] [mixin/]: Reference map 'aether.refmap.json' for aether.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:36.764] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.natives_math.mixin 
+[m[33m[10:48:36.770] [main/WARN] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin due to incompatible Java version, see debug logs for details 
+[m[32m[10:48:36.770] [main/INFO] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin 
+[m[32m[10:48:36.772] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.fixes.general.threading_issues.mixin 
+[m[33m[10:48:36.774] [main/WARN] [mixin/]: Reference map 'xaeroworldmap.refmap.json' for xaeroworldmap.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.775] [main/WARN] [mixin/]: Reference map 'citadel.refmap.json' for citadel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:36.834] [main/INFO] [ModernFix/]: Loaded configuration file for ModernFix 5.27.27+mc1.21.1: 89 options available, 3 override(s) found 
+[m[33m[10:48:36.835] [main/WARN] [ModernFix/]: Option 'mixin.perf.release_protochunks' overriden (by mods [c2me]) to 'false' 
+[m[33m[10:48:36.835] [main/WARN] [ModernFix/]: Option 'mixin.bugfix.paper_chunk_patches' overriden (by mods [c2me]) to 'false' 
+[m[33m[10:48:36.835] [main/WARN] [ModernFix/]: Option 'mixin.bugfix.chunk_deadlock' overriden (by mods [c2me]) to 'false' 
+[m[32m[10:48:36.835] [main/INFO] [ModernFix/]: Applying Nashorn fix 
+[m[33m[10:48:36.840] [main/WARN] [mixin/]: Reference map 'bookshelf.refmap.json' for bookshelf.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.852] [main/WARN] [mixin/]: Reference map 'kambrik.refmap.json' for kambrik.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:36.854] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.math.mixin 
+[m[33m[10:48:36.855] [main/WARN] [mixin/]: Reference map 'simulated.refmap.json' for simulated.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.856] [main/WARN] [mixin/]: Reference map 'guardvillagers.refmap.json' for guardvillagers.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.856] [main/WARN] [mixin/]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.857] [main/WARN] [mixin/]: Reference map 'prickle.refmap.json' for prickle.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:36.858] [main/WARN] [mixin/]: Reference map 'carryon.refmap.json' for carryon.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:36.859] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.base.mixin 
+[m[32m[10:48:36.946] [main/INFO] [base.ModuleEntryPoint/]: CPU name: 12th Gen Intel(R) Core(TM) i9-12900HK 
+[m[32m[10:48:36.947] [main/INFO] [base.ModuleEntryPoint/]: Detected 10 available physical CPUs, 10 available logical CPUs 
+[m[32m[10:48:36.967] [main/INFO] [base.ModuleEntryPoint/]: Detected 10 available physical CPUs, 10 available logical CPUs 
+[m[32m[10:48:36.970] [main/INFO] [C2ME Config System/]: Global Executor Parallelism: 9 configured, 9 evaluated, 9 default evaluated 
+[m[32m[10:48:36.971] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.fixes.worldgen.vanilla_bugs.mixin 
+[m[33m[10:48:36.975] [main/WARN] [mixin/]: Reference map 'create_connected.refmap.json' for create_connected.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:36.976] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.fixes.chunkio.threading_issues.mixin 
+[m[32m[10:48:36.977] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.client.uncapvd.mixin 
+[m[33m[10:48:36.979] [main/WARN] [mixin/]: Reference map 'do_a_barrel_roll.refmap.json' for do_a_barrel_roll.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.027] [main/WARN] [mixin/]: Reference map 'bountiful.refmap.json' for bountiful.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.027] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.dfc.mixin 
+[m[33m[10:48:37.028] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.029] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.029] [main/WARN] [mixin/]: Reference map 'patchouli.refmap.json' for patchouli_xplat.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.031] [main/WARN] [mixin/]: Reference map '' for accessories-common.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.033] [main/WARN] [mixin/]: Reference map '' for accessories-forge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.033] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.034] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.037] [main/WARN] [mixin/]: Reference map 'nitrogen_internals.refmap.json' for nitrogen_internals.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.038] [main/WARN] [mixin/]: Reference map 'inventoryessentials.refmap.json' for inventoryessentials.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.038] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.rewrites.chunkio.mixin 
+[m[33m[10:48:37.039] [main/WARN] [mixin/]: Reference map 'deep_aether.refmap.json' for deep_aether.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.040] [main/WARN] [mixin/]: Reference map 'sparsestructures.refmap.json' for sparsestructures.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.041] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.allocs.mixin 
+[m[33m[10:48:37.043] [main/WARN] [mixin/]: Reference map 'elytraslot.refmap.json' for elytraslot-integrations.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.043] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.threading.lighting.mixin 
+[m[33m[10:48:37.044] [main/WARN] [mixin/]: Reference map 'trashslot.refmap.json' for trashslot.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.045] [main/WARN] [mixin/]: Reference map 'irons_lib.refmap.json' for irons_lib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.045] [main/WARN] [mixin/]: Reference map 'xaerolib.refmap.json' for xaerolib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[Lithium] Mod 'supplementaries' attempted to override option 'mixin' with an invalid value, ignoring[Lithium] Mod 'supplementaries' attempted to override option 'mixins' with an invalid value, ignoring[Lithium] Mod 'supplementaries' attempted to override option 'block' with an invalid value, ignoring[32m[10:48:37.062] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'. 
+[m[32m[10:48:37.062] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'. 
+[m[32m[10:48:37.062] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'. 
+[m[32m[10:48:37.062] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'. 
+[m[32m[10:48:37.062] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 4 override(s) found 
+[m[33m[10:48:37.065] [main/WARN] [mixin/]: Reference map 'aeronautics.refmap.json' for aeronautics.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.068] [main/WARN] [mixin/]: Reference map 'comforts.refmap.json' for comforts.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.070] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.rewrites.chunksystem.mixin 
+[m[32m[10:48:37.074] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.worldgen.vanilla.mixin 
+[m[32m[10:48:37.075] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.scheduling.mixin 
+[m[33m[10:48:37.076] [main/WARN] [mixin/]: Reference map 'offroad.refmap.json' for offroad.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.077] [main/WARN] [mixin/]: Reference map 'craftingtweaks.refmap.json' for craftingtweaks.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.079] [main/WARN] [mixin/]: Reference map 'enchdesc.refmap.json' for enchdesc.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.081] [main/WARN] [mixin/]: Reference map 'terrablender.refmap.json' for terrablender.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.081] [main/WARN] [mixin/]: Reference map 'terrablender.refmap.json' for terrablender_neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.082] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.server.utils.mixin 
+[m[33m[10:48:37.083] [main/WARN] [mixin/]: Reference map 'aeroblender.refmap.json' for aeroblender.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.091] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.101] [main/INFO] [mixin.AbstractSableMixinPlugin/]: Using Vanilla renderer mixins 
+[m[32m[10:48:37.101] [main/INFO] [mixin.AbstractSableMixinPlugin/]: Using Vanilla renderer mixins 
+[m[32m[10:48:37.110] [main/INFO] [STDOUT/]: [sh.rsap.aeronauticscompat.mixin.AeronauticsCompatMixinPlugin:onLoad:66]: [AeronauticsCompat] Mod detection: sable=true etched=true waterframes=false citadel=true thick_air=false bnb=false simulated=true pneumaticcraft=false cobblemon=false storagedrawers=false chameleon=false camera=false 
+[m[33m[10:48:37.111] [main/WARN] [mixin/]: Reference map 'create_avionics.refmap.json' for create_avionics.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.112] [main/WARN] [mixin/]: Reference map 'joc.refmap.json' for joc.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.114] [main/WARN] [mixin/]: Reference map 'joc.refmap.json' for joc.createthrusters.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.114] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerohud.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.115] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerominimap.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.116] [main/WARN] [mixin/]: Reference map 'polymorph.refmap.json' for polymorph.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.117] [main/WARN] [mixin/]: Reference map 'polymorph.refmap.json' for polymorph-compatibility.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.118] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.notickvd.mixin 
+[m[33m[10:48:37.131] [main/WARN] [mixin/]: Reference map 'irons_spellbooks.refmap.json' for irons_spellbooks.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[10:48:37.131] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.worldgen.general.mixin 
+[m[32m[10:48:37.132] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.chunkio.mixin 
+[m[33m[10:48:37.144] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.146] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.147] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.147] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.148] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.149] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.150] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.150] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.151] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.151] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.154] [main/WARN] [mixin/]: Reference map 'charmofundying.refmap.json' for charmofundying.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.158] [main/WARN] [mixin/]: Reference map 'openloader.refmap.json' for openloader.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[10:48:37.757] [main/WARN] [mixin/]: Error loading class: fuzs/easyanvils/world/inventory/ModAnvilMenu (java.lang.ClassNotFoundException: fuzs.easyanvils.world.inventory.ModAnvilMenu) 
+[m[33m[10:48:37.757] [main/WARN] [mixin/]: @Mixin target fuzs.easyanvils.world.inventory.ModAnvilMenu was not found exposure-common.mixins.json:compat.easy_anvils.ModAnvilMenuMixin from mod exposure 
+[m[33m[10:48:37.909] [main/WARN] [mixin/]: Error loading class: com/teamabnormals/environmental/common/entity/projectile/ThrownMudBall (java.lang.ClassNotFoundException: com.teamabnormals.environmental.common.entity.projectile.ThrownMudBall) 
+[m[33m[10:48:37.931] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/slab/CopycatSlabBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock) 
+[m[33m[10:48:37.931] [main/WARN] [mixin/]: @Mixin target com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock was not found create_connected.mixins.json:compat.CopycatBlockMixin from mod create_connected 
+[m[33m[10:48:37.933] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/board/CopycatBoardBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock) 
+[m[33m[10:48:37.933] [main/WARN] [mixin/]: @Mixin target com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock was not found create_connected.mixins.json:compat.CopycatBlockMixin from mod create_connected 
+[m[33m[10:48:37.941] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithium.common.ai.pathing.PathNodeDefaults) 
+[m[33m[10:48:37.983] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/components/ChatComponent (java.lang.ClassNotFoundException: net.minecraft.client.gui.components.ChatComponent) 
+[m[33m[10:48:37.983] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.components.ChatComponent was not found emirecipesharing.mixins.json:ChatComponentMixin from mod emirecipesharing 
+[m[33m[10:48:37.984] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/components/ChatComponent (java.lang.ClassNotFoundException: net.minecraft.client.gui.components.ChatComponent) 
+[m[33m[10:48:37.984] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.gui.components.ChatComponent was not found emirecipesharing.mixins.json:InvokerChatComponent from mod emirecipesharing 
+[m[33m[10:48:37.987] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/OptionInstance (java.lang.ClassNotFoundException: net.minecraft.client.OptionInstance) 
+[m[33m[10:48:37.987] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.OptionInstance was not found c2me-client-uncapvd.mixins.json:ISimpleOption from mod c2me_client_uncapvd 
+[m[1;31m[10:48:37.990] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Options for invalid dist DEDICATED_SERVER 
+[m[33m[10:48:37.991] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Options (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Options for invalid dist DEDICATED_SERVER) 
+[m[33m[10:48:37.991] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.Options was not found c2me-client-uncapvd.mixins.json:MixinGameOptions from mod c2me_client_uncapvd 
+[m[33m[10:48:37.992] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/sodium/client/gui/SodiumGameOptionPages (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages) 
+[m[33m[10:48:37.993] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/sodium/config/user/UserConfigCategories (java.lang.ClassNotFoundException: net.caffeinemc.sodium.config.user.UserConfigCategories) 
+[m[33m[10:48:37.995] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/gui/SodiumGameOptionPages (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.gui.SodiumGameOptionPages) 
+[m[33m[10:48:37.996] [main/WARN] [mixin/]: Error loading class: net/vulkanmod/config/option/Options (java.lang.ClassNotFoundException: net.vulkanmod.config.option.Options) 
+[m[1;31m[10:48:38.001] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER 
+[m[33m[10:48:38.002] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER) 
+[m[33m[10:48:38.002] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.renderer.LevelRenderer was not found c2me-client-uncapvd.mixins.json:rendering.MixinFogRenderer from mod c2me_client_uncapvd 
+[m[33m[10:48:38.159] [main/WARN] [mixin/]: Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca.spottedleaf.starlight.common.thread.SchedulingUtil) 
+[m[32m[10:48:38.210] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntityMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.211] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntitySectionMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.211] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.EntitySelectorMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.211] [main/INFO] [Lithium/]: Force-disabling mixin 'entity.collisions.unpushable_cramming.LivingEntityMixin' as rule 'mixin.entity.collisions.unpushable_cramming' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.221] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.ChunkHolderMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.222] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.GenerationChunkHolderAccessor' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.222] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.LevelMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.222] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_access.ServerChunkCacheMixin' as rule 'mixin.world.chunk_access' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.222] [main/INFO] [Lithium/]: Force-disabling mixin 'world.chunk_ticking.spread_ice.BiomeMixin' as rule 'mixin.world.chunk_ticking' (added by mods [sable]) disables it and children 
+[m[32m[10:48:38.224] [main/INFO] [Lithium/]: Force-disabling mixin 'world.tick_scheduler.LevelChunkTicksMixin' as rule 'mixin.world.tick_scheduler' (added by mods [sable]) disables it and children 
+[m[33m[10:48:38.298] [main/WARN] [mixin/]: Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca.spottedleaf.starlight.common.integration.v0.ChunkSystemHooks) 
+[m[33m[10:48:38.298] [main/WARN] [mixin/]: @Mixin target ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks was not found c2me-rewrites-chunk-system.mixins.json:scalablelux.MixinChunkSystemHooks from mod c2me_rewrites_chunk_system 
+[m[33m[10:48:38.635] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval) 
+[mWARN StatusConsoleListener Advanced terminal features are not available in this environment
+[10:48:38] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[10:48:39] [main/INFO] [minecraft/Bootstrap]: ModernFix reached bootstrap stage (8.054 s after launch)
+[10:48:41] [main/WARN] [mixin/]: Method overwrite conflict for getTemperature in lithium.mixins.json:world.temperature_cache.BiomeMixin from mod lithium, previously written by org.embeddedt.modernfix.common.mixin.perf.remove_biome_temperature_cache.BiomeMixin. Skipping method.
+[10:48:43] [main/INFO] [minecraft/Bootstrap]: Vanilla bootstrap took 4753 milliseconds
+[10:48:44] [modloading-worker-0/INFO] [CodecUI/]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[10:48:44] [modloading-worker-0/INFO] [Veil/]: Veil is initializing.
+[10:48:44] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.266, for MC 1.21.1
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Create: Numismatics v1.1.0 initializing! Commit hash: b4cbb96f5cd2fbec80fdbb2f6f3cc3abcd4f6bf5 Create version: 6.0.10 on platform: Neoforge
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering creative tabs for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering items for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [xa.ma.WorldMap/]: Registering common data for channel xaeroworldmap:main!
+[10:48:44] [modloading-worker-0/INFO] [xa.ma.WorldMap/]: Loading primary common config for channel xaeroworldmap:main!
+[10:48:44] [modloading-worker-0/INFO] [xa.ma.WorldMap/]: Loading server config profiles for channel xaeroworldmap:main!
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering block entities for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering blocks for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering menu types for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering block tags for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering item tags for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Create: Numismatics/]: Registering data components for Create: Numismatics
+[10:48:44] [modloading-worker-0/INFO] [Kambrik/]: Creating Kambrik Shared API...
+[10:48:44] [modloading-worker-0/INFO] [Kambrik/]: Eh?
+[10:48:44] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[10:48:45] [modloading-worker-0/INFO] [me.we.se.co.ServerCore/]: [ServerCore] Loaded V1.5.19+1.21.1!
+[10:48:45] [modloading-worker-0/INFO] [bountiful/]: Registering Network Messages..
+[10:48:45] [modloading-worker-0/INFO] [ne.bl.mo.ba.ne.co.NeoForgeBalmConfig/]: Registering config for inventoryessentials:common (COMMON) with 12 properties.
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.C2SPacket$InitTPSProfile
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.C2SPacket$RequestAvailability
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.S2CPacket$ProfilingStarted
+[10:48:45] [modloading-worker-0/INFO] [owo/]: Did you know that Air is made of 78 percent nitrogen and 21 percent oxygen?
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.S2CPacket$ProfilingCompleted
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.S2CPacket$ProfilerInactive
+[10:48:45] [modloading-worker-0/INFO] [ne.bl.mo.ba.ne.co.NeoForgeBalmConfig/]: Registering config for trashslot:common (COMMON) with 5 properties.
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.S2CPacket$ProfilingResult
+[10:48:45] [modloading-worker-0/INFO] [ObservableNet/]: Registered class observable.net.S2CPacket$Availability
+[10:48:45] [modloading-worker-0/INFO] [xa.li.XaeroLib/]: Registering common data for channel xaerolib:main!
+[10:48:45] [modloading-worker-0/INFO] [xa.li.XaeroLib/]: Loading primary common config for channel xaerolib:main!
+[10:48:45] [modloading-worker-0/INFO] [xa.li.XaeroLib/]: Loading server config profiles for channel xaerolib:main!
+[10:48:45] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for visualworkbench:common
+[10:48:45] [modloading-worker-0/INFO] [co.wo.mo.WorldBackupMod/]: World Backup Mod initialized.
+[10:48:45] [modloading-worker-0/INFO] [Create: Avionics/]: Suppressed Create: Simulated's ComputerCraftPeripherals.init(); Avionics registers the Simulated peripheral set instead
+[10:48:45] [modloading-worker-0/INFO] [Create: Avionics/]: Registering ComputerCraft peripherals for Create: Simulated
+[10:48:45] [modloading-worker-0/INFO] [ne.bl.mo.ba.ne.co.NeoForgeBalmConfig/]: Registering config for craftingtweaks:common (COMMON) with 8 properties.
+[10:48:45] [modloading-worker-0/INFO] [Create: Avionics/]: Registering ComputerCraft peripherals for Create: Aeronautics
+[10:48:45] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[10:48:45] [modloading-worker-0/INFO] [PluginManager/]: Scanning classes for titanium
+[10:48:45] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/mineaeronatics-runtime-clean2/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23209!/assets/.mcassetsroot' uses unexpected schema
+[10:48:45] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/mineaeronatics-runtime-clean2/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23209!/data/.mcassetsroot' uses unexpected schema
+[10:48:45] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
+[10:48:45] [modloading-worker-0/INFO] [th.ko.ne.te.KotlinForForge/]: Kotlin For Forge Enabled!
+[10:48:45] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[10:48:45] [modloading-worker-0/INFO] [xa.co.HudMod/]: Registering common data for channel xaerominimap:main!
+[10:48:45] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[10:48:45] [modloading-worker-0/INFO] [PluginManager/]: Scanning classes for functionalstorage
+[10:48:45] [modloading-worker-0/INFO] [be.fl.ex.ExpandAbility/]: ExpandAbility here, who dis?
+[10:48:45] [modloading-worker-0/INFO] [xa.co.HudMod/]: Loading primary common config for channel xaerominimap:main!
+[10:48:45] [modloading-worker-0/INFO] [xa.co.HudMod/]: Loading server config profiles for channel xaerominimap:main!
+[10:48:46] [modloading-worker-0/INFO] [Create: Avionics/]: Registering ComputerCraft peripherals for Create: Offroad
+[10:48:46] [modloading-worker-0/INFO] [co.cr.CreateWalkingSteel/]: Initializing Create: Walking Steel Addon...
+[10:48:46] [modloading-worker-0/INFO] [ne.sp.cr.CreateAeronauticsAutomatedLogistics/]: Create Aeronautics dependency state: aeronautics=1.3.2, bundled=1.3.2, create=6.0.10, sable=2.0.6, simulated=1.3.2
+[10:48:46] [modloading-worker-0/INFO] [de.ry.sa.Sable/]: Sable loaded!
+[10:48:46] [modloading-worker-0/INFO] [Create: Avionics/]: Loaded Create: Avionics
+[10:48:47] [modloading-worker-0/INFO] [co.ma.th.CreateAbyss/]: Create Abyss is in development, content disabled in production
+[10:48:48] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 11ms
+[10:48:49] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[10:48:49] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[10:48:49] [modloading-worker-0/INFO] [or.co.st.Structures/]: HELLO FROM COMMON SETUP
+[10:48:49] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[10:48:49] [modloading-worker-0/INFO] [de.ju.to.CreateTowed/]: Initializing towed
+[10:48:49] [modloading-worker-0/INFO] [or.co.st.Structures/]: The magic number is... 42
+[10:48:49] [modloading-worker-0/INFO] [or.co.st.Structures/]: ITEM >> minecraft:iron_ingot
+[10:48:49] [modloading-worker-0/INFO] [xa.li.XaeroLib/]: Loading XaeroLib common 1/2!
+[10:48:49] [modloading-worker-0/INFO] [co.cr.CreateWalkingSteel/]: Create: Walking Steel common setup complete.
+[10:48:49] [modloading-worker-0/INFO] [sh.rs.ae.AeronauticsCompat/]: [AeronauticsCompat] Sable=true Etched=true WaterFrames=false Citadel=true
+[10:48:49] [modloading-worker-0/INFO] [co.cx.ae.AeroEngineering/]: Aero Engineering common setup
+[10:48:49] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aether] Starting version check at https://github.com/The-Aether-Team/The-Aether/raw/1.21.1-develop/update.json
+[10:48:49] [modloading-sync-worker/INFO] [Supplementaries/]: Finished mod setup in: [4, 0, 1, 0, 0, 0] ms
+[10:48:49] [modloading-sync-worker/INFO] [Moonlight/]: Initialized color sets in 37ms
+[10:48:49] [modloading-sync-worker/WARN] [Moonlight/]: Fabric API detected (installed directly)! This is not a Fabric mod, so please don't report related issues to MoonlightLib or its dependent(s). This can usually happen when using Connector, or when using a mod that does NOT have a native Neoforge implementation. This can easily lead to poor compatibility and other bizarre issues. Proceed at your own risk. 
+ Jar chain: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+[10:48:49] [modloading-sync-worker/INFO] [terrablender/]: Registered region minecraft:overworld to index 0 for type OVERWORLD
+[10:48:49] [modloading-sync-worker/INFO] [terrablender/]: Registered region minecraft:nether to index 0 for type NETHER
+[10:48:49] [modloading-sync-worker/INFO] [terrablender/]: Registered region aether:the_aether to index 0 for type THE_AETHER
+[10:48:49] [modloading-sync-worker/INFO] [terrablender/]: Registered region deep_aether:deep_aether to index 1 for type THE_AETHER
+[10:48:49] [modloading-sync-worker/INFO] [terrablender/]: Registered region deep_aether:rare to index 2 for type THE_AETHER
+[10:48:49] [modloading-sync-worker/WARN] [co.mk.vs.VsFluidLinkMod/]: Create BlockStressValues class not found
+[10:48:49] [modloading-worker-0/INFO] [xa.ma.se.WorldMapServer/]: Loading Xaero's World Map - Stage 1/2 (Server)
+[10:48:49] [modloading-worker-0/INFO] [xa.li.XaeroLib/]: Loading XaeroLib server 1/2!
+[10:48:49] [modloading-worker-0/INFO] [xa.mi.XaeroMinimap/]: Loading Xaero's Minimap - Stage 1/2 (Server)
+[10:48:49] [modloading-sync-worker/INFO] [xa.ma.se.WorldMapServer/]: Loading Xaero's World Map - Stage 2/2 (Server)
+[10:48:49] [modloading-sync-worker/INFO] [xa.li.XaeroLib/]: Loading XaeroLib common 2/2!
+[10:48:49] [modloading-sync-worker/INFO] [xa.li.XaeroLib/]: Loading XaeroLib server 2/2!
+[10:48:49] [modloading-sync-worker/INFO] [xa.mi.XaeroMinimap/]: Loading Xaero's Minimap - Stage 2/2 (Server)
+[10:48:49] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aether] Found status: UP_TO_DATE Current: 1.5.10 Target: null
+[10:48:49] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [bookshelf] Starting version check at https://updates.blamejared.com/get?n=bookshelf&gv=1.21.1&ml=neoforge
+[10:48:49] [modloading-worker-0/INFO] [io.re.ir.IronsSpellbooks/]: Got IMC []
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from com.aetherteam.aether.integration.jade.AetherJadePlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from net.blay09.mods.balm.neoforge.compat.hudinfo.NeoForgeJadeModCompat
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from io.github.mortuusars.exposure.integration.jade.ExposureJadePlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from net.mehvahdjukaar.supplementaries.integration.JadeCompat
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from net.p3pp3rf1y.sophisticatedstorage.compat.jade.StorageJadePlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from snownee.jade.addon.vanilla.VanillaPlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from snownee.jade.addon.universal.UniversalPlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from snownee.jade.addon.debug.DebugPlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from snownee.jade.addon.core.CorePlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from snownee.jade.addon.access.AccessibilityPlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from net.sprocketgames.create_aeronautics_automated_logistics.compat.jade.AutomatedLogisticsJadePlugin
+[10:48:49] [modloading-worker-0/INFO] [sn.ja.Jade/]: Start loading plugin from com.buuz135.functionalstorage.compat.jade.FSJadePlugin
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering network payloads..
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ServerMsg: bountiful:select_bounty
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ServerMsg: bountiful:server_player_status
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ClientMsg: kambrik:test_msg
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ClientMsg: bountiful:clipboard_copy
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ClientMsg: bountiful:bounty_complete
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ClientMsg: bountiful:update_bounty_criteria
+[10:48:49] [modloading-sync-worker/INFO] [Kambrik/]: Registering ClientMsg: bountiful:client_player_status
+[10:48:50] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[10:48:50] [main/ERROR] [minecraft/AbstractPackResources]: Couldn't load fabric:overlays metadata
+com.google.gson.JsonParseException: Unknown resource condition key: tectonic:config; Unknown resource condition key: tectonic:config; Unknown resource condition key: tectonic:config; Unknown resource condition key: tectonic:config
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%23100!/:?] {re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.metadata.MetadataSectionType$1.fromJson(MetadataSectionType.java:20) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.AbstractPackResources.getMetadataFromStream(AbstractPackResources.java:54) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:computing_frames,re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.AbstractPackResources.getMetadataSection(AbstractPackResources.java:33) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:computing_frames,re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.repository.Pack.localvar$deb000$fabric_resource_conditions_api_v1$applyOverlayConditions(Pack.java:1036) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:ResourcePackProfileMixin from mod fabric_resource_loader_v0,pl:mixin:APP:fabric-resource-conditions-api-v1.mixins.json:ResourcePackProfileMixin from mod fabric_resource_conditions_api_v1,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.repository.Pack.readPackMetadata(Pack.java:95) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:ResourcePackProfileMixin from mod fabric_resource_loader_v0,pl:mixin:APP:fabric-resource-conditions-api-v1.mixins.json:ResourcePackProfileMixin from mod fabric_resource_conditions_api_v1,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.repository.Pack.readMetaAndCreate(Pack.java:40) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:ResourcePackProfileMixin from mod fabric_resource_loader_v0,pl:mixin:APP:fabric-resource-conditions-api-v1.mixins.json:ResourcePackProfileMixin from mod fabric_resource_conditions_api_v1,pl:mixin:A}
+	at TRANSFORMER/tectonic@3.0.28/dev.worldgen.tectonic.platform.neoforge.TectonicNeoforge.registerEnabledPacks(TectonicNeoforge.java:46) ~[tectonic-3.0.28-neoforge-21.1.jar%23294!/:?] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%2362!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%2362!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:342) ~[bus-8.0.5.jar%2362!/:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModContainer.acceptEvent(ModContainer.java:177) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.lambda$postEvent$13(ModLoader.java:358) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModList.forEachModInOrder(ModList.java:174) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.ModLoader.postEvent(ModLoader.java:358) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at TRANSFORMER/neoforge@21.1.266/net.neoforged.neoforge.resource.ResourcePackLoader.populatePackRepository(ResourcePackLoader.java:74) ~[neoforge-21.1.266-universal.jar%23210!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.repository.ServerPacksSource.createPackRepository(ServerPacksSource.java:76) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.repository.ServerPacksSource.createPackRepository(ServerPacksSource.java:87) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:190) ~[server-1.21.1-20240808.144430-srg.jar%23209!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonServerLaunchHandler.runService(CommonServerLaunchHandler.java:32) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [bookshelf] Found status: BETA Current: 21.1.81 Target: 21.1.81
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [guardvillagers] Starting version check at https://api.modrinth.com/updates/H1sntfo8/forge_updates.json
+[10:48:50] [main/INFO] [co.si.cr.Create/]: Created 235 recipes which will be injected into the game
+[10:48:50] [main/INFO] [co.si.cr.Create/]: Created 0 tags which will be injected into the game
+[10:48:50] [main/INFO] [pl.dr.cr.da.ru.RuntimePackResources/]: Starting provider [plus.dragons.createdragonsplus.data.internal.CDPRuntimeRecipeProvider@24c8fc5c] for runtime resource [create_dragons_plus:runtime]
+[10:48:50] [main/INFO] [pl.dr.cr.da.ru.RuntimePackResources/]: plus.dragons.createdragonsplus.data.internal.CDPRuntimeRecipeProvider@24c8fc5c finished after 21 ms
+[10:48:50] [main/INFO] [Open Loader/]: Scan started for SERVER_DATA.
+[10:48:50] [main/INFO] [Open Loader/]: Located 0 packs. Took 1.24ms.
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack builtin/aether_accessories, loading it automatically
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack supplementaries:generated_pack, loading it automatically
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack builtin/compat_recipes/aether_lost_content_not_compat, loading it automatically
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack tectonic, loading it automatically
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack create:dynamic_data, loading it automatically
+[10:48:50] [main/INFO] [minecraft/MinecraftServer]: Found new data pack create_dragons_plus:runtime, loading it automatically
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [guardvillagers] Found status: BETA Current: 2.4.12 Target: null
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [prickle] Starting version check at https://updates.blamejared.com/get?n=prickle&gv=1.21.1&ml=neoforge
+[10:48:50] [main/INFO] [Moonlight/]: Resource cache state for SERVER_DATA: up to date
+[10:48:50] [main/INFO] [Moonlight/]: Populated search tree for pack at /tmp/mineaeronatics-runtime-clean2/dynamic-data-pack-cache/supplementaries-generated_pack in 1.190 ms
+[10:48:50] [main/INFO] [Moonlight/]: Starting runtime resource generation for pack type SERVER_DATA with generators [supplementaries:generated_pack]
+[10:48:50] [main/INFO] [Moonlight/]: Skipping regeneration for Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack] (cache up-to-date)
+[10:48:50] [main/INFO] [Moonlight/]: Finished runtime resources generation for 1 packs in a total of 5.873 ms 
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [prickle] Found status: BETA Current: 21.1.11 Target: 21.1.11
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create_connected] Starting version check at https://raw.githubusercontent.com/hlysine/create_connected/main/update.json
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create_connected] Found status: UP_TO_DATE Current: 1.3.3-mc1.21.1 Target: null
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [computercraft] Starting version check at https://api.modrinth.com/updates/cc-tweaked/forge_updates.json
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [computercraft] Found status: BETA Current: 1.121.0 Target: null
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [deep_aether] Starting version check at https://github.com/RazorDevs/Deep-Aether/raw/1.21.1-1.1/update.json
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [deep_aether] Found status: AHEAD Current: 1.21.1-1.1.5.1 Target: null
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [visualworkbench] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/visualworkbench.json
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [visualworkbench] Found status: UP_TO_DATE Current: 21.1.2 Target: null
+[10:48:50] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [enchdesc] Starting version check at https://updates.blamejared.com/get?n=enchdesc&gv=1.21.1&ml=neoforge
+[10:48:51] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[10:48:51] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [enchdesc] Found status: BETA Current: 21.1.11 Target: 21.1.10
+[10:48:51] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aeroblender] Starting version check at https://github.com/RazorDevs/AeroBlender//raw/1.21.1-1.0/update.json
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_amber_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_coral_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_coral_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_forest_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_forest_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_aqua_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_aqua_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_slate_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_ginger_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_ginger_fan_dyeing_catalyst
+[10:48:51] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 9 column 1 path $
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1238) ~[gson-2.10.1.jar%2383!/:?] {re:mixin}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1137) ~[gson-2.10.1.jar%2383!/:?] {re:mixin}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1047) ~[gson-2.10.1.jar%2383!/:?] {re:mixin}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:982) ~[gson-2.10.1.jar%2383!/:?] {re:mixin}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:167) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%2359!/:4.0] {}
+Caused by: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 9 column 1 path $
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.stream.JsonReader.beginObject(JsonReader.java:393) ~[gson-2.10.1.jar%2383!/:?] {}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:182) ~[gson-2.10.1.jar%2383!/:?] {}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:144) ~[gson-2.10.1.jar%2383!/:?] {}
+	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227) ~[gson-2.10.1.jar%2383!/:?] {re:mixin}
+	... 6 more
+[10:48:51] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [iceberg] Starting version check at https://mc-update-check.anthonyhilyard.com/520110
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_rose_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_maroon_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_maroon_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_mint_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_mint_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_olive_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_olive_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_verdant_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_verdant_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_beige_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_beige_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_teal_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_teal_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_tan_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_tan_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_indigo_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_indigo_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_navy_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: create_connected:dye_depot_navy_fan_dyeing_catalyst
+[10:48:51] [Worker-Main-5/INFO] [bountiful/]: Adding serverside commands..
+[10:48:51] [Worker-Main-5/INFO] [co.wo.mo.WorldBackupMod/]: Registered /backup and /backuplimit commands.
+[10:48:51] [Worker-Main-5/INFO] [co.wo.mo.WorldBackupMod/]: World Backup commands registered.
+[10:48:52] [main/INFO] [bountiful/]: Merging _all_objs with _all_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging _all_rews with _all_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging _metal_objs with _metal_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging cleric_objs with cleric_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging cleric_rews with cleric_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging farmer_objs with farmer_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging farmer_objs with farmer_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging farmer_rews with farmer_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging farmer_rews with farmer_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging fletcher_rews with fletcher_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging inventor_objs with inventor_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging inventor_rews with inventor_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging librarian_rews with librarian_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging toolsmith_objs with toolsmith_objs
+[10:48:52] [main/INFO] [bountiful/]: Merging toolsmith_rews with toolsmith_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging toolsmith_rews with toolsmith_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging chef_rews with chef_rews
+[10:48:52] [main/INFO] [bountiful/]: Merging chef_objs with chef_objs
+[10:48:52] [main/INFO] [bountiful/]: Trying to load unloaded files from: config/bountiful/bounty_pools
+[10:48:52] [main/INFO] [bountiful/]: Trying to load unloaded files from: config/bountiful/bounty_decrees
+[10:48:52] [main/WARN] [bountiful/]: Pool 'chef_rews' has been loaded, but is not attached to any existing data! This is probably a configuration error.
+* If you intended to add this data to an existing Pool, please use an existing Pool name instead of 'chef_rews'.
+* Did you mean to use the pool name 'fletcher_rews' instead of 'chef_rews'?
+* Otherwise, please add 'chef_rews' to a Decree.
+* NOTE: This data will not show up in game until one of the above fixes is made.
+[10:48:52] [main/WARN] [bountiful/]: Pool 'carpenter_objs' has been loaded, but is not attached to any existing data! This is probably a configuration error.
+* If you intended to add this data to an existing Pool, please use an existing Pool name instead of 'carpenter_objs'.
+* Did you mean to use the pool name 'butcher_objs' instead of 'carpenter_objs'?
+* Otherwise, please add 'carpenter_objs' to a Decree.
+* NOTE: This data will not show up in game until one of the above fixes is made.
+[10:48:52] [main/WARN] [bountiful/]: Pool 'carpenter_rews' has been loaded, but is not attached to any existing data! This is probably a configuration error.
+* If you intended to add this data to an existing Pool, please use an existing Pool name instead of 'carpenter_rews'.
+* Otherwise, please add 'carpenter_rews' to a Decree.
+* NOTE: This data will not show up in game until one of the above fixes is made.
+[10:48:52] [main/WARN] [bountiful/]: Pool 'chef_objs' has been loaded, but is not attached to any existing data! This is probably a configuration error.
+* If you intended to add this data to an existing Pool, please use an existing Pool name instead of 'chef_objs'.
+* Did you mean to use the pool name 'fletcher_objs' instead of 'chef_objs'?
+* Otherwise, please add 'chef_objs' to a Decree.
+* NOTE: This data will not show up in game until one of the above fixes is made.
+[10:48:52] [main/INFO] [minecraft/RecipeManager]: Loaded 6081 recipes
+[10:48:52] [main/INFO] [minecraft/AdvancementTree]: Loaded 5136 advancements
+[10:48:52] [main/INFO] [Curios API/]: Loaded 12 curio slots
+[10:48:52] [main/INFO] [Curios API/]: Loaded 12 curio entities
+[10:48:52] [main/INFO] [Moonlight/]: Applied 17 data villager trades
+[10:48:52] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[10:48:52] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[10:48:52] [main/INFO] [Supplementaries/]: Loaded 36 flute songs
+[10:48:53] [main/INFO] [Supplementaries/]: Registering custom dispenser behaviors
+[10:48:53] [main/WARN] [ModernFix/]: Initial datapack load took 2.871 s
+[10:48:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[10:48:53] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[10:48:53] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[10:48:53] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[10:48:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[10:48:53] [Server thread/INFO] [de.ry.sa.Sable/]: Adding UDP server channel future
+[10:48:53] [Netty Epoll Server IO #0/INFO] [de.ry.sa.Sable/]: Server UDP channel active
+[10:48:53] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[10:48:53] [Server thread/INFO] [Puzzles Lib/]: Dispatching loading event for config visualworkbench-server.toml
+[10:48:53] [Server thread/INFO] [spark/]: Starting background profiler...
+[10:48:53] [Server thread/INFO] [bountiful/]: Registering Bounty Board Jigsaw Piece for Village Type: plains
+[10:48:53] [Server thread/INFO] [bountiful/]: Registering Bounty Board Jigsaw Piece for Village Type: savanna
+[10:48:53] [Server thread/INFO] [bountiful/]: Registering Bounty Board Jigsaw Piece for Village Type: snowy
+[10:48:53] [Server thread/INFO] [bountiful/]: Registering Bounty Board Jigsaw Piece for Village Type: taiga
+[10:48:53] [Server thread/INFO] [bountiful/]: Registering Bounty Board Jigsaw Piece for Village Type: desert
+[10:48:53] [Server thread/INFO] [terrablender/]: Initialized TerraBlender biomes for level stem minecraft:overworld
+[10:48:53] [Server thread/INFO] [terrablender/]: Initialized TerraBlender biomes for level stem minecraft:the_nether
+[10:48:53] [Server thread/INFO] [terrablender/]: Initialized TerraBlender biomes for level stem aether:the_aether
+[10:48:53] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[10:48:53] [Server thread/INFO] [CheckedThreadLocalRandom/]: Enforcing safe world random access
+[10:48:53] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:overworld] using RapierPhysicsPipelineProvider
+[10:48:53] [Server thread/INFO] [de.ry.sa.Sable/]: Using game directory relative Sable Rapier native directory /tmp/mineaeronatics-runtime-clean2/.sable/natives
+[2026-11-16T18:48:54.032158982Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.AxisBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.AxisDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.CeilBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.CeilDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.CosBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.CosDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.ba.co.in.li.FastNoiseBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.FastNoiseDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.FloorBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.FloorDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.MixBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.MixDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.SelectBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.SelectDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.ShiftBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.ShiftDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.SinBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.SinDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.li.SqrtBindings/]: Bound to lithostitched dev.worldgen.lithostitched.impl.worldgen.densityfunction.SqrtDensityFunction
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.te.ConfigClampBindings/]: Bound to tectonic dev.worldgen.tectonic.worldgen.densityfunction.ConfigClamp
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.te.ConfigNoiseBindings/]: Bound to tectonic dev.worldgen.tectonic.worldgen.densityfunction.ConfigNoise
+[10:48:54] [Server thread/INFO] [co.is.c2.op.df.co.as.in.te.InvertBindings/]: Bound to tectonic dev.worldgen.tectonic.worldgen.densityfunction.Invert
+[10:48:57] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 2.355 s
+[10:48:57] [Server thread/INFO] [TheSpeedyObjectFactory/]: Using TheSpeedyObjectFactory with Unsafe
+[10:49:00] [c2me-worker-5/WARN] [mixin/]: Static binding violation: PRIVATE @Overwrite method getBuryContribution in c2me-opts-worldgen-vanilla.mixins.json:structure_weight_sampler.MixinStructureWeightSampler from mod c2me_opts_worldgen_vanilla cannot reduce visibiliy of PROTECTED target method, visibility will be upgraded.
+[10:49:02] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:the_end] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:02.191027610Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:02] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 5.851 ms
+[10:49:02] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:the_nether] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:02.239398327Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:02] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 5.129 ms
+[10:49:02] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / aether:the_aether] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:02.260899734Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:02] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 5.109 ms
+[10:49:02] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / irons_spellbooks:pocket_dimension] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:02.278697528Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:02] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 1.959 ms
+[10:49:02] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[10:49:02] [c2me-worker-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[10:49:02] [c2me-worker-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[10:49:03] [minecraft_overworld - Light/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
+[10:49:03] [c2me-worker-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 28%
+[10:49:04] [minecraft_overworld - Light/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 48%
+[10:49:04] [minecraft_overworld - Light/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[10:49:05] [minecraft_overworld - Light/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 91%
+[10:49:05] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3042 ms
+[10:49:05] [Server thread/INFO] [minecraft/DedicatedServer]: Done (11.952s)! For help, type "help"
+[10:49:05] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[10:49:05] [Server thread/INFO] [or.co.st.Structures/]: HELLO from server starting
+[10:49:05] [Server thread/INFO] [co.cx.ae.AeroEngineering/]: HELLO from server starting
+[10:49:05] [Server thread/INFO] [Observable/]: Registered thread Server thread
+[10:49:05] [Server thread/INFO] [Chunksmith/]: Chunksmith: LOD generation auto-enabled (dedicated server). No renderer runs here, but the CSLOD store is what connecting clients download, so the store is built (~5 KB/chunk, measured 2026-10-12; it roughly HALVES pregen throughput, measured 2026-09-19). Set lodEnabled=false in config/chunksmith/config.json, or run /cs set lodEnabled false, to turn it off.
+[10:49:05] [Server thread/INFO] [Chunksmith/]: Chunksmith: LOD backchannel listening on ::/[0:0:0:0:0:0:0:0]:25566 (port 25566, derived from the game port). Open this port to clients for fast LOD downloads.
+[10:49:05] [ForkJoinPool.commonPool-worker-6/INFO] [io.re.ir.IronsLib/]: Loaded 276
+[10:49:05] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:server_faucet_test_level] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:05.967142155Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:05] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 1.800 ms
+[10:49:06] [C2ME Storage #18/INFO] [C2ME Storage/]: Storage thread Thread[#157,C2ME Storage #18,8,SERVER] stopped
+[10:49:06] [C2ME Storage #17/INFO] [C2ME Storage/]: Storage thread Thread[#156,C2ME Storage #17,8,SERVER] stopped
+[10:49:06] [C2ME Storage #16/INFO] [C2ME Storage/]: Storage thread Thread[#155,C2ME Storage #16,8,SERVER] stopped
+[10:49:06] [Server thread/INFO] [de.ry.sa.Sable/]: Creating physics pipeline for ResourceKey[minecraft:dimension / minecraft:server_projectile_test_level] using RapierPhysicsPipelineProvider
+[2026-11-16T18:49:06.045016356Z] [[32mINFO[0m] (sable_rapier) Rapier scene initialized
+[10:49:06] [Server thread/INFO] [STDOUT/]: [net.minecraft.world.level.levelgen.RandomState:handler$bhi000$c2me_opts_dfc$postCreate:599]: Density function compilation finished in 1.811 ms
+[10:49:06] [Server thread/INFO] [ne.sp.cr.CreateAeronauticsAutomatedLogistics/]: Ship body directory migration complete: migrated=0, ambiguous=0, conflicts=0, refused=0. No Sable storage was modified.
+[10:49:06] [Server thread/INFO] [patchouli/]: Sending reload packet to clients
+[10:49:06] [Server thread/WARN] [ModernFix/]: Dedicated server took 34.941 seconds to load
+[10:49:06] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:949) ~[java.net.http:?] {}
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.openUrlString(VersionChecker.java:129) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:162) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%2359!/:4.0] {}
+Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:68) ~[java.net.http:?] {}
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?] {}
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?] {}
+Caused by: java.net.ConnectException: HTTP connect timed out
+	at java.net.http/jdk.internal.net.http.ResponseTimerEvent.handle(ResponseTimerEvent.java:69) ~[java.net.http:?] {}
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.purgeTimeoutsAndReturnNextDeadline(HttpClientImpl.java:1788) ~[java.net.http:?] {}
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$SelectorManager.run(HttpClientImpl.java:1386) ~[java.net.http:?] {}
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[10:49:06] [Server thread/INFO] [Chunksmith/]: Chunksmith: LOD store enabled -> world/chunksmith/lod/minecraft_overworld
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create_avionics] Starting version check at https://raw.githubusercontent.com/SolAstrius/CreateAvionics/main/updates.json
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create_avionics] Found status: UP_TO_DATE Current: 0.7.0 Target: null
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: UP_TO_DATE Current: 21.1.66 Target: null
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [openloader] Starting version check at https://updates.blamejared.com/get?n=openloader&gv=1.21.1&ml=neoforge
+[10:49:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [openloader] Found status: BETA Current: 21.1.5 Target: 21.1.5
+WARN StatusConsoleListener Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
+[33m[10:51:31.255] [Server thread/WARN] [C2ME HookCompatibility/]: Certain optimizations may be disabled because ChunkDataEvent.Save is used by: [@SubscribeEvent: class dev.architectury.event.forge.EventHandlerImplCommon eventChunkDataEvent(Lnet/neoforged/neoforge/event/level/ChunkDataEvent$Save;)V] 
+[m

@@ -10,7 +10,38 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zipfile
+
+FORK_URL = 'https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar'
+FORK_SHA512 = '09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab'
+FORK_SIZE = 1843232
+
+
+class ForkRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlparse(newurl)
+        if (parsed.scheme != 'https' or parsed.hostname not in {'edge.forgecdn.net', 'mediafilez.forgecdn.net'}
+                or parsed.port not in (None, 443) or parsed.username is not None or parsed.password is not None):
+            fail('unexpected fork download redirect')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fork_reference(name):
+    sha1, sha512, size = hashlib.sha1(), hashlib.sha512(), 0
+    request = Request(FORK_URL, headers={'User-Agent': 'Mineaeronatics-dev-builder/1.0'})
+    with build_opener(ForkRedirects()).open(request, timeout=60) as source:
+        while chunk := source.read(1024 * 1024):
+            size += len(chunk)
+            if size > FORK_SIZE:
+                fail('fork download exceeds pinned size')
+            sha1.update(chunk)
+            sha512.update(chunk)
+    if size != FORK_SIZE or sha512.hexdigest() != FORK_SHA512:
+        fail('fork download size or SHA-512 mismatch')
+    return {'path': name, 'hashes': {'sha1': sha1.hexdigest(), 'sha512': sha512.hexdigest()},
+            'downloads': [FORK_URL], 'fileSize': size}
 
 
 def fail(message):
@@ -60,7 +91,7 @@ def build(args):
     check(index_bytes, idx['hash-format'], idx['hash'], idx['file'])
     index = tomllib.loads(index_bytes.decode())
     snapshot = {'pack.toml': pack_bytes, idx['file']: index_bytes}
-    shared, mods = {}, {}
+    shared, mods, fork_paths = {}, {}, {}
     for entry in index['files']:
         path = entry['file']
         data = read(root, path)
@@ -74,20 +105,26 @@ def build(args):
             if mod.get('option', {}).get('optional', False):
                 fail(f'optional mods are not supported: {path}')
             dl = mod['download']
-            if dl.get('hash-format') != 'sha512' or not dl.get('url', '').startswith('https://cdn.modrinth.com/'):
-                fail(f'only SHA-512 Modrinth CDN references are supported: {path}')
+            if dl.get('hash-format') != 'sha512':
+                fail(f'only SHA-512 references are supported: {path}')
             category = path.split('/', 1)[0]
             if category not in ('mods', 'resourcepacks', 'shaderpacks', 'datapacks') or '/' not in path:
                 fail(f'unsupported external file category: {path}')
             dest = category + '/' + filename
             add(mods, dest, mod)
+            if dl.get('url') == FORK_URL:
+                if dl['hash'] != FORK_SHA512 or dest != 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar' or mod['side'] != 'client':
+                    fail(f'fork must match the exact client-side pin: {path}')
+                fork_paths[path] = dest
+            elif not dl.get('url', '').startswith('https://cdn.modrinth.com/'):
+                fail(f'unsupported download reference: {path}')
         else:
             if path.lower().endswith('.jar'):
                 fail(f'jar override not allowed: {path}')
             add(shared, path, data)
     sides = {}
     notices = {}
-    for name in ('OVERRIDE-NOTICES.md', 'Create-Connected-AGPL-3.0.txt', 'SparseStructures-MIT.txt', 'GPL-3.0.txt'):
+    for name in ('OVERRIDE-NOTICES.md', 'Create-Connected-AGPL-3.0.txt', 'SparseStructures-MIT.txt', 'ServerCore-MIT.txt', 'GPL-3.0.txt'):
         add(notices, 'mineaeronatics-licenses/' + name, read(args.notices, name))
     add(notices, 'mineaeronatics-licenses/LGPL-3.0.txt', args.project_license.read_bytes())
     for side in ('client', 'server'):
@@ -115,10 +152,14 @@ def build(args):
         src = temp / 'pack'
         src.mkdir()
         for name, data in snapshot.items():
+            if name in fork_paths:
+                continue
             path = src / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         exported = temp / 'export.mrpack'
+        if fork_paths:
+            subprocess.run([args.packwiz, 'refresh'], cwd=src, check=True)
         subprocess.run([args.packwiz, 'modrinth', 'export', '-o', str(exported)], cwd=src, check=True)
         with zipfile.ZipFile(exported) as archive:
             names = archive.namelist()
@@ -143,8 +184,11 @@ def build(args):
             if len(entry['hashes'].get('sha1', '')) != 40 or not isinstance(entry.get('fileSize'), int) or entry['fileSize'] <= 0:
                 fail(f'missing file size or SHA-1: {name}')
             found[name] = entry
-        if set(found) != set(mods):
-            fail(f'export missing mods: {set(mods) - set(found)}')
+        expected_export = set(mods) - set(fork_paths.values())
+        if set(found) != expected_export:
+            fail(f'export missing or unexpectedly includes mods: {expected_export ^ set(found)}')
+        for dest in fork_paths.values():
+            found[dest] = fork_reference(dest)
         output.mkdir(parents=True, exist_ok=True)
         for side in ('client', 'server'):
             entries = []

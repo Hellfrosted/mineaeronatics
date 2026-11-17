@@ -1,0 +1,257 @@
+[
+  {
+    "candidate": "create-aerofreight",
+    "matches": []
+  },
+  {
+    "candidate": "aeronautics-camera-sync",
+    "matches": [
+      {
+        "slug": "aero_cam_sync",
+        "title": "Aeronautics Camera Sync",
+        "project_id": "ZGxtWu73",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "aeronautics-claims",
+    "matches": []
+  },
+  {
+    "candidate": "irons-spells-n-spellbooks-aeronautics",
+    "matches": []
+  },
+  {
+    "candidate": "create-kinetic-grip",
+    "matches": []
+  },
+  {
+    "candidate": "create-aeronautics-shield-generator-force-field",
+    "matches": []
+  },
+  {
+    "candidate": "create-simulated-missiles-create-aeronautics",
+    "matches": []
+  },
+  {
+    "candidate": "absolute-kinematics",
+    "matches": []
+  },
+  {
+    "candidate": "create-aerowarptics",
+    "matches": []
+  },
+  {
+    "candidate": "aeronautics-interstellar-expansion",
+    "matches": []
+  },
+  {
+    "candidate": "create-odometer",
+    "matches": []
+  },
+  {
+    "candidate": "create-gunsmithing-aeronautics-combat",
+    "matches": []
+  },
+  {
+    "candidate": "create-gunsmithing-aero-compat",
+    "matches": []
+  },
+  {
+    "candidate": "create-aeronautics-ship-front-decorations",
+    "matches": []
+  },
+  {
+    "candidate": "create-aero-cables",
+    "matches": [
+      {
+        "slug": "create-aero-cables",
+        "title": "Create: Aero Cables",
+        "project_id": "AHTfty0S",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "simulated-gauges",
+    "matches": [
+      {
+        "slug": "simulated-gauges",
+        "title": "Simulated Gauges",
+        "project_id": "AwDdvIWn",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-creative-assembly",
+    "matches": []
+  },
+  {
+    "candidate": "create-aeronautics-discovery",
+    "matches": [
+      {
+        "slug": "create-aeronautics-discovery",
+        "title": "Create Aeronautics Discovery",
+        "project_id": "MtpVp9HL",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-hostile-skies",
+    "matches": [
+      {
+        "slug": "create-hostile-skies",
+        "title": "Create: Hostile Skies",
+        "project_id": "78hqRjWm",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-cyber-goggles",
+    "matches": [
+      {
+        "slug": "create-cyber-goggles",
+        "title": "Create: Cyber Goggles",
+        "project_id": "TlQAWQCY",
+        "versions": [
+          "1.18.2",
+          "1.19.2",
+          "1.20.1",
+          "1.21.1",
+          "1.21.10",
+          "1.21.11",
+          "1.21.8",
+          "26.1.2",
+          "26.2"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "schematicians-goggles",
+    "matches": [
+      {
+        "slug": "schematicians-goggles",
+        "title": "Schematician's Goggles",
+        "project_id": "1ia4vWrJ",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-offroad-narrow-roads",
+    "matches": []
+  },
+  {
+    "candidate": "create-aeronautics-burner-fuel",
+    "matches": [
+      {
+        "slug": "create-aeronautics-burner-fuel",
+        "title": "Create Aeronautics: burner fuel",
+        "project_id": "OizKjGJm",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "aeronautics-simulated-copycats",
+    "matches": []
+  },
+  {
+    "candidate": "create-linear-bearing",
+    "matches": []
+  },
+  {
+    "candidate": "create-aeronautics-structures",
+    "matches": [
+      {
+        "slug": "aeronautics-structures",
+        "title": "Create Aeronautics Structures",
+        "project_id": "PZIWeQhv",
+        "versions": [
+          "1.21.1",
+          "1.21.10",
+          "1.21.11",
+          "1.21.2",
+          "1.21.3",
+          "1.21.4",
+          "1.21.5",
+          "1.21.6",
+          "1.21.7",
+          "1.21.8",
+          "1.21.9"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-aeronautics-throwable-rope-connector",
+    "matches": [
+      {
+        "slug": "create-aeronautics-throwable-rope-connector",
+        "title": "Create Aeronautics: Throwable Rope Connector",
+        "project_id": "9xiCbKmM",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-walking-steel",
+    "matches": [
+      {
+        "slug": "create-walking-steel",
+        "title": "Create : Walking steel",
+        "project_id": "YDfSQUPe",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "vista-aeronautics-fix",
+    "matches": [
+      {
+        "slug": "vista-aeronautics-fix",
+        "title": "Vista Aeronautics Fix",
+        "project_id": "ayWsj31j",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "create-aeronautics-covers",
+    "matches": [
+      {
+        "slug": "create-aeronautics-covers",
+        "title": "Create Aeronautics: Covers",
+        "project_id": "eWrKPy9E",
+        "versions": [
+          "1.21.1"
+        ]
+      }
+    ]
+  }
+]
