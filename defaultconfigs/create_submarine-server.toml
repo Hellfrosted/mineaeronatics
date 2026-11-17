@@ -1,0 +1,5 @@
+[hullStrength]
+	# HYBRID mode only: ships with more solid blocks than this skip hull shape analysis and
+	# fall back to CLASSIC per-block depths, which is cheaper but loses the shape bonus.
+	# Mod default: 200000. See defaultconfigs/README.md: lowered to cap the analysis cost.
+	shapeMaxBlocks = 40000

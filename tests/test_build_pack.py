@@ -11,6 +11,8 @@ import unittest
 from unittest import mock
 import zipfile
 
+from support import varying_clock_env
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'tools' / 'build-pack.py'
 spec = importlib.util.spec_from_file_location('build_pack', BUILD)
@@ -94,13 +96,23 @@ class BuildPackTest(unittest.TestCase):
         self.project_license = self.root / 'LICENSE'
         self.project_license.write_text('project license')
 
-    def run_build(self, output=None):
+    def run_build(self, output=None, *extra, env=None):
         return subprocess.run([sys.executable, str(BUILD), '--pack', str(self.pack),
             '--overrides', str(self.overrides), '--output', str(output or self.output),
             '--notices', str(self.notices), '--project-license', str(self.project_license),
-            '--packwiz', str(self.packwiz)], capture_output=True, text=True)
+            '--packwiz', str(self.packwiz), *extra], capture_output=True, text=True, env=env)
 
-    def test_side_selection_and_reproducibility(self):
+    def add_metafile(self, name, data):
+        """Write a .pw.toml and re-seal the index the way `packwiz add` does."""
+        (self.pack / 'mods' / name).write_bytes(data)
+        index_path = self.pack / 'index.toml'
+        old = index_path.read_bytes()
+        new = old + f'\n[[files]]\nfile = "mods/{name}"\nhash = "{sha256(data)}"\nmetafile = true\n'.encode()
+        index_path.write_bytes(new)
+        pack_path = self.pack / 'pack.toml'
+        pack_path.write_text(pack_path.read_text().replace(sha256(old), sha256(new)))
+
+    def test_side_selection(self):
         result = self.run_build()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         for side, included, excluded in [('client', 'client', 'server'), ('server', 'server', 'client')]:
@@ -118,53 +130,63 @@ class BuildPackTest(unittest.TestCase):
                 self.assertIn('overrides/mineaeronatics-licenses/ServerCore-MIT.txt', names)
                 self.assertIn(f'overrides/config/{included}.toml', names)
                 self.assertNotIn(f'overrides/config/{excluded}.toml', names)
+
+    def test_build_is_reproducible(self):
         other = self.root / 'dist-again'
-        result = self.run_build(other)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        env = varying_clock_env(self.root / 'clock')
+        first = self.run_build(env=env)
+        self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+        second = self.run_build(other, env=env)
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
         for side in ('client', 'server'):
             self.assertEqual((self.output / f'{side}.mrpack').read_bytes(), (other / f'{side}.mrpack').read_bytes())
 
     def test_rejects_override_collision(self):
+        # The override lands on the same destination as an indexed shared file, so the
+        # archive would otherwise contain one file twice with different bytes.
         (self.overrides / 'client' / 'config' / 'shared.toml').write_text('collision\n')
-        self.assertNotEqual(self.run_build().returncode, 0)
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('duplicate destination: config/shared.toml', result.stderr)
 
     def test_rejects_missing_indexed_file(self):
         (self.pack / 'config' / 'shared.toml').unlink()
-        self.assertNotEqual(self.run_build().returncode, 0)
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('No such file or directory', result.stderr)
+        self.assertIn('config/shared.toml', result.stderr)
 
-    def test_rejects_bundled_jar(self):
+    def test_rejects_exported_jar_that_should_stay_a_reference(self):
         fake_packwiz(self.packwiz, bundled=True)
-        self.assertNotEqual(self.run_build().returncode, 0)
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('unexpected or missing export entries', result.stderr)
 
-    def test_fork_reference_is_client_only_and_unbundled(self):
-        data = (f'name = "TMRV Updated"\nfilename = "toomanyrecipeviewers-0.9.4-mc.21.1.jar"\nside = "client"\n'
-                f'[download]\nurl = "{build_pack.FORK_URL}"\nhash-format = "sha512"\nhash = "{build_pack.FORK_SHA512}"\n').encode()
-        (self.pack / 'mods' / 'fork.pw.toml').write_bytes(data)
-        index_path = self.pack / 'index.toml'
-        old = index_path.read_bytes()
-        new = old + f'\n[[files]]\nfile = "mods/fork.pw.toml"\nhash = "{sha256(data)}"\nmetafile = true\n'.encode()
-        index_path.write_bytes(new)
-        pack_path = self.pack / 'pack.toml'
-        pack_path.write_text(pack_path.read_text().replace(sha256(old), sha256(new)))
+    def build_in_process(self):
         args = type('Args', (), {'pack': self.pack, 'overrides': self.overrides, 'output': self.output,
                                  'notices': self.notices, 'project_license': self.project_license,
                                  'packwiz': str(self.packwiz)})()
+        build_pack.build(args)
+
+    def test_fork_reference_is_client_only_and_unbundled(self):
+        self.add_metafile('fork.pw.toml', (
+            f'name = "TMRV Updated"\nfilename = "toomanyrecipeviewers-0.9.4-mc.21.1.jar"\nside = "client"\n'
+            f'[download]\nurl = "{build_pack.FORK_URL}"\nhash-format = "sha512"\nhash = "{build_pack.FORK_SHA512}"\n').encode())
         ref = {'path': 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar',
                'hashes': {'sha1': 'b' * 40, 'sha512': build_pack.FORK_SHA512},
                'downloads': [build_pack.FORK_URL], 'fileSize': build_pack.FORK_SIZE}
         with mock.patch.object(build_pack, 'fork_reference', return_value=ref):
-            build_pack.build(args)
+            self.build_in_process()
         for side in ('client', 'server'):
             with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
                 entries = json.loads(archive.read('modrinth.index.json'))['files']
                 found = [item for item in entries if item['path'] == ref['path']]
                 self.assertEqual(len(found), int(side == 'client'))
                 if found:
-                    self.assertEqual(found[0]['downloads'], [build_pack.FORK_URL])
-                    self.assertEqual(found[0]['hashes']['sha512'], build_pack.FORK_SHA512)
+                    self.assertEqual(found[0]['env'], {'client': 'required', 'server': 'unsupported'})
                 self.assertFalse(any(name.endswith('.jar') for name in archive.namelist()))
 
-    def test_fork_download_checks_size_hash_and_redirect(self):
+    def test_fork_reference_hashes_the_publisher_bytes(self):
         data = b'pinned test data'
         opener = mock.Mock()
         opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(data)
@@ -172,19 +194,67 @@ class BuildPackTest(unittest.TestCase):
              mock.patch.object(build_pack, 'FORK_SIZE', len(data)), \
              mock.patch.object(build_pack, 'FORK_SHA512', hashlib.sha512(data).hexdigest()):
             ref = build_pack.fork_reference('mods/fork.jar')
-            self.assertEqual(ref['hashes']['sha1'], hashlib.sha1(data).hexdigest())
+        self.assertEqual(ref['hashes']['sha1'], hashlib.sha1(data).hexdigest())
+        self.assertEqual(ref['fileSize'], len(data))
+
+    def test_fork_reference_rejects_unpinned_bytes(self):
+        opener = mock.Mock()
+        opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(b'pinned test data')
         with mock.patch.object(build_pack, 'build_opener', return_value=opener), \
-             mock.patch.object(build_pack, 'FORK_SIZE', len(data)), \
+             mock.patch.object(build_pack, 'FORK_SIZE', len(b'pinned test data')), \
              mock.patch.object(build_pack, 'FORK_SHA512', '0' * 128):
             with self.assertRaisesRegex(ValueError, 'SHA-512 mismatch'):
                 build_pack.fork_reference('mods/fork.jar')
+
+    def test_fork_redirects_are_pinned_to_the_publisher_host(self):
         redirects = build_pack.ForkRedirects()
+        request = build_pack.Request('https://edge.forgecdn.net/files/9600/357/file.jar')
+        followed = redirects.redirect_request(request, None, 302, '', {},
+                                            'https://mediafilez.forgecdn.net/files/9600/357/file.jar')
+        self.assertEqual(followed.full_url, 'https://mediafilez.forgecdn.net/files/9600/357/file.jar')
         for url in ('http://edge.forgecdn.net/file',
                     'https://example.com/file',
                     'https://edge.forgecdn.net:8443/file',
                     'https://user@edge.forgecdn.net/file'):
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'unexpected fork download redirect'):
-                redirects.redirect_request(None, None, 302, '', {}, url)
+                redirects.redirect_request(request, None, 302, '', {}, url)
+
+    def test_fork_must_be_the_exact_client_only_pin(self):
+        # The fork is only licensed for local client testing, so a manifest that asks for it
+        # on the server side must stop the build rather than ship it to clients and servers.
+        self.add_metafile('fork.pw.toml', (
+            f'name = "TMRV Updated"\nfilename = "toomanyrecipeviewers-0.9.4-mc.21.1.jar"\nside = "both"\n'
+            f'[download]\nurl = "{build_pack.FORK_URL}"\nhash-format = "sha512"\nhash = "{build_pack.FORK_SHA512}"\n').encode())
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('fork must match the exact client-side pin', result.stderr)
+
+    def test_override_matching_a_referenced_basename_fails(self):
+        # The TerraFirmaGreg defect: one artifact shipped both as a reference and as bytes.
+        # Here the override lands at a different destination path than the reference, so the
+        # exact-path collision check does not fire and only the basename check can catch it.
+        (self.overrides / 'client' / 'config' / 'mods').mkdir(parents=True)
+        (self.overrides / 'client' / 'config' / 'mods' / 'visual.zip').write_bytes(b'copy')
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('override duplicates a referenced artifact', result.stderr)
+
+    def test_duplicate_referenced_basenames_fail(self):
+        self.add_metafile('duplicate.pw.toml', (
+            f'name = "duplicate"\nfilename = "common.jar"\nside = "both"\n'
+            f'[download]\nurl = "https://cdn.modrinth.com/data/example/other.jar"\n'
+            f'hash-format = "sha512"\nhash = "{"b" * 128}"\n').encode())
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('duplicate artifact basename', result.stderr)
+
+    def test_packwiz_pin_is_enforced(self):
+        digest = hashlib.sha256(self.packwiz.read_bytes()).hexdigest()
+        good = self.run_build(None, '--packwiz-sha256', digest)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        bad = self.run_build(None, '--packwiz-sha256', '0' * 64)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn('packwiz SHA-256 mismatch', bad.stderr)
 
 
 if __name__ == '__main__':

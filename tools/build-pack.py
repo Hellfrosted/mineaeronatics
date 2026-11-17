@@ -48,6 +48,51 @@ def fail(message):
     raise ValueError(message)
 
 
+def tool_digest(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        while chunk := handle.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def check_tool(path, expected):
+    """Pin the Packwiz bytes, not just its version string."""
+    if not expected:
+        return
+    actual = tool_digest(path)
+    if actual != expected:
+        fail(f'packwiz SHA-256 mismatch: expected {expected}, got {actual}')
+
+
+def read_defaultconfigs(folder):
+    """Pack-controlled server defaults: partial *-server.toml files, shipped to both sides."""
+    files = {}
+    if not folder.exists():
+        return files
+    if folder.is_symlink():
+        fail(f'symlink not allowed: {folder}')
+    for path in sorted(folder.rglob('*')):
+        if path.is_symlink():
+            fail(f'symlink not allowed: {path}')
+        if not path.is_file():
+            continue
+        name = path.relative_to(folder).as_posix()
+        if name.endswith('README.md'):
+            continue
+        if name.lower().endswith('.jar'):
+            fail(f'jar not allowed in defaultconfigs: {name}')
+        if not name.endswith('-server.toml'):
+            fail(f'defaultconfigs/ may only hold *-server.toml files, found: {name}')
+        data = path.read_bytes()
+        try:
+            tomllib.loads(data.decode())
+        except (UnicodeDecodeError, ValueError) as exc:
+            fail(f'invalid TOML in defaultconfigs/{name}: {exc}')
+        add(files, 'defaultconfigs/' + name, data)
+    return files
+
+
 def safe(name):
     p = PurePosixPath(name)
     if not name or p.is_absolute() or any(x in ('', '.', '..') for x in name.split('/')) or '\\' in name or ':' in name:
@@ -84,6 +129,7 @@ def build(args):
     overrides = args.overrides.resolve()
     if output == root or root in output.parents:
         fail('output must be outside pack')
+    check_tool(args.packwiz, getattr(args, 'packwiz_sha256', None))
     pack_bytes = read(root, 'pack.toml')
     pack = tomllib.loads(pack_bytes.decode())
     idx = pack['index']
@@ -92,6 +138,7 @@ def build(args):
     index = tomllib.loads(index_bytes.decode())
     snapshot = {'pack.toml': pack_bytes, idx['file']: index_bytes}
     shared, mods, fork_paths = {}, {}, {}
+    referenced = {}
     for entry in index['files']:
         path = entry['file']
         data = read(root, path)
@@ -111,6 +158,9 @@ def build(args):
             if category not in ('mods', 'resourcepacks', 'shaderpacks', 'datapacks') or '/' not in path:
                 fail(f'unsupported external file category: {path}')
             dest = category + '/' + filename
+            if filename.casefold() in referenced:
+                fail(f'duplicate artifact basename across references: {path}')
+            referenced[filename.casefold()] = path
             add(mods, dest, mod)
             if dl.get('url') == FORK_URL:
                 if dl['hash'] != FORK_SHA512 or dest != 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar' or mod['side'] != 'client':
@@ -127,9 +177,12 @@ def build(args):
     for name in ('OVERRIDE-NOTICES.md', 'Create-Connected-AGPL-3.0.txt', 'SparseStructures-MIT.txt', 'ServerCore-MIT.txt', 'GPL-3.0.txt'):
         add(notices, 'mineaeronatics-licenses/' + name, read(args.notices, name))
     add(notices, 'mineaeronatics-licenses/LGPL-3.0.txt', args.project_license.read_bytes())
+    defaults = read_defaultconfigs(getattr(args, 'defaultconfigs', root.parent / 'defaultconfigs'))
     for side in ('client', 'server'):
         files = dict(shared)
         for name, data in notices.items():
+            add(files, name, data)
+        for name, data in defaults.items():
             add(files, name, data)
         folder = overrides / side
         if folder.is_symlink():
@@ -146,6 +199,10 @@ def build(args):
         for name in mods:
             if name.casefold() in (x.casefold() for x in files):
                 fail(f'override conflicts with mod: {name}')
+        override_names = {x.rsplit('/', 1)[-1].casefold() for x in files} - {x.rsplit('/', 1)[-1].casefold() for x in shared}
+        for basename, source in sorted(referenced.items()):
+            if basename in override_names:
+                fail(f'override duplicates a referenced artifact with the same basename: {basename} ({source})')
         sides[side] = files
     with tempfile.TemporaryDirectory(prefix='minea-build-') as temp:
         temp = Path(temp)
@@ -228,6 +285,10 @@ def main():
     parser.add_argument('--project-license', type=Path, default=repo / 'LICENSE')
     parser.add_argument('--output', type=Path, required=True, help='output directory outside pack/')
     parser.add_argument('--packwiz', default='packwiz')
+    parser.add_argument('--packwiz-sha256', default=None,
+                        help='refuse to build unless the packwiz binary has this SHA-256 (see docs/packwiz-pin.md)')
+    parser.add_argument('--defaultconfigs', type=Path, default=repo / 'defaultconfigs',
+                        help='pack-controlled *-server.toml defaults, shipped to both sides')
     args = parser.parse_args()
     try:
         build(args)

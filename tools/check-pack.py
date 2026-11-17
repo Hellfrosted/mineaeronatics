@@ -58,6 +58,41 @@ for directory in ("mods", "resourcepacks", "shaderpacks", "datapacks"):
     for path in (ROOT / directory).rglob("*.pw.toml"):
         if path.relative_to(ROOT).as_posix() not in seen:
             errors.append(f"{path}: metadata is not indexed")
+
+# Guard the two delivery defects observed in the TerraFirmaGreg 0.13.18 archives
+# (research/terrafirmagreg-modern.md), both of which shipped an unguarded duplicate copy:
+#   1. one artifact present both as a Modrinth reference and as bytes under an override folder;
+#   2. a project's bytes placed in an override folder in place of a reference.
+# Packwiz has no redistributable flag, so the detectable proxy is the binary itself: any
+# archive under side-overrides/ is an override-delivered artifact and needs its own review,
+# because nothing ties an override file back to a project's license.
+OVERRIDE_DIRS = [ROOT.parent / "side-overrides" / "client", ROOT.parent / "side-overrides" / "server"]
+reference_basenames = {}
+for entry in index.get("files", []):
+    if not entry.get("metafile"):
+        continue
+    filename = read_toml(ROOT / entry["file"]).get("filename")
+    if filename:
+        reference_basenames.setdefault(PurePosixPath(filename).name.casefold(), []).append(entry["file"])
+
+for basename, sources in sorted(reference_basenames.items()):
+    if len(sources) > 1:
+        errors.append(f"duplicate reference basename {basename!r}: {', '.join(sorted(sources))}")
+
+for directory in OVERRIDE_DIRS:
+    if not directory.is_dir():
+        continue
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(ROOT.parent).as_posix()
+        basename = path.name.casefold()
+        if basename in reference_basenames:
+            errors.append(f"{relative}: override duplicates referenced artifact {reference_basenames[basename][0]}; "
+                          "ship one copy only")
+        if path.suffix.casefold() in {".jar", ".zip"}:
+            errors.append(f"{relative}: binary override; record the exact version, source and terms "
+                          "(side-overrides/README.md) before building")
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
