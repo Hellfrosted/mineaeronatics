@@ -1,0 +1,40 @@
+# Gradle output and caches
+.gradle/
+**/.gradle/
+**/build/
+
+# Minecraft development instances (saves, logs, options, extracted helpers)
+mod/run/
+mod/run-*/
+run/
+
+# Go build output
+helper/tailcraft-helper
+helper/tailcraft-helper.exe
+helper/bin/
+
+# IDE and operating-system metadata
+.idea/
+.eclipse/
+.vscode/
+*.iml
+.DS_Store
+.stfolder/
+
+# Local diagnostics and temporary files
+*.log
+*.tmp
+hs_err_pid*
+replay_pid*
+*.hprof
+*.log.gz
+
+# Local environment, retained upstream demo media, and persistent server identity
+# The demo is not referenced by the vendored source or build.
+tailcatmcdemo.mp4
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+**/config/tailcraft/server.key

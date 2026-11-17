@@ -114,6 +114,11 @@ hash = "1cf5332027fea47aff3d53926795b3d02d026a2de54518c798d91e6856843d38"
 metafile = true
 
 [[files]]
+file = "mods/accessories.pw.toml"
+hash = "2017362c793d95887d38b3353abb7c77f212175e82ed848296575ea0e466b7d7"
+metafile = true
+
+[[files]]
 file = "mods/aero_cam_sync.pw.toml"
 hash = "d7282de7bcc9e010dd13a6b57764f9a57d5ca0de737863a55d24a25a904e9f8d"
 metafile = true
@@ -245,7 +250,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-aeronautics-throwable-rope-connector.pw.toml"
-hash = "ede459754df771b7fed0268f983b67f9f98ccccd60df8958ffa49d28f0481106"
+hash = "39bfadb1643b44765924d8f91e1c11b92fce848e6dee2d1e419a217ff618381b"
 metafile = true
 
 [[files]]
@@ -270,7 +275,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-cyber-goggles.pw.toml"
-hash = "9ca6fdd75b8923d89b2b99d4168699dd166d9c35d2970e78a0f8780faab3f842"
+hash = "2ee80084af9f300e598749d08823432ca4d82611f3ca22d9093455bd3fbdac80"
 metafile = true
 
 [[files]]
