@@ -51,15 +51,19 @@ These are export-only results from the 2026-11-16 snapshot. At that time the arc
 
 ## Gate result
 
-The previous frozen archive was installed with `mrpack-install` into an empty directory, including NeoForge 21.1.266. All 28 mod files and the eight overrides matched that archive. A fresh world booted to `Done (11.150s)` with the historical 24 known data warnings and no new ERROR-level lines. After removing Aether: Basic Ores, the updated manifest was rebuilt but not reinstalled or booted. Deep Seas and Tilting Controls were staged later, so the current manifest has no install or runtime gate yet.
+The previous frozen archive was installed with `mrpack-install` into an empty directory, including NeoForge 21.1.266. All 28 mod files and the eight overrides matched that archive. A fresh world booted to `Done (11.150s)` with the historical 24 known data warnings and no new ERROR-level lines. After removing Aether: Basic Ores, the updated manifest was rebuilt but not reinstalled or booted in this historical gate. Deep Seas and Tilting Controls were also staged later and were outside its scope; the separate current-archive W3 probe is recorded below.
 
-- all six `create_aeronautics_automated_logistics` blocks (airship station, Simurail station, vehicle transponder, logistics terminal, drive module, advanced transponder) placed successfully with `setblock`;
+- the earlier frozen-archive gate accepted `setblock` for all six Automated Logistics IDs: `airship_station`, `train_station`, `ship_transponder`, `logistics_terminal`, `drive_module`, and `advanced_transponder` (see [frozen server log](../server-baseline/evidence/frozen-server-gate2.log));
 - giving `joc:seeker` completed the `joc:root` advancement, confirmed by `advancement grant PackTest only joc:root` replying "Couldn't grant advancement [Seek the Truth] to PackTest as they already have it";
 - the server saved all dimensions and stopped cleanly.
 
 Evidence: [server log](../server-baseline/evidence/frozen-server-gate2.log), [client log](../server-baseline/evidence/frozen-client-gate2.log). The same gate was also run on the previous 33-mod tree, where a fresh install booted to `Done (14.138s)` with the same 24 warnings; that result is superseded by this one.
 
 Not verified by this gate: the current archive's install/boot after the manifest change, a signed-in account, real GPU rendering, shaders enabled, flight and moving-ship behaviour, Automated Logistics route recording, docking, cargo transfer or unloaded travel, machine operation under player interaction, 10–15-player load, and any client installation other than the agent-machine test instance. The previous frozen snapshot received a human playtest; the current snapshot needs a repeat before publication — see [known issues](known-issues.md#playtest-status).
+
+## Current W3 registration probe (2026-11-17)
+
+A separate W3 probe on the current server archive (`cbca918a2e526cbee04dafc7f7b7b8f9e5b4c61f4ed1ef513c22296e296661c8`) reached `Done (5.481s)` in a fresh disposable world and confirmed the six block IDs above at known coordinates. See the [probe record](../research/w3-current-feature-probes.md) and [full log](../server-baseline/evidence/w3-current-automated-logistics-probe.log). This confirms registration and presence only, not player placement, station UI, routes, cargo, docking, chunk tickets, or performance.
 
 ## Indexed files
 

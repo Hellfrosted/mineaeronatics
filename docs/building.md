@@ -27,4 +27,11 @@ Use `windows` with the Windows executable and `macos` with the macOS binary. The
 
 Import the client `.mrpack` into a compatible launcher. The server `.mrpack` is a side-filtered Modrinth pack, **not** a bootable server or a NeoForge installer: use a server-capable mrpack installer that verifies hashes and handles NeoForge, then follow its setup instructions and independently accept the Minecraft EULA if appropriate. A specific server archive was installed with mrpack-install and booted in a fresh world; [the evidence](../server-baseline/evidence/mrpack-server-validation.md) records the archive hash, existing data errors and limits of that test. A separate [client installation and headless startup check](../research/client-mrpack-check.md) reached the main menu, and the [frozen-archive gate](release-snapshot.md) installed the pre-promotion server archive fresh, booted it, accepted a headless client join and stopped cleanly. The corrected-path server archive passed an isolated install and boot on 2026-11-17. The current client archive was separately installed and reached the first-run welcome screen, but was not world-tested; see the [snapshot record](../research/current-expanded-server-test.md) and [TMRV archive install](../research/tmrv-fork-archive-install.md). This does not verify gameplay or performance, and the client has not received a human playtest. Real-GPU play, signed-in accounts, flight, shaders and 10–15-player load remain unverified. Inspect archives and test both environments before any release. This process references mods rather than bundling their JARs, but does not itself grant permission to distribute included overrides or establish platform-specific terms; see the [distribution review](../research/distribution-review.md).
 
-Run the offline builder tests with `python3 -m unittest discover -s tests -v`. CI runs these and the metadata check; it does not publish packs or download third-party mods.
+For the normal development loop, run the checks locally before pushing:
+
+```sh
+python3 tools/check-pack.py
+python3 -m unittest discover -s tests -v
+```
+
+CI runs the same commands as a remote backstop on pushes and pull requests. It does not provide a check unavailable locally, and it does not publish packs or download third-party mods. Use the local commands for fast iteration; CI catches missed checks and verifies the repository in a clean runner.
