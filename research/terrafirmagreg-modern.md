@@ -1,6 +1,6 @@
 # TerraFirmaGreg Modern: build system and distribution study
 
-Research snapshot: 2026-11-17. Default branch `dev` at `32e83554bfc10d279f775c7aa89c9cea59d6abb2`. Read-only inspection of the public repository, its `TerraFirmaGreg-Team/Actions` composite actions, the published `0.13.18` release archives, and the project wiki. This is an independent project; nothing here is proposed for copying. It is the pack named as Mineaeronatics' model in [upstream model](../docs/upstream-model.md).
+Research snapshot: 2026-11-17. Default branch `dev` at `32e83554bfc10d279f775c7aa89c9cea59d6abb2`. Read-only inspection of the public repository, its `TerraFirmaGreg-Team/Actions` composite actions, the published `0.13.18` release archives, and the project wiki. This is an independent project; nothing here is proposed for copying. It is the pack named as Mineaeronatics' model in [upstream model](../docs/building.md#upstream-model).
 
 Method note: archives were read by HTTP range requests against the release URLs, parsing central directories and individual compressed entries. No archive was installed and no pack was run, so nothing below is a runtime result.
 
@@ -145,7 +145,7 @@ Current state for comparison: `pack/` is 640 KB with 116 `*.pw.toml` refs (115 M
 | Committing resource-pack and shader zips | **Reject** | ~54 MB for them. Our shader is a Modrinth reference with a documented gate entry; do not let zips into `pack/`. |
 | Full-jar MultiMC and server archives per release | **Reject** | 1.3 GB of the 1.7 GB per release is redundant with the references. Our Prism bundle is kilobytes because `packwiz-install` resolves refs at launch. |
 | `defaultconfigs/` as a separate layer | **Consider** | We have none. A 10–15-player dedicated server needs settings that must not be overwritten by client config sync; this is the Forge/NeoForge mechanism for that. |
-| Bootable server pack (`ServerStarter` + `forge-auto-install.txt`) | **Consider** | Our server `.mrpack` is explicitly not bootable and needs `mrpack-install`. Either document a start script or ship a NeoForge auto-install descriptor; the current gap is real for the dedicated-server side of [design.md](../docs/design.md). |
+| Bootable server pack (`ServerStarter` + `forge-auto-install.txt`) | **Consider** | Our server `.mrpack` is explicitly not bootable and needs `mrpack-install`. Either document a start script or ship a NeoForge auto-install descriptor; the current gap is real for the dedicated-server side of [design.md](../docs/pack-catalog-and-work-orders.md#pack-direction). |
 | LGPL-3.0 for pack source, third-party terms separate | **Already aligned** | Our README and LICENSE state the same boundary. |
 
 Two concrete checks this study suggests for `tools/build-pack.py` or `tools/check-pack.py`, both cheap and both catching defects that exist upstream:
@@ -161,7 +161,7 @@ No TFG archive was installed or run, so nothing above speaks to whether the pack
 
 Implemented on 2026-11-17, limited to the items this study marked adopt:
 
-- **Tool byte pin.** `tools/build-pack.py --packwiz-sha256` refuses a Packwiz binary whose SHA-256 does not match; the recorded digest and rationale are in [docs/packwiz-pin.md](../docs/packwiz-pin.md), and [building.md](../docs/building.md) requires the flag for evidence builds. This is the observable benefit of upstream's vendored jar without the 18.8 MB blob.
+- **Tool byte pin.** `tools/build-pack.py --packwiz-sha256` refuses a Packwiz binary whose SHA-256 does not match; the recorded digest and rationale are in [docs/building.md#packwiz-pin](../docs/building.md#packwiz-pin), and [building.md](../docs/building.md) requires the flag for evidence builds. This is the observable benefit of upstream's vendored jar without the 18.8 MB blob.
 - **The two guards this study proposed** are now in both `tools/build-pack.py` and `tools/check-pack.py`: a duplicated artifact basename across references, and an override whose basename matches a reference. The checker additionally fails on any `.jar` or `.zip` under `side-overrides/`, which is the packwiz-visible shape of defects 1 and 4: packwiz has no `redistributable` flag, so the binary file itself is the only detectable proxy. Five checker tests and three builder tests cover them.
 
 Deliberately not adopted, beyond the earlier list: the glob-negation override split waits for KubeJS, because there are no assets to split yet and adding a negation layer to the builder now would be unexercised code. The `defaultconfigs/` layer and a bootable server artifact remain open design questions for the dedicated-server side, not tooling changes.

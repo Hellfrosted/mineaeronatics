@@ -77,6 +77,8 @@ USER_JVM_ARGS = '''# JVM arguments for the dedicated server.
 # -Xms and -Xmx should match to avoid resize stalls.
 -Xms4G
 -Xmx6G
+# Interim Java4Shell (CVE-2026-114938) mitigation for OpenJDK HotSpot.
+-XX:-UseBASE64Intrinsics
 '''
 
 

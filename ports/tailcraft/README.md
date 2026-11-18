@@ -88,11 +88,12 @@ address never changes.
 Requirements: JDK 21, `curl`, `tar` and `jq`. The script downloads and
 verifies the pinned Go toolchain when a matching `go` isn't already on `PATH`.
 Build output and toolchains are written to the parent project's
-`run/w9-tailcraft/` directory. Run commands from the repository root:
+`run/w9-tailcraft/` directory. Set `JAVA_HOME` to your installed JDK 21
+and run the commands from the repository root:
 
 ```sh
 mkdir -p run/w9-tailcraft/tmp
-export JAVA_HOME="$PWD/run/w9-tailcraft/toolchains/temurin-21.0.13+9"
+export JAVA_HOME=/path/to/jdk-21
 export PATH="$JAVA_HOME/bin:$PWD/run/w9-tailcraft/toolchains/go1.27.4/bin:$PATH"
 export GRADLE_USER_HOME="$PWD/run/w9-tailcraft/gradle-home"
 export TMPDIR="$PWD/run/w9-tailcraft/tmp"

@@ -1,5 +1,11 @@
 # Building experimental packs
 
+## Java 21 security
+
+Use a Java 21 build whose vendor confirms a fix for CVE-2026-114938 (Java4Shell). Until then, add `-XX:-UseBASE64Intrinsics` to the Minecraft client's JVM arguments and to `user_jvm_args.txt` on existing dedicated servers running OpenJDK HotSpot. New bootable server archives include this flag. Restart Minecraft after changing the runtime or arguments.
+
+To verify the server arguments against the configured Java runtime, run `java @user_jvm_args.txt -XX:+PrintFlagsFinal -version` and confirm `UseBASE64Intrinsics = false`. [Calif advisory](https://calif.io/java4shell/#recommendations)
+
 Builds are for private development and testing. Review the [distribution release gate](distribution-release-gate.md) when preparing a public release.
 
 The builder snapshots and validates the Packwiz index and every indexed file; it never refreshes or edits `pack/`. Use Python 3.11+ and the tested Packwiz revision (Go 1.24+ is needed to install it):
@@ -9,7 +15,7 @@ go install github.com/packwiz/packwiz@v0.0.0-20261014010756-170b22d78595
 python3 tools/build-pack.py --packwiz "$(go env GOPATH)/bin/packwiz" --output /path/to/build-output
 ```
 
-Any build whose archives are recorded as evidence must also pin the tool bytes with `--packwiz-sha256`, which refuses to run on a mismatch; see [the Packwiz pin](packwiz-pin.md) for the recorded digest and why a pseudo-version is not sufficient.
+Any build whose archives are recorded as evidence must also pin the tool bytes with `--packwiz-sha256`, which refuses to run on a mismatch; see [the Packwiz pin](#packwiz-pin) for the recorded digest and why a pseudo-version is not sufficient.
 
 The output directory must be outside `pack/`. The command overwrites `client.mrpack` and `server.mrpack` there. Packwiz needs network access or a populated cache: it downloads mod files to obtain sizes and SHA-1 hashes. The builder verifies every exported reference against the indexed SHA-512 and URL, fails on missing or unexpected files, and refuses JAR overrides instead of redistributing mods. It also refuses two delivery shapes that produced unguarded duplicate copies in the TerraFirmaGreg archives: two references sharing an artifact basename, and any side override whose basename matches a reference. `tools/check-pack.py` reports both before a build is attempted. The result has stable ZIP order, metadata and JSON for identical inputs and resolved artifact metadata. Store a source revision and both archive hashes with any build; a changing working tree can produce a different valid snapshot. Network availability, Packwiz behavior and third-party file availability remain external dependencies.
 
@@ -70,4 +76,66 @@ python3 tools/check-pack.py
 python3 -m unittest discover -s tests -v
 ```
 
+Pinned mod versions drift separately from the checks above. `tools/audit-versions.py`
+reports any pinned Modrinth mod that is behind its newest 1.21.1/NeoForge release; it is run
+on the agent machine's coordinator schedule and is not wired into CI yet. See
+[the version audit](../research/pack-version-audit-20261117.md).
+It reports drift only: it fetches no artifacts and does not decide that an update is safe.
+
+```sh
+python3 tools/audit-versions.py
+```
+
 CI runs the same commands as a remote backstop on pushes and pull requests. It does not provide a check unavailable locally, and it does not publish packs or download third-party mods. Use the local commands for fast iteration; CI catches missed checks and verifies the repository in a clean runner.
+
+<a id="packwiz-pin"></a>
+
+## Pinned Packwiz build
+
+`tools/build-pack.py` accepts `--packwiz-sha256` and refuses to run when the binary at
+`--packwiz` does not match. Pin the bytes, not just the version string: a pseudo-version
+such as `v0.0.0-20261014010756-170b22d78595` names a module revision, not an artifact, and
+the module proxy does not promise that `go install` reproduces the same bytes later.
+
+This mirrors the vendored-jar pin used by the TerraFirmaGreg build (see
+[the study](../research/terrafirmagreg-modern.md)). Unlike that project we do not commit
+the binary; we record its digest and check it at build time.
+
+### Recorded digest
+
+Builds on 2026-11-17 used a local `packwiz` installed from
+`github.com/packwiz/packwiz@v0.0.0-20261014010756-170b22d78595`:
+
+```
+SHA-256  468f40ebfd0d1cba8f23b390dd30d42ec8cf1b91a9ce815bda45a7ac7f36eba3
+```
+
+That digest was produced on this machine's Linux amd64 install and is the value CI or a
+release run should pass. A binary built for another platform, or from a different
+revision, has a different digest by design — do not reuse this value there. Record the
+digest alongside each archive hash in [the release snapshot](release-snapshot.md) when a
+run is used as evidence, so the tool is as reproducible as the output.
+
+Verify a candidate binary before trusting it:
+
+```sh
+sha256sum "$(go env GOPATH)/bin/packwiz"
+```
+
+### Usage
+
+```sh
+python3 tools/build-pack.py \
+  --packwiz "$(go env GOPATH)/bin/packwiz" \
+  --packwiz-sha256 468f40ebfd0d1cba8f23b390dd30d42ec8cf1b91a9ce815bda45a7ac7f36eba3 \
+  --output /path/to/build-output
+```
+
+Omitting `--packwiz-sha256` keeps the previous behaviour and is acceptable for local
+iteration. Any build whose archives are recorded as evidence should pass it.
+
+<a id="upstream-model"></a>
+
+## Tooling decision
+
+Packwiz is the source of truth for pins and sides. Maintain shared content under `pack/` and place side-specific files in `side-overrides/`. Verify dependencies and inspect both archives before distribution. The [TerraFirmaGreg comparison](../research/terrafirmagreg-modern.md) records the upstream revision, tooling choices and packaging failures that informed this layout.

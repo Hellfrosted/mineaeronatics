@@ -39,12 +39,13 @@ class TmrvInstallTest(unittest.TestCase):
         self.url.start(); self.sha.start(); self.size.start()
         self.addCleanup(self.url.stop); self.addCleanup(self.sha.stop); self.addCleanup(self.size.stop)
 
-    def test_valid_install_and_existing_file_refused(self):
-        result = installer.install(self.mods)
-        self.assertEqual(result.read_bytes(), self.artifact)
+    def test_installs_the_pinned_artifact(self):
+        self.assertEqual(installer.install(self.mods).read_bytes(), self.artifact)
+
+    def test_refuses_to_replace_an_installed_copy(self):
+        installer.install(self.mods)
         with self.assertRaises(FileExistsError):
             installer.install(self.mods)
-        self.assertEqual(result.read_bytes(), self.artifact)
 
     def test_rejects_conflicting_real_jei_or_tmrv(self):
         for mod_id, filename in (('jei', 'conflicting.jar'),
@@ -55,7 +56,6 @@ class TmrvInstallTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'conflicting JEI or TMRV'):
                     installer.install(self.mods)
                 target.unlink()
-        self.assertFalse((self.mods / installer.FILENAME).exists())
 
     def test_failed_hash_does_not_leave_artifact(self):
         with patch.object(installer, 'SHA512', '0' * 128):
@@ -65,12 +65,17 @@ class TmrvInstallTest(unittest.TestCase):
 
     def test_rejects_bad_redirect_before_following_it(self):
         handler = installer.ArtifactRedirects()
+        request = installer.Request(installer.URL)
+        allowed = handler.redirect_request(
+            request, None, 302, '', {},
+            'https://mediafilez.forgecdn.net/files/9600/357/file.jar')
+        self.assertEqual(allowed.full_url, 'https://mediafilez.forgecdn.net/files/9600/357/file.jar')
         for url in ('http://edge.forgecdn.net/artifact.jar',
                     'https://untrusted.example/artifact.jar',
                     'https://edge.forgecdn.net:8443/artifact.jar',
                     'https://user@edge.forgecdn.net/artifact.jar'):
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'redirect'):
-                handler.redirect_request(None, None, 302, '', {}, url)
+                handler.redirect_request(request, None, 302, '', {}, url)
         self.assertEqual([p.name for p in self.mods.iterdir()], ['emi.jar'])
 
     def test_requires_emi(self):

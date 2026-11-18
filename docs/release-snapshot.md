@@ -59,7 +59,7 @@ The previous frozen archive was installed with `mrpack-install` into an empty di
 
 Evidence: [server log](../server-baseline/evidence/frozen-server-gate2.log), [client log](../server-baseline/evidence/frozen-client-gate2.log). The same gate was also run on the previous 33-mod tree, where a fresh install booted to `Done (14.138s)` with the same 24 warnings; that result is superseded by this one.
 
-Not verified by this gate: the current archive's install/boot after the manifest change, a signed-in account, real GPU rendering, shaders enabled, flight and moving-ship behaviour, Automated Logistics route recording, docking, cargo transfer or unloaded travel, machine operation under player interaction, 10–15-player load, and any client installation other than the agent-machine test instance. The previous frozen snapshot received a human playtest; the current snapshot needs a repeat before publication — see [known issues](known-issues.md#playtest-status).
+Not verified by this gate: the current archive's install/boot after the manifest change, a signed-in account, real GPU rendering, shaders enabled, flight and moving-ship behaviour, Automated Logistics route recording, docking, cargo transfer or unloaded travel, machine operation under player interaction, 10–15-player load, and any client installation other than the agent-machine test instance. The previous frozen snapshot received a human playtest; the current snapshot needs a repeat before publication — see [known issues](pack-catalog-and-work-orders.md#playtest-status).
 
 ## Current W3 registration probe (2026-11-17)
 

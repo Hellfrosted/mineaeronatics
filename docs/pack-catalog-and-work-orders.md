@@ -1,88 +1,71 @@
 # Pack catalog and work orders
 
-This is the primary review page for the current experimental pack: what is in it, what is unresolved, and what work should happen next. The manifest is authoritative for inclusion; the current tree has 116 mod metadata files plus a shader reference. Research notes and logs remain as evidence and are linked below rather than duplicated here. Confirm the index before acting because the pack is still changing.
+[Packwiz manifest](../pack/pack.toml) and [mod pins](../pack/mods/) define what ships. [Candidate intake](../research/candidates.csv), [audit ledger](../research/candidate-audit-ledger-2026-11-16.csv), and [audit reports](../research/candidate-audits.md) track what could be added.
 
-## Current contents by modpack category
+<a id="pack-direction"></a>
 
-Classify Aeronautics as a major content pillar alongside Create, even though it is technically a Create addon. Addons are grouped under their pillar.
+## Pack direction
 
-| Category | Current manifest entries |
+Create and Aeronautics anchor engineering, exploration and logistics. Keep basic flight approachable without programming, avoid redundant storage and backpack addons, and watch for loot that skips progression. Target 10–15 players and a five-year-old gaming laptop. Complementary shaders are optional and off by default. [Gasbag maker](https://jagnat.github.io/aeronautics-gasbag-maker/)
+
+<a id="known-issues"></a>
+<a id="data-warnings-at-startup"></a>
+<a id="playtest-status"></a>
+
+## Decisions and open issues
+
+| Area | Decision and evidence |
 | --- | --- |
-| **Create: core and addons** | Create; Create: Connected; Create: Enchantment Industry; Create: Dragons Plus; Create: Deep Seas; Create: Deep Seas Lava Fix; Create: Pattern Schematics; Create: Towed; Create: Walking Steel; Create: Avionics; Create: CC Tweaked; Create: Cyber Goggles; Create Aeronautics Compatibility; Create Aeronautics Throwable Rope Connector; Create Aeronautics Structures; Create Aeronautics: Automated Logistics; Create: Tilting Controls |
-| **Aeronautics: major pillar and addons** | Create Aeronautics; Sable; Aeronautics: Joy of Creation; Sable: Floaters; AeroEngine; Aeronautics Camera Sync; VS / Sable Hose Connectors |
-| **Exploration, world generation, and structures** | The Aether; Deep Aether; Tectonic; Sparse Structures; Geophilic; Bountiful; Chunksmith |
-| **Magic and RPG content** | Iron's Spells 'n Spellbooks; Iron's Lib; Artifacts |
-| **Economy and trading** | Create Numismatics |
-| **Farming, food, and decor** | Farmer's Delight; Supplementaries; Handcrafted; Etched; Exposure |
-| **Storage, inventory, and utility QoL** | Sophisticated Core; Sophisticated Storage; Sophisticated Backpacks; Functional Storage; Carry On; Comforts; Inventory Essentials; Mouse Tweaks; Crafting Tweaks; TrashSlot; Charm of Undying; AppleSkin; CleanCut; Controlling; Guard Villagers; Jade; Visual Workbench; Enchantment Descriptions; Better Advancements; Better Modlist; Legendary Tooltips; Resourcify; Xaero's Minimap; Xaero's World Map; CraftPresence |
-| **Recipe viewing and recipe integrations** | EMI; Too Many Recipe Viewers Updated; EMI Ores; EMI Recipe Sharing; EMIffect; EMI++ ; Polymorph |
-| **Performance, diagnostics, and server operations** | C2ME; Lithium; ModernFix; FerriteCore; ImmediatelyFast; EntityCulling; ServerCore; Fast Async Backups; spark; Observable |
-| **Graphics and client presentation** | Sodium; Iris; Euphoria Patches; Better Third Person; BetterF3; BetterGrassify; Do a Barrel Roll; Elytra Slot; 3D Skin Layers |
-| **Shaderpack reference (not mod metadata)** | Complementary Reimagined |
-| **Libraries, APIs, and compatibility infrastructure** | Architectury API; Balm; Bookshelf; Caelus; Citadel; Cloth Config; Curios API; Forgified Fabric API; GeckoLib; Iceberg; Kambrik; Kotlin for Forge; Lithostitched; Moonlight; oωo; Open Loader; Patchouli; Player Animator; Prism; Prickle; Puzzles Lib; Resourceful Lib; Searchables; Titanium; UniLib |
+| Inclusion | Keep Joy of Creation. Envelope and its compat addon share `net.multyfora` with it. Keep EMI and TMRV, exclude standalone JEI and Ars Nouveau. Sable declares ScalableLux incompatible. |
+| Accessories | Aether and Deep Aether use Accessories. Aether 1.21.1 lacks the old Curios switch. Standalone Accessories beta54 supersedes the beta48 renderer crash. [Aether #2838](https://github.com/The-Aether-Team/The-Aether/issues/2838), [crash control](../research/w9-accessories-control.md) |
+| Recipes | The EMI cauldron category and Icy Fang lookup passed. TMRV's advanced adapter reported zero recipes. [Recipe viewer evidence](../research/recipe-viewer-conflict.md) |
+| Data | OpenLoader suppresses 16 Connected catalyst errors when Dye Depot is absent. Present-item drops remain untested. Aether: Basic Ores was removed. [Datapack evidence](../research/datapack-delivery.md) |
+| Terrain and optimizers | Tectonic's matching overlay warning is informational per [upstream #377](https://github.com/Apollounknowndev/tectonic/issues/377). Same-seed terrain variation remains unexplained. C2ME's dedicated-server client-module warning and the Lithium/ModernFix `getTemperature` overlap lack an exact upstream disposition. [Benchmark evidence](../research/w2-throughput-followup-20261117.md), [compatibility notes](../research/fabric-overlay-comparison.md) |
+| Content | Automated Logistics registered six blocks. Joy of Creation passed registration, a seat recipe probe and selected rendering and advancement checks. [Logistics log](../server-baseline/evidence/w3-current-automated-logistics-probe.log), [Joy verification](../research/joy-verification.md), [feature probes](../research/w3-current-feature-probes.md) |
+| Startup and transport | The current development pack passed localhost join and save. The full pack with Tailcraft joined once, then timed out around a watchdog crash. Cause and sustained stability remain open. [Development join](../research/current-development-join.md), [Tailcraft evidence](../research/w9-tailcraft-port.md#full-pack-localhost) |
+| Release | Review the exact snapshot's rights and platform rules before publication. [Release gate](distribution-release-gate.md), [historical archive evidence](release-snapshot.md) |
 
-Some manifest filenames are opaque IDs and display names are inconsistent; use `pack/mods/*.pw.toml` for exact pinned file, version, side, and dependency metadata. This grouping is for navigation, not an approval that every entry is balanced or release-ready. The complete incoming candidate set and evaluation state remain in [candidate intake](../research/candidates.csv) and [the evaluation ledger](../research/ledger.md); consolidate their useful findings into this page as decisions settle.
+<a id="configuration"></a>
 
-## Current decisions and known issues
+## Configuration
 
-| Topic | Current disposition | Work still needed |
-| --- | --- | --- |
-| **Tectonic overlay log** | Informational. Tectonic's maintainer says the matching `tectonic:config` parse warning is harmless in [upstream issue #377](https://github.com/Apollounknowndev/tectonic/issues/377). It is not a release blocker. | Separately verify the custom terrain settings and overlay behavior with controlled seeds. |
-| **C2ME server log** | The pinned C2ME bundle includes a nested `uncapvd` client module whose metadata marks it client-only; its dedicated-server mixin warnings remain without an exact-version upstream disposition. Strict fresh-world A/B runs completed on 2026-11-17; see the [W2 benchmark](../research/w2-performance-benchmark-20261117.md) and [throughput follow-up](../research/w2-throughput-followup-20261117.md). The fixed-window runs measured idle ticks, not generation throughput. The direct fixed-region probe completed 256/256 chunks in a median 9.300 s with C2ME and 14.058 s without, but this synthetic result does not change inclusion. Create command-driven contraption ticking was confirmed; its Spark profile failed to save and no Create A/B was run. | Keep inclusion unchanged from this result. The direct timing work is complete for this coordinated window. Same-seed terrain output differed within both treatments and remains unresolved/unattributed. Aeronautics vehicles/routes and player or multiplayer chunk-loading profiles remain open for a coordinated timing window. |
-| **TMRV / EMI** | EMI is required; standalone JEI is excluded. The current manifest pins TMRV Updated 0.9.4, which satisfies inspected synthetic-version ranges. A prior full-override client world test loaded the same fork artifact, but the current direct-reference archive reached only the welcome screen. The old version mismatch has upstream reports ([TMRV #88](https://github.com/Nolij/TooManyRecipeViewers/issues/88), [#84](https://github.com/Nolij/TooManyRecipeViewers/issues/84)). Iron's Spells advanced cauldron recipes returned zero through the tested plugin path. The direct CurseForge reference is private-development only; source/build correspondence and distribution rights remain open. | Test cauldron lookup in-world; resolve fork source/license and an accepted distribution path before release. |
-| **ModernFix / Lithium** | Related [Lithium #698](https://github.com/CaffeineMC/lithium/issues/698) reports a `removeIf` overwrite conflict on nearby but different versions and with the opposite overwrite direction. The maintainer says warning-only/no-crash cases can be ignored. Prior local logs show ModernFix's overwrite skipped after Lithium wrote it; the corrected-path boot log has the separate `getTemperature` conflict but no `removeIf` warning. This is local evidence, not a version-matched upstream disposition. No functional defect is established. | Keep behavior/performance comparison under W2; do not call either log line a blocker absent a functional defect. |
-| **Create: Connected catalyst tables** | Corrected OpenLoader datapack loaded on the agent machine; missing-item catalyst errors disappeared. | Verify the present-item branch/drop behavior and finish provenance/licensing review of adapted files. |
-| **Joy of Creation / Envelope compat** | Joy of Creation retained. Envelope and its compat addon are rejected because both use `net.multyfora` and conflict with Joy of Creation. | Keep the rejected pair out unless upstream changes the package collision. |
-| **Automated Logistics** | Included as an experimental trial; blocks registered and were placed. | Test routes, docking, cargo transfer, unload travel, duplication, chunk budgets, and realistic Spark profile. |
-| **Other experimental content** | Deep Seas, Tilting Controls, magic integrations and other additions remain partly tested. | Feature-specific survival/progression, save, balance and performance tests before approval. |
-| **Distribution rights** | Release gate remains blocked; the rights of some exact binaries, shaders, and adapted overrides are unresolved. | Resolve by exact version and target platform; build and verify only after a stable release snapshot exists. |
+- **Connected:** Disable six-sided gearboxes, redstone-link wildcards and empty fan catalysts.
+- **Worldgen:** Sparse Structures uses `spreadFactor = 1.25` without the mansion override. Tectonic uses `elevation_boost = 0.05` and `vertical_scale = 1.125`.
+- **ServerCore:** Use generated defaults at `config/servercore/{config,optimizations}.yml`. The upstream optimized example contains keys absent in 1.5.19. [Corrected-path boot](../research/current-expanded-server-test.md)
+- **Server defaults:** Create's 1,024-block limit applies to its contraptions. Aeronautics uses the separate Sable limit. Deep Seas' 40,000-block HYBRID threshold falls back to CLASSIC above that size. [Rationale and exact keys](../defaultconfigs/README.md)
+- **Backups:** Fast Async Backups exposes runtime commands. Creation, rotation and restore remain unverified.
 
-Supporting records: [compatibility comparison](../research/fabric-overlay-comparison.md), [recipe viewer investigation](../research/recipe-viewer-conflict.md), [TMRV rights evidence](../research/tmrv-094-distribution-rights.md), [current server test](../research/current-expanded-server-test.md), [override rights](../research/expanded-override-rights.md), and [distribution release gate](distribution-release-gate.md).
+## Candidate trials
 
-## W3/W4 progress (2026-11-17)
+The ledger has 492 rows for 485 labels. 180 have an assessment or decision. Select candidates by gameplay value, exact compatibility and overlap. A technical pass qualifies a candidate for the combined trial.
 
-W3 has advanced through low-risk server registration, recipe, datapack, and client-render checks already captured on the agent machine. These are feature probes, not a complete playthrough, balance approval, or performance result.
+| Candidate | Technical outcome |
+| --- | --- |
+| Another Furniture 4.0.3 | Client and server startup passed. Combined trial pending. Resource rights remain a release review item. |
+| Create Train Lights 1.2.0 | Client and server startup passed. Combined trial pending. Track AGPL obligations before release. |
+| Create: Vibrant Vaults 0.3.2 | Hold. Dedicated-server boot and client initialization passed. An open report identifies a placement crash with this exact version and Create 6.0.10. [Upstream #20](https://github.com/ZLT9/create-vibrant-vaults/issues/20) |
+| Create: Sound of Steam 0.9.2.1 | Hold. Dedicated-server boot and client initialization passed. The exact JAR produced a missing haunted-whistle texture warning. Open Schematicannon and Tracker Bar reports concern older versions and remain unverified on this pin. [Upstream #99](https://github.com/CSOS-Team/SoundOfSteam/issues/99), [#100](https://github.com/CSOS-Team/SoundOfSteam/issues/100) |
+| Create: Copycats+ 3.0.11 | Hold. Dedicated-server boot and client initialization passed. The exact JAR still targets an unknown catwalk block in its physics data, so Sable skips those properties. [Upstream #437](https://github.com/copycats-plus/copycats/issues/437) |
 
-| Feature area | Confirmed on agent machine | Still open |
-| --- | --- | --- |
-| **Automated Logistics 0.7.0** | All six correct block IDs were present in a fresh world booted from the current server archive: `airship_station`, `train_station`, `ship_transponder`, `logistics_terminal`, `drive_module`, and `advanced_transponder`. See [current registration probe](../server-baseline/evidence/w3-current-automated-logistics-probe.log). | Station interaction, route recording, docking, cargo transfer, unloaded travel, duplication, chunk-ticket cost, and Spark profile. |
-| **Aeronautics / Joy of Creation 1.2.1** | JOC registered blocks/items placed, the gyroscopic-seat recipe executed in a vanilla crafter, the feature toggle suppressed it when disabled, and four block entities initialized. A joined client rendered a balloon block and logic-core item; `joc:root` advanced after receiving its seeker. | Organic progression, other custom advancement triggers, active machine behavior, assembly/docking/flight, moving-ship spells, shaders, and real GPU behavior. See [JOC verification](../research/joy-verification.md) and [multiplayer smoke test](../research/multiplayer-smoke.md). |
-| **Create: Connected** | Corrected OpenLoader datapack was enabled in the fresh server world; the 16 missing Dye Depot catalyst loot-table parse errors disappeared. | Verify the present-item branch/drop behavior with the full dependency set; the prior client still reported missing catalyst models. |
-| **Deep Seas / magic / progression** | Deep Seas and Iron's Spells/Aether have boot and dimension-load evidence; this confirms startup and dimension initialization only. | Survival recipes, boat/submarine and spell behavior, progression pacing, ship interactions, resource balance, and item/EMI bloat. TMRV's advanced Iron's Spells cauldron handler currently extracts zero recipes. |
-| **Worldgen / Tectonic** | Latest corrected-path server created a fresh world with the custom config. The `tectonic:config` parse warning is informational per the maintainer disposition in #377. | Same-seed terrain comparison for `elevation_boost=0.05` and `vertical_scale=1.125`; structure-density observation. |
-
-Evidence pointers: [prior archive gate](release-snapshot.md), [current Automated Logistics registration probe](../server-baseline/evidence/w3-current-automated-logistics-probe.log), [JOC server verification](../research/joy-verification.md), [JOC client smoke test](../research/multiplayer-smoke.md), [Connected datapack test](../server-baseline/evidence/connected-folder-datapack-boot.log), and [latest expanded server test](../research/current-expanded-server-test.md). W3 remains **partial**: these checks do not establish balance, 10–15-player capacity, or performance.
-
-W4 is an inventory and audit program, not a completed approval list. The current [candidate audit ledger](../research/candidate-audit-ledger-2026-11-16.csv) has **492 rows covering 485 distinct candidate labels** (the pasted source list contains duplicates). Its evidence column marks **100 rows** with detailed disposition or primary-audit evidence; **328 are pending** and another **64** are at first-pass, artifact-access, or source-resolution stages. The [inventory sweep](../research/candidate-inventory-sweep-2026-11-16.csv) identifies exact pins for only a subset. Do not interpret `pending`, a category assignment, or a matching project name as a compatibility, license, performance, or inclusion approval.
-
-Substantive batches currently cover [batches 1–2](../research/candidate-audit-batch-01.md), [batch 3](../research/candidate-audit-batch-03.md), [batches 4–7](../research/candidate-audit-batch-04.md), [batches 8–10](../research/candidate-audit-batch-08.md), [batch 11](../research/candidate-audit-batch-11.md), [batch 12](../research/candidate-audit-batch-12.md), and [batch 13](../research/candidate-audit-batch-13.md); the [YUNG project catalog](../research/yung.md) separately records discovered projects and selection gates. Many of the user's named CurseForge candidates and the full dependency/side/overlap/license/runtime fields remain unaudited at exact-artifact level. W4 therefore remains **in progress**; complete it batch by batch and record explicit defer/reject/retain decisions with exact artifact evidence before treating the candidate set as settled.
+The three Create candidates were each tested in their own overlay with all 113 client and 92 dedicated-server baseline JARs verified by SHA-512. The clients completed resource loading with the OpenAL null backend. No client opened a world. Exact pins, upstream dispositions and logs are recorded in the local trial receipt at `run/trial-create/results.json`.
 
 ## Work order
 
-Work on the agent machine. Keep these workstreams independent where practical and report evidence, exact versions/hashes, outcome, and unresolved limits. The user’s workstation is reserved for the final human playtest after agent-machine work is complete.
+Prepare the playtest build on the agent machine. Agent acceptance covers exact artifacts, dependencies, pack validation, archive installation, startup and content registration. The user owns gameplay and balance testing, multiplayer load and authenticated joins after the playtest build is ready.
 
-| ID | Workstream | Agent deliverable | Priority / dependency |
-| --- | --- | --- | --- |
-| **W1** | Compatibility conflicts | Reproduce and resolve real compatibility defects (including TMRV's allowed publication path and recipe gaps, ModernFix/Lithium behavior, and relevant addon conflicts). Search upstream issue threads first; record maintainer disposition. Do not elevate harmless upstream-confirmed messages into blockers. | Initial upstream triage complete for the TMRV version mismatch. Lithium #698 is related but not version-matched; the current corrected server log has no `removeIf` warning. Cauldron recipe test and `getTemperature` behavior follow-up remain. |
-| **W2** | Performance benchmark | A/B profile C2ME and relevant optimizers on representative worldgen, Create contraptions, Aeronautics vehicles/routes, and chunk-loading. Define test workload and hardware; recommend keep/remove with measured data. | Strict C2ME on/off fresh-world runs and a direct fixed-region completion benchmark completed on the agent machine; exact inputs, scripts, Spark profiles, completion evidence, and terrain comparisons are in the [benchmark record](../research/w2-performance-benchmark-20261117.md) and [throughput follow-up](../research/w2-throughput-followup-20261117.md). The synthetic 256-chunk probe median was 9.300 s with C2ME and 14.058 s without; this result does not change pack inclusion. Command-driven Create contraption ticking was demonstrated, but no Create A/B, Aeronautics, or multiplayer-like profile was completed. Same-seed terrain did not reproduce exactly within either treatment; attribution remains unresolved. |
-| **W3** | Feature and balance test | Test Automated Logistics, Aeronautics flight/assembly/docking, Joy of Creation progression and machine use, Deep Seas, magic and recipe progression. Record exploits, progression skips, duplicate features and inventory/EMI bloat. | Partial agent-machine probes recorded above; vehicle/logistics gameplay, progression balance, and performance remain open. |
-| **W4** | Candidate catalog completion | Audit every requested candidate and dependency, including YUNG's projects and user-named follow-ups. Update this catalog with category, decision, exact release, dependency, side, overlap, license evidence, and test state. | In progress: 492 ledger rows / 485 labels; 100 with detailed disposition or primary-audit evidence, 328 pending. See audit status above. |
-| **W5** | Exact client/server release gate | Once the pack owner freezes a snapshot, rebuild both archives, verify hashes and side contents, clean-install client/server, boot, test client join, and preserve logs against that exact snapshot. | No freeze: latest server archive booted, but the current client archive only reached the welcome screen; gameplay and distribution gates remain open. |
-| **W6** | Distribution clearance | Resolve each release-gate item for the selected target platform; verify exact binary and override terms, notices and allowed hosting. | Unresolved; keep the release gate blocked until exact evidence and channel review are complete. |
-| **W7** | Human acceptance test | User playtest of the release candidate: controls, flight, world feel, shaders on capable hardware, launcher update, and any remaining human-only usability checks. | **Last test step**, after W1–W6 agent-machine gates pass |
-| **W8** | Player wiki and reference guide | Convert the stable catalog's accumulated mod wiki links, gasbag-maker and other relevant tools into a lightweight player wiki. Reuse catalog research rather than researching mods again. | **After first release**, once the mod list is stable |
+| ID | Workstream | Agent deliverable |
+| --- | --- | --- |
+| **W1** | Compatibility | Reproduce technical defects, verify exact upstream artifacts and dispositions, and fix demonstrated conflicts. The live EMI cauldron sample passed. |
+| **W2** | Technical benchmarks | Keep reproducible engine and world-generation diagnostics when they inform pack configuration. The [C2ME throughput comparison](../research/w2-throughput-followup-20261117.md) is complete for its fixed region. |
+| **W3** | Pack integration | Verify candidate dependencies, content registration, data and configuration loading, and clean client and dedicated-server startup. Carry forward the existing Automated Logistics and Joy of Creation evidence. |
+| **W4** | Candidate promotion | Select distinct gameplay additions in parallel by feature area. Pin exact artifacts and dependencies in isolated overlays, run technical pack trials, then combine successful candidates and verify the combined playtest manifest. Record candidate → trial → pinned or deferred, with reasons. The remaining catalog backlog is a source of candidates and does not gate playtest preparation. |
+| **W5** | Playtest archives | Build both archives from the selected snapshot, verify hashes and side contents, clean-install and boot each side, and preserve evidence against that snapshot. See [development join evidence](../research/current-development-join.md). |
+| **W6** | Distribution clearance | Before public release, review exact binary and override terms, notices and allowed hosting for the selected platform. |
+| **W8** | Player wiki | Turn accumulated references into a player guide after the mod list stabilizes. |
+| **W9** | Tailcraft port | Verify reproducible artifacts, separate client and dedicated-server startup, helper lifecycle and cleanup. The full pack booted and one localhost Tailcraft join passed. A subsequent timeout coincided with a watchdog crash. Cause and sustained stability are open. See the [full-pack smoke test](../research/w9-tailcraft-port.md#full-pack-localhost) and [Accessories fix](../research/w9-accessories-control.md). |
 
-## CI and local checks
+## User playtest checklist
 
-The metadata validator and unit tests both run locally; use them for the normal fast loop before pushing:
+Once the playtest build is ready, the user will evaluate gameplay, progression, balance, controls, visuals and shaders, authenticated joins, and multiplayer load. Record user findings as follow-up issues. Flight, routes, cauldron brewing, machine behavior, frame times, save migration and launcher updates are useful playtest checks.
 
-```sh
-python3 tools/check-pack.py
-python3 -m unittest discover -s tests -v
-```
-
-CI runs the same checks as a remote backstop on pushes and pull requests. It does not provide unique validation or replace agent-machine runtime tests. If this project remains local-only, CI is optional; keep it when remote collaboration or automated PR/push enforcement is useful. See [build instructions](building.md).
-
-## Deferred until post-release
-
-The player-facing wiki and polished mod reference pages are intentionally deferred until the first release and a stable mod list. Continue capturing useful official wiki, source, configuration and tool links during evaluation in this catalog or the evidence records, so the later wiki can reuse them.
+[Build and verification commands](building.md).

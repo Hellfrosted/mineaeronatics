@@ -202,3 +202,77 @@ transport behavior.
 Signing, redistribution, publication, and pack inclusion remain separate release decisions
 under W6. Authenticated join, a second full-pack client join, forced DERP fallback, and
 representative full-pack gameplay remain open validation work with W1/W3/W5.
+
+<a id="full-pack-localhost"></a>
+
+## W9 current full-pack Tailcraft localhost smoke test
+
+Date: 2026-11-17. Run on the agent machine in isolated directories under
+`run/w9-fullpack-join/`. The user's workstation was not used.
+
+### Inputs and artifact verification
+
+- `pack/index.toml` SHA-256: `cd6bc5291e333a1cb6780740326993ad68d0db28b60cbfb1f1df5b9901c065b6`.
+- `pack/pack.toml` SHA-256: `b015cd9cc196f174a5c5a46010c1ee5af6dcf47b4571ad6d4d002593e2b7701f`.
+- Independently compared the manifest's current client and server JAR sets to each
+  `.pw.toml` filename and SHA-512 pin: all **113 client** and **92 server** JARs
+  matched, with no missing, mismatched, or extra files.
+- Copied the current verified installations into independent client and server
+  directories. Added the same built Tailcraft JAR to both sides; each copy matched
+  SHA-256 `f33624e3557cbca6b934e2215f11a195439e28a66abb33a1c65f24e279be55b2`.
+- The dedicated server used a fresh world, loopback bind, isolated port, offline
+  development profile, and a private local RCON password. The test client profile
+  did not use an online account.
+
+### Results
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Full-feature dedicated server startup | Passed | NeoForge 21.1.266 reached `Done`; the fresh world loaded 6,080 recipes and Tailcraft announced ready. |
+| Tailcraft status ping | Passed | The client's Multiplayer screen showed the server at `0/5` with green signal bars. |
+| First Tailcraft join | Passed initially | The client joined through the `tc` address; the server logged `PackTest joined the game` at 14:53:55 local time. |
+| Sustained connection | Failed / unresolved | At 14:58:22 the Tailcraft helper logged an invalid WireGuard response; the player timed out and left. The cause of this transport loss is undetermined. |
+| Dedicated server after timeout | Failed | At 14:58:23 the watchdog stopped the server with a reported 64,873,864-second tick. The watchdog stack included Accessories beta54 `AccessoriesCapabilityImpl.isEntitySlotsValid` / `getHolder` during an entity tick. The full private crash report is in the ignored run directory. |
+| Disconnect and rejoin | Not completed | The connection timed out and the server crashed before a controlled disconnect/rejoin could be performed. |
+
+The local status ping and initial join establish that this Tailcraft route worked
+briefly on the agent machine. They do not establish sustained connectivity. No claim
+is made about online authentication, another peer, direct peer transport, or DERP
+transport. The helper's network logs are not enough to classify the game traffic path.
+
+### Upstream review and limits
+
+Searched the exact watchdog wording and the relevant Accessories and Sable reports.
+No upstream report matched this exact full stack and version combination. Sable
+[#1288](https://github.com/ryanhcode/sable/issues/1288) is open and discusses a
+similar unusually large watchdog duration on Sable 1.2.2 with a broken sub-level;
+that trigger and stack do not match this fresh-world test. Sable
+[#1603](https://github.com/ryanhcode/sable/issues/1603) is open and includes a later
+2.0.6 report, but its confirmed stack is a re-entrant Rapier call during sub-level
+collision, unlike this Accessories entity-tick stack. Accessories
+[#410](https://github.com/wisp-forest/accessories/issues/410) is open and reports a
+similar cache/validation stack on beta53 during client packet handling; this run used
+beta54 on a dedicated server. These are context only, not a confirmed cause or fix.
+
+No source change was made: the runtime failure does not identify a Tailcraft code
+defect or a version-matched upstream fix. The dedicated-server test approach follows
+the [NeoForge server-testing guidance](https://docs.neoforged.net/docs/gettingstarted/),
+and the client was launched through
+[`minecraft-launcher-lib`'s documented command API](https://minecraft-launcher-lib.readthedocs.io/en/stable/modules/command.html).
+
+The SOFA session was started, its attention feed was empty, and two searches were
+performed. The available Tailcat note concerned systemd credential leakage and did
+not apply to this local Minecraft test; no SOFA post was voted on or contributed.
+
+### Cleanup and remaining checks
+
+The dedicated server stopped on its watchdog and the client/Xvfb run ended; no W9
+Minecraft or Tailcraft helper runtime remains. Existing unrelated Gradle and Valheim
+processes were not stopped. Test address, server identity, RCON password, logs, and
+world data remain only under ignored `run/w9-fullpack-join/` and are omitted here.
+The pre-existing `run/current-join-check/` inputs were used as read-only sources.
+
+The failed sustained localhost route and watchdog crash need diagnosis before this
+smoke can pass. Controlled rejoin remains open. Gameplay, multiplayer load,
+authenticated joins, whitelist/denied-profile checks, host restart persistence,
+forced DERP, separate-peer tests, and performance are outside this completed scope.

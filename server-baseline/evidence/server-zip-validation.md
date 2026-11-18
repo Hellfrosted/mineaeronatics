@@ -87,7 +87,7 @@ caps ropes on mobs, not craft load, and the mod regenerated its own file at the 
   observed in earlier server runs.
 - `Unknown resource condition key: tectonic:config` (four times): the Tectonic warning already
   classified harmless by the Tectonic maintainer in issue #377 and recorded in
-  [known-issues.md](../../docs/known-issues.md).
+  [known-issues.md](../../docs/pack-catalog-and-work-orders.md#known-issues).
 - Assorted `Error loading class ... ClassNotFoundException` mixin warnings for optional mods
   (easyanvils, environmental, copycatsplus, lithium, sodium, starlight): missing optional
   targets, present in the earlier baseline logs too.

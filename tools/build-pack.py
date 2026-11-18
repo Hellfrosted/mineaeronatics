@@ -4,15 +4,15 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
 import tempfile
 import tomllib
+import zipfile
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-import zipfile
 
 FORK_URL = 'https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar'
 FORK_SHA512 = '09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab'
@@ -286,7 +286,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='output directory outside pack/')
     parser.add_argument('--packwiz', default='packwiz')
     parser.add_argument('--packwiz-sha256', default=None,
-                        help='refuse to build unless the packwiz binary has this SHA-256 (see docs/packwiz-pin.md)')
+                        help='refuse to build unless the packwiz binary has this SHA-256 (see docs/building.md#packwiz-pin)')
     parser.add_argument('--defaultconfigs', type=Path, default=repo / 'defaultconfigs',
                         help='pack-controlled *-server.toml defaults, shipped to both sides')
     args = parser.parse_args()
