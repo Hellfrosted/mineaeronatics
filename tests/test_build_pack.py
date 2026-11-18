@@ -1,22 +1,24 @@
 """Offline integration tests for the side-aware pack builder."""
 import hashlib
-import os
 import importlib.util
 import io
 import json
-from pathlib import Path
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest import mock
 import zipfile
+from pathlib import Path
+from unittest import mock
 
 from support import varying_clock_env
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'tools' / 'build-pack.py'
 spec = importlib.util.spec_from_file_location('build_pack', BUILD)
+if spec is None or spec.loader is None:
+    raise ImportError(f'cannot load build-pack module from {BUILD}')
 build_pack = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_pack)
 
@@ -112,7 +114,7 @@ sys.exit(module.main())
             '--overrides', str(self.overrides), '--output', str(output or self.output),
             '--notices', str(self.notices), '--project-license', str(self.project_license),
             '--packwiz', str(self.packwiz), *extra]
-        return subprocess.run(child, capture_output=True, text=True, env=env)
+        return subprocess.run(child, capture_output=True, text=True, env=env, check=False)
 
     def add_metafile(self, name, data):
         """Write a .pw.toml and re-seal the index the way `packwiz add` does."""
@@ -187,7 +189,7 @@ sys.exit(module.main())
         ref = {'path': 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar',
                'hashes': {'sha1': 'b' * 40, 'sha512': build_pack.FORK_SHA512},
                'downloads': [build_pack.FORK_URL], 'fileSize': build_pack.FORK_SIZE}
-        with mock.patch.object(build_pack, 'publisher_reference', return_value=ref) as downloaded:
+        with mock.patch.object(build_pack, 'publisher_reference', return_value=ref):
             self.build_in_process()
         for side in ('client', 'server'):
             with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
@@ -221,11 +223,13 @@ sys.exit(module.main())
     def test_fork_reference_rejects_unpinned_bytes(self):
         opener = mock.Mock()
         opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(b'pinned test data')
-        with mock.patch.object(build_pack, 'build_opener', return_value=opener), \
-             mock.patch.object(build_pack, 'FORK_SIZE', len(b'pinned test data')), \
-             mock.patch.object(build_pack, 'FORK_SHA512', '0' * 128):
-            with self.assertRaisesRegex(ValueError, 'SHA-512 mismatch'):
-                build_pack.fork_reference('mods/fork.jar')
+        with (
+            mock.patch.object(build_pack, 'build_opener', return_value=opener),
+            mock.patch.object(build_pack, 'FORK_SIZE', len(b'pinned test data')),
+            mock.patch.object(build_pack, 'FORK_SHA512', '0' * 128),
+            self.assertRaisesRegex(ValueError, 'SHA-512 mismatch'),
+        ):
+            build_pack.fork_reference('mods/fork.jar')
 
     def test_ga2_reference_is_complete_and_unbundled(self):
         self.add_metafile('ga2.pw.toml', (

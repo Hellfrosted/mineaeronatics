@@ -12,13 +12,13 @@ started and the Minecraft EULA is not accepted here.
 import argparse
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
 import tempfile
 import urllib.request
 import zipfile
+from pathlib import Path, PurePosixPath
 
 NEOFORGE_VERSION = '21.1.266'
 INSTALLER_URL = (f'https://maven.neoforged.net/releases/net/neoforged/neoforge/'
@@ -136,7 +136,7 @@ def build(args):
         fail('archive contains no server-side mods')
 
     java = Path(args.java)
-    version = subprocess.run([str(java), '-version'], capture_output=True, text=True)
+    version = subprocess.run([str(java), '-version'], capture_output=True, text=True, check=False)
     if 'version "21.' not in version.stderr:
         fail(f'expected Java 21, found: {version.stderr.strip()[:80]}')
 
@@ -212,7 +212,6 @@ def build(args):
 
 
 def main():
-    repo = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True,
                         help='built server.mrpack from tools/build-pack.py')

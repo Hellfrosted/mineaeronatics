@@ -1,10 +1,10 @@
 """Tests for the offline index checks, including the delivery-collision guards."""
 import hashlib
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECK = ROOT / 'tools' / 'check-pack.py'
@@ -60,7 +60,7 @@ class CheckPackTest(unittest.TestCase):
             '[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.266"\n')
 
     def run_check(self):
-        return subprocess.run([sys.executable, str(self.script)], capture_output=True, text=True)
+        return subprocess.run([sys.executable, str(self.script)], capture_output=True, text=True, check=False)
 
     def test_clean_tree_passes(self):
         self.write_mod('iris', 'iris.jar')

@@ -1,14 +1,16 @@
 import hashlib
 import importlib.util
 import json
-from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 import zipfile
+from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('make_tmrv_test_mrpack', ROOT / 'tools/make-tmrv-test-mrpack.py')
+if spec is None or spec.loader is None:
+    raise ImportError('cannot load make-tmrv-test-mrpack module')
 transformer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(transformer)
 
@@ -73,9 +75,11 @@ class TmrvTestArchiveTest(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), original)
 
     def test_rejects_unpinned_input(self):
-        with patch.object(transformer, 'INPUT_SHA256', '0' * 64):
-            with self.assertRaisesRegex(ValueError, 'pinned, reviewed client snapshot'):
-                transformer.transform(self.source, self.output)
+        with (
+            patch.object(transformer, 'INPUT_SHA256', '0' * 64),
+            self.assertRaisesRegex(ValueError, 'pinned, reviewed client snapshot'),
+        ):
+            transformer.transform(self.source, self.output)
         self.assertFalse(self.output.exists())
 
 

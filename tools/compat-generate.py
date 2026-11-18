@@ -7,9 +7,9 @@ verifying permission and license obligations. This script contains no mod data.
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
 import zipfile
+from pathlib import Path
 
 SOURCES = {
     'ores': ('aether_ores-1.0.0-neoforge-1.21.1.jar', 'e8b4f553c3dc418c586436ff0ea2a317fc1d9f590f67b8cd2c049352b9feaf94eca47add5212256a6bca4d1d818b354b159843cb94573b269fdc2393815df2cf'),
@@ -81,13 +81,12 @@ def generate(mods, output):
     # Exclusive creation avoids overwriting user data. Delete partial output on failure.
     stream = output.open('xb')
     try:
-        with stream:
-            with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_DEFLATED) as target:
-                for path, data in sorted(members.items()):
-                    info = zipfile.ZipInfo(path, (1980, 1, 1, 0, 0, 0))
-                    info.compress_type = zipfile.ZIP_DEFLATED
-                    info.external_attr = 0o100644 << 16
-                    target.writestr(info, (json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode())
+        with stream, zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_DEFLATED) as target:
+            for path, data in sorted(members.items()):
+                info = zipfile.ZipInfo(path, (1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                target.writestr(info, (json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode())
     except Exception:
         output.unlink(missing_ok=True)
         raise

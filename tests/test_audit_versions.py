@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('audit_versions', ROOT / 'tools' / 'audit-versions.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load audit-versions module')
 audit_versions = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(audit_versions)
 

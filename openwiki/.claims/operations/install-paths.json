@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f3d663152b7ca82c77d1f609ab3b4e535a66615a725c4ee5139630b4520344ed",
+  "claims": [
+    {
+      "id": "claim_c2b16e3cc6d8432a896103219e83133a",
+      "statement": "The bootable server ZIP resolves a server mrpack into a pinned NeoForge installation, verifies server downloads and adds launch files without accepting the EULA.",
+      "evidence": [
+        {
+          "resource": "repo://tools/build-server-zip.py#L125-L212",
+          "version": "repo-lines-v1:sha256:9b91d4bf9804f8b96dac08d82daf2589cf9c1370922d60e8d204dc97564a3ee2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMjVhYjcxNzg4NGEwNjRjOTk0NWIzZGUwZDg5YjAzY2FmNzNmZTFiNzVjN2E5ZTVlNWNhNzNjMWFmZWQwZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMDQzZWQ4YjNlMzg2Y2FkOGQxZWY4OWE1Yjc1NDI2MDQ5ZmVkYjFhNjFiZjIwNzQ4YTUxY2U0Y2FlZDBhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZmUwZjk1MGU4Mzg2NWRlMTY3NWZhMjY4NWIwNWJhODE1OTI3MmFkZTBmMDRmYTg5NGMxNjlkYzRjM2UxNTgifQ"
+        },
+        {
+          "resource": "repo://tools/build-server-zip.py#L25-L83",
+          "version": "repo-lines-v1:sha256:f10ef6aa612b6e61c73843a210746f4ac3f652bf65be46fd5499e1be0d7b17ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NmMwNjA3MzdiM2EwMGJlOWVhMWIzNTgzMjcwNzk1NzIzOTc1MDBlNGU4NTZkMTIyNTc5YjIwNjZiNzIyZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjY2RkMmE2MTBjYTMyYjU4MThiNDgwYjE3NzRmOWQwZmEyNTExNjQ4NjQ4NmRjZTllZDg3MmNmZTFlM2EwOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZTY0ZmU4MTkzY2FkN2FmNTAzMmI4YWM5ODIwMjk4YjRiYWNjZjI0MmQ2YjgzNjAwNGI4OGJlZTUxZTUwM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d81b7ed563e1463687994d7642091b20",
+      "statement": "The baseline installer uses an independent lock and refuses an existing nonempty destination.",
+      "evidence": [
+        {
+          "resource": "repo://server-baseline/install.py#L29-L53",
+          "version": "repo-lines-v1:sha256:573442939495934574a417e63038b81877cc03c03ce342c7625fc7f57e0bee0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTMxMjU3ZGMwYWUxZDU5MzAzN2MyODBjOWFkNTA4MTliOGE2YzhjZjcyOGJlMDcxNmQwMGEzZWVjYzA0YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZDQ3ODE5NzcxZGQwZjI5ZTllZGRlNzUyMDdhZjg3NzhjNjA3MDhlNjQzN2E2Zjk4YzI3ZTkxMmYzNThhMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjA0NmMwYTIxYmYzNDUzOTkzMTVhMGQwZGZiMmI2NmI3MjZlNTNhMWNhNzAwNzc0MDBkYjFiNDg1NGFhMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MzNmN2MzYTM5NmUxMWEwN2U4ZDhmZmU1MDEzZThkZDBmYTE2NzUxOTQ3Y2ViZGViZDE5YjhhZTU1MjRhMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6411d70708f949e097a2ef210532089a",
+      "statement": "The Prism ZIP configures a platform-specific bundled updater to run against the instance's Minecraft directory before launch.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_build_prism_instance.py#L48-L88",
+          "version": "repo-lines-v1:sha256:be0ad2d69482292c0ddca70782d10619d7a1ed19c3c053353af8a18749b10936:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MGFhNzYwY2RmNzBiNGQyOWVkYWU0MjhkMGMyMjcxM2Y0OTMwMzg5NTk2Y2Y5ODYwODNjMjRhMDVkZWU4YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWFhZTllMDA0NDkxOWMxMzkwN2NhNmU2NWUyYTU4MzM3MmUyZmQzMGVjNWYxYjgxY2U0ZjRkZTA0YmU2ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMTdiZWI5ZDg2YmVkNTNkMzc2ZTA2OTQzM2Q2ZDA5OWU1YmZiNGMyMjFlYzcyZDQzOWE0NDk5ODIzN2FhMzgifQ"
+        },
+        {
+          "resource": "repo://tools/build-prism-instance.py#L22-L82",
+          "version": "repo-lines-v1:sha256:8286bf72f861d149831c9bd9f2c71641f17ef5cc3a7b6ae5b563a2c1b0d42b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDA5MjExZTk4ZWM4NThiMjI0ZTA1ZjdhOTk1NGM5YWVhOWZjMzBiMWYxY2VjNTIzZGM4MWJjMWEzNGFhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMGZmZGNlNWI5YjM4ZjcxMmQwOWM5NWNhODJlOTEzYjZjYzlkZDcxZTMwNzZjNzc4MzRhZWU2NmZiMzc3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTY5Y2Y3ODdlZjQ1NjdlMDFlYTEzOTM4ZWZiNjRlNDViY2VjZWMzMDZmZDk2ZWEyZTUyNzI5MDlmMjZjNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2M2I4ZmFlNzE5MmFhODk1ZmZhNzFlNTk3YTg3ODkyNDFjZjhiZDNmNDE3YzRmNGE1OTJjZTBlNTE2YzFhNzcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T04:14:43.171Z"
+  }
+}

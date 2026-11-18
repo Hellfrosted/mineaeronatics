@@ -1,12 +1,13 @@
 """Tests for the pack-controlled server default layer."""
-import hashlib
 import importlib.util
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('build_pack', ROOT / 'tools' / 'build-pack.py')
+if spec is None or spec.loader is None:
+    raise ImportError('cannot load build-pack module')
 build_pack = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_pack)
 

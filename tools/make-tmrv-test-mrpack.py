@@ -4,9 +4,9 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
 import tempfile
 import zipfile
+from pathlib import Path, PurePosixPath
 
 # These identify one exact independently built client archive and tested fork.
 INPUT_SHA256 = '08a7ec1f78ec6986c7be797bfa7daee551fb4cc97881a59a3de25b258fcababc'

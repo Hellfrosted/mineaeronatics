@@ -35,7 +35,7 @@ def newest_for_target(versions, exact='1.21.1', fallback='1.21'):
     def matching(accepted):
         return [v for v in versions
                 if any(g in v.get('game_versions', []) for g in accepted)
-                and any(l in v.get('loaders', []) for l in LOADERS)]
+                and any(loader in v.get('loaders', []) for loader in LOADERS)]
 
     for accepted in ((exact,), (fallback,)):
         candidates = matching(accepted)

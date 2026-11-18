@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:331e8927916a7901408220a73c8ce86d3d9b764a57461d9c13a6dceb4256fc81",
+  "claims": [
+    {
+      "id": "claim_7eea6a92a9c040bd8154576caa8085a4",
+      "statement": "The builder validates default configuration TOML and places it under defaultconfigs/; it permits only *-server.toml files in this layer.",
+      "evidence": [
+        {
+          "resource": "repo://tools/build-pack.py#L132-L156",
+          "version": "repo-lines-v1:sha256:a711ab1c081e38ad0e310cb3dd294fab590b7732bb4dad5e67139e5e82f9672d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZDY5YWYwMzVlM2MwNWY2YjYyYTVmOWM2M2NmMGE2NTkyOTczMjM2ZTlmYjI0ZGRmYzNmZTIwYjU3NjY2ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmE2N2Q1NGE5NDUzNGI1MDgwZGQ1NTM1NDNjY2RjYmQ2OTU5OGFhN2QyZDUyOWI2OTgxNTU3YTljODUzNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZmY2ZGUzMzY4NGU1ZTVmMWE5YTcxODk2MmJlODgzNzBkMGZlZDk1NGQzNjBiMjRjMmJkNjQ3ZGRjZmI3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNGM5N2EwMzRhN2Q5NGQ5MzEzYWZhMWYyMTlhOGJkMDAzMjlmYjYxMjk3YjI5OWNmZjI4ZDg3MDBjYTBmMjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3a034dfd90b4858b7192a77888b20b5",
+      "statement": "Open Loader is pinned on both sides. The amber catalyst loot table is conditional on the item existing, and its pool checks whether the block survives the explosion.",
+      "evidence": [
+        {
+          "resource": "repo://pack/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json#L1-L25",
+          "version": "repo-lines-v1:sha256:80e9c75e4f7db3ca336f3441ca3bd17198b212542afb0f4661e0f301167974f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZjY5OTZlM2IxNWRmYjQzODYzMDAxYzcyZDNhNTM5ZGU3MGUzOGUyYTllZDIwZGU1OTExMDRhODI4NjRmNjYifQ"
+        },
+        {
+          "resource": "repo://pack/mods/open-loader.pw.toml#L1-L3",
+          "version": "repo-lines-v1:sha256:232ef505da43c38f205fc3b9b65bfc666639daa6cb06bbd3ab2438b6f14505d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRmYjYxM2Q4NzFlYmE3YTA2MmJkMDg4NTQ3NTNkNmJkZGZiZDgwYmJjOWRkMWRkYmFjMWMxMDZlN2ZhYmRhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc0YjNlZWFjYzMxMGUyNWYwM2FjMTYxYjlhNzQxNWI3Mjc3M2ZiYzA4NjdhNGIwY2RmMzc3NzI1YzYzN2Y5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI5M2MwNTFmYjgzN2YwMDEwZDI3NjkzMDU2NzFjNzI3NDk4NTAyN2JlYTg4YzI1ZTc1Y2EyNWQ4MTdhY2ZlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74c874eb53b142e1ac0f360ec1fd5b50",
+      "statement": "The trial configuration leaves takeover off and all worldgen warnings enabled; GPU and GPU biomes are disabled.",
+      "evidence": [
+        {
+          "resource": "repo://pack/config/generatoraccelerator2/compat.toml#L1-L3",
+          "version": "repo-lines-v1:sha256:174f2c0b799c16f26103c66093a5436beea016efde8205614032c507b3fb0ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU3MmE5YTY5ZWUyODdmMjEwMTE2ZWUxNGJjMTJiY2RmMDUwMWZlNGQwNzU5ZDRhMjYyODQ5ZmQ0YjdjZDEyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmViOWI5YmM1MTcxNDg2NWRkNjJjMGE0NjY5ODQzNzM5N2JiYmQ0OWYzNDMwMTZkZjgzMjMyYzM1YzExZDUyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://pack/config/generatoraccelerator2/gpu.toml#L1-L4",
+          "version": "repo-lines-v1:sha256:c5d2b45474c26645a0c08b92f5e6192fcae7b9ceb4eb623d4c7bdbf5b313a888:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5MTcwNzVkOGFkOGY0NDBmYjQwN2M4MDM0MGM4ZGI4YzE3ZGRkNTIyOWNlOWZhNjUzZGI2MmJkMzgxM2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhODNjZTdmYWFmMTUxMWZkMmMzOWU1N2ExMjdmMDcwNmY3Njg3OTMyODE2NDMwY2EyNGM0N2MxMzE4M2U5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T04:23:09.947Z"
+  }
+}

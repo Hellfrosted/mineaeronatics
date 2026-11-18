@@ -2,12 +2,17 @@
 
 # Mineaeronatics
 
-An experimental Minecraft 1.21.1 NeoForge pack for Create, Aeronautics, exploration and logistics. Use a fresh instance and a disposable world for playtesting.
+Experimental Minecraft 1.21.1 NeoForge pack for Create, Aeronautics, exploration, and logistics. Use a fresh instance and disposable world for tests.
 
-- [Pack catalog, work orders and playtest checklist](docs/pack-catalog-and-work-orders.md)
-- [Build and verify client/server archives](docs/building.md)
-- [Packwiz manifest](pack/pack.toml)
-- [Candidate audits](research/candidate-audits.md)
-- [Changelog](CHANGELOG.md) and [archive evidence](docs/release-snapshot.md)
+## Start here
 
-Pack source and configuration are [LGPL-3.0-or-later](LICENSE). Third-party mods, assets and shaders retain their own terms. See the [distribution gate](docs/distribution-release-gate.md) before publishing an archive.
+| Task | Guide |
+| --- | --- |
+| Build or install a private test artifact | [Build guide](docs/building.md) |
+| Change pack pins or contribute | [Contributing](CONTRIBUTING.md); source of truth: [`pack/`](pack/) |
+| Check gameplay direction and open tests | [Pack catalog](docs/pack-catalog-and-work-orders.md) |
+| See what a specific build proved | [Archive evidence index](docs/release-snapshot.md); [latest validation receipt](research/w5-playtest-validation-20261118.md) |
+| Review research and dated test records | [Research index](research/README.md) |
+| Publish an artifact | [Distribution gate](docs/distribution-release-gate.md) — currently blocked |
+
+The pack source and configuration are [LGPL-3.0-or-later](LICENSE). Third-party mods, assets, and shaders retain their own terms. Private test results do not grant distribution rights. [CHANGELOG](CHANGELOG.md)

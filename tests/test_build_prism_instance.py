@@ -1,11 +1,11 @@
 """Offline tests for the preconfigured Prism instance builder."""
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 from support import varying_clock_env
 
@@ -36,7 +36,7 @@ class BuildPrismInstanceTest(unittest.TestCase):
             '--pack-url', pack_url,
             '--platform', platform, '--binary', str(self.binary),
             '--license', str(self.license), '--output', str(self.output),
-        ], capture_output=True, text=True, env=env)
+        ], capture_output=True, text=True, env=env, check=False)
 
     def prelaunch_command(self):
         with zipfile.ZipFile(self.output) as archive:

@@ -2,10 +2,10 @@
 """Build a preconfigured Prism Launcher instance for a Packwiz client pack."""
 import argparse
 import json
-from pathlib import Path
 import tempfile
 import tomllib
 import zipfile
+from pathlib import Path
 
 
 def fail(message):

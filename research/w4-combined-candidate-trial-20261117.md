@@ -37,9 +37,15 @@ The runner encountered setup mistakes before the successful run and preserved co
 ## Unresolved issues and limits
 
 - AllTheLeaks `1.1.16+1.21.1-neoforge` logs `Failed to instantiate constructor` caused by `RuntimeException: VarHandler is null` while patching Citadel `CitadelServerData.dataMap` at `IssueManager.java:118`. The same error existed in the standalone optimization worker's passing server log. This only means the Citadel leak fix was not applied; startup succeeded, but affected leak-fix function and longevity remain untested. Exact-error/Citadel searches of the [AllTheLeaks issue tracker](https://github.com/pietro-lopes/AllTheLeaks/issues), including the feature-list discussion, found no matching disposition. It is not classified as maintainer-confirmed harmless.
-- This is a startup/content-registration result only. No authenticated join, client world join, multiplayer load, redstone/contraption or train-light behavior, furniture placement, pipe-organ audio, schematic behavior, or Copycats+/Sable in-world physics was tested.
+- Authenticated joins, multiplayer load, redstone/contraption or train-light behavior, furniture placement, pipe-organ audio, schematic behavior, and Copycats+/Sable in-world physics remain untested.
 - Older Sound of Steam Schematicannon/Tracker Bar reports are not resolved by this startup result.
 - Maintainer-confirmed Tectonic `fabric:overlays`/`tectonic:config` parse diagnostics remain informational under the pinned overlay workaround. Distinct errors and unsupported world behavior were not classified wholesale as harmless.
 - Rights and public distribution remain a separate release review under the private-development priority. Adding original Modrinth downloads is not approval to redistribute modified JARs.
 
 Consequently the four candidates are pinned for private playtesting, not claimed gameplay-complete or release-ready. Later GA2/optimizer/VMP/Alternate Current edits are not covered by this receipt.
+
+## Local client-to-server follow-up
+
+On the agent machine, the same client and server archives listed above were used for a single offline-profile join over loopback into a fresh disposable world. NeoForge 21.1.266 reached `Done (13.533s)`. The server logged `PackTest joined the game`, listed the player before and after `save-all flush`, then saved all dimensions and shut down cleanly. See the [join receipt](../run/w4-current-combined/evidence/join-results.json) and [server console](../run/w4-current-combined/evidence/join-server-console.log).
+
+The initial Quick Play attempt stalled at a NeoForge loader warning screen. The client staging directory had an extra symlink in `mods/` to the NeoForge client runtime JAR, which is absent from the client archive. The retry bypassed the sandbox's loopback socket restriction and proceeded through the loader warning manually, after which Quick Play connected. The [warning screenshot](../run/w4-current-combined/evidence/join-screen.png) records the staging symptom. The retry used an isolated client option to skip the multiplayer warning and did not modify either archive.

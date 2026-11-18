@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dda11ed93ba0660390d2f6be41a6cbc53949f6f2596aa96d21e5ca0d8d17f956",
+  "claims": [
+    {
+      "id": "claim_ff506c4a4e064c88bba2daade76a67f1",
+      "statement": "The Packwiz manifest targets Minecraft 1.21.1 and NeoForge 21.1.266.",
+      "evidence": [
+        {
+          "resource": "repo://pack/pack.toml#L10-L12",
+          "version": "repo-lines-v1:sha256:da15cf42ec6d6f05c90462c27e12a6d18a074b92fca0311de329d352669365cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQxZTVmYTU4ODZmYjk2MTFmNTczNWQ3NWQxN2NjYzI2MGVjOWE1ZWZiMDEzZDQ2ZjNkZjFkYTMxMmIxODcyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI0MGJiZGY1OGFkNzZjN2I1Y2NhYWNlNjMwNDA3MTRkZDAzYTRkNjFlZWFiMjgzZGVhMDgwOTc0Y2RlNzM2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAxMzQzYjg0M2U3MGRhMGRkMTJhMmE4N2MwYWMyZGM2ZTE1MDhiYzYzYWQwMWQzMmUzNDNhOGI1MWIzNzY4ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eefbd603178842d78350027e9a74d781",
+      "statement": "The metadata CI job runs the pack checker and the Python unittest discovery suite.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/validate.yml#L10-L17",
+          "version": "repo-lines-v1:sha256:e2deae73e48a23acb23bb8535d08865e99d284aec0db166143bcfcb53682eae3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzNzMzNGFlYzBkY2IyNGU0MGUzYzIwZGMwOWQ1OWFmNjc0M2QwMjdkYmZmNTBjMWFjYTA4OTc0NzExNzY3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdkYWMyODQxM2ZkZjZiNmIxNTU4ZWFiZDhiMWJkODQ4MTIyNTcxYWU2M2JkYTc3NGIwNmQ4ZGFiMGUwODY0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I5MDMwMWQ3OWM3NTU1YmY4YzEwMGI3YjlhYjE2MzA0Yzc3NWRhODZlOGY3ZDFhZTk3ZWQyYThmMDZhM2ZkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-18T04:23:09.947Z"
+  }
+}

@@ -7,12 +7,12 @@ It does not remove, update, or overwrite mods and does not grant distribution ri
 import argparse
 import hashlib
 import os
-from pathlib import Path
 import tempfile
 import tomllib
+import zipfile
+from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-import zipfile
 
 URL = 'https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar'
 FILENAME = 'toomanyrecipeviewers-0.9.4-mc.21.1.jar'

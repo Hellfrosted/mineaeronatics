@@ -11,6 +11,7 @@ import tempfile
 import tomllib
 import zipfile
 from pathlib import Path, PurePosixPath
+from typing import NoReturn
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -108,7 +109,7 @@ def pinned_reference(url, sha512_expected, size_expected, name, hosts=None):
             'downloads': [url], 'fileSize': size}
 
 
-def fail(message):
+def fail(message) -> NoReturn:
     raise ValueError(message)
 
 

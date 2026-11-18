@@ -19,6 +19,7 @@ replay_pid*
 
 # Generated game installations and local test data
 /run/
+/xvfb.pid
 /server-baseline/runtime/
 /server-baseline/compatibility-trial/
 *.log

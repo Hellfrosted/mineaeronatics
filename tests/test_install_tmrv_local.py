@@ -1,15 +1,17 @@
 import hashlib
 import importlib.util
 import io
-from pathlib import Path
 import tempfile
 import unittest
+import zipfile
+from pathlib import Path
 from unittest import mock
 from unittest.mock import patch
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('install_tmrv_local', ROOT / 'tools/install-tmrv-local.py')
+if spec is None or spec.loader is None:
+    raise ImportError('cannot load install-tmrv-local module')
 installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
 
@@ -36,8 +38,12 @@ class TmrvInstallTest(unittest.TestCase):
         self.url = patch.object(installer, 'build_opener', return_value=self.opener)
         self.sha = patch.object(installer, 'SHA512', hashlib.sha512(self.artifact).hexdigest())
         self.size = patch.object(installer, 'SIZE', len(self.artifact))
-        self.url.start(); self.sha.start(); self.size.start()
-        self.addCleanup(self.url.stop); self.addCleanup(self.sha.stop); self.addCleanup(self.size.stop)
+        self.url.start()
+        self.sha.start()
+        self.size.start()
+        self.addCleanup(self.url.stop)
+        self.addCleanup(self.sha.stop)
+        self.addCleanup(self.size.stop)
 
     def test_installs_the_pinned_artifact(self):
         self.assertEqual(installer.install(self.mods).read_bytes(), self.artifact)
@@ -58,9 +64,11 @@ class TmrvInstallTest(unittest.TestCase):
                 target.unlink()
 
     def test_failed_hash_does_not_leave_artifact(self):
-        with patch.object(installer, 'SHA512', '0' * 128):
-            with self.assertRaisesRegex(ValueError, 'SHA-512'):
-                installer.install(self.mods)
+        with (
+            patch.object(installer, 'SHA512', '0' * 128),
+            self.assertRaisesRegex(ValueError, 'SHA-512'),
+        ):
+            installer.install(self.mods)
         self.assertEqual([p.name for p in self.mods.iterdir()], ['emi.jar'])
 
     def test_rejects_bad_redirect_before_following_it(self):
