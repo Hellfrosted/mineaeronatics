@@ -1,5 +1,6 @@
 """Offline integration tests for the side-aware pack builder."""
 import hashlib
+import os
 import importlib.util
 import io
 import json
@@ -97,10 +98,21 @@ class BuildPackTest(unittest.TestCase):
         self.project_license.write_text('project license')
 
     def run_build(self, output=None, *extra, env=None):
-        return subprocess.run([sys.executable, str(BUILD), '--pack', str(self.pack),
+        child = [sys.executable, '-c', '''
+import importlib.util, os, sys, json
+path=os.environ.get("MINEAERONATICS_EMBEDDED_PINS")
+spec=importlib.util.spec_from_file_location("build_pack", sys.argv[1])
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+if path:
+    module.EMBEDDED_PINS = json.load(open(path))
+sys.argv.pop(1)
+sys.exit(module.main())
+''', str(BUILD), '--pack', str(self.pack),
             '--overrides', str(self.overrides), '--output', str(output or self.output),
             '--notices', str(self.notices), '--project-license', str(self.project_license),
-            '--packwiz', str(self.packwiz), *extra], capture_output=True, text=True, env=env)
+            '--packwiz', str(self.packwiz), *extra]
+        return subprocess.run(child, capture_output=True, text=True, env=env)
 
     def add_metafile(self, name, data):
         """Write a .pw.toml and re-seal the index the way `packwiz add` does."""
@@ -165,7 +177,7 @@ class BuildPackTest(unittest.TestCase):
     def build_in_process(self):
         args = type('Args', (), {'pack': self.pack, 'overrides': self.overrides, 'output': self.output,
                                  'notices': self.notices, 'project_license': self.project_license,
-                                 'packwiz': str(self.packwiz)})()
+                                 'packwiz': str(self.packwiz), 'embedded_pins': None})()
         build_pack.build(args)
 
     def test_fork_reference_is_client_only_and_unbundled(self):
@@ -175,7 +187,7 @@ class BuildPackTest(unittest.TestCase):
         ref = {'path': 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar',
                'hashes': {'sha1': 'b' * 40, 'sha512': build_pack.FORK_SHA512},
                'downloads': [build_pack.FORK_URL], 'fileSize': build_pack.FORK_SIZE}
-        with mock.patch.object(build_pack, 'fork_reference', return_value=ref):
+        with mock.patch.object(build_pack, 'publisher_reference', return_value=ref) as downloaded:
             self.build_in_process()
         for side in ('client', 'server'):
             with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
@@ -189,14 +201,23 @@ class BuildPackTest(unittest.TestCase):
     def test_fork_reference_hashes_the_publisher_bytes(self):
         data = b'pinned test data'
         opener = mock.Mock()
+        original_request = build_pack.Request
+        request_holder = []
+        def tracking_request(*args, **kwargs):
+            request_holder.append(original_request(*args, **kwargs))
+            return request_holder[-1]
         opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(data)
-        with mock.patch.object(build_pack, 'build_opener', return_value=opener), \
+        with mock.patch.object(build_pack, 'build_opener', return_value=opener) as construction, \
+             mock.patch.object(build_pack, 'Request', tracking_request), \
              mock.patch.object(build_pack, 'FORK_SIZE', len(data)), \
              mock.patch.object(build_pack, 'FORK_SHA512', hashlib.sha512(data).hexdigest()):
             ref = build_pack.fork_reference('mods/fork.jar')
         self.assertEqual(ref['hashes']['sha1'], hashlib.sha1(data).hexdigest())
         self.assertEqual(ref['fileSize'], len(data))
-
+        construction.assert_called_once()
+        self.assertIsInstance(construction.call_args.args[0], build_pack.PublisherRedirects)
+        self.assertEqual(construction.call_args.args[0].hosts, {'edge.forgecdn.net', 'mediafilez.forgecdn.net'})
+        opener.open.assert_called_once_with(request_holder[0], timeout=60)
     def test_fork_reference_rejects_unpinned_bytes(self):
         opener = mock.Mock()
         opener.open.side_effect = lambda *args, **kwargs: io.BytesIO(b'pinned test data')
@@ -205,6 +226,43 @@ class BuildPackTest(unittest.TestCase):
              mock.patch.object(build_pack, 'FORK_SHA512', '0' * 128):
             with self.assertRaisesRegex(ValueError, 'SHA-512 mismatch'):
                 build_pack.fork_reference('mods/fork.jar')
+
+    def test_ga2_reference_is_complete_and_unbundled(self):
+        self.add_metafile('ga2.pw.toml', (
+            f'name = "generatoraccelerator2"\nfilename = "{build_pack.GA2_NAME}"\nside = "both"\n'
+            f'[download]\nurl = "{build_pack.GA2_URL}"\nhash-format = "sha512"\nhash = "{build_pack.GA2_SHA512}"\n').encode())
+        ref = {'path': 'mods/' + build_pack.GA2_NAME,
+               'hashes': {'sha1': 'c' * 40, 'sha512': build_pack.GA2_SHA512},
+               'downloads': [build_pack.GA2_URL], 'fileSize': build_pack.GA2_SIZE}
+        with mock.patch.object(build_pack, 'publisher_reference', return_value=ref) as downloaded:
+            self.build_in_process()
+        self.assertEqual(downloaded.call_args.args[:2], (ref['path'], build_pack.GA2_URL))
+        for side in ('client', 'server'):
+            with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
+                entries = json.loads(archive.read('modrinth.index.json'))['files']
+                found = [item for item in entries if item['path'] == ref['path']]
+                self.assertEqual(len(found), 1)
+                self.assertEqual(found[0]['env']['server'], 'required' if side == 'server' else 'unsupported')
+                self.assertEqual(found[0]['downloads'], [build_pack.GA2_URL])
+                self.assertFalse(any(name.endswith('.jar') for name in archive.namelist()))
+
+    def test_ga2_reference_rejects_another_release_or_side(self):
+        self.add_metafile('ga2.pw.toml', (
+            f'name = "generatoraccelerator2"\nfilename = "unreviewed.jar"\nside = "client"\n'
+            f'[download]\nurl = "{build_pack.GA2_URL}"\nhash-format = "sha512"\nhash = "{build_pack.GA2_SHA512}"\n').encode())
+        result = self.run_build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('GA2 must match the exact pinned NeoForge release', result.stderr)
+
+    def test_external_redirect_hosts_are_pinned(self):
+        redirects = build_pack.PublisherRedirects({'github.com', 'release-assets.githubusercontent.com'})
+        request = build_pack.Request(build_pack.GA2_URL)
+        followed = redirects.redirect_request(request, None, 302, '', {}, 'https://release-assets.githubusercontent.com/file')
+        self.assertEqual(followed.full_url, 'https://release-assets.githubusercontent.com/file')
+        for url in ('http://release-assets.githubusercontent.com/file', 'https://example.com/file',
+                    'https://github.com:8443/file', 'https://user@github.com/file'):
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'unexpected external reference download redirect'):
+                redirects.redirect_request(request, None, 302, '', {}, url)
 
     def test_fork_redirects_are_pinned_to_the_publisher_host(self):
         redirects = build_pack.ForkRedirects()
@@ -216,7 +274,7 @@ class BuildPackTest(unittest.TestCase):
                     'https://example.com/file',
                     'https://edge.forgecdn.net:8443/file',
                     'https://user@edge.forgecdn.net/file'):
-            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'unexpected fork download redirect'):
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'unexpected external reference download redirect'):
                 redirects.redirect_request(request, None, 302, '', {}, url)
 
     def test_fork_must_be_the_exact_client_only_pin(self):
@@ -247,6 +305,33 @@ class BuildPackTest(unittest.TestCase):
         result = self.run_build()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('duplicate artifact basename', result.stderr)
+
+    def test_embedded_reference_is_hash_checked_and_packaged_as_bytes(self):
+        data = b'patched alternate-current bytes'
+        jar = self.root / 'vendor' / 'test' / 'patched.jar'
+        jar.parent.mkdir(parents=True)
+        jar.write_bytes(data)
+        digest = hashlib.sha512(data).hexdigest()
+        pin = {'test/patched.jar': {'sha512': digest, 'size': len(data),
+                                    'dest': 'mods/patched.jar', 'side': 'both'}}
+        pin_file = self.root / 'embedded-pins.json'
+        pin_file.write_text(json.dumps(pin))
+        env = dict(os.environ)
+        self.add_metafile('patched.pw.pw.toml', (
+            'name = "patched"\nfilename = "patched.jar"\nside = "both"\n'
+            '[download]\nurl = "embedded://test/patched.jar"\n'
+            f'hash-format = "sha512"\nhash = "{digest}"\nembedded = "test/patched.jar"\n').encode())
+        result = self.run_build(None, '--embedded-pins', str(pin_file), '--artifacts', str(self.root / 'vendor'), env=env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for side in ('client', 'server'):
+            with zipfile.ZipFile(self.output / f'{side}.mrpack') as archive:
+                self.assertEqual(archive.read('overrides/mods/patched.jar'), data)
+                files = json.loads(archive.read('modrinth.index.json'))['files']
+                self.assertFalse(any(e['path'] == 'mods/patched.jar' for e in files))
+        jar.write_bytes(b'tampered')
+        bad = self.run_build(None, '--embedded-pins', str(pin_file), '--artifacts', str(self.root / 'vendor'), env=env)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn('embedded artifact size or SHA-512 mismatch', bad.stderr)
 
     def test_packwiz_pin_is_enforced(self):
         digest = hashlib.sha256(self.packwiz.read_bytes()).hexdigest()

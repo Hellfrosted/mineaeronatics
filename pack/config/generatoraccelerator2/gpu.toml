@@ -1,0 +1,4 @@
+# Compare CPU generation first; do not require an OpenCL device on the dedicated server.
+[gpu]
+enabled = false
+biomes = false

@@ -1,0 +1,8 @@
+name = "generatoraccelerator2"
+filename = "generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar"
+side = "both"
+
+[download]
+url = "https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/download/v2.0.21.1/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar"
+hash-format = "sha512"
+hash = "4c120b0af5f2f3d138075166b0dbe180563b0ded00c8149f3400df9a91b10e4472673e5cfad01a40f6dcd60eed263b519b69af726d209bc3e849a27d051e6c10"

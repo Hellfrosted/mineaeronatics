@@ -1,0 +1,3 @@
+# Initial GA2 trial: keep existing performance mod optimizations during comparison.
+takeOver = false
+worldgenWarnings = "all"

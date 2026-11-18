@@ -1,0 +1,14 @@
+name = "Alternate Current (Mineaeronatics metadata-patched)"
+filename = "alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar"
+side = "both"
+
+[download]
+url = "embedded://alternate-current/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar"
+hash-format = "sha512"
+hash = "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49"
+embedded = "alternate-current/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar"
+
+[update]
+[update.modrinth]
+mod-id = "r0v8vy1s"
+version = "PCNyL6v4"
