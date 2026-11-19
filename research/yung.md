@@ -32,7 +32,7 @@ The [CurseForge member profile](https://www.curseforge.com/members/yungnickyoung
 
 - [Repurposed Structures (NeoForge/Forge)](https://www.curseforge.com/minecraft/mc-mods/repurposed-structures) is listed on the member page under telepathicgrunt; it adds vanilla-structure variants. Treat as a collaborator project, not automatically authored by YUNG. Hold until 1.21.1 NeoForge artifact and interactions, structure density and loot are verified against chosen YUNG replacements.
 - [Visual Traveler's Titles](https://www.curseforge.com/minecraft/texture-packs/visual-travelers-titles) is shown under un_roman and is a resource pack for title visuals. CurseForge lists Visual Titles 1.1 for Minecraft 1.21.1; verify resource-pack compatibility and overlap with Traveler's Titles before considering. The author prohibits redistribution of modified files and reuploads, so distribution rights require review.
-- YUNG's HyDungeons is listed as a Hytale project on the profile, outside this Minecraft pack. Separate Fabric-only listings are not additional NeoForge mods. The unreadable remainder of the profile may contain further projects; no completeness claim is made.
+- Separate Fabric-only listings are not additional NeoForge mods. The unreadable remainder of the profile may contain further projects; no completeness claim is made.
 
 ## World-generation and progression decision gates
 

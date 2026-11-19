@@ -1273,3 +1273,130 @@ Disposition: **12 defer** and **3 retain at existing exact pins** (ImmediatelyFa
 Unresolved work: validate rendering and ship/contraption behavior for Flerovium/Colorwheel; determine whether absent-target EMI modules in Extra Mod Integrations remain dormant; test Create add-on recipes, rails, and balance; establish trustworthy source/build correspondence for Continuum and Northstar bridge; and run the appropriate dedicated-server, client, and multiplayer paths after metadata triage. Joy of Creation remains retained; Envelope and its compatibility addon remain rejected; Aether and Deep Aether remain on Accessories.
 
 Downloaded artifacts were temporary audit inputs under /tmp/mineaero-b18-artifacts and were removed after the report was written. No game runtime was launched.
+
+<a id="w11-candidate-shard-4-checkpoint"></a>
+
+## W11 candidate shard 4/4 checkpoint — rows 490–491
+
+Date: 2026-11-18. Scope is only the final two assigned rows in `research/w11-candidate-shard-4.csv`; no manifest/pins changed and no game runtime was launched.
+
+| Row | Candidate | Disposition and evidence |
+| --- | --- | --- |
+| 490 | Repurposed Structures (NeoForge/Forge) | The intake's `repurposed-structures-(neoforge/forge)` Modrinth lookup was a stale/invalid slug. The official project API resolves `repurposed-structures-forge` (project `QDNS5oAT`). Exact official release `8duZuWci` is `7.5.22+1.21.1-neoforge`, game 1.21.1, NeoForge, server-only, dependencies empty ([version](https://modrinth.com/mod/repurposed-structures-forge/version/8duZuWci), [project](https://modrinth.com/mod/repurposed-structures-forge)); its official CDN metadata provides SHA-512 `cb6d22bc8d426aefda37ba63dcd0346db342157500e86782ebf142d09cc81970d4745b81b760a639e5734f91d9f3275d6430d4a8c54dfd8256e732ea682e8bd2`. This supersedes initial older-release 7.5.8 evidence. Candidate overlaps the pack's structure/worldgen additions; compare exact current 1.21.1 version against YUNG structures, Tectonic and Terralith. No matching public upstream issue report was researched/confirmed; before W4 trial, inspect linked issue/source history and current release, then test generated worlds. |
+| 491 | Visual Traveler's Titles | Official Modrinth project `Z6cnZeGU` is a resource pack, not a mod; Minecraft versions include 1.21.1, and it replaces dimension-title visuals. Its metadata has no issue/source URL. Companion Traveler's Titles is a separate client-only mod; official metadata lists 1.21.1 and YUNG's API requirement, and official 1.21.1 NeoForge release 5.1.3 ([companion](https://modrinth.com/mod/travelers-titles/version/2y01mBUy)). The pack is optional and only meaningful with the companion mod; do not put it in server mods. The resource-pack project's terms state it may be modified for personal use but not distributed/reuploaded, so do not bundle it absent permission. Reopen for optional client-side acquisition/ordering and visual smoke test. |
+
+
+Sources checked: official Modrinth project/version APIs and pages for Repurposed Structures, Visual Traveler's Titles and Traveler's Titles. No issue tracker report was established for rows 490–491; no runtime, dependency-pin change or world-generation test was performed. Worldgen overlap evidence and permission to redistribute the visual resource pack remain limitations/reopen criteria.
+
+### W11 candidate shard 4/4 checkpoint — rows 370–405 (partial)
+
+Date: 2026-11-18. Scope: source/release and upstream-report triage for rows 370–405 of `research/w11-candidate-shard-4.csv`; this is a partial checkpoint, not completion of the assigned shard. No game runtime, client/server launch, world test, or pin/manifest edit was performed.
+
+Rows 370–390 now include row-specific evidence URLs, exact artifact metadata where verified, issue disposition, and reopen criteria. Representative scoped outcomes: KFF historical reports #154/#160/#162 concern older 5.11/5.12 releases, not exact 5.13.0; Lithium #771 is maintainer-confirmed for Create Ponder/NeoForge 21.1.248 and the exact Lithium 0.15.4 tuple; Lithostitched reports #121/#124 point to external datapack/RU Expansion conditions; More Culling #485 varies with NeoForge 21.1.252 versus 21.1.265; Nature's Compass #230 and Nature's Delight #34 remain open/under-specified; Mouse Tweaks #211 was a vanilla bundle false alarm while #150 is unresolved AE2-specific; NetherPortalFix #70 is 26.2 Fabric and not the 1.21.1 NeoForge tuple. Moonlight, MidnightLib, and other consumer reports are explicitly scoped to their older versions or integrations. Additional follow-up corrected earlier Modrinth-only gaps: row 372 Let Me Despawn has exact CF 1.26.11.1 and tracker #79; row 373 distinguishes original Lightspeed from unrelated LightSpeedRe/CF port; row 376 LMFT project identity found but exact release unresolved; row 377 Lodestone CF 1.8.2 and tracker; row 378 Make Bubbles Pop 1.21.1 plus conditional Sound Physics issue #16; row 382 Model Gap Fix's 1.21.1 support is still not proven. Evidence and URLs are row-local in the shard CSV.
+
+Rows 391–405 are now checkpointed with these per-row findings:
+
+| Row | Candidate | Disposition/evidence |
+| --- | --- | --- |
+| 391 | Nomadic Tents | CurseForge 1.21.1 NeoForge 21.1.0 identified. Open upstream #93 (void on tent entry), #99 (intermittent deconstruction/door teleport, not reproduced by author), #100 (Sable exit/sublevel suggestion) are unresolved transition risks. CurseForge dependency page returned HTTP 403; exact deps/sides remain unverified. |
+| 392 | Not Enough Recipe Book | Official CurseForge file `nerb-neoforge-0.6+1.21.1.jar` and linked `SSKirillSS/nerb` repo identified. Search did not surface a matching report, but tracker extraction was incomplete and exact metadata/dependencies remain a blocker; no clean issue claim. |
+| 393 | OctoLib | Official source repo is `Octo-Studios/octo-lib`; a third-party listing suggests `OctoLib-NEOFORGE-0.6.3.2+1.21.jar`, but authoritative release/dependencies and full issue review were inaccessible. Do not promote on mirrored evidence alone. |
+| 394 | Open Parties and Claims | Exact 0.33.0 1.21.1 NeoForge; client optional/server required, no declared deps. #778's older 0.25.6 Rhino+Modern Industrialization datagen failure was reproduced and fixed by service-loading-order change. #900 confirms Botania mana-burst/claim-protection interaction (may not work or may permit grief); feature test remains if Botania is selected. |
+| 395 | Outline N' Stuff – Enchantments bundle | Underlying client visual project and a 1.21.1 NeoForge listing identified, but intake's “bundle” does not resolve exact bundle identity/contents; standalone-vs-bundle duplication remains unresolved. |
+| 396 | OverloadedArmorBar | Official project/tracker identified and NeoForge 1.21.1 file name found; exact release metadata and issue dispositions were not fully established. Reopen after inspecting linked tracker and exact artifact. |
+| 397 | Particle Core | Exact 0.3.3 client-only artifact and required projects `ordsPcFz`, `hYykXjDp`. Create Dragons Plus #88 reproduces threading error in exact Particle Core version with C2ME alpha/Create airflow/CDP 1.11.2b; CDP maintainer closed as fixed Aug 12, but fixing release/commit remains unspecified. |
+| 398 | Patchouli | Exact 1.21.1-93 NeoForge, both sides required. #861 closed by reporter after correcting their book's old NBT recipe schema; #857 remains open for uppercase locale path with exact release, while maintainer says lowercase language/resource paths are expected. |
+| 399 | Pillager Caravans | Exact 3.0.1 1.21.1 NeoForge, both sides required, Fragmentum `49C5QgTK` required. No matching version-specific report surfaced in search; test dependency and caravan behavior. |
+| 400 | Placebo | Exact 1.21.1-9.9.4 NeoForge optional library. #89 concerns older 9.4.1 plus XPlus AutoFish; maintainer declined that compatibility request. Not a current general blocker. |
+| 401 | Platform | Exact 1.4.2 1.21.1 NeoForge, both sides optional. Open #20 Supplier-null report and #22 hanging-sign rendering with Optimized Block Entities; cross-project VanillaBackport #543 reports config read before load on 1.4.1/1.4.2. Risks are scoped to reproductions/integrations. |
+| 402 | Player Animator | Exact 2.0.4+1.21.1 NeoForge metadata and optional dependency `aRnIEV0F`; open #181 reports Better Combat cape/torso/armor clipping. Conditional client visual test. |
+| 403 | Polymorph | Exact 1.2.0+1.21.1 NeoForge. Open #331 title reports missing recipe button, but reporter found the vanilla chest recipe had been removed by another mod and restored it; not a confirmed Polymorph defect. |
+| 404 | Presence Footsteps (NeoForge) | Official CurseForge NeoForge project lists `PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar`. Tracker #61 is an open Aug 2025 request for a NeoForge port, predating this beta; file page returned HTTP 403, so metadata/dependencies remain unverified. |
+| 405 | PrickleMC | Exact 21.1.11 1.21.1 NeoForge, required both sides, no dependencies; no actionable exact-version report surfaced in the checked official tracker/search (non-exhaustive). |
+
+At the time of this checkpoint, rows 406–463 and 470 remained open; later checkpoints below document subsequent work. For partial/missing sources, per-row `reopen_criteria` calls out the specific artifact, upstream report, dependency or reproduction needed. No `research/candidates.csv`, catalog, manifest, pin or other shard was edited.
+
+### W11 candidate shard 4/4 checkpoint — rows 406–415 (partial)
+
+Date: 2026-11-18. This batch updates per-row release evidence and upstream issue dispositions in the shard CSV. It is not full shard completion. Rows 404 and 408 were both corrected from Modrinth-only lookup misses: Presence Footsteps has an official NeoForge beta artifact and Punchy's official compatibility pages confirm 1.21.1 NeoForge builds.
+
+| Row | Candidate | Disposition/evidence |
+| --- | --- | --- |
+| 406 | Prism | Official 1.0.11 MC1.21.1 NeoForge client-only artifact verified. Search did not identify a project issue tracker; a Connector report was unrelated. Library should only be included for a selected consumer. |
+| 407 | Project: Vibrant Journeys | Official 7.0.9 MC1.21.1 NeoForge, both sides, no deps. Changelog is upload note only; no issue-by-issue review completed; evaluate worldgen overlap. |
+| 408 | Punchy | Official project/compatibility pages confirm 1.21.1 NeoForge builds; exact file/dependencies and upstream report dispositions remain open. First-person/weapon animation overlap requires testing. |
+| 409 | Puzzles Lib | Official 21.1.66 MC1.21.1 NeoForge optional library. No matching confirmed blocker surfaced in checked tracker/search; crash logs listing the library are not causal. |
+| 410 | Quark | Official 4.1-488 MC1.21.1 NeoForge requires Zeta. #5663 startup crash is Quark 4.1-482, so historical/nearby evidence only; verify exact current pair. |
+| 411 | Reese's Sodium Options | Official 2.2.4 client-only; Sodium required, Sodium Options API/YACL optional. #172 concerns Reese 2.2.0 + Sodium 0.8.12-beta.2 + API 1.0.10; not proof exact 2.2.4 failure. |
+| 412 | Regions Unexplored | Official 0.6.3 1.21.1 NeoForge requires Nature's Spirit. #66 worldgen hang used older RU beta4 and Lithostitched 1.6.3, unlike candidate releases; test exact pair if both included. |
+| 413 | Relics | Official CurseForge lists `relics-1.21.1-0.12.11.jar` (2026-10-27 search listing), correcting Modrinth-only false negative. Exact file/dependencies/issues remain unresolved; row 469 Reliquified Artifacts is a separate compatibility addon, not a duplicate, and its parent tuple still needs verification. |
+| 414 | Resourceful Lib | Official 3.0.12 NeoForge 1.21.1. Forestry CE #448 mentions it but attribution in discussion points to Bumblezone; not confirmed library defect. |
+| 415 | Resourceful Config | Official 3.0.11 NeoForge 1.21–1.21.1; no confirmed matching blocker in checked tracker/search, not proof of no issues. |
+
+Rows 416–463 and 470 were subsequently researched in the next checkpoint below. Certain CF artifact/dependency pages are blocked to this fetcher (HTTP 403); candidate-level unresolved metadata and report limits remain explicit in the row CSV's reopen criteria. No runtime/pin or unrelated shard edits were made.
+
+### Additional identity-resolution checkpoint — rows 464–469
+
+Discovery identified five shorthand candidates through official CurseForge project pages: Chunk Sending, Client Crafting, Fast Async World Save, Recipe Essentials, and Reliquified Artifacts. Their shard rows now carry distinct per-candidate purpose/risk and precise reopen criteria. No exact 1.21.1 NeoForge artifact/dependency/issues were verified; Fast Async World Save is specifically held for heightened save-integrity verification. Do not treat these discovery snippets as verified compatibility. Row 466 (`data`) remains unidentifiable: intake Pastebin line 254 provides no title/author/project URL/context, so no unique source can be safely attributed. Sources are cited per row in `research/w11-candidate-shard-4.csv`. No runtime or pin changes.
+
+### YUNG-related candidate dispositions — rows 471–489
+
+These 19 rows are not generic candidate leads: `research/yung.md` provides a project-by-project feature/overlap disposition, and where applicable exact 1.21.1 NeoForge release URL/version. Mapping: 471 Paxi; 472 Ribbits; 474 Traveler's Titles; 475 YUNG's API; 476–489 YUNG's Better Caves, Better Desert Temples, Better Dungeons, Better End Island, Better Jungle Temples, Better Mineshafts, Better Nether Fortresses, Better Ocean Monuments, Better Strongholds, Better Witch Huts, Bridges, Cave Biomes, Extras, Menu Tweaks, respectively. Row 473 The First City is excluded because its author says not to use on SMP and Modrinth has no matching 1.21.1 NeoForge result (`research/yung.md`). The detailed table states candidate-specific purpose and overlap gates; it explicitly does not claim exact JAR/source inspection, runtime compatibility, loot/worldgen behavior, or performance. Those remain reopen/test conditions. Exact version and dependency declarations are preserved in `research/w11-candidate-shard-4.csv`; public upstream issue review remains incomplete for this set and must be done before promotion. No manifest changes or runtime tests.
+
+### W11 candidate shard 4/4 checkpoint — rows 416–470 (partial; metadata/issues still open)
+
+Date: 2026-11-18. This checkpoint records official release/source searches and report dispositions where retrieved. It is not a runtime compatibility verdict and does not complete the shard. Full per-row evidence URLs, limitations, and reopen criteria are in `research/w11-candidate-shard-4.csv`.
+
+| Row | Candidate | Disposition/evidence and remaining boundary |
+| --- | --- | --- |
+| 416 | Right Click Harvest | Official CF 4.7.1+1.21.1 NeoForge exists, correcting a Modrinth-only false negative; exact artifact deps and issue review remain open. |
+| 417 | Sable | Exact 2.0.6+mc1.21.1; open #1645 Artifacts Mimic physics crash and #1653 Embeddium/Veil-Sodium conflict, both without comments. Avoid those pairings until resolved. |
+| 418 | Searchables | Exact client-only 1.0.2 release; no matching report surfaced in checked search; library only for a selected consumer. |
+| 419 | Simple Datapacks | Exact 2.9.1 covers 1.21.1; no open report seen, but a historical tracker issue was not reviewed; test exact datapack workflow. |
+| 420 | Sinytra Connector | Exact beta.17 bridge; per-mod only. Connector #2300 Jankson/owo module issue and Extras #89 Soulbound Turn Battle crash are specific conditional reports. |
+| 421 | Sodium | Exact 0.8.13 client-only and already the pack's exact Sodium pin; do not stage a duplicate. #3791 was server misuse of 0.8.12-beta.2, closed invalid/not planned; #3908 dev-only. |
+| 422 | Sodium Extra | Exact 0.9.5 client-only requires Sodium; same request also occurs at `research/candidates.csv` row 187, so resolve as one candidate rather than duplicate jars. #586 duplicate config package traced to Radium's bundled NanoLiveConfig, not Sodium Extra alone. |
+| 423 | Sophisticated Backpacks | Exact 3.26.21.2249 requires Core. Thirst Was Taken 2 #61 implicated this build with Core 1.5.35; addon maintainer says fixed, but fixed addon version must be checked. |
+| 424 | Sophisticated Core | Exact 1.5.38.2484; no exact blocker established. Include only with consumer and test exact pair. |
+| 425 | Sophisticated Storage | Exact 1.6.19.2234 requires Core. #839 lacks version/causal evidence; inspect full issue and test saved storage load. |
+| 426 | Sophisticated Storage Create Integration | Exact 0.1.23.246; requires storage/Create chain. Issue review incomplete; conditional integration only. |
+| 427 | Sophisticated Storage In Motion | Exact 0.10.38.395; requires Storage/Create. No matching report established; conditional integration. |
+| 428 | Sound Physics Remastered | Exact 1.5.2 beta client. #321 concerns 1.5.1 + WorldEditCUI, not exact build. |
+| 429 | Sparse Structures | Official CF 3.0 NeoForge 1.21.1 file exists; exact dependencies/issue disposition remain unresolved. |
+| 430 | Spice of Life: Carrot Edition | Official CF 1.21.1 file exists; JEI/EMI tracker report found but status/thread outcome not yet retrieved. |
+| 431 | Streams Reflowing | Official CF 2.17.5 NeoForge 1.21.1 artifact identified; no separate tracker surfaced; test rivers with selected terrain mods. |
+| 432 | Structory | Official 1.3.17; surfaced Structory Towers/Structurify reports are separate projects, not attributable to base mod. Exact sides/deps/issue review remain open. |
+| 433 | Structure Essentials | Official CF 5.1 artifact for 1.21.1 NeoForge; dependency/side and tracker dispositions unresolved. |
+| 434 | Structure Generation Improver | Official project pages confirm NeoForge 1.21.1; exact release/tracker not resolved. Strong worldgen overlap requires new-world testing. |
+| 435 | SuperMartijn642's Config Library | Official 1.1.8 MC1.21 release; no matching report found in checked search. Library only if a consumer requires it. |
+| 436 | Supplementaries | Candidate's Modrinth 4.1.1 conflicts with repository 1.21.1 branch's 3.9.9; artifact/source identity unresolved. Several open rendering/integration reports are pairing-specific, not blanket blockers. |
+| 437 | TCD Commons API | Only project slug identified; no authoritative target artifact, source, dependency chain, or tracker verified. |
+| 438 | Tax' Tree Giant | Project slug identified; exact official 1.21.1 NeoForge artifact/support remains unresolved. |
+| 439 | Tectonic | Exact 3.0.28; #516 Terralith biome scale, #378 1.21.1 shores, #509 older Nature's Spirit surface rule indicate conditional terrain interactions. |
+| 440 | Terralith | Exact 2.6.2; open #262 concerns missing world-type options, not general terrain generation. |
+| 441 | Terraphilic | Candidate 1.2.0 found; side/issues metadata unresolved; test only with chosen terrain stack. |
+| 442 | Tidal Towns | Candidate 2.0+mod; creator pages direct support to Discord, no GitHub tracker found; exact file metadata and structure overlap remain open. |
+| 443 | Tips | Exact 21.1.3 requires Prickle/Bookshelf; open generic “stopped working” and inventory-loop reports not tied to exact release. |
+| 444 | Toast Control | Exact 9.0.1; no matching report surfaced in checked tracker search. |
+| 445 | Towns and Towers | Exact 1.13.11; release notes fix snowy-taiga village crash; spacing with other structure packs still needs world test. |
+| 446 | TrashSlot | Exact 21.1.11 requires Balm; issue review incomplete; destructive client workflow needs deliberate test. |
+| 447 | UniLib | Exact 1.2.1+1.21.1 artifact; tracker identified but not fully reviewed; only include for a consumer. |
+| 448 | Valhelsia Core | Exact 1.1.4; Sodium #3264 is Bone Piles rendering interaction on loader 21.1.209, not standalone Core failure. |
+| 449 | VanillaBackport | Exact 1.2.2; #543 config-before-load report with Platform 1.4.x and older #474/#418 are conditional integration risks. |
+| 450 | Vein Mining | Official CF beta `5.0.0-beta.2+1.21` listed for NeoForge 1.21.1; distinct from similarly named VeinMiner. File metadata/tracker still open. |
+| 451 | Visual Workbench | Exact 21.1.2; changelog includes EMI/JEI and generated-table fixes; exact issue outcomes unreviewed. |
+| 452 | When Dungeons Arise | Exact 2.1.68 server-side. No matching confirmed crash; official tracker result was unrelated advancement report; structure overlap remains. |
+| 453 | Seven Seas | Exact 1.0.4 1.21.1 artifact found; dedicated addon tracker and dependencies unresolved; separate ocean density concern. |
+| 454 | WITS | Exact `1.3.1+1.21-neoforge` says 1.21, not explicitly 1.21.1; support remains unverified until publisher metadata confirms. |
+| 455 | WorldWeaver | Intake Modrinth slug has no exact target file. Similar CF WorldWeaver: New Dawn 21.0.31 is not proven same project; do not transfer reports absent identity proof. |
+| 456 | WunderLib | Intake slug unresolved; separate WunderLib: New Dawn 21.0.11 exists for 1.21.1. Cross-project #27 Nether biome report is tentatively attributed to WorldWeaver; lineage mismatch remains. |
+| 457 | XP From Harvest | Official 1.3.0 filename targets NeoForge 1.21.0, not confirmed 1.21.1; do not count as target-supported absent author confirmation. |
+| 458 | XP Tome | Exact v2.4 candidate and official tracker identified; issue outcomes and exact dependency/side confirmation remain open. |
+| 459 | Xaero's Minimap | Exact 26.6.0 NeoForge 1.21.1 is already the pack pin; no duplicate jar. Official CF tracker exists, matching issue outcomes not checked. |
+| 460 | Xaero's World Map | Exact 1.47.0 is already the pack pin; no duplicate jar. Official tracker found, matching issue outcomes not checked; optional Minimap pairing. |
+| 461 | Yeetus Experimentus | Exact 87.0.0 lists NeoForge/MC1.21, not specifically 1.21.1; support unresolved, client-side experimental flags need validation. |
+| 462 | YACL | Official 3.8.2+1.21.1 NeoForge exists; intake's exact version unpinned. Sodium Extra #586 was Radium duplicate package, not YACL. |
+| 463 | Zeta | Exact 1.1-40 required by Quark. #83 is a 1.21.1 startup report; adjacent Quark reports involve older versions or third-party mods, not blanket Zeta defects. |
+| 470 | spark | Exact 1.10.124 NeoForge 1.21.1 is already the pack pin and duplicates direct-link candidate `research/candidates.csv` row 160; do not stage a second jar. #523 closed not planned concerned Fabric + older 1.10.109; no exact current-build issue established. |
+
+**Audit boundary:** Rows 416–470 now have candidate-specific notes, but issue review or exact metadata is still incomplete where each row says so. The remaining assigned high-priority gap is exact source/artifact and matching upstream-report disposition for unresolved rows, not a declaration of compatibility. CF 403s and failed public API fetches are explicitly recorded, never treated as proof of absence. No client/server runtime, worldgen, multiplayer, performance tests, pin edits, or manifest edits were performed.

@@ -373,6 +373,11 @@ hash = "5f76bdf0fe120e62cc3ae298e911727fa45c70dd191fd9c2b213029c7601576c"
 metafile = true
 
 [[files]]
+file = "mods/create-geology.pw.toml"
+hash = "25cb1ff2f52fbe19750c42b45929e692843ad90218eff7e37d4dce44b200a422"
+metafile = true
+
+[[files]]
 file = "mods/create-pattern-schematics.pw.toml"
 hash = "6cc3da01bc88e87189a7fcefd1e69c2053992e9589563c945c7ee22ef354a236"
 metafile = true

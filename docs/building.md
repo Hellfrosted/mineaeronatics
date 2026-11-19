@@ -63,6 +63,35 @@ python3 tools/build-prism-instance.py \
 
 Supply the matching unmodified updater for `linux`, `windows`, or `macos`, and record its release URL and SHA-256. The builder packages the supplied executable and license without downloading a replacement. Prism runs it before launch against the instance's Minecraft directory. Verify that the hosted manifest and all its pins work with the chosen updater before offering this path; it is not an mrpack install.
 
+## W10 Pakku candidate (private gate only)
+
+Packwiz remains authoritative until the cutover is recorded. For the isolated
+candidate, use Python 3.13.5, OpenJDK 25.0.5 on `PATH` for Pakku, and OpenJDK
+21.0.13 for the runnable ZIP. Use the official Pakku 1.5.0 release asset; the
+builder verifies its SHA-256 before execution. The private override root contains
+`.pakku/` inputs checked against the tracked manifest. Keep it read-only and
+outside the checkout. Neither frozen W5 archives nor Packwiz metadata are build inputs.
+
+```sh
+bash tools/build-pakku.sh "$W10_PRIVATE_WITNESS/overrides" /path/to/pakku.jar /path/to/new/pair
+python3 tools/build-server-zip.py --source /path/to/new/pair/server.mrpack \
+  --output /path/to/new/server.zip --java "$W10_SERVER_JAVA"
+python3 tools/audit-pakku.py --inventory  # offline
+python3 tools/audit-pakku.py              # Modrinth queries, no pin changes
+```
+
+The builder publishes only `client.mrpack` and `server.mrpack` in a new directory;
+native exports are discarded. To test both rebuilds and full parity, use
+`research/w10-pakku-slice/check-private-witness.sh WITNESS PAKKU_JAR NEW_OUTPUT SERVER_JAVA`.
+The witness root also contains `frozen/{client.mrpack,server.mrpack,server.zip}`.
+Run the staged dispatch only after the private runner is approved.
+
+For an authorized clean Prism test, import the candidate `client.mrpack` into a
+disposable agent-machine profile. **Do not attach the Packwiz prelaunch updater**:
+it cannot apply the Pakku candidate's builder-only files. No production updater or
+rollback is offered for this candidate; the offline payload rehearsal is not an
+approved delivery path. See the [migration gates](../research/w10-pakku-migration.md).
+
 ## 4. Record what passed
 
 Record the source revision and dirty-tree inputs, the builder executable digest, and both mrpack hashes. Inspect archive contents and test clean installs, client and dedicated-server startup, and a join in a disposable world. Record gameplay and load checks separately. Iterate on the agent machine; reserve the user's workstation for the final human playtest.

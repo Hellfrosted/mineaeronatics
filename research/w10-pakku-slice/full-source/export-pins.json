@@ -1,0 +1,43 @@
+{
+  "external_refs": [
+    {
+      "downloads": [
+        "https://edge.forgecdn.net/files/9498/307/alltheleaks-1.1.16-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 573753,
+      "hashes": {
+        "sha1": "216772b6278e0d99208517a9207721318903f1e5",
+        "sha512": "75e89a56bf0d6f2a61e83ceb31d5ebf40d3d7f7b9be342074fadf5c9b5de62d4b50c4c47801baec6598ff8384435e5eee8e72b5361eb8d6c996d5b39b086faa9"
+      },
+      "path": "mods/alltheleaks-1.1.16-1.21.1-neoforge.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/download/v2.0.21.1/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar"
+      ],
+      "fileSize": 4020858,
+      "hashes": {
+        "sha1": "708208c1f5e7a74b60b74a792dd87c3a6dec333b",
+        "sha512": "4c120b0af5f2f3d138075166b0dbe180563b0ded00c8149f3400df9a91b10e4472673e5cfad01a40f6dcd60eed263b519b69af726d209bc3e849a27d051e6c10"
+      },
+      "path": "mods/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar"
+      ],
+      "fileSize": 1843232,
+      "hashes": {
+        "sha1": "b0f5b0a8defeb63528f048c9071d1e8e628acdc0",
+        "sha512": "09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab"
+      },
+      "path": "mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar",
+      "side": "CLIENT"
+    }
+  ],
+  "embedded": {
+    "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49"
+  }
+}
