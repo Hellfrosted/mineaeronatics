@@ -1,6 +1,6 @@
 # Staged only. Requires a dedicated private runner with read-only witnesses.
 # Never run on untrusted PRs or enable until the runner owner approves.
-name: W10 candidate parity rehearsal
+name: W10 private candidate parity
 on:
   workflow_dispatch:
 permissions:
@@ -21,7 +21,7 @@ jobs:
           test -n "$WITNESS" && test -x "$SERVER_JAVA"
           scratch=$(mktemp -d "$RUNNER_TEMP/w10.XXXXXX")
           trap 'rm -rf -- "$scratch"' EXIT
-          curl --fail --location --output "$scratch/pakku.jar" \
+          curl --fail --location --proto '=https' --proto-redir '=https' --output "$scratch/pakku.jar" \
             https://github.com/juraj-hrivnak/Pakku/releases/download/v1.5.0/pakku.jar
           bash research/w10-pakku-slice/check-private-witness.sh \
             "$WITNESS" "$scratch/pakku.jar" "$scratch/result" "$SERVER_JAVA"

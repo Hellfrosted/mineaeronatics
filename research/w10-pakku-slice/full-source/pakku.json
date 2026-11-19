@@ -239,6 +239,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "create-geology": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "create-aeronautics-automated-logistics": {
       "side": "BOTH",
       "update_strategy": "NONE"

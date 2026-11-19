@@ -1,17 +1,17 @@
 # Contributing
 
-This is an experimental pack. Work in a fresh instance and back up worlds before testing. The pack targets Minecraft 1.21.1 and the NeoForge version pinned in `pack/pack.toml`.
+This is an experimental pack. Work in a fresh instance and back up worlds before testing. The pack targets Minecraft 1.21.1 and the NeoForge version pinned in the [Pakku lock](research/w10-pakku-slice/full-source/pakku-lock.json).
 
 ## Pack changes
 
-- `pack/` is the source of truth for shared files, mod metadata, and pins. Put side-only game files under `side-overrides/client/` or `side-overrides/server/`; keep partial server defaults in `defaultconfigs/`.
-- After changing Packwiz metadata or indexed files, run `packwiz refresh` from `pack/`, then review the index and manifest diff. Coordinate changes to `pack.toml` and `index.toml`; refresh rewrites them. Never refresh from a live game directory.
+- Review changes to `pakku.json`, `pakku-lock.json`, and `export-pins.json` together. Keep exact versions and intentional sides; use the audit to report updates, not to apply them automatically.
+- For configuration changes, stage the reviewed private `.pakku/` inputs outside the checkout, retaining shared, client-only and server-only scopes. Update the tracked checksum list for intentional changes and inspect both projected archives. Do not commit private input bytes. The checked-in `pack/` tree is retained for Packwiz rollback, not active maintenance.
 - Run lint, the metadata check, and unit tests from the repository root:
 
   ```sh
   python3 -m pip install ruff==0.17.5
   python3 -m ruff check tools tests
-  python3 tools/check-pack.py
+  python3 tools/audit-pakku.py --inventory
   python3 -m unittest discover -s tests -v
   ```
 

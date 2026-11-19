@@ -14,16 +14,9 @@ frozen="$witness/frozen"
 
 # Fail before staging or export if private inputs or the known toolchain are missing.
 python3 --version | grep -Fx 'Python 3.13.5'
-java -version 2>&1 | grep -F 'openjdk version "25.0.5"'
-"$server_java" -version 2>&1 | grep -F 'openjdk version "21.0.13"'
-(
-  cd "$frozen"
-  sha256sum --check --strict <<'EOF'
-c524e2eefb3a19738c665aed17e3c1bee72a04fc1f26975da1fdce90bd1664ba  client.mrpack
-4fd70567565d8eb8129b0e95db3dfd094cfd4af0c2611d88f752288db966accf  server.mrpack
-d04807773e501f1de9e79f305fb9a8a50213eecdff184786558f57345718a557  server.zip
-EOF
-)
+java -version 2>&1 | grep -F 'openjdk version "25.0.5.1"'
+"$server_java" -version 2>&1 | grep -F 'openjdk version "21.0.13.1"'
+(cd "$frozen" && sha256sum --check --strict "$here/frozen.sha256")
 repo=$(cd -- "$here/../.." && pwd)
 mkdir -- "$output"
 python3 "$repo/tools/audit-pakku.py" --inventory > "$output/audit-inventory.json"
@@ -41,4 +34,4 @@ for archive in client.mrpack server.mrpack; do
   cmp "$output/build-1/pair/$archive" "$output/build-2/pair/$archive"
 done
 sha256sum "$output/build-1/pair/"*.mrpack "$output/build-1/server.zip"
-echo 'Frozen W5 parity and independent canonical rebuild checks passed'
+echo 'Frozen Packwiz parity and independent canonical rebuild checks passed'

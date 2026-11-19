@@ -9,9 +9,9 @@ Experimental Minecraft 1.21.1 NeoForge pack for Create, Aeronautics, exploration
 | Task | Guide |
 | --- | --- |
 | Build or install a private test artifact | [Build guide](docs/building.md) |
-| Change pack pins or contribute | [Contributing](CONTRIBUTING.md); source of truth: [`pack/`](pack/) |
+| Change pack pins or contribute | [Contributing](CONTRIBUTING.md); active [Pakku manifest and lock](research/w10-pakku-slice/full-source/) |
 | Check gameplay direction and open tests | [Pack catalog](docs/pack-catalog-and-work-orders.md) |
-| See what a specific build proved | [Archive evidence index](docs/release-snapshot.md); [latest validation receipt](research/w5-playtest-validation-20261118.md) |
+| See what a specific build proved | [Archive evidence index](docs/release-snapshot.md); [Pakku cutover receipt](research/w10-pakku-cutover-20261119.md) |
 | Review research and dated test records | [Research index](research/README.md) |
 | Publish an artifact | [Distribution gate](docs/distribution-release-gate.md) — currently blocked |
 

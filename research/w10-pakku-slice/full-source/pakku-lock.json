@@ -5766,6 +5766,45 @@
           "date_published": "2026-09-15T06:35:41.918796Z"
         }
       ]
+    },
+    {
+      "pakku_id": "zPsdqrXFOC1dt285",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-geology"
+      },
+      "name": {
+        "modrinth": "Create: Geology"
+      },
+      "id": {
+        "modrinth": "RyBM5Kmd"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create_geology-6.0.1-neoforge-1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/RyBM5Kmd/versions/zCYakOlg/create_geology-6.0.1-neoforge-1.21.1.jar",
+          "id": "zCYakOlg",
+          "parent_id": "RyBM5Kmd",
+          "hashes": {
+            "sha512": "9b8b502604d239e15824acc403417456e81a0934908d6c68d3a97bcd9cd1dbdfddf6c4cfaff03a150e262088ba1edb1f0b73ca9927ffac684b49cd93a2d2937a",
+            "sha1": "16f250c383fd909bffcea7ba52af6a884e346024"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 4362399,
+          "date_published": "2026-11-18T20:50:10.657841Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2

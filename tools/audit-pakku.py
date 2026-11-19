@@ -12,17 +12,30 @@ AUDIT = runpy.run_path(str(TOOLS / 'audit-versions.py'))
 
 def inventory(source):
     try:
+        manifest = json.loads((source / 'pakku.json').read_text())
         lock = json.loads((source / 'pakku-lock.json').read_text())
         policy = json.loads((source / 'export-pins.json').read_text())
     except (OSError, ValueError) as exc:
         raise ValueError(f'invalid Pakku audit inputs in {source}') from exc
     rows = []
+    sides = {'CLIENT', 'SERVER', 'BOTH'}
+    locked_slugs = set()
     for project in lock['projects']:
         file, = project['files']
         if file['type'] != 'modrinth':
             raise ValueError(f"unsupported native audit source: {file['type']}")
-        rows.append(dict(filename=file['file_name'], name=project['slug']['modrinth'],
-                         project=file['parent_id'], pinned=file['id']))
+        slug = project['slug']['modrinth']
+        side = project['side']
+        if slug in locked_slugs or side not in sides:
+            raise ValueError(f'invalid or duplicate locked project: {slug} ({side})')
+        locked_slugs.add(slug)
+        rows.append(dict(filename=file['file_name'], name=slug, project=file['parent_id'], pinned=file['id']))
+    manifest_sides = {slug: project['side'] for slug, project in manifest['projects'].items()}
+    # Pakku applies project config over the locked provider defaults on export.
+    if manifest_sides.keys() != locked_slugs:
+        raise ValueError('Pakku manifest and lock disagree on project membership')
+    if invalid := {slug for slug, side in manifest_sides.items() if side not in sides}:
+        raise ValueError(f'invalid configured sides for: {", ".join(sorted(invalid))}')
     for pin in policy['external_refs']:
         rows.append(dict(filename=pin['path'], name=pin['path'], status='not-modrinth'))
     for path in policy['embedded']:

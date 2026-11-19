@@ -33,3 +33,19 @@ class PakkuEntrypointsTest(unittest.TestCase):
         exceptions = [row['filename'] for row in rows if row.get('status') == 'not-modrinth']
         self.assertTrue(any('alternate_current' in path for path in exceptions))
         self.assertTrue(any('toomanyrecipeviewers' in path for path in exceptions))
+
+    def test_offline_inventory_rejects_invalid_configured_side(self):
+        source = ROOT / 'research/w10-pakku-slice/full-source'
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = Path(temp)
+            for name in ('pakku-lock.json', 'export-pins.json'):
+                (fixture / name).write_bytes((source / name).read_bytes())
+            manifest = json.loads((source / 'pakku.json').read_text())
+            manifest['projects']['aeroengine']['side'] = 'INVALID'
+            (fixture / 'pakku.json').write_text(json.dumps(manifest))
+            result = subprocess.run(
+                [sys.executable, ROOT / 'tools/audit-pakku.py', '--inventory', '--source', fixture],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('invalid configured sides for: aeroengine', result.stderr)
