@@ -1,20 +1,7 @@
-# Tailcraft port: rules specific to this Gradle + Go subproject.
-#
-# Shared rules (OS/IDE metadata, *.log, hs_err_pid*/replay_pid*/*.hprof,
-# .gradle/, build/, .env*, **/config/tailcraft/server.key) live in the
-# repository root .gitignore and are deliberately not repeated here.
-
-# Gradle/Minecraft development instances (saves, logs, options, extracted
-# helpers). Root /run/ is anchored to the top level, so this subproject needs
-# its own unanchored run/ rule.
 run/
 mod/run/
 mod/run-*/
-
-# Go build output
 helper/tailcraft-helper
 helper/tailcraft-helper.exe
 helper/bin/
-
-# Retained upstream demo media: not referenced by the vendored source or build.
 tailcatmcdemo.mp4

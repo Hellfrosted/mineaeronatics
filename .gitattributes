@@ -1,9 +1,8 @@
 # Text normalization and binary marking for the Mineaeronatics pack repo.
 #
 # Text is stored as LF in the index and checked out as LF on every platform, so
-# a Windows checkout does not produce whole-file diffs. No Git LFS: the two
-# tracked binaries are small, deliberate artifacts (gradle wrapper, patched
-# Alternate Current JAR recorded in vendor/alternate-current/README.md).
+# a Windows checkout does not produce whole-file diffs. This repository does not
+# use Git LFS; binary artifacts are stored as ordinary Git objects.
 
 * text=auto eol=lf
 
@@ -14,6 +13,7 @@ research/pastebin-kp0rVbiX.txt -text
 research/w11-candidate-shard-1.csv -text
 server-baseline/evidence/*.log binary
 server-baseline/evidence/*.log.gz binary
+research/evidence/client-multiplayer-session.log binary
 
 # Shell and Gradle launchers keep LF; the Windows batch launcher needs CRLF.
 *.sh text eol=lf

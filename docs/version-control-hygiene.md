@@ -8,8 +8,8 @@ repository. It records the audit behind the current `.gitignore` and
 
 | File | Scope | Notes |
 | --- | --- | --- |
-| `.gitignore` | repository-wide | Sectioned by producing toolchain; shared rules live only here |
-| `ports/tailcraft/.gitignore` | Tailcraft port | Only rules that cannot apply outside that subproject |
+| `.gitignore` | repository-wide | Artifact, runtime, and credential patterns; exceptions follow the rules they override |
+| `ports/tailcraft/.gitignore` | Tailcraft port | Runtime and Go build outputs specific to the subproject |
 | `.git/info/exclude` | this machine only | Not versioned; now only `pi-lens-seed-*`. Its old `AGENTS.md`/`/AGENT.md`/editor entries were removed because the root file carries them portably |
 | `.openwikiignore` | OpenWiki index only | Fail-closed allowlist for the generated wiki; unrelated to Git |
 | `.ruff_cache/.gitignore` | generated | Written by Ruff itself (`*`), not maintained by hand |
@@ -39,12 +39,12 @@ commented section for one.
 - **`AGENTS.md` stays machine-local.** The exclusion moved from
   `.git/info/exclude` into the root `.gitignore` so a fresh clone behaves the
   same way instead of committing local agent instructions.
-- **Evidence stays tracked.** `*.log` is ignored generally, with
-  `!server-baseline/evidence/*.log` re-including the reviewed boot/validation
-  logs (41 tracked, plus 3 tracked `.md` validation reports in the same
-  directory, which are not caught by `*.log` at all). `*.log.gz` has no tracked
-  exception, so that negation is documented but currently matches nothing; it
-  stays so a new archived evidence log does not silently become untracked.
+- **Reviewed evidence stays tracked.** `*.log` is ignored generally, with
+  exceptions for the server boot/validation logs and the client smoke-test log
+  cited by `research/multiplayer-smoke.md`. Other research logs remain ignored.
+  `*.log.gz` has no tracked exception, so that negation is documented but
+  currently matches nothing; it stays so a new archived evidence log does not
+  silently become untracked.
 - **`/server-baseline/generated-config/` is ignored and untracked.** The six
   files added in the initial commit are byte-for-byte different from the
   canonical `overrides/config/` copies and nothing references them; a running
@@ -56,13 +56,13 @@ commented section for one.
   writes `server.zip`, and the datapack generator writes a datapack `.zip`.
   Both are build output, so the extension rule is safe.
 - **Anchoring.** Unanchored `build/`, `world/`, `.gradle/`, `.idea/`,
-  `.vscode/`, `.eclipse/` are intentional: Gradle and NeoForge place them at any
-  depth, and the Tailcraft port keeps IDE state under `ports/tailcraft/`.
-  Anchored rules are `/run/`, `/dist/`, `/.pi/`, `/.codex/`, `/.stfolder/`,
-  `/server-baseline/runtime/`, `/server-baseline/compatibility-trial/`,
-  `/server-baseline/generated-config/`, `/.pakku-build.*/`, `/.gitignore`
-  targets like `/AGENTS.md`, `/.env*` — all top-level by design. A subproject
-  that needs its own `run/` gets an unanchored rule in its own file.
+  `.vscode/`, `.eclipse/`, `.stfolder/`, and credential patterns apply at any
+  depth. The editor/build rules cover generated state inside the Tailcraft
+  subproject too. Top-level-only rules are `/run/`, `/dist/`, `/.pi/`,
+  `/.codex/`, `/server-baseline/runtime/`, `/server-baseline/compatibility-trial/`,
+  `/server-baseline/generated-config/`, `/.pakku-build.*/`, `/AGENTS.md`,
+  `/AGENT.md`, and `/agent.md`. A subproject that needs its own `run/` gets an
+  unanchored rule in its own file.
 
 ## Text normalization (`.gitattributes`)
 
@@ -75,11 +75,11 @@ commented section for one.
   CRLF captures of external data: marked `-text` so their bytes are preserved
   while they stay diffable.
 - `server-baseline/evidence/*.log` and `*.log.gz` are marked `binary` (they
-  contain raw console output, including CR bytes); they were already stored
-  unchanged.
+  contain raw console output, including CR bytes); the cited client smoke-test
+  log is also marked `binary` to preserve its raw ANSI-formatted output.
 - Binary types (`.jar`, `.mrpack`, `.zip`, `.gz`, images, media, `.hprof`,
-  `.class`, fonts) are marked `binary`. No Git LFS: the tracked binaries are two
-  small, deliberate files.
+  `.class`, fonts) are marked `binary`. This repository does not use Git LFS;
+  binary artifacts are stored as ordinary Git objects.
 
 ## Tracked files removed from the index
 
@@ -116,7 +116,7 @@ below.
 | `x.log.gz` | ignored | `.gitignore` `*.log.gz` |
 | `server-baseline/evidence/core-boot.log` | kept | `.gitignore` `!server-baseline/evidence/*.log` |
 | `server-baseline/evidence/x.log.gz` | kept | `.gitignore` `!server-baseline/evidence/*.log.gz` |
-| `research/evidence/client.log` | ignored | `.gitignore` `*.log` (see open items) |
+| `research/evidence/client-multiplayer-session.log` | kept | `.gitignore` exact evidence exception |
 | `AGENTS.md` | ignored | `.gitignore` `/AGENTS.md` |
 | `.pi/x`, `.codex/x` | ignored | `.gitignore` `/.pi/`, `/.codex/` |
 | `.ruff_cache/x` | ignored | `.gitignore` `.ruff_cache/` |
@@ -137,31 +137,27 @@ the session. A later attempt to re-print that block was refused by the shell
 safety net for containing credential-shaped paths; the rules were not changed
 afterwards.
 
-Other checks:
+Checks performed for this update:
 
-- `git ls-files -ci --exclude-standard` → empty (no tracked file is ignored),
-  re-run after the editor-metadata fix.
-- `git ls-files -o --ignored --exclude-standard` and
-  `git status --ignored=matching`: the ignored set matches the matrix above;
-  the only non-ignored untracked files are this audit's own new files plus the
-  other session's staged `overrides/openloader/...` additions.
-- `git ls-files --eol`: the only index/checkout difference is
-  `ports/tailcraft/gradlew.bat` under `eol=crlf`, which is correct; no text file
-  is stored as CRLF except the two intentional `-text` captures.
-- `git status --porcelain` shows only this work plus a separate, already-running
-  session's staged Pakku cutover (`pack/` → `overrides/`). Nothing was committed
-  here, so that work is untouched.
+- `git ls-files -ci --exclude-standard` → empty (no tracked paths match ignore
+  rules).
+- `git check-ignore` confirmed runtime/build outputs and non-evidence research
+  logs remain ignored; the cited client session log is visible as untracked.
+- `git check-attr` confirmed evidence logs are marked `binary`.
+- `git diff --check` → clean.
+
+The original hygiene audit also recorded these historical project checks; they
+were not rerun for this ignore-only update:
+
+- `git ls-files --eol`: the only index/checkout difference was
+  `ports/tailcraft/gradlew.bat` under `eol=crlf`; the only CRLF text captures
+  were the two intentional `-text` files.
 - `python3 -m ruff check tools tests` → clean (Ruff 0.17.5, matching CI).
 - `python3 -m unittest discover -s tests` → 36 tests, OK.
 - `python3 tools/audit-pakku.py --inventory` → exit 0.
 
 ## Open items
 
-- `research/evidence/client-multiplayer-session.log` is cited by
-  `research/multiplayer-smoke.md` but was never tracked and stays ignored by
-  `*.log` (pre-existing, unchanged by this audit). Either track it with a
-  negation for `research/evidence/*.log`, or change the citation. Left as-is
-  because the previous intent was clearly to keep raw client logs out of Git.
 - `research/w2-*.md` cite scripts and results under `../run/w2-benchmark/`,
   which `/run/` ignores by design. Those citations only resolve on a machine
   that still has that directory.

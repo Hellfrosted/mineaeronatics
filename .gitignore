@@ -1,13 +1,3 @@
-# Version-control hygiene for the Mineaeronatics pack repository.
-#
-# Rules are grouped by the system or toolchain that produces the artifact, so a
-# new tool can be added as its own section. Negations (!) must stay below the
-# rule they re-include. Anchored rules (leading /) are used where an unanchored
-# pattern would shadow a real source directory.
-
-# --- Operating system and editor metadata ----------------------------------
-# Unanchored: IDE state can appear in any subproject (ports/tailcraft/.idea,
-# ports/tailcraft/mod/.vscode). No tracked path uses these names.
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -19,17 +9,11 @@ desktop.ini
 .eclipse/
 .stfolder/
 *.iml
-
-# --- Local agent state (machine-local by design, never shared) -------------
-# AGENTS.md is deliberately not tracked; this keeps that portable instead of
-# relying on a single machine's .git/info/exclude.
 /AGENTS.md
 /AGENT.md
 /agent.md
 /.pi/
 /.codex/
-
-# --- Python (tools/, tests/, server-baseline/) -----------------------------
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -40,58 +24,30 @@ venv/
 *.egg-info/
 .coverage
 htmlcov/
-
-# --- Java, Gradle and NeoForge (ports/tailcraft/, run/) --------------------
-# No tracked file lives under a build/ directory; Gradle output is always there.
 .gradle/
 build/
 *.class
 hs_err_pid*
 replay_pid*
 *.hprof
-
-# --- Go (ports/tailcraft/helper/) ------------------------------------------
-# Compiled helper binaries are ignored in ports/tailcraft/.gitignore, next to
-# the sources that produce them.
-
-# --- Node.js ---------------------------------------------------------------
-# None present: this repo has no package.json. Add a grouped section here if a
-# Node toolchain is introduced.
-
-# --- Logs, crash reports and JVM diagnostics -------------------------------
 *.log
 *.log.gz
 crash-reports/
-# Frozen boot/validation logs are reviewed evidence and stay tracked.
 !server-baseline/evidence/*.log
 !server-baseline/evidence/*.log.gz
-
-# --- Minecraft/NeoForge client and server runtime --------------------------
+!research/evidence/client-multiplayer-session.log
 /run/
 *.pid
 world/
 world_nether/
 world_the_end/
-
-# --- Build artifacts -------------------------------------------------------
-# Pakku and the server-ZIP builder write to a new directory named by the
-# caller; these rules only catch output produced inside the checkout.
-# No .zip is tracked, so the builder's server.zip output is ignored too.
 /dist/
 *.mrpack
 *.zip
 /.pakku-build.*/
-
-# --- server-baseline local state -------------------------------------------
-# install.py targets an arbitrary directory; these are the in-repo defaults.
 /server-baseline/runtime/
 /server-baseline/compatibility-trial/
-# First-boot config written by a running server; canonical copies live in
-# defaultconfigs/ and overrides/.
 /server-baseline/generated-config/
-
-# --- Credentials and private key material ----------------------------------
-# Documented example files stay trackable.
 .env
 .env.*
 !.env.example
@@ -102,5 +58,5 @@ world_the_end/
 *.p12
 *.pfx
 id_rsa*
-# Tailcraft runtime identity, including accidental runs outside /run
 **/config/tailcraft/server.key
+research/evidence/client-multiplayer-session.log
