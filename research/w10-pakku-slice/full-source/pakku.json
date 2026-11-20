@@ -243,6 +243,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "tfmg-community-edition": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "create-aeronautics-automated-logistics": {
       "side": "BOTH",
       "update_strategy": "NONE"

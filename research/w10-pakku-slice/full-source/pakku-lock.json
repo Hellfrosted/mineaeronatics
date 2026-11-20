@@ -5783,7 +5783,7 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "create_geology-6.0.1-neoforge-1.21.1.jar",
+          "file_name": "create_geology-6.0.2-neoforge-1.21.1.jar",
           "mc_versions": [
             "1.21.1"
           ],
@@ -5791,18 +5791,45 @@
             "neoforge"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/RyBM5Kmd/versions/zCYakOlg/create_geology-6.0.1-neoforge-1.21.1.jar",
-          "id": "zCYakOlg",
+          "url": "https://cdn.modrinth.com/data/RyBM5Kmd/versions/fEowlQGd/create_geology-6.0.2-neoforge-1.21.1.jar",
+          "id": "fEowlQGd",
           "parent_id": "RyBM5Kmd",
           "hashes": {
-            "sha512": "9b8b502604d239e15824acc403417456e81a0934908d6c68d3a97bcd9cd1dbdfddf6c4cfaff03a150e262088ba1edb1f0b73ca9927ffac684b49cd93a2d2937a",
-            "sha1": "16f250c383fd909bffcea7ba52af6a884e346024"
+            "sha512": "daed3c9215bbaee9b44db4c23b9edc689cc96232eb7bab003a47c0d4ac1f761406f68f1d131eed2da1283c7d59eae9b97b2b500b8adc77d0e59fbd90615c030c",
+            "sha1": "a65c1b28bce1115177a69bd4d85e6ce446532c1a"
           },
           "required_dependencies": [
             "LNytGWDc"
           ],
-          "size": 4362399,
-          "date_published": "2026-11-18T20:50:10.657841Z"
+          "size": 4362673,
+          "date_published": "2026-11-19T20:56:05.432227Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "n4qz1TFMGce8jH5m",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {"modrinth": "tfmg-community-edition"},
+      "name": {"modrinth": "Create: TFMG Community Edition"},
+      "id": {"modrinth": "hC1xYvnS"},
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "tfmg-1.21.1-1.3.3a-community.jar",
+          "mc_versions": ["1.21.1"],
+          "loaders": ["neoforge"],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/hC1xYvnS/versions/o8aSx7yp/tfmg-1.21.1-1.3.3a-community.jar",
+          "id": "o8aSx7yp",
+          "parent_id": "hC1xYvnS",
+          "hashes": {
+            "sha512": "fe59e45a6da83bad2afbec3b0f434b8791f317edefe6b53213e8dc3f75f4c8c0f37823f40ce9af463165952b983b908ad1974d4b8704e08687571925c9584d66",
+            "sha1": "05869fc36732f40c1a23770208b0b7cb649373a6"
+          },
+          "required_dependencies": ["LNytGWDc"],
+          "size": 5631220,
+          "date_published": "2026-11-06T21:48:33.696823Z"
         }
       ]
     }

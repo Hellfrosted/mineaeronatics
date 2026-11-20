@@ -19,6 +19,10 @@ printf '%s  %s\n' 4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa2
 scratch=$(mktemp -d -- "$(dirname -- "$output")/.pakku-build.XXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 bash "$candidate/stage-private-inputs.sh" "$private" "$scratch/source"
+geology_fixes="$candidate/../../overrides/openloader/minea-geology-fixes"
+openloader_packs="$scratch/source/.pakku/overrides/config/openloader/packs"
+mkdir -p -- "$openloader_packs"
+cp -R -T -- "$geology_fixes" "$openloader_packs/minea-geology-fixes"
 (cd "$scratch/source" && java -jar "$jar" export)
 shopt -s nullglob
 native=("$scratch/source/build/modrinth/"*.mrpack)

@@ -4,7 +4,7 @@ Pakku is the authoritative builder. [`pakku.json` and `pakku-lock.json`](../rese
 
 ## Build both sides
 
-Use the verified toolchain: Python 3.13.5, OpenJDK 25.0.5.1 on `PATH` for Pakku, and OpenJDK 21.0.13.1 for the runnable server ZIP. Download the [official Pakku 1.5.0 release JAR](https://github.com/juraj-hrivnak/Pakku/releases/tag/v1.5.0); the builder checks its SHA-256 before running it. The private override root is a read-only directory outside the checkout containing the `.pakku/` paths listed in `overrides.sha256`. Keep the patched Alternate Current JAR and any other private inputs out of Git and CI artifacts.
+Use the verified toolchain: Python 3.13.5, OpenJDK 25.0.5.1 on `PATH` for Pakku, and OpenJDK 21.0.13.1 for the runnable server ZIP. Download the [official Pakku 1.5.0 release JAR](https://github.com/juraj-hrivnak/Pakku/releases/tag/v1.5.0); the builder checks its SHA-256 before running it. The private override root is a read-only directory outside the checkout containing the `.pakku/` paths listed in `overrides.sha256`. Keep the patched Alternate Current JAR and any other private inputs out of Git and CI artifacts. The builder also stages the tracked `overrides/openloader/minea-geology-fixes/` datapack on both sides.
 
 ```sh
 bash tools/build-pakku.sh /path/to/private-overrides /path/to/pakku.jar /path/to/new/pair
@@ -22,7 +22,7 @@ python3 tools/audit-pakku.py              # report compatible Modrinth drift wit
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub-hosted validation runs the offline metadata and test checks without private inputs. To reproduce the private parity gate on the agent machine, use [the witness script](../research/w10-pakku-slice/check-private-witness.sh) with `WITNESS PAKKU_JAR NEW_OUTPUT SERVER_JAVA`. The read-only witness contains `overrides/.pakku/` and `frozen/{client.mrpack,server.mrpack,server.zip}`. The script validates the recorded toolchain and frozen digests, builds twice, and compares the manifests, override bytes, and runnable ZIPs. The frozen archives are witnesses, not Pakku build inputs.
+GitHub-hosted validation runs the offline metadata and test checks without private inputs. To reproduce the historical W10 private parity gate on the agent machine, check out the verified W10 cutover ref from the [receipt](../research/w10-pakku-cutover-20261119.md) in scratch and use [the witness script](../research/w10-pakku-slice/check-private-witness.sh) with `WITNESS PAKKU_JAR NEW_OUTPUT SERVER_JAVA`. The read-only witness contains `overrides/.pakku/` and `frozen/{client.mrpack,server.mrpack,server.zip}`. The script validates the recorded toolchain and frozen digests, builds twice, and compares the manifests, override bytes, and runnable ZIPs. The frozen archives are witnesses, not Pakku build inputs.
 
 ## Install a private snapshot
 

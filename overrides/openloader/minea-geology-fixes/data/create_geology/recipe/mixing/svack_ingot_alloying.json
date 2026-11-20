@@ -1,0 +1,13 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {"item": "create_geology:leadingot"},
+    {"item": "create_geology:tungsteningot"},
+    {"item": "create_geology:leadingot"},
+    {"item": "create_geology:tungsteningot"},
+    {"tag": "create_geology:reductants"},
+    {"item": "create_geology:vanadiumingot"}
+  ],
+  "results": [{"id": "create_geology:svackingot", "count": 5}]
+}
