@@ -5,8 +5,10 @@ description: Where pack-owned settings live, how they reach each install, and wh
 tags: [configuration, datapacks, worldgen]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T04:23:09.947Z
+    at: 2026-11-19T23:11:18.439Z
 sources:
+  - id: openwiki-source-b06c1dff488d05f7af3e51a2
+    resource: repo://docs/building.md
   - id: openwiki-source-8f9c676ab89aec34b1cddb27
     resource: repo://pack/config/generatoraccelerator2/compat.toml
   - id: openwiki-source-e39bc943ef5d2c8afcb48723
@@ -15,19 +17,17 @@ sources:
     resource: repo://pack/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json
   - id: openwiki-source-b4f70d647ee82ea2c350fb1d
     resource: repo://pack/mods/open-loader.pw.toml
-  - id: openwiki-source-7073d5d45a16413f5ed01ba2
-    resource: repo://tools/build-pack.py
-generated: { by: "pi", at: "2026-11-18T04:25:30.059Z" }
+generated: { by: "pi", at: "2026-11-19T23:11:18.439Z" }
 ---
 
 | Change | Edit here | Verify in a clean install |
 | --- | --- | --- |
-| Shared mod settings, including worldgen | `pack/config/` | Refresh the Packwiz index; check the intended entries in both archives. |
-| NeoForge server-type defaults | `defaultconfigs/` | Check the effective values after startup. Keep only intentional keys; see the [defaults rationale](../../defaultconfigs/README.md). |
-| Files that belong on only one side | `side-overrides/client/` or `side-overrides/server/` | Inspect both exports; confirm that the other side did not receive the file. |
-| Pack-owned game data | `pack/config/openloader/packs/` | Check datapack load and the specific in-world behavior the data changes. |
+| Shared mod settings, including worldgen | Private `.pakku/overrides/config/` | Check the intended entries in both archives. |
+| NeoForge server-type defaults | Private `.pakku/overrides/defaultconfigs/` | Check effective values after startup. Keep only intentional keys; see the [defaults rationale](../../defaultconfigs/README.md). |
+| Files that belong on only one side | Private `.pakku/client-overrides/` or `.pakku/server-overrides/` | Inspect both exports; confirm that the other side did not receive the file. |
+| Pack-owned game data | Private `.pakku/overrides/config/openloader/packs/` | Check datapack load and the specific in-world behavior the data changes. |
 
-The builder reads partial `*-server.toml` defaults and packages them under `defaultconfigs/`. The [archive assembly guide](pack-build.md) covers the packaging order and collision checks. Do not edit an extracted archive and treat it as the source of a change.
+The active builder stages listed private override bytes and verifies them against the reviewed `overrides.sha256`; the checked-in Packwiz layout is retained for rollback. See [archive assembly](pack-build.md). Do not edit an extracted archive and treat it as the source of a change.
 
 ## Create Connected loot
 

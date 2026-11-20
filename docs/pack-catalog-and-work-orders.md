@@ -1,6 +1,6 @@
 # Pack catalog and work orders
 
-This page owns gameplay direction, candidate decisions, and work orders. [Packwiz manifest](../pack/pack.toml) and [mod pins](../pack/mods/) define what ships; the [configuration map](../openwiki/architecture/game-configuration.md) explains where changes take effect. Trial outcomes below apply only to the snapshots cited. [Candidate intake](../research/candidates.csv), [audit ledger](../research/candidate-audit-ledger-2026-11-16.csv), and [audit reports](../research/candidate-audits.md) track what could be added.
+This page owns gameplay direction, candidate decisions, and work orders. The [Pakku manifest and lock](../research/w10-pakku-slice/full-source/) define the active build; the [configuration map](../openwiki/architecture/game-configuration.md) explains where changes take effect. Trial outcomes below apply only to the snapshots cited. [Candidate intake](../research/candidates.csv), [audit ledger](../research/candidate-audit-ledger-2026-11-16.csv), and [audit reports](../research/candidate-audits.md) track what could be added.
 
 <a id="pack-direction"></a>
 
@@ -15,7 +15,7 @@ Create and Aeronautics anchor engineering, exploration and logistics. Keep basic
 ## Decisions and open issues
 
 | Area | Decision and evidence |
-| --- | --- |
+| --- | --- | --- |
 | Inclusion | Keep Joy of Creation. Envelope and its compat addon share `net.multyfora` with it. Keep EMI and TMRV, exclude standalone JEI and Ars Nouveau. Sable declares ScalableLux incompatible. |
 | Accessories | Aether and Deep Aether use Accessories. Aether 1.21.1 lacks the old Curios switch. Standalone Accessories beta54 supersedes the beta48 renderer crash. [Aether #2838](https://github.com/The-Aether-Team/The-Aether/issues/2838), [crash control](../research/w9-accessories-control.md) |
 | Recipes | The EMI cauldron category and Icy Fang lookup passed. TMRV's advanced adapter reported zero recipes. [Recipe viewer evidence](../research/recipe-viewer-conflict.md) |
@@ -41,12 +41,15 @@ Create and Aeronautics anchor engineering, exploration and logistics. Keep basic
 The ledger has 492 rows for 485 labels. 180 have an assessment or decision. Select candidates by gameplay value, exact compatibility and overlap. A technical pass qualifies a candidate for the combined trial.
 
 | Candidate | Technical outcome |
-| --- | --- |
+| --- | --- | --- |
 | Another Furniture 4.0.3 | **Pinned for private playtest.** Combined client and dedicated-server startup passed. Furniture, moving-contraption and multiplayer behavior remain untested. Resource rights remain a release review item. |
 | Create Train Lights 1.2.0 | **Pinned for private playtest.** Combined startup passed. Light, train assembly/direction/network behavior untested. Track AGPL obligations before release. |
 | Create: Vibrant Vaults 0.3.2 | Hold. Dedicated-server boot and client initialization passed. An open report identifies a placement crash with this exact version and Create 6.0.10. [Upstream #20](https://github.com/ZLT9/create-vibrant-vaults/issues/20) |
 | Create: Sound of Steam 0.9.2.1 | **Pinned for private playtest.** Combined startup passed; the Open Loader alias prevents the previously observed haunted-whistle texture warning. Gameplay and older Schematicannon/Tracker Bar reports remain untested. [Combined trial](../research/w4-combined-candidate-trial-20261117.md) |
 | Create: Copycats+ 3.0.11 | **Pinned for private playtest.** Combined startup passed. A private Open Loader override corrects the Sable selector to the existing `copycats:copycat_board`; in-world catwalk physics remain untested. [Upstream #437](https://github.com/copycats-plus/copycats/issues/437) |
+| Aeronautics: Simulated Copycats 1.3.2 | **Defer from this build.** The isolated trial passed dedicated startup, placement of five representative blocks, and client resource loading. It did not exercise the assembly physics and flight balance that justify the addon. No combined trial or pin. [Isolated trial](../research/w4-sim-copycats-trial-20261118.md) |
+| Create: Geology | **6.0.1: owner-reported playtest passed.** Exact tested NeoForge 1.21.1 build pinned on both sides; agent dedicated boot, separate-client in-world join, representative terrain and crafting, save, and cleanup passed. The pinned Geology JAR accounted for 43 recipe parse failures, including 17 `create_geology`/`tfmg` IDs; the crafting check does not establish full progression. [Exact-build runtime receipt](../research/w3-geology-runtime-20261119.md). Version is neither permanent nor automatically latest; review compatible releases in the version audit, pin exact deterministic builds, and run normal boot/worldgen/recipe regression tests before adopting. Historical acceptance applies to 6.0.1; delivered W5 archive predates Geology. |
+| Create Deco 2.1.3 | **Defer from this build.** The narrow placard recipe override registered and two isolated client starts passed; crafting, assembly, and unassisted server exit remain unverified. [Isolated trial](../research/w4-deco-addon-trial.md) |
 
 The four promoted candidates completed a combined startup trial in a GA2-free snapshot based on `6e9d8ca`, with `131` client and `102` server mod references. The server reached `Done (12.326s)` and cleanly stopped; the client completed resource initialization in `45.553s`. Exact archive hashes, install verification, startup diagnostics and limitations are in the [combined trial report](../research/w4-combined-candidate-trial-20261117.md). The receipt does not cover later optimization, compatibility-layer or GA2 work.
 
@@ -54,23 +57,19 @@ The three Create candidates were each previously tested in their own overlay wit
 
 ## Work order
 
-Prepare the playtest build on the agent machine. Agent acceptance covers exact artifacts, dependencies, pack validation, archive installation, startup and content registration. The user owns gameplay and balance testing, multiplayer load and authenticated joins after the playtest build is ready.
+The delivered W5 build passed clean install, dedicated boot, registration, and offline localhost in-world testing on the agent machine. The current pack also carries Create: Geology and passed the agent checks below. The delivered copy is unchanged. The remaining work concentrates on candidate validation and targeted fixes when a concrete defect is found. Pakku is authoritative; no publication or player-guide work is needed during private development. [Completed W1/W2/W3/W5/W11 evidence index](completed-workstreams.md).
 
-| ID | Workstream | Agent deliverable |
+| ID | Workstream | Status and next gate |
 | --- | --- | --- |
-| **W1** | Compatibility | Reproduce technical defects, verify exact upstream artifacts and dispositions, and fix demonstrated conflicts. The live EMI cauldron sample passed. |
-| **W2** | Technical benchmarks | Keep reproducible engine and world-generation diagnostics when they inform pack configuration. The [C2ME throughput comparison](../research/w2-throughput-followup-20261117.md) is complete for its fixed region. |
-| **W3** | Pack integration | Verify candidate dependencies, content registration, data and configuration loading, and clean client and dedicated-server startup. Carry forward the existing Automated Logistics and Joy of Creation evidence. |
-| **W4** | Candidate promotion | Select distinct gameplay additions in parallel by feature area. Pin exact artifacts and dependencies in isolated overlays, run technical pack trials, then combine successful candidates and verify the combined playtest manifest. Record candidate → trial → pinned or deferred, with reasons. The remaining catalog backlog is a source of candidates and does not gate playtest preparation. |
-| **W5** | Playtest archives | At `7aae49f`, both mrpacks rebuilt byte-identically; clean install, dedicated boot, and offline localhost in-world evidence are recorded in the [W5 validation receipt](../research/w5-playtest-validation-20261118.md). Revalidate after pin changes. |
-| **W6** | Distribution clearance | Before public release, review exact binary and override terms, notices and allowed hosting for the selected platform. |
-| **W8** | Player wiki | Turn accumulated references into a player guide after the mod list stabilizes. |
-| **W9** | Tailcraft port | The bounded localhost repeat reached the world for about 16 minutes without reproducing the earlier watchdog crash. Diagnosis and sustained multiplayer validation remain open. See the [repeat receipt](../research/W9-bounded-repeat.md) and [port report](../research/w9-tailcraft-port.md). |
-| **W10** | Packwiz → Pakku evaluation | No cutover. Isolated archive parity and Prism payload checks passed; hosted CI provisioning, Prism delivery, and install/boot/join on migration output remain open. See the [migration report](../research/w10-pakku-migration.md). |
-| **W11** | Candidate review | Reconcile every row in `research/candidates.csv` and record a sourced disposition. Check exact 1.21.1 NeoForge artifacts, dependencies, sides, overlap, and upstream issues; send promising candidates through W4. Prefer fewer mods when they cover the same need. Do not block playtest preparation on the remaining backlog. See the [consolidation review](../research/w11-consolidation-review.md). |
+| **W3** | Pack integration | The exact Geology 6.0.1 build passed client join, representative worldgen and crafting; the known recipe failures are documented in the runtime receipt above. Evaluate compatible updates via ordinary regression testing; never silently replace a tested pin or change delivered archive contents. |
+| **W4** | Candidate consolidation and tests | Revisit candidates only when they add a genuine capability or consolidate overlapping ones. Use exact artifact/dependency checks and isolated trials, then record pin/defer. Create Deco and Simulated Copycats need behavior/assembly checks. |
+| **W5** | Playtest baseline | Human-reported Geology acceptance belongs in follow-up evidence; do not overwrite the delivered archive until a new snapshot is validated. Keep delivery reproducible across version updates. |
+| **W9** | Dedicated-server multiplayer | Agent-only dedicated join, save, shutdown, and cleanup passed for the current byte-matched Packwiz archives. Windows transport and voice are deferred, not passed. Keep the historical watchdog investigation closed. [Closeout receipt](../research/w9-current-voice-gate-20261119.md). |
+| **W10** | Packwiz → Pakku migration | Complete. Exact parity, dedicated runtime, GitHub-hosted CI and private Prism first acquisition passed. Live Prism update and save-preserving rollback remain optional and unverified. [Cutover and Packwiz build rollback](../research/w10-pakku-cutover-20261119.md) |
+| **W11** | Candidate consolidation follow-up | Full source audit complete. Revisit only promising or problematic candidates. Prefer fewer mods when they cover the same need (under 50,000 downloads is skepticism, not automatic exclusion), with exact compatibility and behavior checks. [Consolidation review](../research/w11-consolidation-review.md). |
 
 ## User playtest checklist
 
-Once the playtest build is ready, the user will evaluate gameplay, progression, balance, controls, visuals and shaders, authenticated joins, and multiplayer load. Record user findings as follow-up issues. Flight, routes, cauldron brewing, machine behavior, frame times, save migration and launcher updates are useful playtest checks.
+The verified client archive is ready to import from Downloads on DSKT-Quang via **Prism Launcher → Add Instance → Import**. No workstation import or game launch has been verified. The user will evaluate gameplay, progression, balance, controls, visuals and shaders, authenticated joins, and multiplayer load. Record user findings as follow-up issues. Flight, routes, cauldron brewing, machine behavior, frame times, save migration and launcher updates are useful playtest checks.
 
 [Build and verification commands](building.md).

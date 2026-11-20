@@ -5,41 +5,37 @@ description: What offline checks verify and how to separate drift reports and is
 tags: [validation, ci, compatibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-18T04:14:43.171Z
+    at: 2026-11-19T23:11:18.439Z
 sources:
   - id: openwiki-source-7f1128611d8d832ea8e26c38
     resource: repo://.github/workflows/validate.yml
-  - id: openwiki-source-9eeec5c3332c121c2663bc90
-    resource: repo://tests/test_audit_versions.py
-  - id: openwiki-source-8e25ef68c42cf080f591c60a
-    resource: repo://tests/test_build_pack.py
   - id: openwiki-source-96d555357737ca96bb003fd3
     resource: repo://tests/test_compat_generate.py
+  - id: openwiki-source-7a183aab9a497f90e70e038f
+    resource: repo://tools/audit-pakku.py
   - id: openwiki-source-263401591da2690bbce70806
     resource: repo://tools/audit-versions.py
-  - id: openwiki-source-60320da75568f8a2a5e3a857
-    resource: repo://tools/check-pack.py
   - id: openwiki-source-2a64b34e3c982513d2244664
     resource: repo://tools/compat-generate.py
   - id: openwiki-source-55c9068b3ce87fd53cebe81d
     resource: repo://tools/install-tmrv-local.py
   - id: openwiki-source-6156ffda642259194215ac07
     resource: repo://tools/make-tmrv-test-mrpack.py
-generated: { by: "pi", at: "2026-11-18T04:25:30.059Z" }
+generated: { by: "pi", at: "2026-11-19T23:11:18.439Z" }
 ---
 
 ## Offline checks
 
 ```sh
-python3 tools/check-pack.py
+python3 tools/audit-pakku.py --inventory
 python3 -m unittest discover -s tests -v
 ```
 
-The metadata check walks the Packwiz index and verifies file hashes, recognized sides and artifact hash declarations. It rejects unindexed metadata, real JEI pins (the pack uses EMI with a compatibility layer), duplicate reference basenames and binary side overrides. The validation workflow runs these commands on Python 3.11. Packaging fixtures exercise side selection, deterministic output and bad pins without downloading the full mod set. A pass is not evidence that a download, installer, client or world works.
+GitHub-hosted CI runs Ruff, offline Pakku inventory and the Python fixture suite without the private witness. Inventory checks manifest/lock membership and recognized sides; fixture coverage is not proof that the full mod set downloads or runs. Validate private overrides and artifact parity separately on the agent machine. The Packwiz index check is retained for rollback.
 
 ## Drift is not an upgrade decision
 
-`tools/audit-versions.py` queries Modrinth metadata. It prefers an exact Minecraft 1.21.1 match over its 1.21 fallback and ranks candidates by publication date, not version string. A different selected version ID is reported as drift; sources without Modrinth metadata and request errors are reported separately. No drift reported is not proof that all mods were checked. With `--state` and `--max-age`, a fresh state file can skip the network check. The audit does not edit Packwiz pins.
+`tools/audit-pakku.py` queries Modrinth metadata for the reviewed Pakku lock without applying upgrades. Exceptions are reported separately. The legacy Packwiz audit (`tools/audit-versions.py`) shares the version selector and retains its state-file options. It prefers an exact Minecraft 1.21.1 match over its 1.21 fallback and ranks candidates by publication date, not version string. A different selected version ID is reported as drift; sources without Modrinth metadata and request errors are reported separately. No drift reported is not proof that all mods were checked. With `--state` and `--max-age`, a fresh state file can skip the network check. The audit does not edit Packwiz pins.
 
 ## Isolate the compatibility change
 

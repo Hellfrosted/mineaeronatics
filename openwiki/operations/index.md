@@ -1,3 +1,3 @@
 # Files
 
-- [Client and server installation paths](install-paths.md) - Choose between side-specific mrpacks, a bootable server ZIP, the isolated baseline, and Prism pre-launch updates.
+- [Client and server installation paths](install-paths.md) - Install the projected client MRPACK with Prism or the dedicated server ZIP; identify the legacy Packwiz updater and separate server baseline.

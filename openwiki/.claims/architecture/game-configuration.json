@@ -1,17 +1,7 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:331e8927916a7901408220a73c8ce86d3d9b764a57461d9c13a6dceb4256fc81",
+  "pageVersion": "sha256:be1466606c0717e5cd418e9830fbdc4c560914626df7b0adc68447634990adff",
   "claims": [
-    {
-      "id": "claim_7eea6a92a9c040bd8154576caa8085a4",
-      "statement": "The builder validates default configuration TOML and places it under defaultconfigs/; it permits only *-server.toml files in this layer.",
-      "evidence": [
-        {
-          "resource": "repo://tools/build-pack.py#L132-L156",
-          "version": "repo-lines-v1:sha256:a711ab1c081e38ad0e310cb3dd294fab590b7732bb4dad5e67139e5e82f9672d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZDY5YWYwMzVlM2MwNWY2YjYyYTVmOWM2M2NmMGE2NTkyOTczMjM2ZTlmYjI0ZGRmYzNmZTIwYjU3NjY2ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmE2N2Q1NGE5NDUzNGI1MDgwZGQ1NTM1NDNjY2RjYmQ2OTU5OGFhN2QyZDUyOWI2OTgxNTU3YTljODUzNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZmY2ZGUzMzY4NGU1ZTVmMWE5YTcxODk2MmJlODgzNzBkMGZlZDk1NGQzNjBiMjRjMmJkNjQ3ZGRjZmI3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNGM5N2EwMzRhN2Q5NGQ5MzEzYWZhMWYyMTlhOGJkMDAzMjlmYjYxMjk3YjI5OWNmZjI4ZDg3MDBjYTBmMjAifQ"
-        }
-      ]
-    },
     {
       "id": "claim_a3a034dfd90b4858b7192a77888b20b5",
       "statement": "Open Loader is pinned on both sides. The amber catalyst loot table is conditional on the item existing, and its pool checks whether the block survives the explosion.",
@@ -39,10 +29,20 @@
           "version": "repo-lines-v1:sha256:c5d2b45474c26645a0c08b92f5e6192fcae7b9ceb4eb623d4c7bdbf5b313a888:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5MTcwNzVkOGFkOGY0NDBmYjQwN2M4MDM0MGM4ZGI4YzE3ZGRkNTIyOWNlOWZhNjUzZGI2MmJkMzgxM2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhODNjZTdmYWFmMTUxMWZkMmMzOWU1N2ExMjdmMDcwNmY3Njg3OTMyODE2NDMwY2EyNGM0N2MxMzE4M2U5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_c06d3e1a05314de599bf7286c918b331",
+      "statement": "The documented active build takes a separate private override root with the reviewed .pakku paths.",
+      "evidence": [
+        {
+          "resource": "repo://docs/building.md#L5-L16",
+          "version": "repo-lines-v1:sha256:440ec5d80f43e7d172f39e2b376dda7cb9f995a9ce58f47501de49e4f11ec3b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MzExNzQ3ZTVjMzlhZTVkMTRiNDcxODdhYjk5MzM5MjNkNmI5NzI1OWY2ZGFhMWY2NjA2MmQ2M2I3ODU5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMjc4YTY2MDMxNWI5Mjk3NmUwYTQwNWUyNzliMzFhNDgxNDM4MTVkMjc5NjY5YWQzZmRjNmZlZTY1YzcyYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZTg4NTQ5MWNkNTBlY2Q2MzI1ZTg5MmMzN2RmZTUxYTY3NjdkMjU1ZmZjN2IzMGI2ZmFiZjA5OWViMjU0ODcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T04:23:09.947Z"
+    "at": "2026-11-19T23:11:18.439Z"
   }
 }

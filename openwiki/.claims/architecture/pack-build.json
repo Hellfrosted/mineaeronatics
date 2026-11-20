@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6586646f7899625b4c4b45656079cf463176b9b3cc1d1cfc979ff26693ffd7bb",
+  "pageVersion": "sha256:adcd53d0112e50f7fa17d247201f42cdf22ba08b1b4981656abc5a5cf336bf13",
   "claims": [
     {
       "id": "claim_f28f03be0fb34ddc93715dd4be13cb29",
       "statement": "The builder verifies indexed inputs and runs Packwiz against a temporary snapshot.",
       "evidence": [
         {
-          "resource": "repo://tools/build-pack.py#L190-L208",
+          "resource": "repo://tools/build-pack.py#L191-L209",
           "version": "repo-lines-v1:sha256:1d9b70e00621e1e2a673fb1e9fe284480d2935ef5903abb6f16280db7b327a9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMjVhYjcxNzg4NGEwNjRjOTk0NWIzZGUwZDg5YjAzY2FmNzNmZTFiNzVjN2E5ZTVlNWNhNzNjMWFmZWQwZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMDMyMDJkZGNkZjFlNjJlNTY3Yzc5ZWUxNzZjMDVkNTM2YWIzNzU0MTRjZDE0NDNlZWQzMjgxNGRhYWMzMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NjkzZTY1YTRkNWFlYzQ3MWEzNTMxYWNjYWZmMzVkMGIyYTAyY2ZiNmE1NzdlZjg4YzAxM2Q2MTZlYzQ5ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZGJmMTI0ZjE3NDRhYmQyNThmOTFhZTBlM2E3NmQ0MjZlZWM4ZjBmNjMwZGYyNTIwMTI2NGYwZDdkNzA3MTUifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L284-L299",
+          "resource": "repo://tools/build-pack.py#L285-L300",
           "version": "repo-lines-v1:sha256:17e7e1afd64d73949e9262df7efde4e17d0ba786ad1f7ecc1a04fb506328d998:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MmJhMDI0MmM1ZDU3ZTAyOTA1YjM0ZDA3YjAzYTZkMGYzNmIxYjEyMTMzNzNhZGE2YTM2MWE5NjcwNzc2MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MjQzMGNmZmZhYzEwZmFlMGJhZGM4OTUyNGFlYjhiMjk5NWYyNDI5NDY0MDI4MWJjYTNlYmI0MzI1ZTc2NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxOGFhYTI4NTJjOTJiM2Q1NDliMTcwN2JjYTk4NzY1NzA3MWE4OGY3YzJkNzVhODMzOTI0ODYwYWE1ZDFkMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNTMxY2UxNjYzMjI5MTI1OWViMjZhOTI2ODhlNmUyMGFlMTM4NGJhMmJkOGYzYmNhYzk3M2E2YTZlNjA2ZTUifQ"
         }
       ]
@@ -21,11 +21,11 @@
       "statement": "Both archives get shared files, notices and partial server defaults; side overrides are selected independently.",
       "evidence": [
         {
-          "resource": "repo://tools/build-pack.py#L132-L158",
+          "resource": "repo://tools/build-pack.py#L133-L159",
           "version": "repo-lines-v1:sha256:87225577570db5e5d9b46ab9c3135c5b4e288e5438a6568be7e4cd35e9b74775:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZDY5YWYwMzVlM2MwNWY2YjYyYTVmOWM2M2NmMGE2NTkyOTczMjM2ZTlmYjI0ZGRmYzNmZTIwYjU3NjY2ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZmY2ZGUzMzY4NGU1ZTVmMWE5YTcxODk2MmJlODgzNzBkMGZlZDk1NGQzNjBiMjRjMmJkNjQ3ZGRjZmI3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNDdlNjhjNzg1ZDcxZjhjMGY2NjBhOTBlNDQ3NmJlNzBjNTRjMjhhZTBiZmIwYjRmOTRlNzdjNjEzZjE4MWMifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L253-L274",
+          "resource": "repo://tools/build-pack.py#L254-L275",
           "version": "repo-lines-v1:sha256:c5003cb120d228138f254c2c0f9f77ffeccdd55bf762310363fb01e213d96631:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmN2Y1ZmZmMzE1YmE0MzMxYmU5NzQwNTEwNzc4OGVmYzJjNGNhOTVjYzAzMTQ3MjM2YjRmZDk1ZDQ0MDY4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NGIzYzM3MWY2MGFhMzk3YzlkNWM5MzMzYmI0Zjk0YzBkMjJjMWQ5ZDg1ZDZiMzhmMGI2ZThhZTA0ZDY5OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNmZmZDRkMTAyZjgxNzYyZTE5MDZhYjJkNDdlMDI1YTIwOTYzZmI4NzJiMzJlN2RkOWM0NzM1YTQxMjI4Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2Nzg0OGQ2OWZhMWFkOTc3OTg4MDk1MzVhYWU3YzNmMzk3ZGFkYTFhNGE2OGJhMDRkOWJiMjY2OGI3NjMzNjYifQ"
         }
       ]
@@ -39,19 +39,19 @@
           "version": "repo-lines-v1:sha256:7f755b16b06a6f50c1758fe459ab41bf799b374b4aa5881122b0c341dbb04646:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJiN2VjYjI5YjVhMDI2N2NmZDE4YTcwNTVkZmYyMzZjOWM5NjViOWJjNjQ4MjE2ZGFkYzdjOWRmMjVlZGM0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRjOTY1ZjgxODc3NTliMWE1ODI5ZjU4M2ZiYTEwYjMwNTYwYWJiZTU1MTE5YTA0NTBkNzY5MWNmYWU0ZjQxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA2NGFmMDA3ZjQxODA3NTE2MjMxNjNhOGY3NzAwZmVmOTJjY2Q5OWE1M2RmZmE2ZmE2OTQ4OTBkNjI1NzU1MiJ9"
         },
         {
-          "resource": "repo://tests/test_build_pack.py#L309-L335",
+          "resource": "repo://tests/test_build_pack.py#L313-L339",
           "version": "repo-lines-v1:sha256:0ccd1198d9c86bf94237aff54ad789a63bf5e84e057cada8c14fac00416aa3d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ZjBmNDhjY2VkMjE4NmIzZmM4NzJiZmNkZTRjYmI2ZWM5M2QzMzA5ZDE5MTViNmFhMzkwZGQ5Yzk1YTcxNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NGYzOWY3NGRmMWEzODdlZmMxN2UwOGE0NjE1ZDg5MmRjNzY5OTY2ZmRjMGQ4MDM0MTU1MmZmNTU3ZWRjOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjN2U2OTBlOTNkNzUyMzBkODA5YjMxZWM3MzE0NWE1YjgwMDhkZWY4NjI0N2QyOWVkOGQ3OGMxNjI5NGU4MjAifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L225-L274",
+          "resource": "repo://tools/build-pack.py#L226-L275",
           "version": "repo-lines-v1:sha256:fc9a205b5a924a762dde82166438d4bc01713055343286aa717730eb2e15f784:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NThjZmE5OTg1ZGY2ODNhZDExYzhkOGY4MTBmYWY3YWU2NTVjZmQ2YjM2MjZjZTAzZTJkYmMzZDMyNjM4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NGIzYzM3MWY2MGFhMzk3YzlkNWM5MzMzYmI0Zjk0YzBkMjJjMWQ5ZDg1ZDZiMzhmMGI2ZThhZTA0ZDY5OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhNTUwYWNiOTcwMDZhNjA0Yzg0NGQ4ZWUzNGRjZWJjNGE0MTc4ZDVkMjhiMDZiYTNmNTJmNmQ5NDUwNThjZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2Nzg0OGQ2OWZhMWFkOTc3OTg4MDk1MzVhYWU3YzNmMzk3ZGFkYTFhNGE2OGJhMDRkOWJiMjY2OGI3NjMzNjYifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L312-L350",
+          "resource": "repo://tools/build-pack.py#L313-L351",
           "version": "repo-lines-v1:sha256:d45bc133730042c678f281943b52fcee8870e630a16f78fca44f25f70455a98b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGI2NTg5NGU5YzM3YTA4MmVkYjdkODY1MTgyY2U4ZDg5M2MwYTM3YWQxOTZhM2QyMDkzNjA2OTMxYmI3NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZmU5NTk4MzZkYTVjOWE1ZDc1MDliZmIyN2Y4MGUyNjhkYzE1OGQ0YjBkMjc1OGUwZDAzZjlhNGZiOGRhYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OGYxYzZiNDRlNTcxNmU5NDIxY2U5NTE1ZTg5YjViZDc0NGYzNGQ5N2JiZDg0ZTRmYjRkMmY4ODQ4NGYwNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhYjgyOTk5NTQ0NTBmMjU2Yjc0Y2NhNjIzNjhjNjcxNGNhNThmNzU1Njc1MzUxMDA3NWQ1MjdjODI2OGVlNmQifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L73-L109",
+          "resource": "repo://tools/build-pack.py#L74-L110",
           "version": "repo-lines-v1:sha256:a43336a8450220b4a2e32feec2e18e111bf47da8bb52d06fbdf8df278c788318:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNGM4OWUwMjY4NGZjMDkxMTExNzc0ZjFjNDE3NzNhNDI5MjM3ZWEwNjJjYTE0YzZhZTM3MTJhYWIwMzRiZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlYWUxNTE2MTNhYzE0ZTg5YjdlMjhhYjc5ZGIyODdlM2VlYjAxYTlhYTBiOGVjNWU4NjE1M2MwZTNlYmMwNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmZTY0ZmU4MTkzY2FkN2FmNTAzMmI4YWM5ODIwMjk4YjRiYWNjZjI0MmQ2YjgzNjAwNGI4OGJlZTUxZTUwM2YifQ"
         }
       ]
@@ -61,26 +61,36 @@
       "statement": "Duplicate reference basenames and override collisions fail; identical inputs produce ZIPs with fixed order and metadata, replaced individually.",
       "evidence": [
         {
-          "resource": "repo://tests/test_build_pack.py#L146-L163",
+          "resource": "repo://tests/test_build_pack.py#L148-L165",
           "version": "repo-lines-v1:sha256:7f0a1f51eeefa05dd3390ceed1d31ab9ee438111c61b5f356fc088f79c135611:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NDBjNDM0ZjJhNWFjZDA1NTJiMTNiZjJhYWYwOTM4MTI1YWVjMDFlMmJhMjAzZGI0ZjFkMmM2NTA2MjQ2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMGMwYzdkYTZlNGU4NTAxMjFiYTNiZGM4NGZjMWVjMjkyZjYzZWIzYWIyNTM0ZDQ1MTZjODY1YzM3Njc5MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYzQ0ZjFhYmZjMjY4NGRhNGIzYTkyZjRlOGUxNGI1YzIwY2RlNjFiODRkMjk5YzJkYmU3YzY4ZTYxNTg4N2IifQ"
         },
         {
-          "resource": "repo://tools/build-pack.py#L220-L226",
+          "resource": "repo://tools/build-pack.py#L221-L227",
           "version": "repo-lines-v1:sha256:2aa8283a121376a8519bae5a0c177982eead19d9b8440a8a0b8aa988723d90b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM0NGUyNWU4ZWU0MmE2ZmJiNTkwMDhhMWMzZGY4NDM0YjhkZjkwZjY0Yzc4NGQ4MjllMjk0YzYyNmFhNmFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I3NGEwZDQ2ZjViNjQ1YjZhY2MzOWQzNTNhZTM5MThiMTJkODc0NDE2ZDM4ZmMxMmQyMTMxMmUwZjBlZjVkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFmYTEyNTI0OGZiNmUzOGYxNDg5ZjlkZjg4NDA3NzY4MTNjYWNhYmVjNmE3NzY3ZGU5ZTE3OTU2YWJkMzc2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRkNmUwZDA2NTIwYWMxOTljZjM2ZDM4MDYxMTdhM2NkOWY4ZjBiNTA0MDA4MzQxYmQwNjM1NGFhMzg5NDdlMiJ9"
         },
         {
-          "resource": "repo://tools/build-pack.py#L275-L283",
+          "resource": "repo://tools/build-pack.py#L276-L284",
           "version": "repo-lines-v1:sha256:0ad4a585a894fb6c7890292b4eec18fb6bbd687bde14107171acf3b97475a433:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQzM2U4NWEzNmEzZGJjOGMyMWFhMjZhZjI2MTYzZjRiODI5Yzg0YzU1MjJlNGM5ZTc1ODRiMDVhOTI3ZWNhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RhM2I4MjQ0ZDNiMTRhZWU3OTE5YWQxZGE3ZWM5YjAzOWZkYTQwYTFiZDI5MTdjODM1ZjUyYjhmMmFmMjg4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ0NmM1MmMxZmY5MmJlY2UwZDIzYjQ5ODcyODdlMGIxZTdhNmIzZDlmMDliMzFmZmZmMWQ3ZGNmZGY4ODFkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdhNDVlNjFmYWNmZWFhNGJmNWJiMjY5MTY2ZDcwMDYyZjgzNjQ4NTlhNzY2NjEwODVkMGI1OWQ5MzY0ODgwOSJ9"
         },
         {
-          "resource": "repo://tools/build-pack.py#L335-L365",
+          "resource": "repo://tools/build-pack.py#L336-L366",
           "version": "repo-lines-v1:sha256:66a2358dac9a1ff5495cda0d618372e72b501bff68bf9e091105abf6399ca2b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYjUxOTM5M2VkMzljMGE2MzEzOGYxMTZkZGJkZjFkYjc2MjQ1ZTE1ODgwMjk1ZTgyZWRkODY0ZDBjZmU4ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YjFiYzc0NTBiN2MyZWRiNjE0YzlmMWIwZDM4ZjA3ZGJkNWUzOTI5MDcwN2FlODNkOTI4OTY2MDgxNmZhMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMTVlZjZkYzNkYjA5NTQ2NmM1N2U3NjMxYzM5NDg2ZTMxNDkzOGVjNTk0ZmVhM2IyNjljOTkyYjA0ZGUzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNTI4ZjAxYjA3YmJkY2E2NzA4ODNhY2I4ZjgwZGU0NjFmYTQxMjFjYWIzOTQ3NmEyNmY2YWIwN2RmNGIzMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b24100529294590945911ada34fd1cf",
+      "statement": "Pakku projects the native Modrinth export into separate reviewed client and server MRPACKs; the runnable dedicated ZIP uses the projected server MRPACK and discards native ServerPack output.",
+      "evidence": [
+        {
+          "resource": "repo://docs/building.md#L9-L17",
+          "version": "repo-lines-v1:sha256:d885989355a69de0949b45a37fb19b483332e4f7788a1ecde0b407bc67c43aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM0M2ZiODlkZDcxMzkxNzA2YmI2NTUzMzcxMzlhZTY2YWMxMGZhY2M0MjYyYmNkMjQ4YzIyOWNmMGUyNWQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODk0NDE1YjVjNmQzODBjZThjNDBlZTQyMGNjMzUzYjE4Mjg5Y2MwNmZjMjFiNWI5MzZmYmE2ZGZjMmU0ZDc2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVmOTMzNzEzODc3M2UyMDExOTk2N2RiMGJlMmU5M2IyN2YxZGQ0NjJmNjE5MjQzYjNjZThmNWE3MTYzOTU0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAxZDIxYWJhZjM4NDZiZDA5NTQwZDAwZGUzYWM5MDhiNjlkNDBmMjEyN2FiMjI1MmMyYmI2NDBiZWJmYTc1MCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T04:14:43.171Z"
+    "at": "2026-11-19T23:11:18.439Z"
   }
 }

@@ -12,6 +12,10 @@ venv/
 !.env.sample
 !.env.template
 
+# Local agent state
+/.codex/
+/.pi/
+
 # Native JVM diagnostics
 hs_err_pid*
 replay_pid*

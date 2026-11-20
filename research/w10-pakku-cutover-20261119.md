@@ -1,6 +1,6 @@
 # W10 Pakku cutover — 2026-11-19
 
-First authoritative Pakku commit: `1cc59e5d35aad3a888eb7fb73067cff48781016f`. Last verified Packwiz snapshot: `2356d775061a152ea7520cc59524715ef024550f`; it contains the current Create: Geology 6.0.1 pin (`zCYakOlg`) on both sides. This is not the delivered W5 snapshot. See [active build instructions](../docs/building.md) and the [earlier migration investigation](w10-pakku-migration.md).
+Pakku cutover commits: local `main` `1cc59e5d35aad3a888eb7fb73067cff48781016f`; W10-only private `main` `2b113ecfc712909ae5b4f376cc897615b0e6be49`. Last verified Packwiz snapshot: `2356d775061a152ea7520cc59524715ef024550f` (equivalent build inputs on private history at `38e4a6f`); it contains the current Create: Geology 6.0.1 pin (`zCYakOlg`) on both sides. This is not the delivered W5 snapshot. See [active build instructions](../docs/building.md) and the [earlier migration investigation](w10-pakku-migration.md).
 
 ## Gates
 
@@ -17,7 +17,7 @@ First authoritative Pakku commit: `1cc59e5d35aad3a888eb7fb73067cff48781016f`. La
 
 ## Active main verification
 
-A fresh build from local `main` at `36dc5863e5c328678cd26b3adae277a1d6f6e4b2` reproduced both Pakku MRPACK digests and the runnable server ZIP digest above. The offline inventory, workflow lint, Ruff and 84 tests passed. The byte-identical client remains covered by the Prism acquisition and in-world receipts; no repeat install or launch was required. Agent receipt: `run/w10-migration.B7Sy5V/active-main.tq3lUt/verification.log`. Remote `main` was not changed; the final workflow ran on the validation branch.
+A fresh build from local `main` at `36dc5863e5c328678cd26b3adae277a1d6f6e4b2` reproduced both Pakku MRPACK digests and the runnable server ZIP digest above. The offline inventory, workflow lint, Ruff and 84 tests passed. The byte-identical client remains covered by the Prism acquisition and in-world receipts; no repeat install or launch was required. Agent receipt: `run/w10-migration.B7Sy5V/active-main.tq3lUt/verification.log`. With owner approval, private `origin/main` fast-forwarded to `94f7acbe74c2581a739ce91076485dcff0982522` (W10-only Pakku cutover commit `2b113ecfc712909ae5b4f376cc897615b0e6be49`). [Main CI run 44664142499](https://github.com/Hellfrosted/mineaeronatics/actions/runs/44664142499) passed. The private branch preserves identical verified build inputs; its Packwiz baseline `38e4a6f913190d6d280fa84cd74d4505969390e4` can substitute for `2356d775061a152ea7520cc59524715ef024550f` in the rollback command below. No pack archives, unrelated local commits or agent-state directories were pushed.
 
 ## Exact build-path rollback
 
@@ -30,7 +30,8 @@ scratch=$(mktemp -d)
 packwiz=/absolute/path/to/verified/packwiz
 java21=/absolute/path/to/java21/bin/java
 mkdir "$scratch/src"
-git -C "$repo" archive 2356d775061a152ea7520cc59524715ef024550f | tar -x -C "$scratch/src"
+# Use 2356d775061a152ea7520cc59524715ef024550f in the original agent checkout.
+git -C "$repo" archive 38e4a6f | tar -x -C "$scratch/src"
 cd "$scratch/src"
 python3 tools/check-pack.py
 python3 tools/build-pack.py --packwiz "$packwiz" \

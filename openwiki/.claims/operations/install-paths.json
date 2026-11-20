@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f3d663152b7ca82c77d1f609ab3b4e535a66615a725c4ee5139630b4520344ed",
+  "pageVersion": "sha256:3170a73129845030904aa17a8c74655eb766caf27ed68b8c5ec688a05700f34b",
   "claims": [
     {
       "id": "claim_c2b16e3cc6d8432a896103219e83133a",
-      "statement": "The bootable server ZIP resolves a server mrpack into a pinned NeoForge installation, verifies server downloads and adds launch files without accepting the EULA.",
+      "statement": "The bootable server ZIP resolves a server MRPACK into a pinned NeoForge installation, verifies server downloads and adds launch files without accepting the EULA.",
       "evidence": [
         {
-          "resource": "repo://tools/build-server-zip.py#L125-L212",
-          "version": "repo-lines-v1:sha256:9b91d4bf9804f8b96dac08d82daf2589cf9c1370922d60e8d204dc97564a3ee2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMjVhYjcxNzg4NGEwNjRjOTk0NWIzZGUwZDg5YjAzY2FmNzNmZTFiNzVjN2E5ZTVlNWNhNzNjMWFmZWQwZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMDQzZWQ4YjNlMzg2Y2FkOGQxZWY4OWE1Yjc1NDI2MDQ5ZmVkYjFhNjFiZjIwNzQ4YTUxY2U0Y2FlZDBhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZmUwZjk1MGU4Mzg2NWRlMTY3NWZhMjY4NWIwNWJhODE1OTI3MmFkZTBmMDRmYTg5NGMxNjlkYzRjM2UxNTgifQ"
+          "resource": "repo://tools/build-server-zip.py#L125-L173",
+          "version": "repo-lines-v1:sha256:e2248f0b90f00d9a7805b637f9dd9816763c032a5de49871afb42216d2d99d13:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMjVhYjcxNzg4NGEwNjRjOTk0NWIzZGUwZDg5YjAzY2FmNzNmZTFiNzVjN2E5ZTVlNWNhNzNjMWFmZWQwZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZDgwMzdlZWRjMWRkMjg2MTlhM2U3ZTI5Zjg0YTIxNWQzYzBiOTdmMWJlYTJmMWE0MGVhNGRhMjMwNTZjZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMDQzZWQ4YjNlMzg2Y2FkOGQxZWY4OWE1Yjc1NDI2MDQ5ZmVkYjFhNjFiZjIwNzQ4YTUxY2U0Y2FlZDBhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZjlmMzAzOGNlNTc1Y2M0YWEyNGUyYzQ4NmU2ZGQyYWY5NzIwNzI1ODM3ZmJmMWEyZTBjMWY4YWQwODRkMzMifQ"
+        },
+        {
+          "resource": "repo://tools/build-server-zip.py#L174-L211",
+          "version": "repo-lines-v1:sha256:77ac42e32cd300fe825cb973e8f84f8b7e41938b39910e947cb79b970955708b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNGEyZjA1MzFiODhlM2M0NTA0MzZiNDJhNmEzYzJhODc2MmEzMDI5MTM2MTdlNDk4ZmM5M2ZhOTU2ZTIzNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMmZjMzhkYTkyYWQ4OTZhNTllOTc2MzZjMzZiYTU3NmRlYWE1MzViNjRhMWU3ZGViYjljOTM3MzA3ZmE4ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5M2JkNjZlMmJiNzFmM2I4YTkyNDA2NGJiZjdiMDdjNTkwM2E3NzNmYTRmOGMzNTQ2MDYwMzg2NjcxZDNhNzMifQ"
         },
         {
           "resource": "repo://tools/build-server-zip.py#L25-L83",
@@ -39,10 +43,20 @@
           "version": "repo-lines-v1:sha256:8286bf72f861d149831c9bd9f2c71641f17ef5cc3a7b6ae5b563a2c1b0d42b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDA5MjExZTk4ZWM4NThiMjI0ZTA1ZjdhOTk1NGM5YWVhOWZjMzBiMWYxY2VjNTIzZGM4MWJjMWEzNGFhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMGZmZGNlNWI5YjM4ZjcxMmQwOWM5NWNhODJlOTEzYjZjYzlkZDcxZTMwNzZjNzc4MzRhZWU2NmZiMzc3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTY5Y2Y3ODdlZjQ1NjdlMDFlYTEzOTM4ZWZiNjRlNDViY2VjZWMzMDZmZDk2ZWEyZTUyNzI5MDlmMjZjNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2M2I4ZmFlNzE5MmFhODk1ZmZhNzFlNTk3YTg3ODkyNDFjZjhiZDNmNDE3YzRmNGE1OTJjZTBlNTE2YzFhNzcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_dc507f677515485c9e282a187cedeebe",
+      "statement": "The supported private Pakku client install imports the checked MRPACK into a fresh Prism instance without the legacy Packwiz prelaunch hook.",
+      "evidence": [
+        {
+          "resource": "repo://docs/building.md#L29-L33",
+          "version": "repo-lines-v1:sha256:11f74d898d66d0bd56f1b4787cd1eb0f396517ae1c717d89508255bc72c78436:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NThiMGZiZmMwM2Y2Y2MzZjY5YzIyMjVmZDhhMjFhMjA1ZGU0YWIxZDI1MzBhMjY3YzVjMzY2ZjQyMGFiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBhZWE3N2VlNDk2MDFmNGE4NzQ2ODAxOTViZjJkMDU3NWMzMDBiZmQ3YjcwYjYwNGRmODQwOTU5ZjUzM2YxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ5OWNiZDI2MjE1OTgwNjRkMzA3YmY5MWQ2MGUwMDlmOWE4ODlmMjU4NTllYjRiNDdjZmRjZjljOGIxNDYwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVmMjAwNjk0MzRmMzZiNTY1YzE5ZDM0NDYzMWFmZjhiOWQyZjIyMjdjYjMzM2U3ZGNhMmVhOTMzMzU1ZjAwNyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-18T04:14:43.171Z"
+    "at": "2026-11-19T23:11:18.439Z"
   }
 }
