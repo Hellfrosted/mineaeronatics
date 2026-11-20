@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-11-16  
 **Target:** Minecraft 1.21.1, NeoForge 21.1.266  
-**Scope:** Deep Seas, Compact Controls, and Tilting Controls. Findings are based on official Modrinth version/project APIs, the authors' project/source pages, and the official CurseForge listing. Following the audit, Deep Seas 3.4.8 and Tilting Controls 0.9.0 were staged in the Packwiz manifest as experimental trials; neither is runtime-approved.
+**Scope:** Deep Seas, Compact Controls, and Tilting Controls. Findings are based on official Modrinth version/project APIs, the authors' project/source pages, and the official CurseForge listing. Following the audit, Deep Seas 3.4.8 and Tilting Controls 0.9.0 were staged in the snapshot manifest as experimental trials; neither is runtime-approved.
 
 ## Recommendation
 
@@ -18,7 +18,7 @@ Both staged entries are active in every generated client/server archive because 
 
 ## Pack and dependency fit
 
-The current pack pins Create 6.0.10, Create Aeronautics 1.3.2, Sable 2.0.6, and client-only Sodium 0.8.13. Their current Packwiz metadata is in `pack/mods/create.pw.toml`, `pack/mods/create-aeronautics.pw.toml`, `pack/mods/sable.pw.toml`, and `pack/mods/sodium.pw.toml`. The builder accepts direct Modrinth CDN URLs with SHA-512 and rejects optional mods; therefore the three artifacts below satisfy the download-format constraint, but the controls comparison must not be represented as optional toggles in the same archive.
+The current pack pins Create 6.0.10, Create Aeronautics 1.3.2, Sable 2.0.6, and client-only Sodium 0.8.13. Their current metadata is in `pack/mods/create.pw.toml`, `pack/mods/create-aeronautics.pw.toml`, `pack/mods/sable.pw.toml`, and `pack/mods/sodium.pw.toml`. The builder accepts direct Modrinth CDN URLs with SHA-512 and rejects optional mods; therefore the three artifacts below satisfy the download-format constraint, but the controls comparison must not be represented as optional toggles in the same archive.
 
 - **Deep Seas 3.4.8:** Modrinth's exact version record marks Create, Create Aeronautics, Sable, and Sodium as required; Fusion is marked embedded and should not be separately added on that basis. Iris & Oculus Flywheel Compat is optional. The project README also describes Create, Create Aeronautics, and Sable as dependencies. The upstream 3.0.0 release notes state minimums of Aeronautics 1.3.2+, Simulated 1.3.0+, Sable 2.0.3+, and Sodium 0.8.12+ (client); the existing Aeronautics, Sable, and Sodium pins satisfy those stated minimums, and Create 6.0.10 is already in the pack. The 3.4.8 API record does not give dependency version ranges. Sodium remains client-only; do not change its side based on the project-level required relation. The optional shader compatibility mods are not prerequisites for a no-shader trial.
 - **Tilting Controls 0.9.0:** Modrinth records Create, Create Aeronautics, and Sable as required. These are all already pinned in the pack. Its version record says client and server. CurseForge's official dependencies page also names these three required projects.
@@ -69,6 +69,6 @@ A successfully built archive, matching SHA-512, clean startup, or feature regist
 
 ## Sources and evidence limits
 
-Primary artifact evidence is linked inline to each Modrinth version API record, which provides the exact loader/game version, environment, dependencies, CDN URL, file size, and SHA-512. First-party listing evidence is linked to the corresponding Modrinth pages and, for Tilting Controls and Deep Seas, official CurseForge pages. Source/license observations link to author repositories and the named upstream license. The Packwiz-side requirements cited above were read from the manifest metadata and `docs/building.md`. The research itself made no manifest changes; the later staging is recorded in the trial metadata and evaluation ledger.
+Primary artifact evidence is linked inline to each Modrinth version API record, which provides the exact loader/game version, environment, dependencies, CDN URL, file size, and SHA-512. First-party listing evidence is linked to the corresponding Modrinth pages and, for Tilting Controls and Deep Seas, official CurseForge pages. Source/license observations link to author repositories and the named upstream license. The snapshot side assignments cited above were read from the manifest metadata and `docs/building.md`. The research itself made no manifest changes; the later staging is recorded in the trial metadata and evaluation ledger.
 
 No candidate jar was installed, launched, or benchmarked as part of this research or staging change. Hashes above are publisher-provided Modrinth API values, not locally recomputed digests. Staging is not runtime certification or legal advice; the gameplay, performance, and distribution gates in this report remain open.

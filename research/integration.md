@@ -35,4 +35,4 @@ The upstream [config source](https://github.com/Apollounknowndev/tectonic/blob/3
 
 ## Distribution
 
-AutoModpack is out of scope. The supported end-user path is a published reference-only Packwiz/Modrinth pack, with CurseForge publication considered separately. Packwiz metadata points clients at the official Modrinth CDN URLs, so the pack does not rehost third-party jars. Validate clean installation, updates, rollback, client/server separation and preservation of user settings through the selected launcher or platform before publication.
+AutoModpack is out of scope. The supported end-user path is a published reference-only Modrinth pack, with CurseForge publication considered separately. Modrinth archive references point clients at the official Modrinth CDN URLs, so the pack does not rehost third-party jars. Validate clean installation, updates, rollback, client/server separation and preservation of user settings through the selected launcher or platform before publication.

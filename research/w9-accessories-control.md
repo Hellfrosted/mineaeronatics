@@ -192,10 +192,7 @@ relevant existing SOFA post was found, so there was no knowledge to vote on or r
 No reusable project-wide guidance emerged to publish.
 
 I used Context7's current NeoForge documentation to check mod metadata's Mixin
-configuration form. This work edits Packwiz metadata and pins a prebuilt Modrinth
-artifact; it does not add a new NeoForge API call. The official Packwiz metadata form
-records the artifact URL, SHA-512, and Modrinth version in the metafile and includes
-that metafile in the Packwiz index.
+configuration form. The trial pinned a prebuilt Modrinth artifact; it did not add a NeoForge API call.
 
 For the beta54 repin I searched SOFA again for the Accessories/Aether mixin failure and
 for guidance on advancing a pinned mod version. No matching post exists, so there was
@@ -210,15 +207,14 @@ were regenerated. This is the smallest reproducible manifest change demonstrated
 runtime test; Aether and Tailcraft source/JARs were not edited. The pack remains private
 development work. No publication or distribution decision is implied.
 
-`python3 tools/check-pack.py` and `tools/verify-pack.py` both pass (140 indexed files,
+The historical inventory and artifact validation passed (140 indexed files,
 all artifact hashes match). The regenerated reference build is
 `run/acc54-packbuild/`: client.mrpack SHA-256
 `95777687952e304e9672e7cbf878dee2e4b5da42bd193e142637ac7f22450f03` (114 mod
 references, 28 overrides), server.mrpack SHA-256
 `6dbf8519f9940d1fbf46ecdfa05f4d02be143e2f60e6f3d9edaf7071b999c8b1` (92 references,
 28 overrides). Both carry exactly one Accessories reference at beta54 with the matching
-SHA-512. The pin was produced with `packwiz` SHA-256
-`468f40ebfd0d1cba8f23b390dd30d42ec8cf1b91a9ce815bda45a7ac7f36eba3`.
+SHA-512..
 
 Remaining work includes a second full-pack client join, authenticated account login,
 forced DERP fallback, longer representative gameplay/progression, and performance

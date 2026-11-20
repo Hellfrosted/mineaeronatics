@@ -5,7 +5,7 @@ description: What offline checks verify and how to separate drift reports and is
 tags: [validation, ci, compatibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-19T23:11:18.439Z
+    at: 2026-11-20T03:51:27.932Z
 sources:
   - id: openwiki-source-7f1128611d8d832ea8e26c38
     resource: repo://.github/workflows/validate.yml
@@ -21,7 +21,7 @@ sources:
     resource: repo://tools/install-tmrv-local.py
   - id: openwiki-source-6156ffda642259194215ac07
     resource: repo://tools/make-tmrv-test-mrpack.py
-generated: { by: "pi", at: "2026-11-19T23:11:18.439Z" }
+generated: { by: "pi", at: "2026-11-20T03:51:27.932Z" }
 ---
 
 ## Offline checks
@@ -31,11 +31,11 @@ python3 tools/audit-pakku.py --inventory
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub-hosted CI runs Ruff, offline Pakku inventory and the Python fixture suite without the private witness. Inventory checks manifest/lock membership and recognized sides; fixture coverage is not proof that the full mod set downloads or runs. Validate private overrides and artifact parity separately on the agent machine. The Packwiz index check is retained for rollback.
+GitHub-hosted CI runs Ruff, offline Pakku inventory and the Python fixture suite without the private witness. Inventory checks manifest/lock membership and recognized sides; fixture coverage is not proof that the full mod set downloads or runs. Validate private overrides and artifact parity separately on the agent machine.
 
 ## Drift is not an upgrade decision
 
-`tools/audit-pakku.py` queries Modrinth metadata for the reviewed Pakku lock without applying upgrades. Exceptions are reported separately. The legacy Packwiz audit (`tools/audit-versions.py`) shares the version selector and retains its state-file options. It prefers an exact Minecraft 1.21.1 match over its 1.21 fallback and ranks candidates by publication date, not version string. A different selected version ID is reported as drift; sources without Modrinth metadata and request errors are reported separately. No drift reported is not proof that all mods were checked. With `--state` and `--max-age`, a fresh state file can skip the network check. The audit does not edit Packwiz pins.
+`tools/audit-pakku.py` checks Modrinth for version-ID drift without changing pins. It prefers an exact Minecraft 1.21.1 match over 1.21 and ranks eligible versions by publication date. Sources without Modrinth metadata and failed requests are reported separately.
 
 ## Isolate the compatibility change
 

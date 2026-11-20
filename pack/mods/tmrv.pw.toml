@@ -1,8 +1,0 @@
-name = "Too Many Recipe Viewers Updated"
-filename = "toomanyrecipeviewers-0.9.4-mc.21.1.jar"
-side = "client"
-
-[download]
-url = "https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar"
-hash-format = "sha512"
-hash = "09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab"

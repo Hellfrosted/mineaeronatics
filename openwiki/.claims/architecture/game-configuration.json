@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:be1466606c0717e5cd418e9830fbdc4c560914626df7b0adc68447634990adff",
+  "pageVersion": "sha256:bc27f79ee870a0ecbff53bb8ea907bf7ae3cf0a844abcf1bc1e033537dd41959",
   "claims": [
     {
       "id": "claim_a3a034dfd90b4858b7192a77888b20b5",
       "statement": "Open Loader is pinned on both sides. The amber catalyst loot table is conditional on the item existing, and its pool checks whether the block survives the explosion.",
       "evidence": [
         {
-          "resource": "repo://pack/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json#L1-L25",
+          "resource": "repo://overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json#L1-L25",
           "version": "repo-lines-v1:sha256:80e9c75e4f7db3ca336f3441ca3bd17198b212542afb0f4661e0f301167974f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZjY5OTZlM2IxNWRmYjQzODYzMDAxYzcyZDNhNTM5ZGU3MGUzOGUyYTllZDIwZGU1OTExMDRhODI4NjRmNjYifQ"
         },
         {
-          "resource": "repo://pack/mods/open-loader.pw.toml#L1-L3",
-          "version": "repo-lines-v1:sha256:232ef505da43c38f205fc3b9b65bfc666639daa6cb06bbd3ab2438b6f14505d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRmYjYxM2Q4NzFlYmE3YTA2MmJkMDg4NTQ3NTNkNmJkZGZiZDgwYmJjOWRkMWRkYmFjMWMxMDZlN2ZhYmRhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc0YjNlZWFjYzMxMGUyNWYwM2FjMTYxYjlhNzQxNWI3Mjc3M2ZiYzA4NjdhNGIwY2RmMzc3NzI1YzYzN2Y5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI5M2MwNTFmYjgzN2YwMDEwZDI3NjkzMDU2NzFjNzI3NDk4NTAyN2JlYTg4YzI1ZTc1Y2EyNWQ4MTdhY2ZlMiJ9"
+          "resource": "repo://research/w10-pakku-slice/full-source/pakku.json",
+          "version": "repo-file-v1:sha256:b5f85cf3cd594c81b546eefa102ca4b3febdb71287e3cd72665ab5616562385e"
         }
       ]
     },
@@ -21,11 +21,11 @@
       "statement": "The trial configuration leaves takeover off and all worldgen warnings enabled; GPU and GPU biomes are disabled.",
       "evidence": [
         {
-          "resource": "repo://pack/config/generatoraccelerator2/compat.toml#L1-L3",
+          "resource": "repo://overrides/config/generatoraccelerator2/compat.toml#L1-L3",
           "version": "repo-lines-v1:sha256:174f2c0b799c16f26103c66093a5436beea016efde8205614032c507b3fb0ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU3MmE5YTY5ZWUyODdmMjEwMTE2ZWUxNGJjMTJiY2RmMDUwMWZlNGQwNzU5ZDRhMjYyODQ5ZmQ0YjdjZDEyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmViOWI5YmM1MTcxNDg2NWRkNjJjMGE0NjY5ODQzNzM5N2JiYmQ0OWYzNDMwMTZkZjgzMjMyYzM1YzExZDUyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://pack/config/generatoraccelerator2/gpu.toml#L1-L4",
+          "resource": "repo://overrides/config/generatoraccelerator2/gpu.toml#L1-L4",
           "version": "repo-lines-v1:sha256:c5d2b45474c26645a0c08b92f5e6192fcae7b9ceb4eb623d4c7bdbf5b313a888:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU5MTcwNzVkOGFkOGY0NDBmYjQwN2M4MDM0MGM4ZGI4YzE3ZGRkNTIyOWNlOWZhNjUzZGI2MmJkMzgxM2YwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhODNjZTdmYWFmMTUxMWZkMmMzOWU1N2ExMjdmMDcwNmY3Njg3OTMyODE2NDMwY2EyNGM0N2MxMzE4M2U5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -36,13 +36,13 @@
       "evidence": [
         {
           "resource": "repo://docs/building.md#L5-L16",
-          "version": "repo-lines-v1:sha256:440ec5d80f43e7d172f39e2b376dda7cb9f995a9ce58f47501de49e4f11ec3b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MzExNzQ3ZTVjMzlhZTVkMTRiNDcxODdhYjk5MzM5MjNkNmI5NzI1OWY2ZGFhMWY2NjA2MmQ2M2I3ODU5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMjc4YTY2MDMxNWI5Mjk3NmUwYTQwNWUyNzliMzFhNDgxNDM4MTVkMjc5NjY5YWQzZmRjNmZlZTY1YzcyYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZTg4NTQ5MWNkNTBlY2Q2MzI1ZTg5MmMzN2RmZTUxYTY3NjdkMjU1ZmZjN2IzMGI2ZmFiZjA5OWViMjU0ODcifQ"
+          "version": "repo-lines-v1:sha256:21eb9c9f94263602d762fb4a7366ca0c5e506c9556f3a6f12da018d4518f4bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MzExNzQ3ZTVjMzlhZTVkMTRiNDcxODdhYjk5MzM5MjNkNmI5NzI1OWY2ZGFhMWY2NjA2MmQ2M2I3ODU5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMjc4YTY2MDMxNWI5Mjk3NmUwYTQwNWUyNzliMzFhNDgxNDM4MTVkMjc5NjY5YWQzZmRjNmZlZTY1YzcyYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZTg4NTQ5MWNkNTBlY2Q2MzI1ZTg5MmMzN2RmZTUxYTY3NjdkMjU1ZmZjN2IzMGI2ZmFiZjA5OWViMjU0ODcifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-19T23:11:18.439Z"
+    "at": "2026-11-20T03:51:27.932Z"
   }
 }

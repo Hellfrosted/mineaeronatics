@@ -5,7 +5,7 @@ Added at the pack owner's explicit request on 2026-11-17 after a review advised 
 ## Exact artifact and rights
 
 - Version: NeoForge 1.21.1 `2.0.21`, build `259`, release tag [v2.0.21.1](https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/tag/v2.0.21.1), published 2026-11-10. Do not substitute the moving `dev/1.21.1/2.0` branch.
-- Packwiz reference: `pack/mods/generatoraccelerator2.pw.toml`, publisher GitHub release URL, side `both`. No JAR is committed.
+- Snapshot reference: publisher GitHub release URL, side `both`. No JAR is committed.
 - SHA-256: `b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638`.
 - SHA-512: `4c120b0af5f2f3d138075166b0dbe180563b0ded00c8149f3400df9a91b10e4472673e5cfad01a40f6dcd60eed263b519b69af726d209bc3e849a27d051e6c10`, size 4,020,858 bytes.
 - Declared requirements: Minecraft `[1.21.1,1.21.2)`, NeoForge `[21.1,)`, Java `[21,)`; client and server. Pack pins are Minecraft 1.21.1, NeoForge 21.1.266 and Java 21. The artifact declares NeoForge 21.1.262 in its build metadata; compatibility with the pack's loader was covered by the unmodified-server smoke test below; the client has not been runtime-tested.
@@ -22,7 +22,7 @@ This is **not** evidence that an entire optimizer is removed, that C2ME/Lithium/
 
 ## Trial settings
 
-Partial, source-checked configuration is indexed under `pack/config/generatoraccelerator2/`:
+Partial, source-checked configuration is indexed under `overrides/config/generatoraccelerator2/`:
 
 - `compat.toml`: `takeOver = false`, retaining the established performance mods' paths while GA2 stands down where they overlap. This sacrifices overlap performance to isolate the first comparison. Flipping to true is a separate experiment, not an automatic upgrade.
 - `compat.toml`: `worldgenWarnings = "all"` preserves the generation diagnostics rather than the release default `hidden`. The code says `takeOver` is read from the file before configs load, so restart after changing it.
@@ -47,7 +47,7 @@ Client boot/join, multiplayer and performance have not been tested. Startup cann
 5. Test 10–15 players, a real GPU, shaders and visual playable-area/render reach separately. No observable shader improvement is implied.
 6. If adding takeover or GPU, repeat comparisons for those individual switches; do not attribute or blame GA2 for a simultaneous unrelated pack change.
 
-Passing packwiz build and unit tests means the reference and configs are deliverable, not that GA2 is safe for an existing world. If fresh-world differences, modpack-specific regressions, or no measurable worthwhile benefit appear, **remove the trial rather than silently accepting the overlap**.
+Passing the build and unit tests means the reference and configs are deliverable, not that GA2 is safe for an existing world. If fresh-world differences, modpack-specific regressions, or no measurable worthwhile benefit appear, **remove the trial rather than silently accepting the overlap**.
 
 ## Source and issue links
 

@@ -11,7 +11,7 @@ This is an agent-machine runtime verification record, not a release approval. It
 | `client.mrpack` (113 references; 28 overrides) | `b833884f7f9ee8faaf2878d419587afe4edb5202a4cced4bd4e5ca56622b58a7` |
 | `server.mrpack` (91 references; 28 overrides) | `cbca918a2e526cbee04dafc7f7b7b8f9e5b4c61f4ed1ef513c22296e296661c8` |
 
-Pinned Packwiz export was repeated after the ServerCore path correction. This test snapshot's client archive references original TMRV 0.9.0; the later current client archive references TMRV Updated 0.9.4 and has separate install evidence. Client recipe coverage was not tested against that archive's exact bytes. These hashes identify the server test input and a matching client export, not an immutable release lock.
+Pinned export was repeated after the ServerCore path correction. This test snapshot's client archive references original TMRV 0.9.0; the later current client archive references TMRV Updated 0.9.4 and has separate install evidence. Client recipe coverage was not tested against that archive's exact bytes. These hashes identify the server test input and a matching client export, not an immutable release lock.
 
 ## Fresh server install and boot
 

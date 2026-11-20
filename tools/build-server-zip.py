@@ -214,7 +214,7 @@ def build(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True,
-                        help='built server.mrpack from tools/build-pack.py')
+                        help='projected server.mrpack from tools/build-pakku.sh')
     parser.add_argument('--output', type=Path, required=True, help='output .zip path')
     parser.add_argument('--java', default='/usr/lib/jvm/java-21-openjdk-amd64/bin/java',
                         help='Java 21 binary used to run the NeoForge installer')

@@ -10,10 +10,9 @@ Files may be partial. Only keys the pack actually changes belong here; anything 
 the mod's own default, so a mod update that adds a setting is not silently pinned to an old
 value. Do not copy a whole generated `*-server.toml` in here.
 
-`defaultconfigs/` is shared by both sides in the loader, so `tools/build-pack.py` ships it in
-both archives. A value that must differ between single-player and dedicated needs a
-`side-overrides/` copy instead, which is the same split the TerraFirmaGreg pack performs for
-`tfc-server.toml` (see [the study](../research/terrafirmagreg-modern.md)).
+`defaultconfigs/` is shared by both sides in the loader. Stage reviewed changes in the
+private Pakku override root and update the tracked checksums. Use side-specific private
+overrides for values that must differ between single-player and dedicated.
 
 ## Two structures, two limits
 
@@ -49,7 +48,7 @@ JARs and both differ from what an intuitive reading of the key name suggests.
 Create `maxBeltLength`, `linkRange`, `maxRotationSpeed`, `hosePulleyBlockThreshold`; all
 `aeronautics-server.toml` propeller and burner values; `simulated-server.toml`'s own
 `maxBlocksMoved` (leaving the physics ceiling generous is the point of the Create change);
-ServerCore `dynamic.enabled` (off, set deliberately in `pack/config/servercore/config.yml`);
+ServerCore `dynamic.enabled` (off, set deliberately in `overrides/config/servercore/config.yml`);
 `neoforge-server.toml` `removeErroringEntities` / `removeErroringBlockEntities` (false, so a
 broken entity is visible rather than silently deleted).
 

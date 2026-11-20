@@ -31,7 +31,7 @@ Scope: every data row of `research/candidates.csv` rows 1–123 (1-based, header
 
 - `create-connected` (pinned): #317 "Crash when assemble a sable contraption" (open), #313 incompatibility with create propulsion (open), #315 soft-compat startup warnings (open), #320/#321 open. Tracked as sable-interaction risk, not an established pack defect.
 - `create-radars`: #143 "Missing model JSONs cause 100s+ startup delay" (open), #151 jammer recipe uses nonexistent tag (open), #150 crash with Sable objects (closed), #142 Cobblemon incompatibility (open, irrelevant here).
-- `create-deco`: #301 "not loading with new neoforge version" (open), #299 "Error Loading Mods" (open), #297 third-party downloads for Packwiz/Prism (open, relevant to W10).
+- `create-deco`: #301 "not loading with new neoforge version" (open), #299 "Error Loading Mods" (open), #297 third-party downloads in third-party launchers (open, relevant to W10).
 - `going-ballistic`: #7 mass typo + tick desync (open), #2 CBC Modern Warfare compat request (open), #4 conflict with CBC (closed), #5 sable recoil (closed), #1 "guns way too OP" (closed).
 - `sim-copycats`: #6 Copycats+ compat (closed), #5 Envelope Bridge bug (closed), #3 toughness/hardness messy for CBC (open), #1 weird levitation in 1.1.1 (closed).
 - `climbable-ropes`: mostly closed bugs; no open blocking compatibility report.

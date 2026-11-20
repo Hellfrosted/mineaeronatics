@@ -5,16 +5,16 @@ description: Start here to change a pack pin, build an archive, test a compatibi
 tags: [quickstart, minecraft, pakku]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-19T23:11:18.439Z
+    at: 2026-11-20T03:51:27.932Z
 sources:
   - id: openwiki-source-7f1128611d8d832ea8e26c38
     resource: repo://.github/workflows/validate.yml
-  - id: openwiki-source-7ca6d583daedb3611bd1d23f
-    resource: repo://pack/pack.toml
-generated: { by: "pi", at: "2026-11-19T23:11:18.439Z" }
+  - id: openwiki-source-f349c89559c4cd2925a6a0e8
+    resource: repo://research/w10-pakku-slice/full-source/pakku-lock.json
+generated: { by: "pi", at: "2026-11-20T03:51:27.932Z" }
 ---
 
-Mineaeronatics is an experimental Create and Aeronautics pack. Pakku is the active build path. The verified cutover targets **Minecraft 1.21.1 and NeoForge 21.1.266**, matching the frozen Packwiz rollback manifest. Use a fresh instance and a disposable world when playtesting.
+Mineaeronatics is an experimental Create and Aeronautics pack. Pakku is the active build path. The Pakku lock targets **Minecraft 1.21.1 and NeoForge 21.1.266**. Use a fresh instance and a disposable world when playtesting.
 
 | I want to… | Start here |
 | --- | --- |

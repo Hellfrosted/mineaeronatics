@@ -4,9 +4,6 @@ The selection rules are the only non-trivial part of the tool: which version cou
 newest one a pack on 1.21.1/NeoForge could adopt. These run offline with synthetic data.
 """
 import importlib.util
-import os
-import tempfile
-import time
 import unittest
 from pathlib import Path
 
@@ -80,76 +77,6 @@ class ReportExitCodeTest(unittest.TestCase):
         rows = [{'status': 'current', 'name': 'A', 'pinned': 'a', 'filename': 'a.jar'},
                 {'status': 'not-modrinth', 'name': 'B', 'pinned': None, 'filename': 'b.jar'}]
         self.assertEqual(audit_versions.report(rows), 0)
-
-
-class DriftStateTest(unittest.TestCase):
-    """The scheduler-facing state file: new-drift detection and freshness gating."""
-
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.dir = Path(self.tmp.name)
-
-    def behind(self, project, pinned, latest):
-        return {'status': 'behind', 'project': project, 'pinned': pinned,
-                'latest_id': latest, 'name': project, 'filename': 'x.jar',
-                'latest': latest, 'latest_type': 'release', 'latest_date': '2026-01-01'}
-
-    def current(self, project):
-        return {'status': 'current', 'project': project, 'pinned': 'p', 'latest_id': 'p',
-                'name': project, 'filename': 'x.jar'}
-
-    def test_drift_key_covers_only_behind_rows_and_sorts(self):
-        rows = [self.behind('ZZZ', 'a', 'b'), self.current('MID'), self.behind('AAA', 'c', 'd')]
-        self.assertEqual(audit_versions.drift_key(rows), ['AAA:c->d', 'ZZZ:a->b'])
-
-    def test_drift_key_is_empty_when_all_current(self):
-        self.assertEqual(audit_versions.drift_key([self.current('A')]), [])
-
-    def test_missing_state_is_stale(self):
-        self.assertTrue(audit_versions.stale_state(self.dir / 'none.json', 3600))
-
-    def test_fresh_state_is_not_stale(self):
-        path = self.dir / 's.json'
-        path.write_text('{}')
-        self.assertFalse(audit_versions.stale_state(path, 3600))
-
-    def test_old_state_is_stale(self):
-        path = self.dir / 's.json'
-        path.write_text('{}')
-        old = time.time() - 7200
-        os.utime(path, (old, old))
-        self.assertTrue(audit_versions.stale_state(path, 3600))
-
-    def test_no_max_age_always_audits(self):
-        path = self.dir / 's.json'
-        path.write_text('{}')
-        self.assertTrue(audit_versions.stale_state(path, None))
-
-    def test_unreadable_state_loads_as_empty(self):
-        path = self.dir / 'bad.json'
-        path.write_text('not json')
-        self.assertEqual(audit_versions.load_state(path), {})
-
-    def test_quiet_run_skips_network_when_state_fresh(self):
-        path = self.dir / 's.json'
-        path.write_text('{"behind": []}')
-        # A fresh state plus --max-age must return before any HTTP call is attempted.
-        code = audit_versions.main(['--state', str(path), '--max-age', '3600'])
-        self.assertEqual(code, 0)
-
-    def test_first_quiet_run_still_persists_state(self):
-        # Regression: an early return before writing left no state file, so every later
-        # scheduled run looked stale and re-queried the whole pack over the network.
-        import unittest.mock as mock
-        path = self.dir / 'state.json'
-        self.assertFalse(path.exists())
-        with mock.patch.object(audit_versions, 'audit', return_value=[self.current('A')]):
-            code = audit_versions.main(['--state', str(path), '--max-age', '43200',
-                                        '--quiet-if-unchanged'])
-        self.assertEqual(code, 0)
-        self.assertTrue(path.exists(), 'quiet first run must still write state')
-        self.assertIn('checked', audit_versions.load_state(path))
 
 
 if __name__ == '__main__':

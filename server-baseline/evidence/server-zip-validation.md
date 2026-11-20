@@ -37,13 +37,7 @@ The loader class confirming this is in
 
 ## Build
 
-```sh
-python3 tools/build-pack.py --packwiz ~/go/bin/packwiz \
-  --packwiz-sha256 468f40ebfd0d1cba8f23b390dd30d42ec8cf1b91a9ce815bda45a7ac7f36eba3 \
-  --output /tmp/minea-build
-python3 tools/build-server-zip.py --source /tmp/minea-build/server.mrpack \
-  --output /tmp/minea-build/server.zip
-```
+The server ZIP was constructed from the verified snapshot’s server MRPACK. See the [current build guide](../../docs/building.md) for build commands.
 
 | Artifact | Detail | SHA-256 |
 | --- | --- | --- |

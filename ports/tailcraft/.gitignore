@@ -1,40 +1,20 @@
-# Gradle output and caches
-.gradle/
-**/.gradle/
-**/build/
+# Tailcraft port: rules specific to this Gradle + Go subproject.
+#
+# Shared rules (OS/IDE metadata, *.log, hs_err_pid*/replay_pid*/*.hprof,
+# .gradle/, build/, .env*, **/config/tailcraft/server.key) live in the
+# repository root .gitignore and are deliberately not repeated here.
 
-# Minecraft development instances (saves, logs, options, extracted helpers)
+# Gradle/Minecraft development instances (saves, logs, options, extracted
+# helpers). Root /run/ is anchored to the top level, so this subproject needs
+# its own unanchored run/ rule.
+run/
 mod/run/
 mod/run-*/
-run/
 
 # Go build output
 helper/tailcraft-helper
 helper/tailcraft-helper.exe
 helper/bin/
 
-# IDE and operating-system metadata
-.idea/
-.eclipse/
-.vscode/
-*.iml
-.DS_Store
-.stfolder/
-
-# Local diagnostics and temporary files
-*.log
-*.tmp
-hs_err_pid*
-replay_pid*
-*.hprof
-*.log.gz
-
-# Local environment, retained upstream demo media, and persistent server identity
-# The demo is not referenced by the vendored source or build.
+# Retained upstream demo media: not referenced by the vendored source or build.
 tailcatmcdemo.mp4
-.env
-.env.*
-!.env.example
-!.env.sample
-!.env.template
-**/config/tailcraft/server.key

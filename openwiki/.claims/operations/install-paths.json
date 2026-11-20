@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3170a73129845030904aa17a8c74655eb766caf27ed68b8c5ec688a05700f34b",
+  "pageVersion": "sha256:f2b2f19451f3d3b552f88bc6d13e7da839b73df24e93ac0a680eec007e20c81f",
   "claims": [
     {
       "id": "claim_c2b16e3cc6d8432a896103219e83133a",
@@ -31,32 +31,18 @@
       ]
     },
     {
-      "id": "claim_6411d70708f949e097a2ef210532089a",
-      "statement": "The Prism ZIP configures a platform-specific bundled updater to run against the instance's Minecraft directory before launch.",
-      "evidence": [
-        {
-          "resource": "repo://tests/test_build_prism_instance.py#L48-L88",
-          "version": "repo-lines-v1:sha256:be0ad2d69482292c0ddca70782d10619d7a1ed19c3c053353af8a18749b10936:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MGFhNzYwY2RmNzBiNGQyOWVkYWU0MjhkMGMyMjcxM2Y0OTMwMzg5NTk2Y2Y5ODYwODNjMjRhMDVkZWU4YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWFhZTllMDA0NDkxOWMxMzkwN2NhNmU2NWUyYTU4MzM3MmUyZmQzMGVjNWYxYjgxY2U0ZjRkZTA0YmU2ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMTdiZWI5ZDg2YmVkNTNkMzc2ZTA2OTQzM2Q2ZDA5OWU1YmZiNGMyMjFlYzcyZDQzOWE0NDk5ODIzN2FhMzgifQ"
-        },
-        {
-          "resource": "repo://tools/build-prism-instance.py#L22-L82",
-          "version": "repo-lines-v1:sha256:8286bf72f861d149831c9bd9f2c71641f17ef5cc3a7b6ae5b563a2c1b0d42b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDA5MjExZTk4ZWM4NThiMjI0ZTA1ZjdhOTk1NGM5YWVhOWZjMzBiMWYxY2VjNTIzZGM4MWJjMWEzNGFhNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMGZmZGNlNWI5YjM4ZjcxMmQwOWM5NWNhODJlOTEzYjZjYzlkZDcxZTMwNzZjNzc4MzRhZWU2NmZiMzc3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTY5Y2Y3ODdlZjQ1NjdlMDFlYTEzOTM4ZWZiNjRlNDViY2VjZWMzMDZmZDk2ZWEyZTUyNzI5MDlmMjZjNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2M2I4ZmFlNzE5MmFhODk1ZmZhNzFlNTk3YTg3ODkyNDFjZjhiZDNmNDE3YzRmNGE1OTJjZTBlNTE2YzFhNzcifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_dc507f677515485c9e282a187cedeebe",
-      "statement": "The supported private Pakku client install imports the checked MRPACK into a fresh Prism instance without the legacy Packwiz prelaunch hook.",
+      "statement": "The supported private client install verifies the expected archive digest and imports the projected MRPACK into a fresh Prism instance.",
       "evidence": [
         {
-          "resource": "repo://docs/building.md#L29-L33",
-          "version": "repo-lines-v1:sha256:11f74d898d66d0bd56f1b4787cd1eb0f396517ae1c717d89508255bc72c78436:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NThiMGZiZmMwM2Y2Y2MzZjY5YzIyMjVmZDhhMjFhMjA1ZGU0YWIxZDI1MzBhMjY3YzVjMzY2ZjQyMGFiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBhZWE3N2VlNDk2MDFmNGE4NzQ2ODAxOTViZjJkMDU3NWMzMDBiZmQ3YjcwYjYwNGRmODQwOTU5ZjUzM2YxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ5OWNiZDI2MjE1OTgwNjRkMzA3YmY5MWQ2MGUwMDlmOWE4ODlmMjU4NTllYjRiNDdjZmRjZjljOGIxNDYwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVmMjAwNjk0MzRmMzZiNTY1YzE5ZDM0NDYzMWFmZjhiOWQyZjIyMjdjYjMzM2U3ZGNhMmVhOTMzMzU1ZjAwNyJ9"
+          "resource": "repo://docs/building.md#L29-L31",
+          "version": "repo-lines-v1:sha256:c1992fccf68217871eb3d2fe04c01d27da4096351bd7fb5475255b52fe96f678:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFiYjU3OWRlNjc1NTgxZjY5NWI1MTQxYmE2MTA5NjQ4Y2UzNDQzNzEwNTA5ZGU0MjgxMWNmYWMxY2MwZDdkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIyMWJiODQ3ZjczNjg1Mjg2OWViZjkyMjhiOWFlZWRjMzEwOGNhNmFlNmNiODljNmZmNGFjODc4MjBkZDViNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ5OWNiZDI2MjE1OTgwNjRkMzA3YmY5MWQ2MGUwMDlmOWE4ODlmMjU4NTllYjRiNDdjZmRjZjljOGIxNDYwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDgwY2E1MGFmZTRmYTRiMzcyM2U3NWRhNTM2MGRkMjU3ZjU5MjAwMzE5ZWUyOWY4ZmRhYTljOWMzMjY4MDdiOCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-19T23:11:18.439Z"
+    "at": "2026-11-20T03:51:27.932Z"
   }
 }

@@ -35,7 +35,7 @@ Two-thirds of the `kubejs/` tree is `kubejs/assets` (14,036 files, 112 MB) and `
 
 The pack is managed by [Pakku](https://github.com/juraj-hrivnak/Pakku) (170 stars, v1.5.0 released 2026-07-18). The repository commits `pakku.jar` at 18.8 MB; its SHA-256 is `4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`, byte-identical to the v1.5.0 release asset, and CI runs it as `pakku_jar: local`. The tool version is therefore pinned by committed bytes rather than by a version string.
 
-`pakku.json` is the hand-maintained layer, `pakku-lock.json` the generated one. This split is the main structural difference from our Packwiz layout, where side and download live together in each `*.pw.toml`:
+`pakku.json` is the hand-maintained layer, `pakku-lock.json` the generated one.:
 
 - `pakku.json` carries name, `version: "DEV"`, `release_type`, override globs, and an 89-entry `projects` map holding per-project `side` / `export` overrides. `autopack-director` and `probejs` are `export: false`. `export_server_side_projects_to_client` is `true`.
 - `pakku-lock.json` carries 280 projects with per-platform files, SHA-1/SHA-512 or SHA-1/MD5 hashes, `required_dependencies`, `side`, `export`, `redistributable`, and `pakku_links`.
@@ -58,7 +58,7 @@ server_overrides: []            # populated instead by .pakku/server-overrides/
 
 The effect on the `0.13.18` Modrinth archive: 14,012 `client-overrides/kubejs` entries against 3,986 `overrides/kubejs` entries. All 112 MB of mod assets stay off the server, while shared scripts ship to both. The same directory path can also carry different bytes per side — `config/ftbbackups2.json` is excluded from shared, delivered to the client, and replaced under `.pakku/server-overrides/` with the server backup cron.
 
-This is directly applicable to us: when KubeJS arrives, `pack/kubejs/assets/**` would otherwise push client-only assets into the dedicated-server archive. Our current `side-overrides/client/` mechanism can express the same split, but our `tools/build-pack.py` has no glob-negation layer, so the exclusion has to be remembered per file.
+Use side-specific Pakku overrides to keep client-only assets out of server archives.
 
 ## CI: nine jobs, one composite-action repo
 
@@ -131,19 +131,17 @@ Player-side updates are **clean reinstall**, not an updater. The wiki instructs 
 
 ## What applies to Mineaeronatics
 
-Current state for comparison: `pack/` is 640 KB with 116 `*.pw.toml` refs (115 Modrinth CDN, 1 pinned CurseForge TMRV fork), 139 indexed files, 21 non-metadata override files; `tools/{build-pack,build-prism-instance,check-pack,verify-pack}.py`; `side-overrides/` present but unpopulated; no KubeJS, no `defaultconfigs/`, no vendored binary; CI validates the index only.
-
 | TFG practice | Verdict for us | Reason |
 | --- | --- | --- |
-| Vendored, byte-pinned tool (`pakku.jar`) | **Adopt** | We pin Packwiz by pseudo-version string (`v0.0.0-20261014010756-170b22d78595`) in [building.md](../docs/building.md), which is only as stable as the Go module proxy. Recording a SHA-256 for the binary, or committing it, makes the build reproducible the way our archive hashes already claim to be. |
+| Vendored, byte-pinned tool (`pakku.jar`) | **Adopt** | The Pakku builder verifies the tool SHA-256 without committing the JAR. |
 | Glob-negation override split (`!kubejs/assets/**` plus a client copy) | **Adopt when KubeJS lands** | Prevents client-only assets entering the server archive. Our builder enforces side separation but has no negation layer, so this would otherwise be per-file bookkeeping. |
 | Changelog-driven `make_pr` / `make_release` plus tag-existence check | **Adopt** | Cheap, and it is the only mechanical part of their release gate. Our gate is manual and per-item; a tag/changelog precondition does not weaken it. |
 | Exact-filename pruning of `export: false` from the lock | **Adopt if we add excludable entries** | Their comment records the reason: a key-prefix glob for `ae2` also matched `ae2stuff*`. We have no such list today, but the TMRV entry is the obvious first member. |
 | HeadlessMC client+server smoke test in CI | **Adapt, do not adopt as-is** | We already do this on the agent machine with logged evidence. Porting it would still only prove boot and join, which their own wiki says is insufficient — they keep a separate human Linux server test. |
 | Bundling unhostable mods into `overrides/` | **Reject as a default; allow only through the gate** | This is the direct cause of defects 1, 2, and 4. Our TMRV CurseForge pin is the same shape of problem, and [the release gate](../docs/distribution-release-gate.md) already blocks it for publication. Keep the per-item evidence model. |
 | `mod-director` runtime download | **Reject** | Inert in their own archives (defect 3), and it adds a runtime fetch we cannot hash-verify at install time. |
-| Committing resource-pack and shader zips | **Reject** | ~54 MB for them. Our shader is a Modrinth reference with a documented gate entry; do not let zips into `pack/`. |
-| Full-jar MultiMC and server archives per release | **Reject** | 1.3 GB of the 1.7 GB per release is redundant with the references. Our Prism bundle is kilobytes because `packwiz-install` resolves refs at launch. |
+| Committing resource-pack and shader zips | **Reject** | ~54 MB for them. Our shader is a Modrinth reference with a documented gate entry; keep unreviewed ZIPs out of overrides. |
+| Full-jar MultiMC and server archives per release | **Reject** | 1.3 GB of the 1.7 GB per release is redundant with the references. |
 | `defaultconfigs/` as a separate layer | **Consider** | We have none. A 10–15-player dedicated server needs settings that must not be overwritten by client config sync; this is the Forge/NeoForge mechanism for that. |
 | Bootable server pack (`ServerStarter` + `forge-auto-install.txt`) | **Consider** | Our server `.mrpack` is explicitly not bootable and needs `mrpack-install`. Either document a start script or ship a NeoForge auto-install descriptor; the current gap is real for the dedicated-server side of [design.md](../docs/pack-catalog-and-work-orders.md#pack-direction). |
 | LGPL-3.0 for pack source, third-party terms separate | **Already aligned** | Our README and LICENSE state the same boundary. |
@@ -156,14 +154,3 @@ Two concrete checks this study suggests for `tools/build-pack.py` or `tools/chec
 ## Open questions not answered here
 
 No TFG archive was installed or run, so nothing above speaks to whether the pack boots, to `pakku export` determinism across runs, to `PakkuLockChecker` behaviour, or to the actual difference in `defaultconfigs/tfc-server.toml` bytes between the client and server archives. The `0.14` branch was not inspected beyond its tip. `Tools-Modern` had no `PakkuLockChecker` directory at the inspected commit despite the wiki referencing it, and the `Actions` repo's `modpack/test` was read but not executed.
-
-## What was adopted
-
-Implemented on 2026-11-17, limited to the items this study marked adopt:
-
-- **Tool byte pin.** `tools/build-pack.py --packwiz-sha256` refuses a Packwiz binary whose SHA-256 does not match; the recorded digest and rationale are in [docs/building.md#packwiz-pin](../docs/building.md#packwiz-pin), and [building.md](../docs/building.md) requires the flag for evidence builds. This is the observable benefit of upstream's vendored jar without the 18.8 MB blob.
-- **The two guards this study proposed** are now in both `tools/build-pack.py` and `tools/check-pack.py`: a duplicated artifact basename across references, and an override whose basename matches a reference. The checker additionally fails on any `.jar` or `.zip` under `side-overrides/`, which is the packwiz-visible shape of defects 1 and 4: packwiz has no `redistributable` flag, so the binary file itself is the only detectable proxy. Five checker tests and three builder tests cover them.
-
-Deliberately not adopted, beyond the earlier list: the glob-negation override split waits for KubeJS, because there are no assets to split yet and adding a negation layer to the builder now would be unexercised code. The `defaultconfigs/` layer and a bootable server artifact remain open design questions for the dedicated-server side, not tooling changes.
-
-Two corrections to the guards as proposed earlier in this note. The builder already rejected an override colliding with a mod at the exact same destination path, so only the differing-path case needed new code, and that is what the test exercises. And the "non-redistributable" check cannot be written as intended: with no redistributable flag in packwiz metadata, the first draft inferred it from a missing download URL, which is a different condition and a false signal. The shipped check keys on the binary extension instead, which catches the same two defects without claiming to know a project's terms.

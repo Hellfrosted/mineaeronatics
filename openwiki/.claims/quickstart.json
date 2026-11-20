@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4ac63b492f2d2305b7b2001c180244a9fd091c1cf1c0768678d6d68d179bbe96",
+  "pageVersion": "sha256:d05dabc951ee7f753ec58b5c6190031da8a9af48a5eef5ccd2de268c63bd7526",
   "claims": [
     {
       "id": "claim_ff506c4a4e064c88bba2daade76a67f1",
-      "statement": "The Packwiz manifest targets Minecraft 1.21.1 and NeoForge 21.1.266.",
+      "statement": "The Pakku lock targets Minecraft 1.21.1 and NeoForge 21.1.266.",
       "evidence": [
         {
-          "resource": "repo://pack/pack.toml#L10-L12",
-          "version": "repo-lines-v1:sha256:da15cf42ec6d6f05c90462c27e12a6d18a074b92fca0311de329d352669365cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQxZTVmYTU4ODZmYjk2MTFmNTczNWQ3NWQxN2NjYzI2MGVjOWE1ZWZiMDEzZDQ2ZjNkZjFkYTMxMmIxODcyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI0MGJiZGY1OGFkNzZjN2I1Y2NhYWNlNjMwNDA3MTRkZDAzYTRkNjFlZWFiMjgzZGVhMDgwOTc0Y2RlNzM2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAxMzQzYjg0M2U3MGRhMGRkMTJhMmE4N2MwYWMyZGM2ZTE1MDhiYzYzYWQwMWQzMmUzNDNhOGI1MWIzNzY4ZiJ9"
+          "resource": "repo://research/w10-pakku-slice/full-source/pakku-lock.json#L1-L8",
+          "version": "repo-lines-v1:sha256:ea7c950856657345dbddb5f167b56648c84cafd2097e43bab415d67167af1833:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzIxYmNjMmJjNGRjZDNmNDE5Njc5ZjRjMzE2OTZmY2VlZmNlODZiYzBiYmJhMTM1ZDdlZGNiYjFlMDFhYmJlYyJ9"
         }
       ]
     },
@@ -25,6 +25,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-19T23:11:18.439Z"
+    "at": "2026-11-20T03:51:27.932Z"
   }
 }

@@ -9,7 +9,7 @@ This batch promotes five practical entries from the original candidate list. The
 | Numismatics | [1.1.0](https://modrinth.com/mod/numismatics/version/kVi3TESX), NeoForge | Create is required and already present | Added |
 | Functional Storage | [1.21-1.5.7](https://modrinth.com/mod/functional-storage/version/FWnouoF2), NeoForge | Titanium is required; Titanium [1.21-4.0.56](https://modrinth.com/mod/titanium/version/ipoFMkfv) added | Added |
 
-Primary artifact metadata and hashes are recorded in the corresponding `.pw.toml` files under [`pack/mods`](/home/debian/.t3/projects/mineaeronatics/pack/mods). These additions increase the experimental manifest; they are not yet runtime-approved. Functional Storage and Numismatics should receive focused storage/economy testing, while Etched should be checked for client audio/resource behavior.
+Primary artifact metadata and hashes are recorded in the 2026-11-16 manifest in Git history. These additions increase the experimental manifest; they are not yet runtime-approved. Functional Storage and Numismatics should receive focused storage/economy testing, while Etched should be checked for client audio/resource behavior.
 
 ## Server/performance batch
 

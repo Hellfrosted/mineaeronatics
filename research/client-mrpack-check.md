@@ -1,6 +1,6 @@
 # Client archive installation and startup check
 
-On 2026-11-16 an isolated `/tmp` test used `tools/build-pack.py` and Packwiz revision `v0.0.0-20261014010756-170b22d78595` to build a client archive. Its SHA-256 was `22999318f8a6ea3c4e157c1026bc9c7eb307394d000621f24f5e92aa2a53b67e`. It contained 32 mod references (including `joc-1.2.1.jar`) and three overrides. This identifies the tested snapshot, not necessarily the current changing pack.
+On 2026-11-16 an isolated `/tmp` test built a client archive. Its SHA-256 was `22999318f8a6ea3c4e157c1026bc9c7eb307394d000621f24f5e92aa2a53b67e`. It contained 32 mod references (including `joc-1.2.1.jar`) and three overrides. This identifies the tested snapshot, not necessarily the current changing pack.
 
 `minecraft-launcher-lib` 8.0 `mrpack.install_mrpack` installed the archive into a fresh temporary directory, downloading Minecraft 1.21.1, its assets and NeoForge 21.1.266. An independent check compared the sizes, SHA-1 and SHA-512 of every installed mod to the archive, and all three overrides byte-for-byte. Installation returned successfully and identified launch version `neoforge-21.1.266`.
 

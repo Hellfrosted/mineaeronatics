@@ -12,7 +12,7 @@ This is an agent-machine runtime verification record, not a release approval. It
 | Client index | 137 files, 136 mod references |
 | Server index | 107 files, all mod references |
 | Loader | Minecraft 1.21.1, NeoForge 21.1.266, Java 21 |
-| Client archive builder | Pinned Packwiz revision per [building guide](../docs/building.md) |
+| Client archive builder | Pinned builder for the tested snapshot |
 
 These hashes identify the tested snapshot, not a release lock.
 
