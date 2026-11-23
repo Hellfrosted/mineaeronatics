@@ -10,7 +10,6 @@
 # are reviewed as artifacts, so they are never converted. `-text` keeps the
 # bytes as-is while leaving them diffable; logs are marked binary as well.
 research/pastebin-kp0rVbiX.txt -text
-research/w11-candidate-shard-1.csv -text
 server-baseline/evidence/*.log binary
 server-baseline/evidence/*.log.gz binary
 research/evidence/client-multiplayer-session.log binary

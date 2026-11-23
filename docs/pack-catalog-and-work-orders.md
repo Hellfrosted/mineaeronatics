@@ -1,6 +1,6 @@
 # Pack catalog and work orders
 
-This page owns gameplay direction, candidate decisions, and work orders. The [Pakku manifest and lock](../research/w10-pakku-slice/full-source/) define the active build; the [configuration map](../openwiki/architecture/game-configuration.md) explains where changes take effect. Trial outcomes below apply only to the snapshots cited. The [candidate reconsideration ledger](../research/candidate-reconsideration-ledger-2026-11-22.csv) is authoritative for dispositions; [candidate intake](../research/candidates.csv) and the older [audit reports](../research/candidate-audits.md) remain historical evidence.
+This page owns gameplay direction, candidate decisions, and work orders. The [Pakku manifest and lock](../research/w10-pakku-slice/full-source/) define the active build; the [configuration map](../openwiki/architecture/game-configuration.md) explains where changes take effect. Trial outcomes below apply only to the snapshots cited. The [candidate reconsideration ledger](../research/candidate-reconsideration-ledger-2026-11-22.csv) is authoritative for dispositions; [candidate decisions](../research/candidate-decisions.md) is the human-readable entry point and [candidate intake](../research/candidates.csv) preserves the original requests.
 
 <a id="pack-direction"></a>
 

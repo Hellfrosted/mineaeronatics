@@ -21,9 +21,11 @@ Authority rules:
 
 ## Candidate pipeline
 
-- **Intake and audit:** [candidate intake](candidates.csv), [inventory sweep](candidate-inventory-sweep-2026-11-16.md), [candidate audits](candidate-audits.md), [promotion audit](candidate-promotion-audit.md), [2026-11-16 ledger](candidate-audit-ledger-2026-11-16.csv), [2026-11-22 ledger](candidate-audit-ledger-2026-11-22.csv).
-- **Reconsideration:** [discovery](candidate-discovery-2026-11-22.md) (historical provenance), [reconsideration](candidate-reconsideration-2026-11-22.md), [authoritative ledger](candidate-reconsideration-ledger-2026-11-22.csv), [hold resolution](hold-resolution-2026-11-23.md), [trial receipts](candidate-trial-receipts-2026-11-22.md) (runtime evidence only).
-- **Earlier shards:** [W11 shard 1](w11-candidate-shard-1.md), [mainstream alternatives](w11-mainstream-alternatives.md), [consolidation review](w11-consolidation-review.md), [expansion batch 100](expansion-batch-100.md), [expansion batch 2026-11-16](expansion-batch-2026-11-16.md), [adoption screen](w11-adoption-screen.csv), [Modrinth fallback audits](modrinth-fallback-audits.md), [YUNG audit](yung.md).
+Start with [candidate decisions](candidate-decisions.md): it defines the authority rules, disposition counts, canonical data files and reading order. The [authoritative ledger](candidate-reconsideration-ledger-2026-11-22.csv) holds all 647 dispositions; [intake](candidates.csv) preserves the original requests.
+
+- **Reasoning and evidence:** [reconsideration](candidate-reconsideration-2026-11-22.md), [hold resolution](hold-resolution-2026-11-23.md), [trial receipts](candidate-trial-receipts-2026-11-22.md) (runtime evidence only), [discovery](candidate-discovery-2026-11-22.md) (historical provenance).
+- **Preserved topic screens:** [W11 consolidation review](w11-consolidation-review.md), [mainstream alternatives](w11-mainstream-alternatives.md), [YUNG investigation](yung.md), [candidate promotion audit](candidate-promotion-audit.md).
+- **Superseded audit layers** (older ledgers, inventory sweep, audit batches, expansion batches and Modrinth fallback report) were retired from the tree; they are listed in [candidate decisions](candidate-decisions.md) and recoverable from Git history.
 
 ## Workstream receipts
 

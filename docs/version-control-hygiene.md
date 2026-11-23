@@ -71,9 +71,10 @@ commented section for one.
 - `*.sh`, `gradlew` → LF; `*.bat` → CRLF. `ports/tailcraft/gradlew.bat` was the
   only file stored as LF while needing CRLF; its blob is unchanged
   (`git add --renormalize` produced no diff) and the working copy is now CRLF.
-- `research/pastebin-kp0rVbiX.txt` and `research/w11-candidate-shard-1.csv` are
-  CRLF captures of external data: marked `-text` so their bytes are preserved
-  while they stay diffable.
+- `research/pastebin-kp0rVbiX.txt` is a CRLF capture of external data: marked
+  `-text` so its bytes are preserved while it stays diffable. The retired
+  `w11-candidate-shard-1.csv` capture is listed in
+  [candidate decisions](../research/candidate-decisions.md).
 - `server-baseline/evidence/*.log` and `*.log.gz` are marked `binary` (they
   contain raw console output, including CR bytes); the cited client smoke-test
   log is also marked `binary` to preserve its raw ANSI-formatted output.
