@@ -5832,6 +5832,83 @@
           "date_published": "2026-11-06T21:48:33.696823Z"
         }
       ]
+    },
+    {
+      "pakku_id": "HhbNIsHsv4pwxxit",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "diegesis-api"
+      },
+      "name": {
+        "modrinth": "Diegesis"
+      },
+      "id": {
+        "modrinth": "pyljrXOa"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "diegesis-neoforge-1.21.1-1.0.0-beta.14.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "beta",
+          "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/gc2Jh01U/diegesis-neoforge-1.21.1-1.0.0-beta.14.jar",
+          "id": "gc2Jh01U",
+          "parent_id": "pyljrXOa",
+          "hashes": {
+            "sha512": "32ae54d9fda56eb1005b69528acc01e3501620c6f0d0c14050fe688093a3eabe66bf8876b69cb87c17b9793ad4bd1449554a1c4603408cd74b446ead592434b7",
+            "sha1": "9f58272bc58b94e201be8dba2b00c57107a1e2e5"
+          },
+          "required_dependencies": [],
+          "size": 1077153,
+          "date_published": "2026-11-20T03:46:22.240084Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "tFOGUgbqZRXdodyg",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "handson-delight"
+      },
+      "name": {
+        "modrinth": "Hands-On Delight"
+      },
+      "id": {
+        "modrinth": "akw8BJFr"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "handson_delight-neoforge-1.21.1-1.6.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/akw8BJFr/versions/VJO4zGaI/handson_delight-neoforge-1.21.1-1.6.1.jar",
+          "id": "VJO4zGaI",
+          "parent_id": "akw8BJFr",
+          "hashes": {
+            "sha512": "ae1b8ac946d672548d3ac22cfe3a116a9d44d218018c2d8d0b9400883e43264c51aa7ba98f9402d4c8142aad9f721deb43f420f41aa0d0ea4b2f099ee83bca39",
+            "sha1": "24d558ebe5a9b33b7ad258f8faf269baa655a132"
+          },
+          "required_dependencies": [
+            "pyljrXOa",
+            "R2OftAxM"
+          ],
+          "size": 1987412,
+          "date_published": "2026-11-20T03:47:20.285669Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2

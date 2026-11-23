@@ -60,7 +60,7 @@
       "update_strategy": "NONE"
     },
     "geophilic": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "iceberg": {
@@ -176,7 +176,7 @@
       "update_strategy": "NONE"
     },
     "c2me-neoforge": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "caelus": {
@@ -196,7 +196,7 @@
       "update_strategy": "NONE"
     },
     "chunksmith": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "citadel": {
@@ -375,8 +375,16 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "diegesis-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "handson-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "immersive-optimization": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "inventory-essentials": {
@@ -556,7 +564,7 @@
       "update_strategy": "NONE"
     },
     "fastasyncbackups": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "xaeros-minimap": {
