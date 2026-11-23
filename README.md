@@ -14,7 +14,7 @@ Experimental Minecraft 1.21.1 NeoForge pack for Create, Aeronautics, exploration
 | See what a specific build proved | [Archive evidence index](docs/release-snapshot.md); [Pakku cutover receipt](research/w10-pakku-cutover-20261119.md) |
 | Review research and dated test records | [Research index](research/README.md) |
 | Review candidate dispositions | [Candidate reconsideration](research/candidate-reconsideration-2026-11-22.md) and its [authoritative ledger](research/candidate-reconsideration-ledger-2026-11-22.csv) |
-| Review closed workstreams | [Completed evidence](docs/completed-workstreams.md) |
+| Review closed workstreams | [Closed workstreams](docs/pack-catalog-and-work-orders.md#closed-workstreams) |
 | Understand server config defaults | [defaultconfigs](defaultconfigs/README.md) |
 | Understand what Git tracks and ignores | [Version-control hygiene](docs/version-control-hygiene.md) |
 | Publish an artifact | [Distribution gate](docs/distribution-release-gate.md) — currently blocked |

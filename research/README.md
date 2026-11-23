@@ -1,33 +1,54 @@
 # Research and test evidence
 
-`research/` holds dated investigations, candidate audits, and test receipts. Each record applies only to its stated versions, artifacts, and environment. The authoritative build inputs are the [Pakku manifest and lock](w10-pakku-slice/full-source/); current priorities live in the [pack catalog](../docs/pack-catalog-and-work-orders.md). Frozen ledgers and dated reports are kept for traceability — do not edit them to match later decisions.
+`research/` holds dated investigations, candidate audits and test receipts. Every record applies only to the versions, artifacts and environment it names. The authoritative build inputs are the [Pakku manifest and lock](w10-pakku-slice/full-source/); current priorities and closed work live in the [pack catalog](../docs/pack-catalog-and-work-orders.md).
 
-## Candidate decisions
+Authority rules:
 
-- [Candidate reconsideration — 2026-11-22](candidate-reconsideration-2026-11-22.md): owner-directed dispositions for 647 candidates. The [ledger](candidate-reconsideration-ledger-2026-11-22.csv) is authoritative if report and ledger disagree. `ADD` means stage an exact artifact for an isolated trial; it is not a pack pin.
+- The [candidate reconsideration ledger](candidate-reconsideration-ledger-2026-11-22.csv) is authoritative for all 647 dispositions. If a report disagrees with it, the ledger wins.
+- `ADD` means stage an exact artifact for an isolated trial. It is not a pack pin and not baseline approval.
+- Frozen ledgers and dated reports below are traceability records. Later decisions supersede their wording without rewriting it.
+- A boot or install proves only startup. Terrain, gameplay, multiplayer and performance claims need separate evidence.
+
+## Current decisions and acceptance
+
+- [Candidate reconsideration — 2026-11-22](candidate-reconsideration-2026-11-22.md): owner-directed dispositions, ranked shortlist, staged overlay proposal and gates.
 - [HOLD resolution — 2026-11-23](hold-resolution-2026-11-23.md): exact artifacts, binary sources and remaining gates for the former HOLD rows.
-- [Candidate discovery](candidate-discovery-2026-11-22.md): provenance of the newly discovered candidates. Historical snapshot; not updated by later owner decisions.
-- [Candidate trial receipts](candidate-trial-receipts-2026-11-22.md): runtime evidence only; never changes a disposition.
+- [Pakku cutover](w10-pakku-cutover-20261119.md): build parity, dedicated runtime, hosted CI and private Prism acquisition.
+- [W3 Geology pin history](w3-geology-pin-history.md): consolidated upstream review, 6.0.1 runtime, 6.0.2 trial and the TFMG CE combined trial that set the active pins.
+- [GA2 final client world join](ga2-final-client-world-join.md), [generator-accelerator-2](generator-accelerator-2.md): experimental optimizer and its unmet performance gates.
+- [W9 current voice gate](w9-current-voice-gate-20261119.md): W9 closeout; Windows transport and voice deferred.
 - [Hands-on Delight addition](hands-on-delight-addition-20261120.md): scoped addition record.
 
-The [candidate intake](candidates.csv) and the [2026-11-16](candidate-audit-ledger-2026-11-16.csv) and [2026-11-22](candidate-audit-ledger-2026-11-22.csv) audit ledgers are frozen snapshots. Later dispositions supersede their wording without rewriting it.
+## Candidate pipeline
 
-## Current acceptance and open work
+- **Intake and audit:** [candidate intake](candidates.csv), [inventory sweep](candidate-inventory-sweep-2026-11-16.md), [candidate audits](candidate-audits.md), [promotion audit](candidate-promotion-audit.md), [2026-11-16 ledger](candidate-audit-ledger-2026-11-16.csv), [2026-11-22 ledger](candidate-audit-ledger-2026-11-22.csv).
+- **Reconsideration:** [discovery](candidate-discovery-2026-11-22.md) (historical provenance), [reconsideration](candidate-reconsideration-2026-11-22.md), [authoritative ledger](candidate-reconsideration-ledger-2026-11-22.csv), [hold resolution](hold-resolution-2026-11-23.md), [trial receipts](candidate-trial-receipts-2026-11-22.md) (runtime evidence only).
+- **Earlier shards:** [W11 shard 1](w11-candidate-shard-1.md), [mainstream alternatives](w11-mainstream-alternatives.md), [consolidation review](w11-consolidation-review.md), [expansion batch 100](expansion-batch-100.md), [expansion batch 2026-11-16](expansion-batch-2026-11-16.md), [adoption screen](w11-adoption-screen.csv), [Modrinth fallback audits](modrinth-fallback-audits.md), [YUNG audit](yung.md).
 
-- [Pakku cutover evidence](w10-pakku-cutover-20261119.md): build parity, dedicated runtime and private Prism first acquisition.
-- [W3 TFMG/Geology combined trial](w3-tfmg-geology-combined-trial.md): current pins for Geology 6.0.2 and TFMG Community Edition 1.3.3a and the recipe-parse result.
-- [W5 private playtest archive validation](w5-playtest-validation-20261118.md): historical full-pack install, boot and localhost evidence; predates the current pins.
-- [W9 bounded localhost repeat](W9-bounded-repeat.md): follow-up to the Tailcraft watchdog incident; sustained multiplayer remains unverified.
-- [W4 combined candidate trial](w4-combined-candidate-trial-20261117.md): scope and results for the four promoted candidates.
-- [Generator Accelerator 2 trial](generator-accelerator-2.md): experimental integration and its runtime/performance gates.
-- [W11 consolidation review](w11-consolidation-review.md): earlier source-audit pass; superseded for dispositions by the 2026-11-22 reconsideration.
-- [Distribution review](distribution-review.md), [expanded inventory](distribution-expanded-inventory.md), and [override provenance](expanded-override-rights.md): historical inputs to the current [release gate](../docs/distribution-release-gate.md), not clearance for a new snapshot.
+## Workstream receipts
 
-## Topic investigations
+- **W2 performance:** [fixed-region benchmark](w2-performance-benchmark-20261117.md), [throughput follow-up](w2-throughput-followup-20261117.md), [coordinator cleanup](coordinator-cleanup-20261117.md). No GA2 speedup established.
+- **W3 integration:** [feature probes](w3-current-feature-probes.md), [Geology pin history](w3-geology-pin-history.md).
+- **W4 candidates:** [combined trial](w4-combined-candidate-trial-20261117.md), [deco addon trial](w4-deco-addon-trial.md), [simulated copycats trial](w4-sim-copycats-trial-20261118.md), [storage screen](w4-storage-screen-20261118.md).
+- **W5 baseline:** [playtest validation](w5-playtest-validation-20261118.md), [independent server ZIP](w5-independent-server-zip-20261118.md).
+- **W9 multiplayer:** [Tailcraft port](w9-tailcraft-port.md), [Accessories control](w9-accessories-control.md), [bounded repeat](W9-bounded-repeat.md), [unexpected approval](w9-unexpected-approval.md), [multiplayer smoke](multiplayer-smoke.md), [current development join](current-development-join.md).
+- **W10/W11:** [Pakku cutover](w10-pakku-cutover-20261119.md), [consolidation review](w11-consolidation-review.md).
 
-- **Pack and compatibility:** [candidate audits](candidate-audits.md), [promotion audit](candidate-promotion-audit.md), [version audits](latest-version-audit.md), [recipe-viewer investigation](recipe-viewer-conflict.md), [datapack delivery](datapack-delivery.md), and [Fabric overlay comparison](fabric-overlay-comparison.md).
-- **Gameplay and systems:** [Aeronautics](aeronautics.md), [flight](flight.md), [Aether and magic](aether-magic.md), [combat](combat-compat.md), [optimizations](optimizations.md), and [server testing](server.md).
-- **Build and distribution:** [reference pack study](reference-packs.md), [platform scope](distribution-platform-scope.md), and [TMRV distribution evidence](tmrv-094-distribution-rights.md).
-- **Tailcraft:** [NeoForge port and full-pack test](w9-tailcraft-port.md), [Accessories control](w9-accessories-control.md), and the [bounded repeat](W9-bounded-repeat.md).
+## Gameplay and compatibility
 
-The remaining dated files are preserved as scoped evidence and historical working notes. Search by filename or topic; do not treat an older result as current without checking its artifact hashes and follow-up reports.
+- **Flight and engineering:** [Aeronautics](aeronautics.md), [flight](flight.md), [Create optimization](create-optimization.md), [integration](integration.md), [enchantment industry](enchantment-industry.md), [Joy of Creation verification](joy-verification.md).
+- **World and systems:** [Aether and magic](aether-magic.md), [combat](combat-compat.md), [server testing](server.md), [optimizations](optimizations.md), [TerraFirmaGreg reference study](terrafirmagreg-modern.md), [reference packs](reference-packs.md).
+- **Client and data:** [client feasibility](client-feasibility.md), [desktop test](desktop-test.md), [recipe viewer conflict](recipe-viewer-conflict.md), [datapack delivery](datapack-delivery.md), [Fabric overlay comparison](fabric-overlay-comparison.md), [current expanded server test](current-expanded-server-test.md).
+- **Version audits:** [latest version audit](latest-version-audit.md), [pack version audit](pack-version-audit-20261117.md).
+
+## Build and distribution
+
+- [Build/install archive check](client-mrpack-check.md), [server ZIP evidence](../server-baseline/evidence/server-zip-validation.md), [distribution review](distribution-review.md), [expanded inventory](distribution-expanded-inventory.md), [platform scope](distribution-platform-scope.md), [override provenance](expanded-override-rights.md), [TMRV rights](tmrv-094-distribution-rights.md), [TMRV fork installation](tmrv-fork-archive-install.md). These are historical inputs to the [release gate](../docs/distribution-release-gate.md), not clearance for a new snapshot.
+
+## Pre-Pakku historical snapshots
+
+Retained for comparison only. They describe Packwiz-era manifests and tools that no longer exist:
+
+- [Frozen full-server test](full-server-test.md), [post-change server test](postchange-server-test.md), [0.1.0 version audit](pack-version-audit-20261117.md), [latest-version audit](latest-version-audit.md), [datapack delivery](datapack-delivery.md).
+
+The remaining files are preserved as scoped evidence and working notes. Search by filename or topic; do not treat an older result as current without checking its artifact hashes and follow-up reports.
