@@ -13,6 +13,10 @@ Experimental Minecraft 1.21.1 NeoForge pack for Create, Aeronautics, exploration
 | Check gameplay direction and open tests | [Pack catalog](docs/pack-catalog-and-work-orders.md) |
 | See what a specific build proved | [Archive evidence index](docs/release-snapshot.md); [Pakku cutover receipt](research/w10-pakku-cutover-20261119.md) |
 | Review research and dated test records | [Research index](research/README.md) |
+| Review candidate dispositions | [Candidate reconsideration](research/candidate-reconsideration-2026-11-22.md) and its [authoritative ledger](research/candidate-reconsideration-ledger-2026-11-22.csv) |
+| Review closed workstreams | [Completed evidence](docs/completed-workstreams.md) |
+| Understand server config defaults | [defaultconfigs](defaultconfigs/README.md) |
+| Understand what Git tracks and ignores | [Version-control hygiene](docs/version-control-hygiene.md) |
 | Publish an artifact | [Distribution gate](docs/distribution-release-gate.md) — currently blocked |
 
 The pack source and configuration are [LGPL-3.0-or-later](LICENSE). Third-party mods, assets, and shaders retain their own terms. Private test results do not grant distribution rights. [CHANGELOG](CHANGELOG.md)

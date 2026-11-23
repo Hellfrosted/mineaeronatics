@@ -1,5 +1,7 @@
 # W3 — Create: Geology 6.0.2 isolated trial (2026-11-20 UTC)
 
+> **Superseded (2026-11-23):** the active Pakku lock now pins Geology 6.0.2 and TFMG Community Edition 1.3.3a. See the [combined trial](w3-tfmg-geology-combined-trial.md). The findings below remain scoped to the isolated trial.
+
 **Recommendation:** Review an exact 6.0.2 pin for its pickaxe-tag fix; do not treat it as a recipe fix or a W5 replacement. The active Pakku manifest stays on owner-playtested 6.0.1 (`zCYakOlg`) pending the pack owner's explicit pin decision. Approval to change the private development pin would not authorize distribution or replacement of the delivered W5 archive.
 
 ## Exact artifact and test

@@ -26,7 +26,7 @@ Run everything on the agent machine; these paths are why the rules exist.
 | Tailcraft Gradle build | `ports/tailcraft/gradlew -p ports/tailcraft :mod:build` | `.gradle/`, `build/` (CI redirects Gradle home into `run/`) |
 | Tailcraft Go helper | `ports/tailcraft/scripts/build-natives.sh`, `go test ./...` | `helper/tailcraft-helper`, `helper/bin/` |
 | NeoForge dev runs | Gradle `runClient`/`runServer` in `ports/tailcraft/mod` | `mod/run/`, `mod/run-*/` |
-| Packaged server/client instances | `server-baseline/install.py DIR`, `run/` instances | `run/` (78 GB locally), `server-baseline/runtime/`, `world*/`, `crash-reports/`, `logs`, `*.pid` |
+| Packaged server/client instances | `server-baseline/install.py DIR`, `run/` instances | `run/` (78 GB locally) and `runs/` (1.9 GB locally), `server-baseline/runtime/`, `world*/`, `crash-reports/`, `logs`, `*.pid` |
 | First server boot | a running server writes its own configs | `server-baseline/generated-config/` (canonical copies live in `defaultconfigs/` and `overrides/`) |
 | Python tooling | `python3 tools/*.py`, `python3 -m unittest discover -s tests` | `__pycache__/`, `.pytest_cache/`, `.ruff_cache/`, `.venv/` |
 | Local agents | `pi`, Codex | `.pi/`, `.codex/`, `AGENTS.md` (machine-local by decision, now via the root file instead of `.git/info/exclude`) |
@@ -58,7 +58,7 @@ commented section for one.
 - **Anchoring.** Unanchored `build/`, `world/`, `.gradle/`, `.idea/`,
   `.vscode/`, `.eclipse/`, `.stfolder/`, and credential patterns apply at any
   depth. The editor/build rules cover generated state inside the Tailcraft
-  subproject too. Top-level-only rules are `/run/`, `/dist/`, `/.pi/`,
+  subproject too. Top-level-only rules are `/run/`, `/runs/`, `/dist/`, `/.pi/`,
   `/.codex/`, `/server-baseline/runtime/`, `/server-baseline/compatibility-trial/`,
   `/server-baseline/generated-config/`, `/.pakku-build.*/`, `/AGENTS.md`,
   `/AGENT.md`, and `/agent.md`. A subproject that needs its own `run/` gets an
@@ -107,6 +107,7 @@ below.
 | Path | Result | Rule |
 | --- | --- | --- |
 | `run/x` | ignored | `.gitignore` `/run/` |
+| `runs/x` | ignored | `.gitignore` `/runs/` |
 | `dist/x` | ignored | `.gitignore` `/dist/` |
 | `tools/__pycache__/a.pyc` | ignored | `.gitignore` `__pycache__/` |
 | `.venv/x` | ignored | `.gitignore` `.venv/` |

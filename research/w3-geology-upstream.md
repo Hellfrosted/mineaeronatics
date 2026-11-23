@@ -1,5 +1,7 @@
 # W3 — Create: Geology 6.0.1 upstream review
 
+> **Superseded (2026-11-23):** this review covers 6.0.1; the active pin is 6.0.2. See the [6.0.2 trial](w3-geology-602-trial-20261120.md) and [combined trial](w3-tfmg-geology-combined-trial.md).
+
 Checked 2026-11-19. **Keep the existing pin for now.** It is the newest listed Minecraft 1.21.1 NeoForge Geology release and meets the pack's declared dependency ranges. The pinned Geology JAR contains the recipe data for **all 43** errors in the specified log slice, including the errors under `create:` and `tfmg:`. No matching public upstream report, maintainer disposition, or released fix was found for those Geology files. The existing dedicated smoke run reached startup and saved; it does not clear recipe progression or terrain behavior.
 
 ## Release and compatibility evidence
