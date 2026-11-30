@@ -8,6 +8,8 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+from support import wall_clock
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('compat_generate', ROOT / 'tools/compat-generate.py')
 if spec is None or spec.loader is None:
@@ -61,13 +63,11 @@ class CompatTest(unittest.TestCase):
 
     def test_same_inputs_produce_a_byte_identical_pack(self):
         second = self.root / 'compat-again.zip'
-        self.assertEqual(compat.generate(self.root, self.output), 24)
-        self.assertEqual(compat.generate(self.root, second), 24)
+        with wall_clock(1_600_000_000):
+            compat.generate(self.root, self.output)
+        with wall_clock(1_700_000_000):
+            compat.generate(self.root, second)
         self.assertEqual(self.output.read_bytes(), second.read_bytes())
-        # Fixed member timestamps are what make that true; a clock-derived stamp would
-        # still match here and only diverge between two real runs.
-        with zipfile.ZipFile(self.output) as z:
-            self.assertEqual({info.date_time for info in z.infolist()}, {(1980, 1, 1, 0, 0, 0)})
 
     def test_refuses_to_overwrite_an_existing_output(self):
         self.output.write_text('keep')

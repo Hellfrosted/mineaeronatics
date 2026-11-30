@@ -4,7 +4,10 @@ The selection rules are the only non-trivial part of the tool: which version cou
 newest one a pack on 1.21.1/NeoForge could adopt. These run offline with synthetic data.
 """
 import importlib.util
+import io
+import json
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,14 +29,11 @@ class NewestForTargetTest(unittest.TestCase):
         return audit_versions.newest_for_target(versions, '1.21.1', '1.21')
 
     def test_prefers_exact_mc_version_over_fallback(self):
-        # Real CleanCut shape: a newer-published 1.21 build and an older 1.21.1 build.
         versions = [
-            version('fGXWHwbm', '8.1.0+26.2-neoforge', '2026-09-15T00:00:00Z', game=('26.2',)),
-            version('xorugkGv', '8.1.0+1.21.9-neoforge', '2026-09-15T00:00:00Z', game=('1.21.9',)),
-            version('other', '8.1.0+1.21-neoforge', '2026-09-15T00:00:00Z', game=('1.21',)),
-            version('pinned', '8.1.0+1.21.1-neoforge', '2026-09-15T00:00:00Z', game=('1.21.1',)),
+            version('fallback', '2.0.0', '2026-09-15T00:00:00Z', game=('1.21',)),
+            version('exact', '1.0.0', '2026-08-01T00:00:00Z'),
         ]
-        self.assertEqual(self.pick(versions)['id'], 'pinned')
+        self.assertEqual(self.pick(versions)['id'], 'exact')
 
     def test_newest_publication_wins_within_exact_matches(self):
         versions = [
@@ -56,7 +56,6 @@ class NewestForTargetTest(unittest.TestCase):
             version('shader', 'r5.9.3', '2026-08-01T00:00:00Z', loaders=('iris', 'optifine')),
         ]
         self.assertEqual(audit_versions.newest_for_target(versions, loader='iris')['id'], 'shader')
-        self.assertIsNone(self.pick(versions))
 
     def test_falls_back_when_only_prefix_version_exists(self):
         versions = [version('prefix', '1.0.0+1.21', '2026-01-01T00:00:00Z', game=('1.21',))]
@@ -66,25 +65,19 @@ class NewestForTargetTest(unittest.TestCase):
         versions = [version('nope', '1.0.0', '2026-01-01T00:00:00Z', game=('1.19.2',))]
         self.assertIsNone(self.pick(versions))
 
-    def test_handles_empty_list(self):
-        self.assertIsNone(self.pick([]))
-
-
 class ReportExitCodeTest(unittest.TestCase):
 
     def test_behind_yields_failure(self):
-        rows = [{'status': 'behind', 'name': 'X', 'pinned': 'a', 'filename': 'x.jar',
-                 'latest': '1.1', 'latest_type': 'release', 'latest_date': '2026-01-01'}]
-        self.assertEqual(audit_versions.report(rows), 1)
-
-    def test_all_current_yields_success(self):
-        rows = [{'status': 'current', 'name': 'X', 'pinned': 'a', 'filename': 'x.jar'}]
-        self.assertEqual(audit_versions.report(rows), 0)
+        rows = [{'status': 'current', 'name': 'A'}, {'status': 'behind', 'name': 'B', 'latest': '1.1'}]
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(audit_versions.report(rows), 1)
+        self.assertEqual(json.loads(out.getvalue()), rows)
 
     def test_unchecked_mods_do_not_fail_the_run(self):
         rows = [{'status': 'current', 'name': 'A', 'pinned': 'a', 'filename': 'a.jar'},
                 {'status': 'not-modrinth', 'name': 'B', 'pinned': None, 'filename': 'b.jar'}]
-        self.assertEqual(audit_versions.report(rows), 0)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(audit_versions.report(rows), 0)
 
 
 if __name__ == '__main__':

@@ -3,6 +3,7 @@ import argparse
 import io
 import subprocess
 import sys
+import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -38,12 +39,13 @@ def self_test():
     out, err = io.StringIO(), io.StringIO()
     injected = (
         ('deliberate failure', (sys.executable, '-c', 'raise SystemExit(7)')),
-        ('must not run', (sys.executable, '-c', 'pass')),
+        ('must not run', (sys.executable, '-c', "from pathlib import Path; Path('ran').touch()")),
     )
-    with redirect_stdout(out), redirect_stderr(err):
-        code = run(injected)
+    with tempfile.TemporaryDirectory() as cwd, redirect_stdout(out), redirect_stderr(err):
+        code = run(injected, root=Path(cwd))
+        later_check_ran = (Path(cwd) / 'ran').exists()
     refused = 'FENCE refused: deliberate failure exited 7' in err.getvalue()
-    if code != 7 or not refused or 'must not run' in out.getvalue():
+    if code != 7 or not refused or later_check_ran:
         print('SELF-TEST failed: a failing check was accepted or later checks ran', file=sys.stderr)
         return 1
     print('SELF-TEST passed: failing check refused (exit 7), later checks skipped')

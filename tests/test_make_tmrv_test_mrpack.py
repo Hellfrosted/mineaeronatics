@@ -7,6 +7,8 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+from support import wall_clock
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('make_tmrv_test_mrpack', ROOT / 'tools/make-tmrv-test-mrpack.py')
 if spec is None or spec.loader is None:
@@ -41,9 +43,9 @@ class TmrvTestArchiveTest(unittest.TestCase):
             archive.writestr('overrides/config/example.txt', b'fixture override')
         self.source_hash = hashlib.sha256(self.source.read_bytes()).hexdigest()
 
-    def transform(self):
+    def transform(self, output=None):
         with patch.object(transformer, 'INPUT_SHA256', self.source_hash):
-            return transformer.transform(self.source, self.output)
+            return transformer.transform(self.source, output or self.output)
 
     def test_replaces_pinned_reference_and_preserves_overrides(self):
         self.transform()
@@ -51,7 +53,7 @@ class TmrvTestArchiveTest(unittest.TestCase):
             manifest = json.loads(archive.read('modrinth.index.json'))
             self.assertEqual(archive.read('overrides/config/example.txt'), b'fixture override')
             self.assertEqual(manifest['files'], [{
-                'path': transformer.NEW_PATH,
+                'path': 'mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar',
                 'hashes': {'sha1': transformer.NEW_SHA1, 'sha512': transformer.NEW_SHA512},
                 'env': {'client': 'required', 'server': 'unsupported'},
                 'downloads': [transformer.NEW_URL],
@@ -60,16 +62,19 @@ class TmrvTestArchiveTest(unittest.TestCase):
             self.assertNotEqual(manifest['versionId'], 'test-snapshot')
             self.assertIn('not for Modrinth upload', manifest['summary'])
             self.assertFalse(any(name.lower().endswith('.jar') for name in archive.namelist()))
-            # Fixed stamps keep the returned digest reproducible; a clock-derived stamp
-            # would change the digest between runs without changing the archive's content.
-            self.assertEqual({info.date_time for info in archive.infolist()}, {(1980, 1, 1, 0, 0, 0)})
 
-    def test_returns_the_written_archive_digest(self):
-        self.assertEqual(self.transform(), hashlib.sha256(self.output.read_bytes()).hexdigest())
+    def test_reproduces_the_archive_at_different_times_and_reports_its_digest(self):
+        second = self.directory / 'second.mrpack'
+        with wall_clock(1_600_000_000):
+            digest = self.transform()
+        with wall_clock(1_700_000_000):
+            self.transform(second)
+        self.assertEqual(self.output.read_bytes(), second.read_bytes())
+        self.assertEqual(digest, hashlib.sha256(self.output.read_bytes()).hexdigest())
 
     def test_refuses_to_overwrite_an_existing_archive(self):
-        self.transform()
-        original = self.output.read_bytes()
+        original = b'existing archive'
+        self.output.write_bytes(original)
         with self.assertRaises(FileExistsError):
             self.transform()
         self.assertEqual(self.output.read_bytes(), original)

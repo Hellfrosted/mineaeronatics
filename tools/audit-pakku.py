@@ -68,7 +68,7 @@ def main():
         else:
             row.update(status='current' if latest['id'] == row['pinned'] else 'behind',
                        latest=latest['version_number'], latest_id=latest['id'])
-    result = AUDIT['report'](rows, as_json=True)
+    result = AUDIT['report'](rows)
     return 2 if any(row['status'] == 'error' for row in rows) else result
 
 

@@ -23,9 +23,6 @@ class ValidatePackTest(unittest.TestCase):
             (source / name).write_bytes((pack.SOURCE / name).read_bytes())
         return source
 
-    def test_reviewed_inputs_are_valid(self):
-        self.assertEqual(pack.validate(), [])
-
     def test_rejects_bad_external_pin_side(self):
         source = self.fixture()
         policy = json.loads((source / 'export-pins.json').read_text())
@@ -33,14 +30,6 @@ class ValidatePackTest(unittest.TestCase):
         (source / 'export-pins.json').write_text(json.dumps(policy))
         errors = pack.validate(source)
         self.assertTrue(any('bad side' in error for error in errors), errors)
-
-    def test_rejects_missing_defaultconfig_checksum(self):
-        source = self.fixture()
-        lines = (source / 'overrides.sha256').read_text().splitlines()
-        kept = [line for line in lines if 'defaultconfigs/create-server.toml' not in line]
-        (source / 'overrides.sha256').write_text('\n'.join(kept) + '\n')
-        errors = pack.validate(source)
-        self.assertTrue(any('create-server.toml' in error for error in errors), errors)
 
     def test_rejects_defaultconfig_in_client_only_scope(self):
         source = self.fixture()

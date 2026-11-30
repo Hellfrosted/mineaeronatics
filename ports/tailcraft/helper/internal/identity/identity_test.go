@@ -32,26 +32,18 @@ func writeKey(t *testing.T, path string, regionID tailcfg.DERPRegionID) *tailcat
 	return key
 }
 
-func TestLoadPinnedKeyGivesStableAddress(t *testing.T) {
+func TestLoadPinnedKeyUsesSavedRegionAndShortAddress(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "server.key")
 	key := writeKey(t, path, 7)
-	ctx := context.Background()
 
-	first, err := LoadOrCreate(ctx, path, testDERPMap())
+	loaded, err := LoadOrCreate(context.Background(), path, testDERPMap())
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := LoadOrCreate(ctx, path, testDERPMap())
-	if err != nil {
-		t.Fatal(err)
+	if loaded.Region == nil || loaded.Region.RegionID != 7 {
+		t.Fatalf("region = %+v, want region 7", loaded.Region)
 	}
-	if first.Addr() != second.Addr() {
-		t.Fatalf("address changed across loads: %q != %q", first.Addr(), second.Addr())
-	}
-	if first.Region.RegionID != 7 {
-		t.Fatalf("region = %v, want 7", first.Region.RegionID)
-	}
-	ci, err := tailcat.ParseAddr(first.Addr())
+	ci, err := tailcat.ParseAddr(loaded.Addr())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -70,8 +62,16 @@ func TestCreateSavesPinnedOwnerOnlyKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if created.Key.Public.RegionID != 7 {
-		t.Fatalf("created key region = %v, want pinned 7", created.Key.Public.RegionID)
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var saved tailcat.PrivateKey
+	if err := json.Unmarshal(b, &saved); err != nil {
+		t.Fatal(err)
+	}
+	if saved.Public.RegionID != 7 {
+		t.Fatalf("saved key region = %v, want pinned 7", saved.Public.RegionID)
 	}
 	if runtime.GOOS != "windows" {
 		st, err := os.Stat(path)

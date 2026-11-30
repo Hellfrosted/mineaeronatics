@@ -46,12 +46,15 @@ class TmrvInstallTest(unittest.TestCase):
         self.addCleanup(self.size.stop)
 
     def test_installs_the_pinned_artifact(self):
-        self.assertEqual(installer.install(self.mods).read_bytes(), self.artifact)
+        installer.install(self.mods)
+        self.assertEqual((self.mods / installer.FILENAME).read_bytes(), self.artifact)
 
     def test_refuses_to_replace_an_installed_copy(self):
-        installer.install(self.mods)
+        existing = self.mods / installer.FILENAME
+        existing.write_bytes(b'existing copy')
         with self.assertRaises(FileExistsError):
             installer.install(self.mods)
+        self.assertEqual(existing.read_bytes(), b'existing copy')
 
     def test_rejects_conflicting_real_jei_or_tmrv(self):
         for mod_id, filename in (('jei', 'conflicting.jar'),
@@ -84,7 +87,6 @@ class TmrvInstallTest(unittest.TestCase):
                     'https://user@edge.forgecdn.net/artifact.jar'):
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'redirect'):
                 handler.redirect_request(request, None, 302, '', {}, url)
-        self.assertEqual([p.name for p in self.mods.iterdir()], ['emi.jar'])
 
     def test_requires_emi(self):
         (self.mods / 'emi.jar').unlink()

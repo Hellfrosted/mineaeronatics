@@ -24,12 +24,11 @@ class ArchiveComparatorTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def make_pair(self, folder, *, changed=False):
+    def make_pair(self, folder, *, changed=False, compression=zipfile.ZIP_STORED):
         for side in ('client', 'server'):
             payload = b'client-override' if side == 'client' else b'server-override'
             if changed and side == 'client':
                 payload = b'changed-client-override'
-            refs = []
             if side == 'client':
                 refs = [
                     {'path': 'mods/shared.jar', 'hashes': {'sha512': 'a' * 128}, 'fileSize': 10,
@@ -37,12 +36,6 @@ class ArchiveComparatorTests(unittest.TestCase):
                      'env': {'client': 'required', 'server': 'unsupported'}},
                     {'path': 'mods/client.jar', 'hashes': {'sha512': 'b' * 128}, 'fileSize': 20,
                      'downloads': ['https://example.test/client.jar'],
-                     'env': {'client': 'required', 'server': 'unsupported'}},
-                    {'path': 'mods/toomanyrecipeviewers.jar', 'hashes': {'sha512': 'e' * 128}, 'fileSize': 40,
-                     'downloads': ['https://example.test/tmrv.jar'],
-                     'env': {'client': 'required', 'server': 'unsupported'}},
-                    {'path': 'mods/generatoraccelerator2.jar', 'hashes': {'sha512': 'f' * 128}, 'fileSize': 50,
-                     'downloads': ['https://example.test/ga2.jar'],
                      'env': {'client': 'required', 'server': 'unsupported'}},
                 ]
             else:
@@ -53,23 +46,18 @@ class ArchiveComparatorTests(unittest.TestCase):
                     {'path': 'mods/server.jar', 'hashes': {'sha512': 'c' * 128}, 'fileSize': 30,
                      'downloads': ['https://example.test/server.jar'],
                      'env': {'client': 'unsupported', 'server': 'required'}},
-                    {'path': 'mods/generatoraccelerator2.jar', 'hashes': {'sha512': 'f' * 128}, 'fileSize': 50,
-                     'downloads': ['https://example.test/ga2.jar'],
-                     'env': {'client': 'unsupported', 'server': 'required'}},
                 ]
             if changed and side == 'server':
                 refs[0]['hashes']['sha512'] = 'd' * 128
             index = {'formatVersion': 1, 'game': 'minecraft', 'dependencies': {'minecraft': '1.21.1', 'neoforge': '21.1.266'}, 'files': refs}
-            with zipfile.ZipFile(folder / f'{side}.mrpack', 'w') as archive:
+            with zipfile.ZipFile(folder / f'{side}.mrpack', 'w', compression=compression) as archive:
                 archive.writestr('modrinth.index.json', json.dumps(index))
                 archive.writestr('overrides/config/shared.toml', b'shared')
                 archive.writestr('overrides/config/side.toml', payload)
-                if side == 'client':
-                    archive.writestr('overrides/mods/alternate_current-patched.jar', b'alternate-current')
 
-    def test_identical_archives_match_refs_sides_hashes_and_overrides(self):
+    def test_equivalent_archives_match_regardless_of_compression(self):
         self.make_pair(self.reference)
-        self.make_pair(self.candidate)
+        self.make_pair(self.candidate, compression=zipfile.ZIP_DEFLATED)
         self.assertEqual([], COMPARATOR.compare(self.reference, self.candidate))
 
     def test_reports_ref_hash_and_side_override_byte_differences(self):
@@ -87,12 +75,6 @@ class ArchiveComparatorTests(unittest.TestCase):
         self.assertIn('server ref EXTRA mods/server.jar', differences)
         self.assertNotIn('client ref EXTRA mods/shared.jar', differences)
         self.assertFalse(any('MISSING' in item for item in differences))
-
-    def test_frozen_w5_archives_compare_equal_to_themselves(self):
-        frozen = Path('/home/debian/.t3/projects/mineaeronatics/run/w5-20261117/build')
-        if not (frozen / 'client.mrpack').is_file():
-            self.skipTest('frozen W5 archives are unavailable')
-        self.assertEqual([], COMPARATOR.compare(frozen, frozen))
 
     def test_duplicate_case_insensitive_reference_path_is_rejected(self):
         self.make_pair(self.reference)

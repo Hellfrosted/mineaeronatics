@@ -35,22 +35,6 @@ def fetch(project_id, timeout, cache):
     return cache[project_id]
 
 
-def report(rows, as_json=False):
-    if as_json:
-        print(json.dumps(rows, indent=1, sort_keys=True))
-    else:
-        behind = [r for r in rows if r['status'] == 'behind']
-        other = [r for r in rows if r['status'] not in ('current', 'behind')]
-        for r in behind:
-            print(f"BEHIND  {r['name']}\n        pinned {r['filename']} ({r['pinned']})\n"
-                  f"        latest {r['latest']} ({r['latest_type']}, {r['latest_date']})")
-        for r in other:
-            detail = f": {r['detail']}" if r.get('detail') else ''
-            print(f"{r['status'].upper():16s} {r['name']}{detail}")
-        current = sum(1 for r in rows if r['status'] == 'current')
-        print(f"\n{len(rows)} pinned mods: {current} current, {len(behind)} behind, "
-              f"{len(other)} not checked against Modrinth.")
-        if behind:
-            print('\nNewer versions exist. Review changelogs and test before adopting; '
-                  'this report does not approve an update.')
+def report(rows):
+    print(json.dumps(rows, indent=1, sort_keys=True))
     return 1 if any(r['status'] == 'behind' for r in rows) else 0

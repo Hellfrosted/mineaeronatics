@@ -22,9 +22,10 @@ class ReceiptTest(unittest.TestCase):
         self.assertIn('- Exit: 3', result.stdout)
         self.assertIn('42', result.stdout)
 
-    def test_appends_to_a_chosen_file_and_propagates_exit(self):
+    def test_appends_without_overwriting_existing_notes(self):
         with tempfile.TemporaryDirectory() as temp:
             note = Path(temp) / 'note.md'
+            note.write_text('# Existing notes\n\n')
             result = subprocess.run(
                 [sys.executable, SCRIPT, '--label', 'boot', '--out', note, '--',
                  sys.executable, '-c', 'pass'],
@@ -32,7 +33,7 @@ class ReceiptTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0)
             self.assertEqual(result.stdout, '')
-            self.assertIn('- Exit: 0', note.read_text())
+            self.assertTrue(note.read_text().startswith('# Existing notes\n\n### Receipt - boot\n'))
 
     def test_preserves_command_arguments_and_markdown_output(self):
         source = 'import sys; print(sys.argv[1]); print("```"); print("err", file=sys.stderr)'
