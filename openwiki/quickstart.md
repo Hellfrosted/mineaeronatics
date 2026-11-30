@@ -1,35 +1,25 @@
 ---
 type: guide
 title: Mineaeronatics quickstart
-description: Start here to change a pack pin, build an archive, test a compatibility change, or work on Tailcraft.
+description: Find the pack sources, verification fence and private playtest instructions.
 tags: [quickstart, minecraft, pakku]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T03:51:27.932Z
+    at: 2026-11-30T20:22:58.215Z
 sources:
   - id: openwiki-source-7f1128611d8d832ea8e26c38
     resource: repo://.github/workflows/validate.yml
+  - id: openwiki-source-b06c1dff488d05f7af3e51a2
+    resource: repo://docs/building.md
   - id: openwiki-source-f349c89559c4cd2925a6a0e8
     resource: repo://research/w10-pakku-slice/full-source/pakku-lock.json
-generated: { by: "pi", at: "2026-11-20T03:51:27.932Z" }
+  - id: openwiki-source-66c6b4ed1002f7045a480f19
+    resource: repo://tools/check.py
+generated: { by: "pi", at: "2026-11-30T20:22:58.215Z" }
 ---
 
-Mineaeronatics is an experimental Create and Aeronautics pack. Pakku is the active build path. The Pakku lock targets **Minecraft 1.21.1 and NeoForge 21.1.266**. Use a fresh instance and a disposable world when playtesting.
+The [Pakku lock](../research/w10-pakku-slice/full-source/pakku-lock.json) targets Minecraft 1.21.1 and NeoForge 21.1.266.
 
-| I want to… | Start here |
-| --- | --- |
-| Change a mod pin or override | [Pack source and archive assembly](architecture/pack-build.md) explains the Pakku lock, private overrides and how side selection works. |
-| Change a game setting or datapack | [Game configuration and datapack layers](architecture/game-configuration.md) maps files to their install locations and checks. |
-| Build or install a test artifact | The [build runbook](../docs/building.md) has commands; [installation paths](operations/install-paths.md) explains which artifact to choose. |
-| Find gameplay priorities or previous results | [Pack catalog and work orders](../docs/pack-catalog-and-work-orders.md) tracks upcoming tests; [archive evidence](../docs/release-snapshot.md) records which builds passed which checks. |
-| Check a change or try a candidate | [Metadata checks and compatibility trials](testing/validation.md) separates local fixture tests from live download, startup and gameplay evidence. |
-| Work on multiplayer connectivity | [Tailcraft networking port](integrations/tailcraft.md) explains which processes own hosting and joining. |
-
-Run the offline inventory and fixture checks before building or staging a change. Hosted CI also runs Ruff:
-
-```sh
-python3 tools/audit-pakku.py --inventory
-python3 -m unittest discover -s tests -v
-```
-
-Private build and playtest results do not clear the [distribution gate](../docs/distribution-release-gate.md).
+- [Build and install](../docs/building.md): private override inputs, projected MRPACKs, and the ZIP built from the server MRPACK.
+- [Contribute](../CONTRIBUTING.md): CI and local checks use `tools/check.py`; CI also runs its failure self-test.
+- [Playtest priorities](../docs/pack-catalog-and-work-orders.md) · [Dated evidence](../research/README.md) · [Tailcraft port](../ports/tailcraft/README.md)

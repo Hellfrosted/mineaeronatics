@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d05dabc951ee7f753ec58b5c6190031da8a9af48a5eef5ccd2de268c63bd7526",
+  "pageVersion": "sha256:73592204e4bcdb06931f36e866f4737e89d1489339cccee0a7bb9d94ecf2b954",
   "claims": [
     {
       "id": "claim_ff506c4a4e064c88bba2daade76a67f1",
@@ -14,17 +14,31 @@
     },
     {
       "id": "claim_eefbd603178842d78350027e9a74d781",
-      "statement": "The hosted metadata job runs Ruff, Pakku offline inventory and Python unittest discovery.",
+      "statement": "Hosted metadata CI runs the failure self-test and the same tools/check.py fence as contributors. The fence runs Ruff, export pin and checksum validation, offline Pakku inventory, and unit tests.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/validate.yml#L18-L22",
-          "version": "repo-lines-v1:sha256:3cbb1e0a3d18395656b78cd8e02e1e5eb0dbe4641e580a02cb07d257af21cc3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2M2E0NjcxMjYzYWQ5NDE5YmIzNmNlZTdhM2YwYTM3OTkxODA0NmExZGQ1MDI4NDY5MzgyM2MyMzZhODI4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdkYWMyODQxM2ZkZjZiNmIxNTU4ZWFiZDhiMWJkODQ4MTIyNTcxYWU2M2JkYTc3NGIwNmQ4ZGFiMGUwODY0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVhM2YyN2IyN2NmNmJkMzVlOTc0ZTg5NGNlYjJmMWEyYjBkZjBlYzEyYmFmNzBlOGQzODYxMDE5ZWZkMTgwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "version": "repo-lines-v1:sha256:59ea27b5033534ffa438dfc2d700e9057b04b0c7e0fd2d9046fe996ce09ffd63:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2M2E0NjcxMjYzYWQ5NDE5YmIzNmNlZTdhM2YwYTM3OTkxODA0NmExZGQ1MDI4NDY5MzgyM2MyMzZhODI4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRjZDI2NmI4OWNkYWEyZTI2MDQzOTU4NWExYjI0NTRkOWRmOTdmYzdkNGFiMTEwN2Y4NzVmYjMwMmRhMzRlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVhM2YyN2IyN2NmNmJkMzVlOTc0ZTg5NGNlYjJmMWEyYjBkZjBlYzEyYmFmNzBlOGQzODYxMDE5ZWZkMTgwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tools/check.py#L11-L19",
+          "version": "repo-lines-v1:sha256:29c290079571a190bb9e1c33ec101a7fb767bcc9431ed972a49e78ee72c7e6d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzODk0YTkwMDYyMjhhZmZhMDBhYTdlYjNmODkxMDZjN2Y0NDBhZTU1YjU4YjcyNzgzYmZhYTAxNzE0MWI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzcxMGQ3YWY1ODk2NTE5N2EzYzIzZTcyMjU2NGNkZWQ5NzdhYmFlNDdiZjNiZmJlYmUxZWI4YzMzMmEwODI5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJlNzdjMjZlZDZkZDYyZjAzOWRjNDZmODQxMDViMzFmMWEwNGIwZTkxMjBkOTVlNmRmYjg4MmU3Yjg0Mzc0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9e49c94fcfc46d1a749f2a12cc15fcd",
+      "statement": "The private build uses checksum-verified override inputs to project client and server MRPACKs; the runnable ZIP is built from the projected server MRPACK.",
+      "evidence": [
+        {
+          "resource": "repo://docs/building.md#L3-L11",
+          "version": "repo-lines-v1:sha256:be7a15a701151bee2400303dcd2830547e636d228bfab54be727d55d7aa1750a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVmZTc4NDNjMmEwMTkyM2ZmZGQ5NjExYzIzNWI5OWU3ZDIzMmI3NDAwYjM5MzBhOWM5OWIzMTgyZmFhOTNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgzOTY3MmE2Yjk2OTk1NTJkODBmZThjNWEyNDg1NWM0ZjhmMzZmM2NhYjU5ZTBkZWJhODNmOGNjYTgzOTJlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZkNzhkNzU0YzBlMjgzZWJkZDI4YmI1ZmI1MTlmNGJlOGU3MTYyOWFlM2M5Y2FiMGUzZWZmNjA5MTMwMzAwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVmNWVmYzk2MzNkYTU1NDc2NzFkZTAxYjUxMjVkZGNjZGEyNmNhNjk1YjJjMzZkYjBmNTQxZDJkN2E1NzFlMSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T03:51:27.932Z"
+    "at": "2026-11-30T20:22:58.215Z"
   }
 }

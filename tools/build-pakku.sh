@@ -16,6 +16,7 @@ if [[ -e "$output" || -L "$output" ]]; then
   exit 2
 fi
 printf '%s  %s\n' 4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201 "$jar" | sha256sum --check
+python3 "$(dirname -- "$0")/validate-pack.py"
 scratch=$(mktemp -d -- "$(dirname -- "$output")/.pakku-build.XXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 bash "$candidate/stage-private-inputs.sh" "$private" "$scratch/source"

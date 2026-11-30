@@ -4,10 +4,9 @@ import urllib.request
 
 API = 'https://api.modrinth.com/v2/project/{id}/version'
 UA = {'User-Agent': 'Mineaeronatics-version-audit/1.0'}
-LOADERS = ('neoforge',)
 
 
-def newest_for_target(versions, exact='1.21.1', fallback='1.21'):
+def newest_for_target(versions, exact='1.21.1', fallback='1.21', *, loader='neoforge'):
     """Newest version that supports the pack's MC version and loader.
 
     An exact MC-version match is preferred over the ``fallback`` prefix, because several
@@ -18,7 +17,7 @@ def newest_for_target(versions, exact='1.21.1', fallback='1.21'):
     def matching(accepted):
         return [v for v in versions
                 if any(g in v.get('game_versions', []) for g in accepted)
-                and any(loader in v.get('loaders', []) for loader in LOADERS)]
+                and loader in v.get('loaders', [])]
 
     for accepted in ((exact,), (fallback,)):
         candidates = matching(accepted)

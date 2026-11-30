@@ -50,6 +50,14 @@ class NewestForTargetTest(unittest.TestCase):
         ]
         self.assertEqual(self.pick(versions)['id'], 'good')
 
+    def test_checks_iris_shader_against_shader_loader_not_neoforge(self):
+        versions = [
+            version('other', 'newer-optifine-only', '2026-09-01T00:00:00Z', loaders=('optifine',)),
+            version('shader', 'r5.9.3', '2026-08-01T00:00:00Z', loaders=('iris', 'optifine')),
+        ]
+        self.assertEqual(audit_versions.newest_for_target(versions, loader='iris')['id'], 'shader')
+        self.assertIsNone(self.pick(versions))
+
     def test_falls_back_when_only_prefix_version_exists(self):
         versions = [version('prefix', '1.0.0+1.21', '2026-01-01T00:00:00Z', game=('1.21',))]
         self.assertEqual(self.pick(versions)['id'], 'prefix')

@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install ruff==0.17.5
-      - run: python -m ruff check tools tests
-      - name: Validate Pakku pins and sides using tracked metadata only
-        run: python tools/audit-pakku.py --inventory > "$RUNNER_TEMP/pakku-inventory.json"
-      - run: python -m unittest discover -s tests -v
+      - name: Prove the fence refuses a failing check
+        run: python3 tools/check.py --self-test
+      - name: Run the same fence contributors run locally
+        run: python3 tools/check.py

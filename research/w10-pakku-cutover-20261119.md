@@ -1,13 +1,6 @@
-# W10 Pakku cutover — 2026-11-19
+# W10 Pakku cutover — 2026-11-19–20
 
-Cutover commits: local `1cc59e5` and private `2b113ecf`. See the [active build instructions](../docs/building.md).
-
-## Gates
-
-- Two independent Pakku builds matched frozen reference archives in the full unfiltered manifest and override comparison. Each runnable ZIP came from the projected server MRPACK and matched the reference ZIP byte-for-byte. No native ServerPack output was used. Toolchain: Pakku 1.5.0 JAR SHA-256 `4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`, Python 3.13.5, OpenJDK 25.0.5.1 (Pakku) and 21.0.13.1 (server ZIP). Agent receipt: `run/w10-migration.B7Sy5V/parity.log`.
-- The exact projected client (139 references and 39 overrides verified) joined a fresh dedicated server ZIP at agent loopback TCP 25590. The client rendered terrain and HUD, the server still listed the player after 94 seconds and saved all dimensions, and the server exited 0. JVMs and Xvfb were stopped, the test port was clear, and the runtime lock was released. Receipt: `run/w10-migration.B7Sy5V/runtime/{harness.log,server.log,client.log,world-90.png}`. The 43 known Geology recipe parse errors reproduced (17 `create_geology`/`tfmg` IDs); this is not progression, multiplayer load, or workstation evidence.
-- [GitHub-hosted CI run 44634683198](https://github.com/Hellfrosted/mineaeronatics/actions/runs/44634683198) passed on `2b113ecfc712909ae5b4f376cc897615b0e6be49` with the same validation workflow, tools, tests and Pakku inputs as the cutover commit. Offline inventory, Ruff, and 84 tests passed; no private paths, archives or witnesses were uploaded to CI. The dedicated runner is no longer a gate.
-- With owner approval, fresh Prism 11.1.1 fetched the exact client MRPACK via a five-minute signed GET from the agent’s private MinIO service. Unsigned GET returned 403. The cached archive digest, all 178 installed files and Minecraft 1.21.1 / NeoForge 21.1.266 matched. The disposable profile and temporary bucket were removed, authenticated HeadBucket returned 404, and no Prism/Xvfb process remained. Receipt: `run/w10-migration.B7Sy5V/prism-local/{private-first-install-confirmed.log,private-first-install-inventory.json}`. Prism update and save-preserving rollback were made optional and not run; the offline prototype is not evidence for them. No public release or W5 replacement.
+Historical cutover: local `1cc59e5` and private `2b113ecfc712909ae5b4f376cc897615b0e6be49`. [Current build](../docs/building.md)
 
 | Archive | Pakku SHA-256 |
 | --- | --- |
@@ -15,10 +8,9 @@ Cutover commits: local `1cc59e5` and private `2b113ecf`. See the [active build i
 | Server MRPACK | `379b0549c912690fd047c88fddcc0af6994ddb2b5fd411f5f59489261b685fe7` |
 | Runnable server ZIP | `2e783e2f53ccd97657c90c3575b8c4c5d3447fc30560545794e9d78894e9bd1d` |
 
-## Active main verification
+- Two builds matched frozen references across all manifest entries/overrides; projected server ZIP matched byte-for-byte without native ServerPack. Pakku 1.5.0, Python 3.13.5, Java 25.0.5.1 for Pakku and 21.0.13.1 for the ZIP.
+- Exact client joined the fresh loopback server, rendered terrain/HUD and stayed listed at 94 s. Server saved all dimensions and exited 0. Reproduced 43 Geology recipe parse errors across 17 Geology/TFMG IDs; no progression or capacity proof.
+- Owner-approved fresh Prism 11.1.1 install used five-minute signed private GET (unsigned 403). Cached archive hash and all 178 installed files (139 refs, 39 overrides) matched. Profile/bucket removed and processes stopped. No update or save-preserving rollback run; W5 unchanged.
+- Local `36dc5863e5c328678cd26b3adae277a1d6f6e4b2` reproduced all three hashes. Hosted CI passed at [cutover](https://github.com/Hellfrosted/mineaeronatics/actions/runs/44634683198) and [then-private main](https://github.com/Hellfrosted/mineaeronatics/actions/runs/44664142499) (`94f7acbe74c2581a739ce91076485dcff0982522`), with Ruff, inventory and 84 then-current tests. November 20 reconciliation found no build-input or tool diff among these revisions and `fabdb63`; no new runtime or delivery check.
 
-A fresh build from local `main` at `36dc5863e5c328678cd26b3adae277a1d6f6e4b2` reproduced both Pakku MRPACK digests and the runnable server ZIP digest above. The offline inventory, workflow lint, Ruff and 84 tests passed. The byte-identical client remains covered by the Prism acquisition and in-world receipts; no repeat install or launch was required. Agent receipt: `run/w10-migration.B7Sy5V/active-main.tq3lUt/verification.log`. With owner approval, private `origin/main` fast-forwarded to `94f7acbe74c2581a739ce91076485dcff0982522` (W10-only Pakku cutover commit `2b113ecfc712909ae5b4f376cc897615b0e6be49`). [Main CI run 44664142499](https://github.com/Hellfrosted/mineaeronatics/actions/runs/44664142499) passed. The private branch preserves identical verified build inputs. No pack archives, unrelated local commits or agent-state directories were pushed.
-
-### Agent-only receipt reconciliation (2026-11-20 UTC)
-
-`run/followup-20261120.zxcUz3/reconcile.log` rechecked the retained two-build parity outputs and the active-main rebuild. Both projected MRPACKs still match the frozen reference pair semantically, and the runnable server ZIP still matches byte-for-byte. There is no build-input or tool diff between cutover `1cc59e5`, verified `36dc586`, current local `fabdb63`, and `origin/main` at `94f7acb`. The exact localhost runtime receipt therefore applies to the current build; no duplicate build or launch was needed. No hosted CI, delivery, or Prism checks were run in this follow-up.
+Local receipts: `run/w10-migration.B7Sy5V/{parity.log,runtime/,prism-local/,active-main.tq3lUt/verification.log}` and `run/followup-20261120.zxcUz3/reconcile.log`.

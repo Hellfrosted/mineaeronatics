@@ -29,7 +29,9 @@ def inventory(source):
         if slug in locked_slugs or side not in sides:
             raise ValueError(f'invalid or duplicate locked project: {slug} ({side})')
         locked_slugs.add(slug)
-        rows.append(dict(filename=file['file_name'], name=slug, project=file['parent_id'], pinned=file['id']))
+        loader = 'iris' if project['type'] == 'SHADER' else 'neoforge'
+        rows.append(dict(filename=file['file_name'], name=slug, project=file['parent_id'], pinned=file['id'],
+                         loader=loader))
     manifest_sides = {slug: project['side'] for slug, project in manifest['projects'].items()}
     # Pakku applies project config over the locked provider defaults on export.
     if manifest_sides.keys() != locked_slugs:
@@ -57,7 +59,7 @@ def main():
         if 'project' not in row:
             continue
         try:
-            latest = AUDIT['newest_for_target'](AUDIT['fetch'](row['project'], 30, cache))
+            latest = AUDIT['newest_for_target'](AUDIT['fetch'](row['project'], 30, cache), loader=row['loader'])
         except (urllib.error.URLError, OSError, ValueError) as exc:
             row.update(status='error', detail=str(exc))
             continue

@@ -29,7 +29,10 @@ class PakkuEntrypointsTest(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         rows = json.loads(result.stdout)
-        self.assertTrue(any(row['name'] == 'create' and row['pinned'] for row in rows))
+        by_name = {row['name']: row for row in rows}
+        self.assertTrue(by_name['create']['pinned'])
+        self.assertEqual(by_name['create']['loader'], 'neoforge')
+        self.assertEqual(by_name['complementary-reimagined']['loader'], 'iris')
         exceptions = [row['filename'] for row in rows if row.get('status') == 'not-modrinth']
         self.assertTrue(any('alternate_current' in path for path in exceptions))
         self.assertTrue(any('toomanyrecipeviewers' in path for path in exceptions))

@@ -1,47 +1,12 @@
 {
   "schemaVersion": 1,
   "pages": {
-    "/openwiki/architecture/game-configuration.md": {
-      "pageVersion": "sha256:bc27f79ee870a0ecbff53bb8ea907bf7ae3cf0a844abcf1bc1e033537dd41959",
-      "completedBy": "pi",
-      "completedRunId": "980ed336-0580-47c4-92a3-2ff5691cfaeb",
-      "gitHead": "7cf2ded7f1836b51a686082e75658ef85b673038",
-      "sourceFingerprint": "sha256:af6f8898f46e3f709fce44a5ce28687ac26fbf6e8bc8b57b57226cf221fd9b91"
-    },
-    "/openwiki/architecture/pack-build.md": {
-      "pageVersion": "sha256:534a8aa48c2354f87681d9efa51971b89ffddfd8bad34ffefe26c7981ad9d551",
-      "completedBy": "pi",
-      "completedRunId": "980ed336-0580-47c4-92a3-2ff5691cfaeb",
-      "gitHead": "7cf2ded7f1836b51a686082e75658ef85b673038",
-      "sourceFingerprint": "sha256:af6f8898f46e3f709fce44a5ce28687ac26fbf6e8bc8b57b57226cf221fd9b91"
-    },
-    "/openwiki/integrations/tailcraft.md": {
-      "gitHead": "bad68d4d191c0f0e7f0b73f79610f3bff8f7e1f3",
-      "sourceFingerprint": "sha256:46222a862273be24eb47c2e4e2206756313df9ac884f660d93a5db18845419d5",
-      "pageVersion": "sha256:9ce865cefad9e304e172ba9f97779d1541fcaff80f3cc9cc7d2e445f02f7321f",
-      "completedBy": "pi",
-      "completedRunId": "bab93401-2c9f-40f2-88bb-f9db0e0fb860"
-    },
-    "/openwiki/operations/install-paths.md": {
-      "pageVersion": "sha256:f2b2f19451f3d3b552f88bc6d13e7da839b73df24e93ac0a680eec007e20c81f",
-      "completedBy": "pi",
-      "completedRunId": "980ed336-0580-47c4-92a3-2ff5691cfaeb",
-      "gitHead": "7cf2ded7f1836b51a686082e75658ef85b673038",
-      "sourceFingerprint": "sha256:af6f8898f46e3f709fce44a5ce28687ac26fbf6e8bc8b57b57226cf221fd9b91"
-    },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:d05dabc951ee7f753ec58b5c6190031da8a9af48a5eef5ccd2de268c63bd7526",
+      "pageVersion": "sha256:73592204e4bcdb06931f36e866f4737e89d1489339cccee0a7bb9d94ecf2b954",
       "completedBy": "pi",
-      "completedRunId": "980ed336-0580-47c4-92a3-2ff5691cfaeb",
-      "gitHead": "7cf2ded7f1836b51a686082e75658ef85b673038",
-      "sourceFingerprint": "sha256:af6f8898f46e3f709fce44a5ce28687ac26fbf6e8bc8b57b57226cf221fd9b91"
-    },
-    "/openwiki/testing/validation.md": {
-      "pageVersion": "sha256:6cda92b5507ee88a90507e4b379b67ee186ed37a3f61963094ae61842c88eea1",
-      "completedBy": "pi",
-      "completedRunId": "980ed336-0580-47c4-92a3-2ff5691cfaeb",
-      "gitHead": "7cf2ded7f1836b51a686082e75658ef85b673038",
-      "sourceFingerprint": "sha256:af6f8898f46e3f709fce44a5ce28687ac26fbf6e8bc8b57b57226cf221fd9b91"
+      "completedRunId": "17802231-e4cd-422d-a70e-5e0ff57cb2b0",
+      "gitHead": "dbb6327a1d154e3fa1b9e26cb0332ac20172de4d",
+      "sourceFingerprint": "sha256:d84783690d22282049ce16b39e66a82575851e64b1966ea16f383cd9410112fc"
     }
   }
 }

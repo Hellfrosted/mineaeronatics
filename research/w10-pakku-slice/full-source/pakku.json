@@ -1,6 +1,6 @@
 {
   "name": "W10 full candidate",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "export_server_side_projects_to_client": false,
   "projects": {
     "aeroengine": {

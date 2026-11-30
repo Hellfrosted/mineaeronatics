@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Mineaeronatics quickstart](quickstart.md) - Start here to change a pack pin, build an archive, test a compatibility change, or work on Tailcraft.
+- [Mineaeronatics quickstart](quickstart.md) - Find the pack sources, verification fence and private playtest instructions.
 
 # Directories
 
