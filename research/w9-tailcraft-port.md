@@ -1,6 +1,6 @@
 # W9 Tailcraft port evidence
 
-The [port README](../ports/tailcraft/README.md) owns build and use; [UPSTREAM](../ports/tailcraft/UPSTREAM.md) owns provenance. The NeoForge port targets Minecraft 1.21.1 / NeoForge 21.1.266, using the installed NeoForm `20240808.144430` client signatures for resolver and LAN hooks.
+The mod now lives in [Tailcraft for NeoForge](https://github.com/Hellfrosted/tailcraft), with its own downloads, CI, and [source provenance](https://github.com/Hellfrosted/tailcraft/blob/main/UPSTREAM.md). The NeoForge port targets Minecraft 1.21.1 / NeoForge 21.1.266, using the installed NeoForm `20240808.144430` client signatures for resolver and LAN hooks.
 
 ## Isolated port tests
 

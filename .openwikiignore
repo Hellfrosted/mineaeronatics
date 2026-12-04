@@ -13,7 +13,6 @@
 !/tools/*.py
 !/tests/*.py
 !/.github/workflows/validate.yml
-!/.github/workflows/tailcraft.yml
 !/research/w10-pakku-slice/full-source/*.json
 !/research/w10-pakku-slice/full-source/overrides.sha256
 !/overrides/config/generatoraccelerator2/compat.toml
@@ -29,10 +28,7 @@
 !/server-baseline/install.py
 !/server-baseline/mods.lock.json
 !/side-overrides/README.md
-!/ports/tailcraft/README.md
-!/ports/tailcraft/mod/src/**/*.java
-!/ports/tailcraft/helper/**/*.go
-!/ports/tailcraft/mod/build.gradle
+!/research/w9-tailcraft-port.md
 *.log
 .env*
 *secret*
