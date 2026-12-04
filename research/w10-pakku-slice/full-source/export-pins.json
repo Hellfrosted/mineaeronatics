@@ -14,6 +14,18 @@
     },
     {
       "downloads": [
+        "https://edge.forgecdn.net/files/9772/735/createsky-0.1.2.jar"
+      ],
+      "fileSize": 128209,
+      "hashes": {
+        "sha1": "f63505a620ea2ff05e9eddc1f57a9dd66ce8f7ce",
+        "sha512": "90f20712f7e1b301bf8f8338497ab88e45fa79fba1235e6fe51881b5ece6dcd169099b190b54012690ca0d8016e19416ad3a517594b9b8e0d1f07bcb98502185"
+      },
+      "path": "mods/createsky-0.1.2.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
         "https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/download/v2.0.21.1/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar"
       ],
       "fileSize": 4020858,
