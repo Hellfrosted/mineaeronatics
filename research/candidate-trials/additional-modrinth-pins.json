@@ -1,0 +1,68 @@
+[
+  {
+    "row": 648,
+    "name": "Create: Biotech",
+    "version": {
+      "id": "trH2kDWS",
+      "project_id": "UW0IjVT0",
+      "game_versions": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "version_number": "2.0.1",
+      "version_type": "release",
+      "dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": "zGf6mIsf",
+          "project_id": "voXQB5Hr",
+          "file_name": null,
+          "dependency_type": "embedded"
+        },
+        {
+          "version_id": null,
+          "project_id": "nvQzSEkH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "files": [
+        {
+          "url": "https://cdn.modrinth.com/data/UW0IjVT0/versions/trH2kDWS/create_biotech-1.21.1-2.0.1.jar",
+          "filename": "create_biotech-1.21.1-2.0.1.jar",
+          "primary": true,
+          "hashes": {
+            "sha512": "3611fa86bb811b86a123a85cac3d7b76b6fb2403cd7cd4d2ccad69bdb4142af486537fbc6b4d343d41456c17122b6ea999f962b428123d703eb1ec1020e47af5",
+            "sha1": "332e9c1a7e44167ae4474b3b2f22b99aa8a1d45f"
+          }
+        }
+      ]
+    },
+    "project": {
+      "id": "UW0IjVT0",
+      "slug": "create-biotech",
+      "client_side": "required",
+      "server_side": "required",
+      "source_url": "https://github.com/Nobodiiiii/Create-Biotech",
+      "issues_url": "https://github.com/Nobodiiiii/Create-Biotech/issues",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "url": null
+      }
+    }
+  }
+]

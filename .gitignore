@@ -14,6 +14,7 @@ desktop.ini
 /agent.md
 /.pi/
 /.codex/
+/.auto/log.jsonl
 __pycache__/
 *.py[cod]
 .pytest_cache/
