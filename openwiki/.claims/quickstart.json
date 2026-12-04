@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:73592204e4bcdb06931f36e866f4737e89d1489339cccee0a7bb9d94ecf2b954",
+  "pageVersion": "sha256:652ab443529214269302b58a061f786af0a627c0a8b0be0c44106189d8a589a5",
   "claims": [
     {
       "id": "claim_ff506c4a4e064c88bba2daade76a67f1",
@@ -21,7 +21,7 @@
           "version": "repo-lines-v1:sha256:59ea27b5033534ffa438dfc2d700e9057b04b0c7e0fd2d9046fe996ce09ffd63:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2M2E0NjcxMjYzYWQ5NDE5YmIzNmNlZTdhM2YwYTM3OTkxODA0NmExZGQ1MDI4NDY5MzgyM2MyMzZhODI4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRjZDI2NmI4OWNkYWEyZTI2MDQzOTU4NWExYjI0NTRkOWRmOTdmYzdkNGFiMTEwN2Y4NzVmYjMwMmRhMzRlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVhM2YyN2IyN2NmNmJkMzVlOTc0ZTg5NGNlYjJmMWEyYjBkZjBlYzEyYmFmNzBlOGQzODYxMDE5ZWZkMTgwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://tools/check.py#L11-L19",
+          "resource": "repo://tools/check.py#L12-L20",
           "version": "repo-lines-v1:sha256:29c290079571a190bb9e1c33ec101a7fb767bcc9431ed972a49e78ee72c7e6d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzODk0YTkwMDYyMjhhZmZhMDBhYTdlYjNmODkxMDZjN2Y0NDBhZTU1YjU4YjcyNzgzYmZhYTAxNzE0MWI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzcxMGQ3YWY1ODk2NTE5N2EzYzIzZTcyMjU2NGNkZWQ5NzdhYmFlNDdiZjNiZmJlYmUxZWI4YzMzMmEwODI5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJlNzdjMjZlZDZkZDYyZjAzOWRjNDZmODQxMDViMzFmMWEwNGIwZTkxMjBkOTVlNmRmYjg4MmU3Yjg0Mzc0YSJ9"
         }
       ]
@@ -35,10 +35,20 @@
           "version": "repo-lines-v1:sha256:be7a15a701151bee2400303dcd2830547e636d228bfab54be727d55d7aa1750a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVmZTc4NDNjMmEwMTkyM2ZmZGQ5NjExYzIzNWI5OWU3ZDIzMmI3NDAwYjM5MzBhOWM5OWIzMTgyZmFhOTNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgzOTY3MmE2Yjk2OTk1NTJkODBmZThjNWEyNDg1NWM0ZjhmMzZmM2NhYjU5ZTBkZWJhODNmOGNjYTgzOTJlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZkNzhkNzU0YzBlMjgzZWJkZDI4YmI1ZmI1MTlmNGJlOGU3MTYyOWFlM2M5Y2FiMGUzZWZmNjA5MTMwMzAwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVmNWVmYzk2MzNkYTU1NDc2NzFkZTAxYjUxMjVkZGNjZGEyNmNhNjk1YjJjMzZkYjBmNTQxZDJkN2E1NzFlMSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_791a7f2d65ed42e8aeedc4d43f3c75cd",
+      "statement": "Tailcraft for NeoForge is maintained in a standalone repository; Mineaeronatics retains the historical pack-side runtime test evidence.",
+      "evidence": [
+        {
+          "resource": "repo://research/w9-tailcraft-port.md#L3-L17",
+          "version": "repo-lines-v1:sha256:6189719f0cf99d1426075372629d07e95b1744d232233f842a980ee2139f887a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNjI2OGVjMTQyZTEwODQ4M2U1ZWFmNjAwYzBkN2MzODFhMzU0YzJlNmZiMzUzMTk1MWExNmNhNGQ1ZWNmZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MzhjNGFhOTQ1ZGI2ZGU0ZTY4YjE1ZDBkYzg5OTQ3NzI0NmZhZGUzMmJmODkzZDc4NDY4NWJiYWYwNjM2YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMGQ4MzM5NWJhODc0OGUwMTkyNjkzMzc3Y2RiNGE2NDY4NWIxZmU0YWM2ODgxZGU1NWQ3Mjk5ZjA3Yzk2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlOWQzMWM3ZGM1ODhkMWJhMWM1MTdhYmQzOTU4OGQ4ZTg3NDAxMTExZmJkYjFiMmE4NzM1MDQ3NjhiYzUyNTcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T20:22:58.215Z"
+    "at": "2026-12-04T07:19:48.724Z"
   }
 }
