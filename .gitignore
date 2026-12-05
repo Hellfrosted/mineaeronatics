@@ -37,8 +37,8 @@ crash-reports/
 !server-baseline/evidence/*.log
 !server-baseline/evidence/*.log.gz
 !research/evidence/client-multiplayer-session.log
-/run/
-/runs/
+/run
+/runs
 *.pid
 world/
 world_nether/

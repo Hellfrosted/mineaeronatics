@@ -1,6 +1,6 @@
 # Candidate decisions
 
-**ADD means an isolated trial, not adoption or a verified gameplay result.** The shipped Pakku lock and export pins were not changed.
+**ADD means an isolated trial, not adoption or a verified gameplay result.** This ledger recorded intake only; the shipped Pakku lock and export pins stayed unchanged at that point. The trial winners were pinned later, in 0.1.3: rows 20, 24, 37, 48, 65, 67, 69, 73, 74, 76, 78, 79, 86, 90, 92, 96, 120, 125, 131, 133, 135, 146, 151, 165, 254 and 372, plus their missing dependency pins, and row 108 on the export pins. Rows 260 and 514 stay out because the pack keeps Chunksmith. [Receipt](trial-promotion-20261204.md)
 
 **Audit:** 487 new mod trials, 140 already in the control, 6 duplicate rows, 2 policy holds, 4 pin failures, 1 unresolved identity, 1 optional asset and 7 discovery topics; 648 rows total.
 **Kept:** 633/640 mod intake rows (98.9%); 487/640 queue new mod trials (76.1%). Duplicates and installed content do not count as net adds.

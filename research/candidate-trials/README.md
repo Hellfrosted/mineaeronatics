@@ -4,7 +4,7 @@ The [candidate ledger](../candidate-decisions.md) and `queue.jsonl` are an intak
 
 ## First runs
 
-The control is the private 0.1.2 client/server artifact pair, Minecraft 1.21.1 and NeoForge 21.1.266, on the agent machine. From the repository or intake worktree root, run `./.auto/measure.sh --row ROW` for a configured single-row diagnostic or `./.auto/measure.sh --validate-receipt ROW DIRECTORY` to check an eligible existing receipt. Neither command emits a metric. Plain `./.auto/measure.sh` refuses routine native scoring until there is a verified receipt index. For an authorized baseline-change or release replay, use `./.auto/measure.sh --full-replay` through the native runner after verifying the frozen inputs. It uses `.auto/selection.json` as the replay inventory, not as evidence of a pass. See the [session runbook](../../.auto/prompt.md), [intake policy](../candidate-intake-prompt.md) and [frozen-pair receipts](receipts.md).
+The control is the private 0.1.2 client/server artifact pair, Minecraft 1.21.1 and NeoForge 21.1.266, on the agent machine. From the repository root, run `./.auto/measure.sh --row ROW` for a configured single-row diagnostic or `./.auto/measure.sh --validate-receipt ROW DIRECTORY` to check an eligible existing receipt. Neither command emits a metric. Plain `./.auto/measure.sh` refuses routine native scoring until there is a verified receipt index. For an authorized baseline-change or release replay, use `./.auto/measure.sh --full-replay` through the native runner after verifying the frozen inputs. It uses `.auto/selection.json` as the replay inventory, not as evidence of a pass. See the [intake policy](../candidate-intake-prompt.md) and [frozen-pair receipts](receipts.md).
 
 | Row | First probe | Layout and checks |
 | --- | --- | --- |
@@ -18,6 +18,12 @@ The control is the private 0.1.2 client/server artifact pair, Minecraft 1.21.1 a
 | 80 / 242 / 244 / 296 | Generate fresh world regions; check flight routes, landing/base sites, spacing and first-visit loot. | Separate fresh worlds; preserve intentional author-warned dimensions such as Sky Lands' Y=527. Patch unintended spacing or loot conflicts and re-test. |
 
 Every launch copies the frozen artifacts into a new scratch world. Keep the full server and client logs, the exact JAR hashes, the render witness, and what the probe did or did not establish. Loader startup is not a client join; a join is not gameplay; a server command is not proof that the survival recipe is gated correctly. Use separate paired workloads for performance. Record exact methods and hashes for Tier B observations. Unknown and unreviewed cases remain queued, not excluded.
+
+## Storage and lanes
+
+A lane refuses to stage at 48 GiB allocated in `run/candidate-intake/` or below 32 GiB filesystem free space; these are staging limits, not a peak-usage guarantee. Lane 1 is the default and `MINEA_INTAKE_LANE=2` is only for an explicit throughput comparison. A lane journals its one staged pair and removes restageable copies on exit, including failures, while preserving worlds, configs, logs, screenshots, `pin.json` and probe outputs. After an unjournalled interruption, confirm no trial process is live and then run `python3 .auto/receipt_cleanup.py ../candidate-intake --closed`; the sweep refuses to run while a managed lane is active and must not touch unrelated `run/` data. The launcher environment for `measure.sh` and `checks.sh` is `run/w5-20261117/venv-uv`.
+
+`completed.json` receipts record schema 1 input identities and schema 2 adds per-file launcher fingerprints; `--validate-receipt` re-checks a schema 2 non-paired receipt against the current assets, libraries and versions. Fingerprints are whole-file and conservative, and launcher cache identity is not independent publisher provenance. A rebuilt or upgraded launcher tree changes them, so an older receipt that no longer matches is stale identity rather than a broken cache. Legacy receipts remain historical evidence; never treat the selection list or the ledger as a validated reuse index.
 
 ## Regenerate and check
 

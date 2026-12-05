@@ -2,6 +2,11 @@
 
 Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **0.1.3 (private, 2026-12-04):** Promoted the 0.1.2 trial winners and their exact
+  dependencies into the Pakku source: 26 candidates plus six dependency pins, and the
+  CurseForge More Envelopes pin. Kept Chunksmith, so Chunky and ChunkyBorder stay out.
+  [Receipt](research/trial-promotion-20261204.md)
+
 - **0.1.2 (private, 2026-11-25):** Eight mod updates. Held Sodium 0.8.13 and Flerovium 1.2.0 together after the newer pair failed with Sable's bundled Veil. [Receipt](research/mod-upgrade-20261125.md)
 - **0.1.1 (private, 2026-11-24):** Updated 20 mods and Complementary Reimagined r5.10. Held Sodium after a beta crash. [Receipt](research/mod-upgrade-20261124.md)
 - **November 2026 development:** [Pakku replaced Packwiz](research/w10-pakku-cutover-20261119.md), with a runnable ZIP built from the server MRPACK. Server-environment mods needed in single-player now ship on both sides. Added [Geology/TFMG and recipe fixes](research/w3-geology-pin-history.md), [partial server defaults](defaultconfigs/README.md), and [four W4 trial pins](research/w4-combined-candidate-trial-20261117.md). [Pre-upgrade verification](research/current-pack-verification-20261124.md)

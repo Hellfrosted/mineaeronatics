@@ -26,7 +26,7 @@ For candidates that can affect ticks, worldgen, entities, block entities, render
 
 ## Verify one candidate at a time
 
-Use `research/candidate-trials/queue.jsonl` and `research/candidate-decisions.md` to choose new or invalidated rows. Read `.auto/prompt.md` for the active session's frozen inputs, scope, commands, storage rules, and current blockers. Keep Chunksmith in the current 0.1.2 baseline; Chunky (260) and ChunkyBorder (514) were replacement-only trials, outside the current isolated score.
+Use `research/candidate-trials/queue.jsonl` and `research/candidate-decisions.md` to choose new or invalidated rows, and `research/candidate-trials/README.md` for the storage, lane and receipt rules of the current session. Keep Chunksmith in the current 0.1.2 baseline; Chunky (260) and ChunkyBorder (514) were replacement-only trials, outside the current isolated score.
 
 Preflight on the **agent machine**: check for active trials and finished receipts before restaging. Verify the frozen client/server archives, installer/runtime and launcher inputs, exact mod/dependency hashes and effective configs. Recover missing material from hash-matching sources or reproducible builds; never silently swap in a different baseline. Missing inputs block the affected runtime or receipt reuse, not the ADD decision. Do not use the user's workstation until final human playtesting.
 

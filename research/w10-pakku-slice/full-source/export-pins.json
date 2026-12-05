@@ -14,6 +14,18 @@
     },
     {
       "downloads": [
+        "https://edge.forgecdn.net/files/9208/985/create_more_envelopes-10.0.0-neoforge-1.21.1.jar"
+      ],
+      "fileSize": 172851,
+      "hashes": {
+        "sha1": "b7c0c5cb654e7df8b6d5c0eb692e5df100ff03df",
+        "sha512": "6c808a6834cc38931145d20f9c2bfd9c8fb083a477e1b126e1e7052185f100c8deac6cc9a76bf11a1ed5967a32dc02eabe57ff0eb5aa69b50f29635fd612621b"
+      },
+      "path": "mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
         "https://edge.forgecdn.net/files/9772/735/createsky-0.1.2.jar"
       ],
       "fileSize": 128209,

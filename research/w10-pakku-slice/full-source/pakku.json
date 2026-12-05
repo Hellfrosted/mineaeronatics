@@ -1,6 +1,6 @@
 {
   "name": "W10 full candidate",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "export_server_side_projects_to_client": false,
   "projects": {
     "aeroengine": {
@@ -577,6 +577,134 @@
     },
     "complementary-reimagined": {
       "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "weightworks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-copyfoxes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-x-curios-api-compat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-lift-patch": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "simulated-gauges": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "deployer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-discovery": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-offroad-addon-stickywheels": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-offroad-narrow-roads": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-burner-fuel": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "simulated-copycats": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "linear-bearing": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-structures": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "aeronautics-dyeable-components": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "big-tires": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-wings-plus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-docking-connectors-plus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-deco": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-design-n-decor": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-alloyed": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-vibrant-vaults": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "torchmaster": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "slice-and-dice": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-more-girder": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "trash-cans": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "borninchaos": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lmd": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "linear-bearings-fix": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "supermartijn642s-config-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "supermartijn642s-core-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "strut-your-stuff": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "almanac": {
+      "side": "BOTH",
       "update_strategy": "NONE"
     }
   }

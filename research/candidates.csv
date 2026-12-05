@@ -1,5 +1,4 @@
 candidate,source,url,user_constraint,metadata,version,version_url,release_date,review
-automodpack,user direct link,https://modrinth.com/mod/automodpack,Synchronization,Out of scope: distribution uses published Modrinth or CurseForge pack references,5.0.0-rc.7,https://modrinth.com/project/automodpack/version/s49Ma0rZ,2026-10-24T19:09:35.979998Z,rejected: distribution decision
 createloconautics,user direct link,https://www.curseforge.com/minecraft/mc-mods/createloconautics,,CurseForge project page lists 1.21.1 NeoForge file; artifact dependencies unverified,0.1.3 beta,,,feature overlap triage in research/flight.md; compatibility and performance pending
 create-deep-seas,user direct link,https://modrinth.com/mod/create-deep-seas,,"Modrinth 3.4.8 beta ZL3n46XL is newest for 1.21.1 NeoForge; requires Create, Aeronautics, Sable and Sodium; ARR; exact source tag not confirmed",3.4.8,https://modrinth.com/project/create-deep-seas/version/ZL3n46XL,2026-11-13T22:42:27.768217Z,promoted as experimental trial 2026-11-16; runtime and performance untested; distribution review open
 ssrd,user direct link,https://modrinth.com/mod/ssrd,,"Exact NeoForge artifact; requires Sodium 0.8 and Sable, with Distant Horizons/Voxy optional; Modrinth pack inclusion permitted",1.8.8,https://modrinth.com/project/ssrd/version/Zdhm9p2k,2026-11-05T01:08:42.143433Z,recommended for experimental promotion; runtime render-distance and moving-sublevel test pending
@@ -8,7 +7,6 @@ c2me-neoforge,user direct link,https://modrinth.com/mod/c2me-neoforge,,Exact Neo
 fastasyncbackups,user direct link,https://modrinth.com/mod/fastasyncbackups,,Exact NeoForge server artifact; backup implementation explicitly mentions Sable compatibility,1.0.0,https://modrinth.com/project/fastasyncbackups/version/9MexhgnS,2026-06-04T04:17:17.743837Z,added to experimental server manifest; backup/restore test pending
 aether,user direct link,https://modrinth.com/mod/aether,,Exact NeoForge 1.21.1 release requires owo-lib; code is LGPL-3.0 while assets have separate restrictions; Deep Aether depends on it,1.21.1-1.5.10-neoforge,https://modrinth.com/project/aether/version/K5X5qMwG,2025-09-28T19:55:02.428101Z,retained in experimental manifest; dimension/worldgen and license-compliant distribution tests pending
 deep-aether,user direct link,https://modrinth.com/mod/deep-aether,,"Exact jar requires The Aether >=1.2.0 and embeds AeroBlender >=1.0.0; metadata declares [1.21,1.21.1) but user client booted it on MC 1.21.1 / NeoForge 21.1.244; artifact says assets ARR/code GPL-3.0",1.21.1-1.1.5.1,https://modrinth.com/project/deep-aether/version/MSW5emg8,2026-03-29T22:46:25.503617Z,"added after user boot confirmation; metadata range mismatch remains an open release risk"
-aether-basic-ores,user direct link,https://modrinth.com/mod/aether-basic-ores,,API lists NeoForge 1.21.1; ARR metadata and broken Create 6 recipe keys; removed from shipped manifest,1.0.0,https://modrinth.com/project/aether-basic-ores/version/KhqgoxtV,2025-03-01T16:06:20.459971Z,rejected: ARR and broken Create 6 recipes
 alltheleaks,user direct link,https://www.curseforge.com/minecraft/mc-mods/alltheleaks,,"Source branch targets Minecraft 1.21.1 and NeoForge 21.1.195+; version 1.1.16+1.21.1-neoforge; MIT; targeted memory-leak fixes with version gates; exact CurseForge artifact still needs pinning",1.1.16+1.21.1-neoforge,,2026-11-16,recommended for experimental promotion; exact artifact pin and regression test pending
 create-bits-n-bobs,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-bits-n-bobs,,"Source targets Minecraft 1.21.1, NeoForge 21.1.236+, Create 6.0.10; version 2.3.5; MIT; optional integrations include CC:Tweaked, Create Connected, Slice & Dice, and Create Encased",2.3.5,,2026-11-16,recommended for experimental promotion after exact artifact pin and addon-overlap test
 comforts,user direct link,https://modrinth.com/mod/comforts,,Exact NeoForge artifact; no required dependencies listed,9.0.5+1.21.1,https://modrinth.com/project/comforts/version/3kpPjcTc,2026-01-24T04:53:24.006527Z,added to experimental manifest; runtime testing pending
@@ -211,7 +209,6 @@ General optimizations,user named,,"Discover, review source and benchmark",not qu
 Cross-mod compatibility addons,user named,,"Discover, assess overlap and need",not queried: project identification required,,,,pending
 Ars Nouveau,user named,,Explicitly excluded,not queried: project identification required,,,,excluded by user
 JEI,user named,,Explicitly excluded; EMI only,not queried: project identification required,,,,excluded by user
-3D Maps,pastebin line 1,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 3d-Skin-Layers,pastebin line 2,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 AI-Improvements,pastebin line 3,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Abnormals Delight,pastebin line 4,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
@@ -234,7 +231,6 @@ Architectury,pastebin line 20,https://pastebin.com/kp0rVbiX,,not queried: projec
 Artifacts,pastebin line 21,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Atmospheric,pastebin line 22,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 AttributeFix,pastebin line 23,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
-Axiom,pastebin line 24,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 BBE,pastebin line 25,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 BCLib,pastebin line 26,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Balm,pastebin line 27,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
@@ -301,7 +297,6 @@ Dynamic Surroundings,pastebin line 87,https://pastebin.com/kp0rVbiX,,not queried
 EMI,pastebin line 88,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Easy Anvils,pastebin line 89,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Easy Shulker Boxes,pastebin line 90,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
-Effective,pastebin line 91,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Elysium-API,pastebin line 92,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Elytra Slot,pastebin line 93,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 EnchantmentDescriptions,pastebin line 94,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
@@ -471,7 +466,6 @@ reliquified_artifacts,pastebin line 257,https://pastebin.com/kp0rVbiX,,not queri
 spark,pastebin line 258,https://pastebin.com/kp0rVbiX,,not queried: project identification required,,,,pending
 Paxi,YUNG Modrinth profile,https://modrinth.com/mod/paxi,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.3,https://modrinth.com/mod/paxi/version/CLZfFbCx,2025-05-01T22:51:41.753214Z,"first-pass assessment; code, compatibility and performance pending"
 Ribbits,YUNG Modrinth profile,https://modrinth.com/mod/ribbits,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,4.1.6,https://modrinth.com/mod/ribbits/version/XrUKaWrw,2025-12-19T22:23:30.360081Z,"first-pass assessment; code, compatibility and performance pending"
-"The First City ($50,000 MrBeast Mod)",YUNG Modrinth profile,https://modrinth.com/mod/the-first-city,Evaluate individually; see research/yung.md,No matching Modrinth 1.21.1 NeoForge result; other platforms not checked,,,,exclude: author says not to use on SMP
 Traveler's Titles,YUNG Modrinth profile,https://modrinth.com/mod/travelers-titles,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.3,https://modrinth.com/mod/travelers-titles/version/2y01mBUy,2025-03-11T23:30:37.610149Z,"first-pass assessment; code, compatibility and performance pending"
 YUNG's API,YUNG Modrinth profile,https://modrinth.com/mod/yungs-api,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-5.1.9,https://modrinth.com/mod/yungs-api/version/2prKITKh,2026-09-16T11:24:46.968948Z,"first-pass assessment; code, compatibility and performance pending"
 YUNG's Better Caves,YUNG Modrinth profile,https://modrinth.com/mod/yungs-better-caves,Evaluate individually; see research/yung.md,Modrinth API lists NeoForge 1.21.1; release; dependencies unverified,1.21.1-NeoForge-3.1.6,https://modrinth.com/mod/yungs-better-caves/version/Feo6YOjN,2026-09-04T10:46:34.044577Z,"first-pass assessment; code, compatibility and performance pending"

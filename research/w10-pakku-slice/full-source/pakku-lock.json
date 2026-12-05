@@ -5940,6 +5940,1255 @@
           "date_published": "2026-11-25T03:23:33.848839Z"
         }
       ]
+    },
+    {
+      "pakku_id": "ijPxGdxcTNvGi10R",
+      "type": "MOD",
+      "side": "SERVER",
+      "slug": {
+        "modrinth": "weightworks"
+      },
+      "name": {
+        "modrinth": "Create: Aeronautics Weightworks"
+      },
+      "id": {
+        "modrinth": "7mwMQRCA"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "gws_aeronautics_copycats-1.0.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/7mwMQRCA/versions/CFwGl4Gr/gws_aeronautics_copycats-1.0.1.jar",
+          "id": "CFwGl4Gr",
+          "parent_id": "7mwMQRCA",
+          "hashes": {
+            "sha512": "e6b9850bdda20f447b32030f378e46a2dcb04fa708fa1960b376c63a85e32a5cb9663838af6fcb3eed991792e00f5cc148b51d7c9d19e547c580ba704c9e77bd",
+            "sha1": "7ea4be78d660665af00757a29f7fa4cd02831900"
+          },
+          "required_dependencies": [],
+          "size": 15494,
+          "date_published": "2026-07-19T20:24:28.937227Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "5AdJpOHDZYB4wgXM",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-copyfoxes"
+      },
+      "name": {
+        "modrinth": "Create: Copyfoxes"
+      },
+      "id": {
+        "modrinth": "VmFTbxHn"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "copyfoxies-2.2.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/VmFTbxHn/versions/3p7AS7dV/copyfoxies-2.2.1.jar",
+          "id": "3p7AS7dV",
+          "parent_id": "VmFTbxHn",
+          "hashes": {
+            "sha512": "2f252c0a22e613aff2246cb01f67c25927099afcdc721183540cba6eab75afc3cf8b601ab9c95991df85b28188aef41c33219a3a9cdc284c39381483659a899d",
+            "sha1": "8834dec54b0abf6342f03c2b45d56e091ec94be9"
+          },
+          "required_dependencies": [],
+          "size": 515651,
+          "date_published": "2026-11-20T02:38:05.803239Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "2fOtcXlBYlgfIYck",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-aeronautics-x-curios-api-compat"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics x Curios API Compat"
+      },
+      "id": {
+        "modrinth": "XdeUdp2p"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "createaeronauticscurios-neoforge-1.21.1-2.2.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/XdeUdp2p/versions/mFcxlsvt/createaeronauticscurios-neoforge-1.21.1-2.2.jar",
+          "id": "mFcxlsvt",
+          "parent_id": "XdeUdp2p",
+          "hashes": {
+            "sha512": "b1ef38a5e9492f7b9295d8d2c4535e74e058d6c4b96fbfc8a5d8f37039f39a220e5ec162754b90ec8f2245a82c6b3ec726e6e706e0f11149ffd620ba69861f98",
+            "sha1": "ded927b94810ff89791e1e57bcd20b468bd98a9f"
+          },
+          "required_dependencies": [
+            "oWaK0Q19",
+            "vvuO3ImH",
+            "LNytGWDc"
+          ],
+          "size": 44697,
+          "date_published": "2026-09-01T21:32:05.097088Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "6XJcMslmxoHzoIgh",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-aeronautics-lift-patch"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics Lift Patch"
+      },
+      "id": {
+        "modrinth": "wEWnF0xx"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create-aeronautics-lift-patch-1.1.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/wEWnF0xx/versions/b5GqYXEI/create-aeronautics-lift-patch-1.1.0.jar",
+          "id": "b5GqYXEI",
+          "parent_id": "wEWnF0xx",
+          "hashes": {
+            "sha512": "149484359f8fef802cb9e7796167d1e0e8a328cbed1d66f0fe3b5fedae420f2dbbbe0430675d192bd23adf2fbc613be5a590e1d2c6c223589403d63e32fe5524",
+            "sha1": "1baa3312d1b29414dd41a77ed5c665bbbd63cf44"
+          },
+          "required_dependencies": [
+            "T9PomCSv",
+            "LNytGWDc",
+            "oWaK0Q19"
+          ],
+          "size": 6360,
+          "date_published": "2026-04-27T05:34:55.958011Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "a8gysPz7Tdlp6AFP",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "simulated-gauges"
+      },
+      "name": {
+        "modrinth": "Simulated Gauges"
+      },
+      "id": {
+        "modrinth": "AwDdvIWn"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "simulated_gauges-1.1.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/AwDdvIWn/versions/LWK7hUmm/simulated_gauges-1.1.0.jar",
+          "id": "LWK7hUmm",
+          "parent_id": "AwDdvIWn",
+          "hashes": {
+            "sha512": "1077eae5f13c8eb10fd5fb8aa933ea012724627087ce11727794a912b7e95d1a17eba974f46f9479ef57644d1082c0ff330a665645465338664ee0eeb2414e77",
+            "sha1": "3588378ea8d5e424ecd00fdaa16a4e3355f09365"
+          },
+          "required_dependencies": [
+            "LNytGWDc",
+            "oWaK0Q19",
+            "OZhUIuou"
+          ],
+          "size": 828225,
+          "date_published": "2026-04-25T06:38:54.531800Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "QzyoR24POzucJVeE",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "deployer"
+      },
+      "name": {
+        "modrinth": "Create: Deployer API"
+      },
+      "id": {
+        "modrinth": "OZhUIuou"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "deployer-1.1.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/OZhUIuou/versions/Ft787w8j/deployer-1.1.0.jar",
+          "id": "Ft787w8j",
+          "parent_id": "OZhUIuou",
+          "hashes": {
+            "sha512": "79de95ca85ccb17f622c9caff7a2dfded5dfb1845953010e0e9db662a9cf99545d9ba0aeb67a16ee21454525fdeb5eed88d683bc4271d3b2324870299ef4fd39",
+            "sha1": "61c1bd1b4fd9afa856d9952f932cf6005b91364c"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 2087298,
+          "date_published": "2026-11-30T15:21:33.284231Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "8YGfUa0ejeNAIJjB",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-aeronautics-discovery"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics Discovery"
+      },
+      "id": {
+        "modrinth": "MtpVp9HL"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "aeronauticsdiscovery-2.2.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/MtpVp9HL/versions/bhDula1K/aeronauticsdiscovery-2.2.0.jar",
+          "id": "bhDula1K",
+          "parent_id": "MtpVp9HL",
+          "hashes": {
+            "sha512": "05daa85e4bac2bf402a5d9a9210ee4375703690a0d40a7db71a7b1fc307430700b2ae3777aa9bb76c01bd5ab24883f32a007c6455b4aac80a80dcf75fcf3f562",
+            "sha1": "3d180ae4e8c8d5f6a450fbf61e0d1af80ce42373"
+          },
+          "required_dependencies": [],
+          "size": 603044,
+          "date_published": "2026-09-17T21:26:45.216893Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "CvNqcf9D15xOal6T",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-aeronautics-offroad-addon-stickywheels"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics [Offroad] Addon: StickyWheels"
+      },
+      "id": {
+        "modrinth": "WHj1Nss6"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "stickywheels-1.21.1-0.0.3.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/WHj1Nss6/versions/deDogNwF/stickywheels-1.21.1-0.0.3.jar",
+          "id": "deDogNwF",
+          "parent_id": "WHj1Nss6",
+          "hashes": {
+            "sha512": "efbf2f4c6ea67be0a8f7ad14783df96b2f96726ab164cb1f42f836b0f0b5469ae6f263c755b70cdbe6344f0dd1709d89ef14e16377622dd671e9b2e69eb6f9c7",
+            "sha1": "ef2b424a8caa259ecd548e027ed86789c31185bf"
+          },
+          "required_dependencies": [
+            "oWaK0Q19"
+          ],
+          "size": 120872,
+          "date_published": "2026-07-17T23:36:41.857008Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "YDYKt7kAfU49vyAN",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-offroad-narrow-roads"
+      },
+      "name": {
+        "modrinth": "Create Offroad: Narrow Roads"
+      },
+      "id": {
+        "modrinth": "SFV6RPwE"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "offroadstepup-0.4.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/SFV6RPwE/versions/oArFA0XU/offroadstepup-0.4.jar",
+          "id": "oArFA0XU",
+          "parent_id": "SFV6RPwE",
+          "hashes": {
+            "sha512": "2cdaa2bf00bb8ce157aecd6d2be9d33b3e178333c09fae9ce0eeb628898726fdfeb70b1903ce242f2da2238f4e6488c1acfaaa72ccbf47c716354777f3c6a242",
+            "sha1": "571f0cacf8bfdd3f1f2bdb8d1fcc2dca4105c62b"
+          },
+          "required_dependencies": [],
+          "size": 306767,
+          "date_published": "2026-10-07T21:28:18.772159Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "E5nsUerqo6RyYdAR",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-aeronautics-burner-fuel"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics: burner fuel"
+      },
+      "id": {
+        "modrinth": "OizKjGJm"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "createburnerfuel-1.0.2.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/OizKjGJm/versions/e0B0nsFU/createburnerfuel-1.0.2.jar",
+          "id": "e0B0nsFU",
+          "parent_id": "OizKjGJm",
+          "hashes": {
+            "sha512": "17efa11a99eceb1ea7676c565820c703d140ddec09f1850b7791ae0d2762825d9942e6ca20e2e1e7cadf87bf3a9a77762660e4f866a291b9523ddb1af6a8b1e2",
+            "sha1": "42f4f4d5865a4ccab78de1500ebe75151b79c90b"
+          },
+          "required_dependencies": [
+            "oWaK0Q19"
+          ],
+          "size": 19565,
+          "date_published": "2026-05-04T13:50:34.339252Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "N5rI8h7JysrlE9dH",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "simulated-copycats"
+      },
+      "name": {
+        "modrinth": "Aeronautics: simulated copycats"
+      },
+      "id": {
+        "modrinth": "NYBH9vVY"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "sim_copycats-1.3.2.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/NYBH9vVY/versions/6zbD44Qe/sim_copycats-1.3.2.jar",
+          "id": "6zbD44Qe",
+          "parent_id": "NYBH9vVY",
+          "hashes": {
+            "sha512": "ee11cfd6f3616effd4dc2ec5c5cb3532e4f5155eb0684c07976ca11bfc673e7844b3834360d389db74e225cff4934f5ab0bb550f09adcfb39726e98ce889689c",
+            "sha1": "5191a4741acb58199f7bdb6f162c5fab6abb287f"
+          },
+          "required_dependencies": [],
+          "size": 388184,
+          "date_published": "2026-08-24T22:17:15.975822Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "tEgUXDVjEA65T7pu",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "linear-bearing"
+      },
+      "name": {
+        "modrinth": "Create: Linear Bearing"
+      },
+      "id": {
+        "modrinth": "ZTwCjE7O"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "linearbearing-1.3.5.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/ZTwCjE7O/versions/8SJdnoXS/linearbearing-1.3.5.jar",
+          "id": "8SJdnoXS",
+          "parent_id": "ZTwCjE7O",
+          "hashes": {
+            "sha512": "c9862f34cac34c09109dec8257056f88228d0d751cf1c4f57627eff4cecfecae4c6685f8a06786b7a17f6ed21164a285b4b7242fd68dba0e22d2ad53d35eed78",
+            "sha1": "eea526a9e5b22ef1482f3f6f739d65a53681f1f0"
+          },
+          "required_dependencies": [
+            "LNytGWDc",
+            "xLxyRluH",
+            "T9PomCSv",
+            "oWaK0Q19"
+          ],
+          "size": 203626,
+          "date_published": "2026-06-07T11:16:54.549374Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "CqB8cDKtUEvvcqvB",
+      "type": "MOD",
+      "side": "SERVER",
+      "slug": {
+        "modrinth": "create-aeronautics-structures"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics: Structures"
+      },
+      "id": {
+        "modrinth": "2LNjkNSX"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create_aeronautics_Structures-1.0.0-neoforge-1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/2LNjkNSX/versions/zqu3Dyza/create_aeronautics_Structures-1.0.0-neoforge-1.21.1.jar",
+          "id": "zqu3Dyza",
+          "parent_id": "2LNjkNSX",
+          "hashes": {
+            "sha512": "244f77d7bfee7ff8751a38b66fc4d741e064f230ab8ed25ca3c2f8a6f4b9c4140f72fef6d363f97ef33de5a5d1859c8f9de58529f236b781960b33c7919f68a8",
+            "sha1": "5ea142849b442c0b81b59dba6fc2b5cbd74abda4"
+          },
+          "required_dependencies": [
+            "UT2M39wf",
+            "LNytGWDc",
+            "oWaK0Q19"
+          ],
+          "size": 27859,
+          "date_published": "2026-05-02T12:11:09.622052Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "bF0D375M6e0dDmhs",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "aeronautics-dyeable-components"
+      },
+      "name": {
+        "modrinth": "Create Aeronautics: Dyeable Components"
+      },
+      "id": {
+        "modrinth": "LBYQlFkX"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "dyeable-components-1.0.4+mc1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/LBYQlFkX/versions/kOW3VwPl/dyeable-components-1.0.4+mc1.21.1.jar",
+          "id": "kOW3VwPl",
+          "parent_id": "LBYQlFkX",
+          "hashes": {
+            "sha512": "7bb37126abffd0c3f7291d4b292a67ef38517df2a766a94070e2f568696b4a4227650d44f2d1adc295c0f89e4c81644a1d06bd1f1583b2ca642a2009f34eda5f",
+            "sha1": "caf60f71d89a3068cd07283f45bffc31704a7474"
+          },
+          "required_dependencies": [],
+          "size": 246617,
+          "date_published": "2026-06-30T06:56:50.604026Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "MmxwroxI9L7cUo98",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "big-tires"
+      },
+      "name": {
+        "modrinth": "Big Tires"
+      },
+      "id": {
+        "modrinth": "MWW53CBR"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "bigtires-1.0.0-beta3.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "beta",
+          "url": "https://cdn.modrinth.com/data/MWW53CBR/versions/K2JKOkgi/bigtires-1.0.0-beta3.jar",
+          "id": "K2JKOkgi",
+          "parent_id": "MWW53CBR",
+          "hashes": {
+            "sha512": "f1b7db6dc9a602d6bdcc2480e85238d92e99bb220181fa009a0c1eba009069f819563b04b8ff3346678a3933a4b2f820a8688301beb89bebc22b8c7a8e75c81c",
+            "sha1": "34e3821d284ddc94ffa5f8a2b8bff7d57e45309e"
+          },
+          "required_dependencies": [
+            "LNytGWDc",
+            "oWaK0Q19"
+          ],
+          "size": 808300,
+          "date_published": "2026-08-02T10:27:13.032283Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "cYBM5BOiLrKe94JN",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-wings-plus"
+      },
+      "name": {
+        "modrinth": "Create: Wings Plus"
+      },
+      "id": {
+        "modrinth": "Nrxm0WXj"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "createwingsplus-1.4.5.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/Nrxm0WXj/versions/NmJER9Ru/createwingsplus-1.4.5.jar",
+          "id": "NmJER9Ru",
+          "parent_id": "Nrxm0WXj",
+          "hashes": {
+            "sha512": "140e4ac40a4411fce82111ad51c98443764a8ded2f14a8857b3f9e5a733a5b6afebb39983def0b87f72bf5f6bf7c835eed7542d31e68c59d39fc654efab3e7e2",
+            "sha1": "da8d82da7651a49dda7faef7527e5bfdf0421ad7"
+          },
+          "required_dependencies": [
+            "LNytGWDc",
+            "oWaK0Q19",
+            "T9PomCSv"
+          ],
+          "size": 169661,
+          "date_published": "2026-07-25T08:42:16.752492Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "g1vtIt863Xzz2tzw",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-docking-connectors-plus"
+      },
+      "name": {
+        "modrinth": "Create: Docking Connectors+"
+      },
+      "id": {
+        "modrinth": "22zKNz13"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "docking_connectors_plus-2.1.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/22zKNz13/versions/DakIvSv7/docking_connectors_plus-2.1.1.jar",
+          "id": "DakIvSv7",
+          "parent_id": "22zKNz13",
+          "hashes": {
+            "sha512": "7603a057a8188c31fe0a87a65b1b2f6f7ca84d667658adbac86221441e1331bf7f2356964ef710a6094f185da23ead7d318d889a18da6e336c599f48c12466c8",
+            "sha1": "f85a17a52d921deb89720dd61362509a81a0bdf5"
+          },
+          "required_dependencies": [
+            "T9PomCSv",
+            "oWaK0Q19",
+            "LNytGWDc"
+          ],
+          "size": 217271,
+          "date_published": "2026-09-13T19:03:57.869565Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "BBgJH71ZWl3769kG",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-deco"
+      },
+      "name": {
+        "modrinth": "Create Deco"
+      },
+      "id": {
+        "modrinth": "sMvUb4Rb"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "createdeco-2.1.3.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/qrcMVoBD/createdeco-2.1.3.jar",
+          "id": "qrcMVoBD",
+          "parent_id": "sMvUb4Rb",
+          "hashes": {
+            "sha512": "c536662f9d47ad57a37419165ded14835b23ad6c3e82a920298ecd7ee074244b0b6062ef9cc7ea4501ddd35919a840faccd7fc64e43eb8df31e12076681c3c0d",
+            "sha1": "93d9eff58b46c6953e907d071e6be4e3ce07be38"
+          },
+          "required_dependencies": [],
+          "size": 3328498,
+          "date_published": "2026-04-18T03:50:01.032897Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "Q8IgHn64BDjUseBP",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-design-n-decor"
+      },
+      "name": {
+        "modrinth": "Create: Design n' Decor"
+      },
+      "id": {
+        "modrinth": "x49wilh8"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "Design-n-Decor-1.21.1-2.2b.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/x49wilh8/versions/uQsIRky8/Design-n-Decor-1.21.1-2.2b.jar",
+          "id": "uQsIRky8",
+          "parent_id": "x49wilh8",
+          "hashes": {
+            "sha512": "d888553c8a254c3654f8da2ae2cae0bb642594546c71988739c93bf6b18668145e0ce5b1c20ae0544b9b6019f17e4da944bd5bc17e4c6b73e7f1374cfa2c9db9",
+            "sha1": "ff5f0411a3d82e15d69b65617128f6d54e818e1b"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 6329899,
+          "date_published": "2026-05-28T00:28:08.933330Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "jeU5n3nxR94r2Tpd",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-alloyed"
+      },
+      "name": {
+        "modrinth": "Alloyed"
+      },
+      "id": {
+        "modrinth": "KUInlTFo"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "alloyed-3.0.12+1.21.1-neoforge.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "beta",
+          "url": "https://cdn.modrinth.com/data/KUInlTFo/versions/VtGEohEU/alloyed-3.0.12+1.21.1-neoforge.jar",
+          "id": "VtGEohEU",
+          "parent_id": "KUInlTFo",
+          "hashes": {
+            "sha512": "59dab4ba91ff9dae67c5094a8e5c3769756b7a396e670041985f6ecfb6f529fc31b4585979295167dcc5784a8121e7d1e31f867c6bd18d3fbe084b6f9aa85a4b",
+            "sha1": "424e0717fb9a82f1d22cb9d26999ca6d1f141515"
+          },
+          "required_dependencies": [],
+          "size": 883368,
+          "date_published": "2026-09-23T00:11:15.097230Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "LLw1glvBschdlTQx",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-vibrant-vaults"
+      },
+      "name": {
+        "modrinth": "Create: Vibrant Vaults"
+      },
+      "id": {
+        "modrinth": "hddN8ksR"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create_vibrant_vaults-0.3.2.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/hddN8ksR/versions/t17qYXjn/create_vibrant_vaults-0.3.2.jar",
+          "id": "t17qYXjn",
+          "parent_id": "hddN8ksR",
+          "hashes": {
+            "sha512": "3bd53097482e614dc4e5e635778af25020fa27c1c453d4928d1d8baa6767c93cb300810a5ac0c49af86813749a180e3f092ab2e65b07e7741c2b12aaebd47006",
+            "sha1": "d0dbdde6318c4dd4ede1d2c091f1a64896ba872a"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 2687938,
+          "date_published": "2025-03-31T20:10:05.692627Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "MzxcjPhkg8oNKEpU",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "torchmaster"
+      },
+      "name": {
+        "modrinth": "TorchMaster"
+      },
+      "id": {
+        "modrinth": "Tl8ESrhX"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "torchmaster-neoforge-1.21.1-21.1.13.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/Tl8ESrhX/versions/JmlakQNo/torchmaster-neoforge-1.21.1-21.1.13.jar",
+          "id": "JmlakQNo",
+          "parent_id": "Tl8ESrhX",
+          "hashes": {
+            "sha512": "bfd009d48bef914c200b37395773372cec9bd2686eb8c726d2071d9799a13382f0c588c06caadfd5fce165eb9c34ddc38c91c890463e2dd9ae42b40b82feeeda",
+            "sha1": "b139713195dc65bbe66dcdbde87a0d84aa407b5a"
+          },
+          "required_dependencies": [],
+          "size": 161205,
+          "date_published": "2026-09-22T20:46:25.539050Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "txS8lYaqI3ruv0o3",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "slice-and-dice"
+      },
+      "name": {
+        "modrinth": "Create Slice & Dice"
+      },
+      "id": {
+        "modrinth": "GmjmRQ0A"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "sliceanddice-4.3.4-neoforge.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/D6mQaFRW/sliceanddice-4.3.4-neoforge.jar",
+          "id": "D6mQaFRW",
+          "parent_id": "GmjmRQ0A",
+          "hashes": {
+            "sha512": "18fc9c70d2958ad6a0e7106ca2a5659d664fe9d5001a02afbd0c7d6980749764fcd90203abb2b9c6d7b1c8e564e421be04dfca1aeb25974371d7deeabf4b96a3",
+            "sha1": "bfcb12d13465caf6743f200fbd755b72705011e4"
+          },
+          "required_dependencies": [
+            "LNytGWDc",
+            "ordsPcFz"
+          ],
+          "size": 1356389,
+          "date_published": "2026-09-20T09:52:46.741955Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "FtMAnOt9SsQ4DpHp",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-more-girder"
+      },
+      "name": {
+        "modrinth": "Create: More Girder"
+      },
+      "id": {
+        "modrinth": "sPg2LVAd"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create-more-girder-2.3.0-neo.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/sPg2LVAd/versions/24zvpwoC/create-more-girder-2.3.0-neo.jar",
+          "id": "24zvpwoC",
+          "parent_id": "sPg2LVAd",
+          "hashes": {
+            "sha512": "b7ef4ffc87b15dfa344373378a433f80f11eb66491b448e2b7d7e5c070a5d6ccaf3f8bc330f272b5ab1491d727e7c1e427e82d6d074157a074e0fa38b181d672",
+            "sha1": "32a50bbb067b1d757d2475eb8e92810318ccc3db"
+          },
+          "required_dependencies": [
+            "sHO3MhQx",
+            "LNytGWDc"
+          ],
+          "size": 1407593,
+          "date_published": "2026-08-20T10:16:38.002495Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "QzxXE44nbSyheVo6",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "trash-cans"
+      },
+      "name": {
+        "modrinth": "Trash Cans"
+      },
+      "id": {
+        "modrinth": "4QrnfueM"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "trashcans-1.1.2-neoforge-mc1.21.jar",
+          "mc_versions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/4QrnfueM/versions/TbzPls06/trashcans-1.1.2-neoforge-mc1.21.jar",
+          "id": "TbzPls06",
+          "parent_id": "4QrnfueM",
+          "hashes": {
+            "sha512": "77596fa36ed03564bdd290871d4987f8e7b24a626de99b1e23536a00e6400d0c6d4a6c528462338c88554817e7963308b0be97d1a2d55c9c138083a54ca2f36c",
+            "sha1": "f165900a2a9de539da47ea0609a5c303e4625679"
+          },
+          "required_dependencies": [
+            "LN9BxssP",
+            "rOUBggPv"
+          ],
+          "size": 169363,
+          "date_published": "2026-10-22T16:08:24.216286Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "sPUJyi8YHJVFsM0g",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "borninchaos"
+      },
+      "name": {
+        "modrinth": "Born in Chaos"
+      },
+      "id": {
+        "modrinth": "1kcHy4de"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
+          "id": "ttcWWp3r",
+          "parent_id": "1kcHy4de",
+          "hashes": {
+            "sha512": "69310fffb1d60f27c75ece2bf2f6feb06f9b364cd772917544fad06cacf24b195f838c6fc3807ca8d5ae84675fb08db59179ced4d18de71b9b7d8ddabe4b0fe7",
+            "sha1": "73704f38ac368c03716f9cc8f537470d3b352fa2"
+          },
+          "required_dependencies": [
+            "8BmcQJ2H"
+          ],
+          "size": 11842184,
+          "date_published": "2026-06-17T21:26:17.952351Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "pwzklKuIxxCicnzP",
+      "type": "MOD",
+      "side": "SERVER",
+      "slug": {
+        "modrinth": "lmd"
+      },
+      "name": {
+        "modrinth": "Let Me Despawn"
+      },
+      "id": {
+        "modrinth": "vE2FN5qn"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "letmedespawn-neoforge-1.21.1-1.26.11.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/vE2FN5qn/versions/83U4ROV4/letmedespawn-neoforge-1.21.1-1.26.11.1.jar",
+          "id": "83U4ROV4",
+          "parent_id": "vE2FN5qn",
+          "hashes": {
+            "sha512": "559e21f3d00d7a1c8a1505fb7716149d54c0ade9e4009778ea42752b89e3482e443f81541d09801c6f89bdf0858f8c3f220be87b7b9cba8eb0ca0c5e6d2c202a",
+            "sha1": "59f0390eb44ccb90a7d188143125b4d64a96b7e5"
+          },
+          "required_dependencies": [
+            "Gi02250Z"
+          ],
+          "size": 29590,
+          "date_published": "2026-11-03T08:39:17.318177Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "lzSKUf2c5nZzD0yX",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "linear-bearings-fix"
+      },
+      "name": {
+        "modrinth": "Linear Bearings Fix"
+      },
+      "id": {
+        "modrinth": "xLxyRluH"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "linearbearingsfix-1.0.3.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/xLxyRluH/versions/MQ6XuOMQ/linearbearingsfix-1.0.3.jar",
+          "id": "MQ6XuOMQ",
+          "parent_id": "xLxyRluH",
+          "hashes": {
+            "sha512": "a468de73f1cd009cd7ad522e7c998d68ad2cdb397359e42e9872a172a1dbcbd0117c712d6ed7ed6fc94b6a9f5788e5cb9234b553f0f018269855844e1c2b00e9",
+            "sha1": "035f3e0654522796aab12ba9161fe5e7fbeb9fa3"
+          },
+          "required_dependencies": [],
+          "size": 28688,
+          "date_published": "2026-08-15T22:24:00.045576Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "C37ntT0vEoMzVZoV",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "supermartijn642s-config-lib"
+      },
+      "name": {
+        "modrinth": "SuperMartijn642's Config Lib"
+      },
+      "id": {
+        "modrinth": "LN9BxssP"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+          "mc_versions": [
+            "1.21",
+            "1.21.1",
+            "1.21.2",
+            "1.21.3",
+            "1.21.4",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/qKL9jM75/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+          "id": "qKL9jM75",
+          "parent_id": "LN9BxssP",
+          "hashes": {
+            "sha512": "768d8ca178c5e653986f5131b7aeb7fa57ce7d32c16ed399ced01b273565a2b640130c55c7092747efeff40dbb0348876b18b415f59b0d16dd2c7f32f1798ce2",
+            "sha1": "07452242e389975e8a88b97066f4bae6a4ebe574"
+          },
+          "required_dependencies": [],
+          "size": 207514,
+          "date_published": "2024-07-19T22:10:58.579994Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "EIGvuspnS4VqPw0E",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "supermartijn642s-core-lib"
+      },
+      "name": {
+        "modrinth": "SuperMartijn642's Core Lib"
+      },
+      "id": {
+        "modrinth": "rOUBggPv"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+          "mc_versions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/Bmsxj5pY/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+          "id": "Bmsxj5pY",
+          "parent_id": "rOUBggPv",
+          "hashes": {
+            "sha512": "58b1e2becece6a41e49b62312a452bb4b8669ba802f0036c5f724ca75a17fd511a75646bf300fc787095402a30755cbd97f4d7d29e2265bc28420a88cfc65cc4",
+            "sha1": "ae2644cd4836e17b5ce8270d111b69e3c30c6035"
+          },
+          "required_dependencies": [],
+          "size": 593501,
+          "date_published": "2026-11-18T19:29:55.833519Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "0wgFvSUmePUXgWNK",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "strut-your-stuff"
+      },
+      "name": {
+        "modrinth": "Strut Your Stuff (Struts)"
+      },
+      "id": {
+        "modrinth": "sHO3MhQx"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "struts-1.3.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/sHO3MhQx/versions/BOTN7zzN/struts-1.3.1.jar",
+          "id": "BOTN7zzN",
+          "parent_id": "sHO3MhQx",
+          "hashes": {
+            "sha512": "f7c9c3b66c926c163a8c747d3b50c45589f1796711bc9de0e3bb3f024cb18a552e9b7df6e667b813d12aba50377a39a1cd80a493925f164deb89c8a9dc709f49",
+            "sha1": "131663d29e0dd944e03299b35bda18aefacd1932"
+          },
+          "required_dependencies": [],
+          "size": 216678,
+          "date_published": "2026-09-05T09:16:14.435257Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "4OUbF7Tp8hwZ3yZe",
+      "type": "MOD",
+      "side": "SERVER",
+      "slug": {
+        "modrinth": "almanac"
+      },
+      "name": {
+        "modrinth": "Almanac"
+      },
+      "id": {
+        "modrinth": "Gi02250Z"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "almanac-neoforge-1.21.1-1.26.11.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/Gi02250Z/versions/hvOxynOa/almanac-neoforge-1.21.1-1.26.11.1.jar",
+          "id": "hvOxynOa",
+          "parent_id": "Gi02250Z",
+          "hashes": {
+            "sha512": "f7928461882dfa3ebc1d75021b44d75fd9327e2bbc92863a9638907c0d58acdab2413cd6246a31f2e590dfb8731e5f5b326f5083983d01b894c4df439d27141c",
+            "sha1": "b5c46d36aebc046f8f57ffef430dfe3aeb805320"
+          },
+          "required_dependencies": [],
+          "size": 430991,
+          "date_published": "2026-11-03T08:38:57.246942Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2

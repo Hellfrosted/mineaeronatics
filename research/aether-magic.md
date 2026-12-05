@@ -1,7 +1,0 @@
-# Aether and magic — dedicated probes (2026-11-16)
-
-Aether 1.5.10, Basic Ores 1.0.0 and Iron's Spells 3.16.3 started and saved Aether and Iron pocket dimensions. Basic Ores' eight Create crushing recipes used legacy `item` result keys and did not load on Create 6.0.10. [Boot log](../server-baseline/evidence/aether-magic-boot.log) · [Later Basic Ores removal](w9-accessories-control.md)
-
-[Deep Aether 1.1.5.1](https://modrinth.com/mod/deep-aether/version/MSW5emg8), SHA-512 `f848fee0a8a73d0696bf721753af1b752b067791900a19a949ce9faa0adcf1f03b29f44e5ea945404c4505891b14dadab89009253cd31cc85c241c07fe9c5684`, declares Minecraft `[1.21,1.21.1)`. The operator's local attachment (`55724e88-0344-48d0-9216-bdd814f9e2cd-5fc36c55-7ce8-4d56-b31f-b22064c4e6bd-log.log`) nevertheless shows it loading on 1.21.1 / NeoForge 21.1.244, registering TerraBlender regions, logging missing sounds/refmap and stopping normally. JAR assets ARR/code GPL-3.0 vs project LGPL-3.0-only remains unresolved.
-
-[Iron's Spells Aeronautics patch 1.0.4](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks-aeronautics/files/8284717), SHA-256 `8bfae20bdd87c457ff6b0922cf97f690205f1828c4f942b1cd615bf762171edf`, embeds Sable Companion 1.6.0. Author tested Iron's 3.15.6 / Sable 1.2.2 and reports portal frames disconnect when toggling physics. Local Iron's 3.16.3 / Sable 2.0.6 [restart](full-server-test.md) reached `Done` and saved, with the existing 24 data errors. No moving-ship spell, portal, client or packaging proof.
