@@ -8,6 +8,7 @@ curseforge-projects.json from the intake audit. No download or game launch.
 import csv
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -85,6 +86,7 @@ INSPECTED_SHA512 = {
     48: "149484359f8fef802cb9e7796167d1e0e8a328cbed1d66f0fe3b5fedae420f2dbbbe0430675d192bd23adf2fbc613be5a590e1d2c6c223589403d63e32fe5524",
     69: "efbf2f4c6ea67be0a8f7ad14783df96b2f96726ab164cb1f42f836b0f0b5469ae6f263c755b70cdbe6344f0dd1709d89ef14e16377622dd671e9b2e69eb6f9c7",
     74: "17efa11a99eceb1ea7676c565820c703d140ddec09f1850b7791ae0d2762825d9942e6ca20e2e1e7cadf87bf3a9a77762660e4f866a291b9523ddb1af6a8b1e2",
+    84: "635fbdba8eba8527a0de944d77a9f0c10eca47135ecbca4070e7cae9609e41e61723ed2c70108b71be45021cbdc78c1bb746420e37e268100342995d42dd978d",
     96: "7603a057a8188c31fe0a87a65b1b2f6f7ca84d667658adbac86221441e1331bf7f2356964ef710a6094f185da23ead7d318d889a18da6e336c599f48c12466c8",
     100: "74dc3c2704ec59944430fc8f9d24779a6ec4ce98e2048e7d3926e10f3c3afadc2d401771078064e0673693ce6113af1d9be6bb2a2252ff46cc4f6017d64a53bf",
     131: "59dab4ba91ff9dae67c5094a8e5c3769756b7a396e670041985f6ecfb6f529fc31b4585979295167dcc5784a8121e7d1e31f867c6bd18d3fbe084b6f9aa85a4b",
@@ -474,7 +476,125 @@ def render(cache):
     return decisions, overlays
 
 
+def refresh_intake(root):
+    """Publish current audit/readiness separately from historical decisions and scoring."""
+    markdown = RESEARCH / "candidate-decisions.md"
+    ledger = RESEARCH / "candidate-reconsideration-ledger-2026-11-22.csv"
+    repo = RESEARCH.parent
+    subprocess.run(["./.auto/measure.sh", "--audit-index"], cwd=repo, check=True)
+    index = {entry["row"]: entry["directory"] for entry in json.loads(
+        (root / "verified-index.json").read_text())["entries"]}
+    history = [entry for line in (repo / ".auto/log.jsonl").read_text().splitlines()
+               if (entry := json.loads(line)).get("asi", {}).get("mode") == "isolated-intake"]
+    attempts = Counter(entry["asi"]["row"] for entry in history)
+    failed = Counter(entry["asi"]["row"] for entry in history
+                     if entry["status"] in {"crash", "checks_failed"})
+    with ledger.open(newline="") as stream:
+        reader = csv.DictReader(stream)
+        old = {int(entry["row"]): entry for entry in reader}
+        fields = list(reader.fieldnames or ())
+    queue = {spec["row"]: spec for line in Path(__file__).with_name("queue.jsonl").read_text().splitlines()
+             if (spec := json.loads(line))}
+    headings = ("intake_disposition", "trial_state", "exact_intake_pin", "intake_perf_tier",
+                "intake_next_action", "current_receipt", "native_attempts", "native_failures")
+    source = subprocess.check_output(["git", "show", "c8e452b^:research/candidates.csv"],
+                                     cwd=repo, text=True).splitlines()
+    original = [row["candidate"] for row in csv.DictReader(source)]
+    assert len(original) == 646 and all(old[n]["candidate"] == name for n, name in enumerate(original, 1))
+    lines, dispositions, readiness = [], Counter(), Counter()
+    for line in markdown.read_text().splitlines():
+        if not re.match(r"^\| \d+ \|", line):
+            lines.append(line)
+            continue
+        raw, name, disposition, pin, notice, gate, tier, *notes = re.split(r"(?<!\\) \| ", line[2:-2])
+        evidence = notes[-1]
+        row = int(raw)
+        disposition = {"BASELINE": "INHERITED", "TOPIC": "ADD", "ADD ASSET": "ADD",
+                       "REJECT": "HOLD", "UNRESOLVED": "ADD"}.get(disposition, disposition)
+        if row in {260, 514}:
+            disposition = "OUT_OF_SCOPE"
+        spec = queue.get(row, {})
+        state, action = "—", gate
+        if disposition == "ADD":
+            if row in index:
+                state, action = "trial passed", "Current isolated receipt; broader compatibility and performance unproven."
+            elif failed[row]:
+                state, action = "trial failed", "Inspect retained failure evidence, patch if warranted, and rerun."
+            elif row in TOPICS or row == 466:
+                state, action = "needs pin research", "Identify a specific project, then verify the exact pin."
+            elif row == 491:
+                state, action = "needs probe", "Verify exact resource-pack bytes and a rendered title; no mod-JAR credit."
+            elif spec.get("runtime") == "verified-isolated-0.1.2":
+                state, action = "ready", "Rerun the exact-pin probe through native experiment; historical receipt is not current."
+            elif not spec.get("hash"):
+                state, action = "needs pin research", "Verify the exact NeoForge 1.21.1 artifact and hash."
+            else:
+                state, action = "needs probe", "Resolve transitive pins/sides; stage a meaningful in-world probe."
+            if tier == "B":
+                action += " Run the paired workload noted in the evidence."
+        suffix = f" `{index[row]}`." if row in index else ""
+        lines.append("| " + " | ".join((raw, name, disposition, pin, notice, gate, tier,
+                       f"{state}. {action}{suffix}", evidence)) + " |")
+        if row in old:
+            old[row].update(zip(headings, (disposition, state, pin, tier, action, index.get(row, ""),
+                                           attempts[row], failed[row]), strict=True))
+        if row <= 646:
+            dispositions[disposition] += 1
+            if disposition == "ADD":
+                readiness[state] += 1
+    assert sum(dispositions.values()) == 646 and dispositions["OUT_OF_SCOPE"] == 2
+    assert set(index) <= set(queue)
+    extras = len(TOPICS) + 1  # Discovery prompts and row 491 are not distinct mod candidates.
+    distinct = dispositions["ADD"] - extras
+    rate = distinct / (distinct + dispositions["HOLD"])
+    audit = "**Audit (646 original rows; 644 in scope):** " + ", ".join(
+        f"{key} {dispositions[key]}" for key in ("ADD", "HOLD", "DUPLICATE", "INHERITED", "REJECTED",
+                                                 "OUT_OF_SCOPE"))
+    kept = (f"**Keep rate (distinct net-new mod candidates):** {distinct}/{distinct + dispositions['HOLD']} "
+            f"({rate:.1%}); includes pending ADD, excludes seven discovery prompts and one resource pack. "
+            "The unresolved named row is included provisionally. Not a trial pass rate.")
+    states = "**Original ADD readiness:** " + ", ".join(f"{key}: {readiness[key]}" for key in sorted(readiness)) + "."
+    current = (f"**Current 0.1.2 isolated index:** {len(index)} validated additions across {len(history)} native attempts "
+               f"({sum(failed.values())} failures; {sum(entry.get('timing', {}).get('runSeconds', 0) for entry in history) / 60:.1f} min machine time). "
+               "See [current intake receipts](candidate-trials/receipts.md#current-intake-index).")
+    for i, line in enumerate(lines):
+        if line.startswith("**Audit"):
+            lines[i] = audit
+        elif line.startswith(("**Kept:", "**Keep rate")):
+            lines[i] = kept
+        elif line.startswith("**Original ADD readiness:"):
+            lines[i] = states
+        elif line.startswith("**Current 0.1.2 isolated index:"):
+            lines[i] = current
+        elif line.startswith("| Row |"):
+            lines[i] = "| Row | Candidate | Decision | Exact pin | Notice / source | Gate | Perf | State / next action | Historical / pin evidence |"
+            lines[i+1] = "| " + " | ".join(["---"] * 9) + " |"
+    if not any(line.startswith("**Current 0.1.2 isolated index:") for line in lines):
+        i = next(i for i, line in enumerate(lines) if line.startswith("**Frozen 0.1.2:"))
+        lines[i:i] = [states, "", current, ""]
+    markdown.write_text("\n".join(lines) + "\n")
+    with ledger.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, [*fields, *(field for field in headings if field not in fields)],
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(old.values())
+    receipts = Path(__file__).with_name("receipts.md")
+    title = "\n## Current intake index\n"
+    historical, _, tail = receipts.read_text().partition(title)
+    _, boundary, checkpoints = tail.partition("\n## Current checkpoint evidence\n")
+    rows = ["", current.split(" See [", 1)[0], "",
+            "| Row | Pin | Native attempts | Current receipt under `run/candidate-intake/` |",
+            "| --- | --- | --- | --- |"]
+    for row, directory in sorted(index.items()):
+        pin = json.loads((root / directory / "pin.json").read_text())["pin"]
+        rows.append(f"| {row} | `{pin}` | {attempts[row]} | `{directory}` |")
+    receipts.write_text(historical.rstrip() + "\n" + title + "\n".join(rows) + "\n" + boundary + checkpoints)
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--refresh-intake":
+        refresh_intake(Path(sys.argv[2]))
+        return
     decisions, overlays = render(Path(sys.argv[1]))
     counts = Counter(d[1] for d in decisions.values())
     mod_count = len(decisions) - counts["TOPIC"] - counts["ADD ASSET"]
