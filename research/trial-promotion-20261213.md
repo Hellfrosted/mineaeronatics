@@ -165,7 +165,10 @@ Later same-day direct adds (user-requested): Easy Mob Farm 11.2.0, Glow Sticks
 7.5.1, Wicked Hands 1.0.0 with required Easy NPC Core 7.22.2 + Easy Model Entities
 2.6.0 (599 projects). Verified: present BOTH sides in both MRPACKs, fresh dedicated
 boot `Done (78.219s)` saved/clean stop, client construction clean into reload
-(same RAM bound as above).
+(same RAM bound as above). Create: Engine Engineer 2.9.0 (GitHub-only, `create_engines`)
+added the same day as an external pin (680 pack JARs): dedicated boot
+`Done (121.038s)` saved/clean stop at the Create 6.0.10 boundary, client construction
+clean into reload including its client mixins and KubeJS plugin.
 Client join remains unverified as above (its Copycats removal also removes the
 PonderJS/Flywheel three-way conflict contributors in part — PonderJS itself was
 already excluded in 0.1.4).

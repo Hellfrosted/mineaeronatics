@@ -923,6 +923,18 @@
         "sha512": "a0b00ff4427466310e5b0b24fae2470332db7510d6a2c0d3bbc179ea4bdb02f78fc881d1faab53b45eedfcd7a279676798df738dbfca9eefa93b81b7395d5c0f"
       },
       "side": "CLIENT"
+    },
+    {
+      "path": "mods/create_engines-2.9.0-1.21.1.jar",
+      "downloads": [
+        "https://github.com/R-unic/create-engines/releases/download/v2.9.0/create_engines-2.9.0-1.21.1.jar"
+      ],
+      "fileSize": 4857484,
+      "hashes": {
+        "sha1": "510307b5158c5907c136142ade1a85cd8d6a9dbd",
+        "sha512": "d20fa7c662e96df84d264197c86aeb5ef01745b12e7ea951e2940a636488819996fc889354d970d6a83cff35e87d94ffe5f7602ebbcd73f0f36522869aee7220"
+      },
+      "side": "BOTH"
     }
   ],
   "embedded": {

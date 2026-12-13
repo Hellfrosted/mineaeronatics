@@ -10,7 +10,8 @@ Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.
   Dedicated boot verified clean. Also removed flw-vanillin (its nested Flywheel 1.0.4
   raced Create's 1.0.6 in jarjar resolution and broke simulated/sable on the client) and
   added Create: Easy Schematics 1.0.0 as a client-only pin, and Easy Mob Farm 11.2.0,
-  Glow Sticks 7.5.1, Wicked Hands 1.0.0 (+ Easy NPC Core 7.22.2, Easy Model Entities 2.6.0).
+  Glow Sticks 7.5.1, Wicked Hands 1.0.0 (+ Easy NPC Core 7.22.2, Easy Model Entities 2.6.0),
+  and Create: Engine Engineer 2.9.0 (GitHub).
   [Receipt](research/trial-promotion-20261213.md#015-copycat-and-lift-patch-removal)
 
 - **0.1.4 (private, 2026-12-13):** Promoted the 473-row candidate intake index into the

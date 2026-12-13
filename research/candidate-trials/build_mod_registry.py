@@ -64,6 +64,7 @@ MAIN_BY_ID = [('oWaK0Q19', 'Create Aeronautics'), ('T9PomCSv', 'Sable'), ('LNytG
               ('umyGl7zF', 'KubeJS'), ('s4OWxYQQ', "Iron's Spells 'n Spellbooks"),
               ('R2OftAxM', "Farmer's Delight"), ('gu7yAYhd', 'CC: Tweaked')]
 PARENT_OVERRIDE = {  # filename -> parent display name
+    'create_engines-2.9.0-1.21.1.jar': 'Create',
     'cosmonautics-asteroid-config-1.2.1.jar': 'Create Aeronautics',
     'planetary_expansion-1.0.5.1.jar': 'Create Aeronautics',
     'ponderjs-neoforge-1.21.1-2.4.0.jar': 'KubeJS',
@@ -145,6 +146,7 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     'wicked_hands-neoforge-1.21.1-1.0.0.jar': 'direct add 2026-12-13',
     'easy_npc-neoforge-1.21.1-7.22.2.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
     'easy_model_entities-neoforge-1.21.1-2.6.0.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
+    'create_engines-2.9.0-1.21.1.jar': 'direct add 2026-12-13 (GitHub-only)',
 }
 EMBEDDED = {'mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar', 'mods/mineaero-shipregistry-shim-1.0.0.jar',
             'mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar'}
