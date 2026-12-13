@@ -37,3 +37,6 @@ e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrid
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 2dbe7ae34755fa412755a7b9e4c7695735a5b13b5ce71c85dfc916e0c4e6b316  .pakku/overrides/mineaeronatics-licenses/SparseStructures-MIT.txt
 dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4  .pakku/overrides/mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar
+80814aad8873c18b80510f8e76e469dc498b2981dd368fd6f32a781edf7e7e9f  .pakku/overrides/mods/mineaero-shipregistry-shim-1.0.0.jar
+c5412ed7f0d5e918455359aa250cee4978db14024030997ad3a96b00214ca002  .pakku/overrides/mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar
+519c99bd641a9f77ed8f06c8e795b84663305014051d94e0c5d1b6a88aa5459c  .pakku/overrides/config/mods_optimizer/mods-database-override.json

@@ -58,10 +58,900 @@
         "sha512": "09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab"
       },
       "path": "mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar",
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create-more-fix-0.5.19-mc1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9096/755/create-more-fix-0.5.19-mc1.21.1.jar"
+      ],
+      "fileSize": 1828762,
+      "hashes": {
+        "sha1": "8fe556b7fe4468a9ea1bbe5cebc5dcde1cd38f48",
+        "sha512": "5e7df834571eee8b0652e7f83a1f54bd530cfa95aa56a56e7693e8538f7ca69ee6513d28bea4b44b2972b83420371fc4609edf6cddeac7e2e491bff5270619f9"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/copycats-plus-additions-1.5.1-neo.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9511/957/copycats-plus-additions-1.5.1-neo.jar"
+      ],
+      "fileSize": 142198,
+      "hashes": {
+        "sha1": "72e83134ba7d87752f16fa864c62a97a6921dd86",
+        "sha512": "67e568b3de07d806b2656cd615e22ee53932255232bebea9abed9c4a034a6692532f03145608527733d8c3de1d2515a90dacf3f18f87d4dde96dd46e262e9948"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/KineticGrip-1.21.1-1.0.5.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8265/245/KineticGrip-1.21.1-1.0.5.jar"
+      ],
+      "fileSize": 249838,
+      "hashes": {
+        "sha1": "c3363b8e398ea87f548547aaccb4739f0226a75c",
+        "sha512": "2a7b40f9f3e385b9aecf306896c88d3ab82a7d9e2bdb577ae912774d2f201a1deb5f96ed3676271306a7be4c7329267e2076c27be7e0be8ba7700b2ea5d8bd6f"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/shield_generators-1.4.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8427/886/shield_generators-1.4.0.jar"
+      ],
+      "fileSize": 153307,
+      "hashes": {
+        "sha1": "050371fd20177994e225fb6d397c6f2318167c59",
+        "sha512": "7f262450b3310c246e86c54dd4e08219e0e4a403abef5455d63737bcc0063e53d053cbd54dd0428a508a1ce0d51d0b7dfed8dfe01717c0b53f1a7d4c560e6587"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cbcaeronauticsmissiles-0.2.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8746/555/cbcaeronauticsmissiles-0.2.0.jar"
+      ],
+      "fileSize": 1112814,
+      "hashes": {
+        "sha1": "0c6c2322d038bb97a1abfb99d1cba6134fc783f5",
+        "sha512": "ab6e7762b987ad1e90ec5dc53f01931a95cd7a34eef17f73a50fc623209922047c0602e4c9d8792c93f773335c2614d4326310cb893a553b1a7fc4179cb03903"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/absolute_kinematics-1.0.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8511/680/absolute_kinematics-1.0.1.jar"
+      ],
+      "fileSize": 255396,
+      "hashes": {
+        "sha1": "fc502f4edfab93626a08d33aee45947323533623",
+        "sha512": "ff89f5e875e9a6c5e07ea03cd562b4f9942f4ce009f8b652c84748c19a9da48036e9acb4b6a778497655cb81d8efb9a20dd29fa82d5bd1577d160394c168b195"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/aerowarptics-1.3.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8787/426/aerowarptics-1.3.0.jar"
+      ],
+      "fileSize": 940554,
+      "hashes": {
+        "sha1": "1f09a04ce7d09145090ba1f6f2063568f34031b4",
+        "sha512": "dc9a733b1026830a6932f3aa930b3fb2e02b70b77514a7a3ea0772f2c4f4fbe356129feaef8158fe350e2f289c29eabc1a1ce48cf6eff1477e2a9635e33ad7c6"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create-odometer-neoforge-1.21.1-1.2.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9140/856/create-odometer-neoforge-1.21.1-1.2.0.jar"
+      ],
+      "fileSize": 121952,
+      "hashes": {
+        "sha1": "be0e3158470d636dc7f36f049d3ddaeb2630189c",
+        "sha512": "5df36464abd0da54c9d0ad87354a50cd6bda50f8b539348ad024f24b082789237a4d68ec996d8a2df6aa38e7a79ba8e51af628143c3a718afc23b04a9220f863"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cgs-aeronautics-compat-1.1.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar"
+      ],
+      "fileSize": 57555,
+      "hashes": {
+        "sha1": "145e837b7c934cc5e079c84ef9fe1e4b90272046",
+        "sha512": "665579da0e5d76f48100062c46247bd4afb347501d2360c1c3810601ef940fca2ba4e6ed4cde4d94c45d0ab0985f96b51e0fdbd9d54a258d0c043b14be3580dc"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8714/199/CA_Ship_Front_Decorations_1.21.1%28v.1.2%29.jar"
+      ],
+      "fileSize": 268025,
+      "hashes": {
+        "sha1": "a2c6faa2467caec40494c8e7326c1210be455663",
+        "sha512": "eb3b64f427941ed4721ed72046a0d9764bb81da44b7faaf61815e045a8153eef938479adedd7c54f2a3f206e3117503de8ffc54860d9cac2bc3c226d5dee0d14"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/Cca-2.3.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9023/407/Cca-2.3.jar"
+      ],
+      "fileSize": 5875882,
+      "hashes": {
+        "sha1": "ef5400da147febf14d86d0886d554622403f0d95",
+        "sha512": "7133d9f73c4d33818a69541294bbf49b5ddc2efe2d26e54fd1b1c91d8c0a5a7d548a777d08e7e1758a03597194095c841f858ff6d49602122752d35eed50ec9d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.5.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9736/687/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.5.1.jar"
+      ],
+      "fileSize": 25567733,
+      "hashes": {
+        "sha1": "5d5a5402499b784195daf2f5eb4eeaeb32de9061",
+        "sha512": "18d2223e43deb606678c13261114a2ba3637a81bcfe16a29e23166fefbb6d1157e0f8a0281b62f5d198aaa67f85ba6913c004e08ffbd7933484ed54a9169b22c"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/shipmanager-1.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8281/390/shipmanager-1.1.jar"
+      ],
+      "fileSize": 77766,
+      "hashes": {
+        "sha1": "b5e8f21424b705dcf9d2143923ba70cfb035676a",
+        "sha512": "d05fc45b5f11da38743545bb95dcfb854076931a04e0f6d1c504e2e3b58f9d328f6a52961aac2bc0e299746ccca76e76259fdeb491d055164a22a63bbee77f24"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create-roboleg-1.21.1-0.2.171.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9567/494/create-roboleg-1.21.1-0.2.171.jar"
+      ],
+      "fileSize": 989747,
+      "hashes": {
+        "sha1": "c632523ac2f6cadbda687d3cb07e9cf655c9da3b",
+        "sha512": "4c2313873410b31fab3b0f2c4bfc926f907e0b2605c84bc949aa4b0d7a5815d6350bc88e03d5b5e038c7d141b5b0f9d20a2306d21ed13e4f8408262e834681e7"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/createpropellers-0.4.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9312/964/createpropellers-0.4.0.jar"
+      ],
+      "fileSize": 620382,
+      "hashes": {
+        "sha1": "dc69aba62b958f2fd8606808ebf861d9efc2ffaa",
+        "sha512": "c4960c5101cd80681f7e8095309a2f7e58075dbe9f61a57a71d37dc44ac676348e03faaf897210a889ee0a66805de3a3243916112de44c1b95f6426430408a8c"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/sable-trees-neoforge-1.21.1-1.3.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10027/901/sable-trees-neoforge-1.21.1-1.3.0.jar"
+      ],
+      "fileSize": 320960,
+      "hashes": {
+        "sha1": "e2883bfcd3ef015242fdf07e72beace88ea659fa",
+        "sha512": "2a2bfb9899ea9d2334cea901602720371acebfb78f37e7f37475d943625432551e0d92de2ceb43636ce2517da647f1bce869c53a5beb4543aa37e49b50a38b39"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/aeromodular-0.3.2.beta.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10041/922/aeromodular-0.3.2.beta.jar"
+      ],
+      "fileSize": 1565033,
+      "hashes": {
+        "sha1": "a33d3b9394a3be30d7de376fd069878ff5ed75ff",
+        "sha512": "5c637d1623dd7b6e1a303db2b8424ce84a5540b5bebc1c36ac2a12101b20839a218377bfc153477e74da0a46f211f26516360bba670e70fd99174007b0f928e5"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8251/276/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar"
+      ],
+      "fileSize": 53421,
+      "hashes": {
+        "sha1": "f8a22281b8e0f22eb80dbcb0548d9454e698c025",
+        "sha512": "130e4337c72216a78be9808fcf9e0aba05cf640cc10560475fa13b19edf49ff83c3ab2127f9790ca665720c2503a976b07866dbaf1d5d44385c7369839906156"
+      },
+      "side": "SERVER"
+    },
+    {
+      "path": "mods/thaumic_aeronautics-1.21.1-1.0.3.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9655/614/thaumic_aeronautics-1.21.1-1.0.3.jar"
+      ],
+      "fileSize": 730694,
+      "hashes": {
+        "sha1": "a4e53813110519e82d9eac9f92f37fe842e28e6c",
+        "sha512": "48ff4eed6da3ef018a6578fdb42232a5584efd44387f8fdc7d7274e2b335323c20262e85fec9826f5172a5859ed7130fec51b272d3a1c933e3a26c53a73df9d6"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturge-1.21.1-NeoForge-1.1.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9452/543/thaumaturge-1.21.1-NeoForge-1.1.0.jar"
+      ],
+      "fileSize": 33840402,
+      "hashes": {
+        "sha1": "89c6320f8dc0b50b72ee1e6d38314e7573beb316",
+        "sha512": "2366e5c089dce26aae4344eb6d36afc8c59a76209a2e9428d20d678d0ec0aeb7354cfc79a8770db80e7a94219b542aeb2663e8aa51fdd6dc488c69a70bbcd128"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturge_null_field-1.21.1-1.0.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9611/882/thaumaturge_null_field-1.21.1-1.0.0.jar"
+      ],
+      "fileSize": 297103,
+      "hashes": {
+        "sha1": "ce4275a81c49d499c077258899143c3f914541de",
+        "sha512": "e5d2f7ec3712a66be61c844a4dd98b276e27928a04771b4194393239d503094ce506759e2269cbf53e986dc067eb66d6e1041feca5d3e8299c2c38d062cb465c"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/casters_gauntlet-1.21.1-1.2.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9617/906/casters_gauntlet-1.21.1-1.2.1.jar"
+      ],
+      "fileSize": 130713,
+      "hashes": {
+        "sha1": "677de47c4111505dd2150feb02afd15a004e455a",
+        "sha512": "593ed37f2d7b0ff74a182a7ab159a458c23a38f4ee2628fc5bc6fefdfa9a4357aab32c31921182430258205883bfc6223786c87af873b9dda6313919f4d64573"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9664/354/thaumaturge_tinkerer-1.21.1-0.5.jar"
+      ],
+      "fileSize": 2575854,
+      "hashes": {
+        "sha1": "16a4780d20e6458fc8f573618f9fc19d094f7954",
+        "sha512": "bca66436d3497177f2747876c365b930a237cf02b8dd21c8a423f434822a42d4fa2088bca26ee18e514380c570270c2b27ea3e9c319bd626dd54aef241edf5d5"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumicbases-3.6.023.5-1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9586/82/thaumicbases-3.6.023.5-1.21.1.jar"
+      ],
+      "fileSize": 4000379,
+      "hashes": {
+        "sha1": "f420e619a4f149887a324980acc73ad7c473f661",
+        "sha512": "c7bc42d40eed02ec4991d0f64dada84a80cd4350ee379ebf1e1e8757e553a45b4ff559b66e73f7d6cc3058ad2dbf5acf92e6da74493ac92f88bcf344c92d6cae"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.4.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9682/633/ThaumaturgeOptimization-1.21.1-NeoForge-1.4.0.jar"
+      ],
+      "fileSize": 480986,
+      "hashes": {
+        "sha1": "240df6822e23894827545c4c780c1308f40b6ab4",
+        "sha512": "db01e23c8d4497ffe0c951e59a8ca6a49edde09096e03e0f67efe7a9ba6bf30cca137ff52db4e1b035ed1675b8b6f770b29b2ff9d7b95bac9228e7b22f624d96"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cablecars-1.1.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9741/195/cablecars-1.1.1.jar"
+      ],
+      "fileSize": 1891235,
+      "hashes": {
+        "sha1": "6f53c8b1c857a96fee8639f32e47004f7566ac22",
+        "sha512": "4509440799a9b18fce61f834d5fd5b3a6b1f60e8ced688f445d08462f70ce9a50ef70390dbbf355dbd084372cafee379a816be11734dae2767c76b20e7cc8f7e"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/MecanumWheels-1.21.1-1.0.1-1.0.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9098/957/MecanumWheels-1.21.1-1.0.1-1.0.1.jar"
+      ],
+      "fileSize": 3195468,
+      "hashes": {
+        "sha1": "0f8bfbaff30269cea689dc390d13017217c4904f",
+        "sha512": "9135c080c4735db2269d464f8067b2909343f4d03f7c0c8dcc90ffd7f3eb560198d75e28fbe16478d098d1f8c42f50abe0d3926793636f3aca56516ac64723ad"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create_dual_guage_track-2.0.1-neoforge-1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9516/609/create_dual_guage_track-2.0.1-neoforge-1.21.1.jar"
+      ],
+      "fileSize": 1003824,
+      "hashes": {
+        "sha1": "c663b8c9d434dcbbfcdf804c5fc9efc03d573508",
+        "sha512": "17411065d3b4a8555986eb3cf03a5e588b3c4c50d35eff8c385684ab9b40bce6e1d1a5b0628d4a7ae1378715a2721a482377f27aa09811f5e50ead3e98673675"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/let_it_walk-0.1.5.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9540/966/let_it_walk-0.1.5.jar"
+      ],
+      "fileSize": 730661,
+      "hashes": {
+        "sha1": "2c780a37abc3252e7f03440244aad0ddb3ac90f2",
+        "sha512": "96c762ec2128c2dd090aa6df9fc970d008178dbd103324543a0c377e2f9808593395ebbfb83114ea702bbfac53202cea3a5f061fe040db1ed3fbef183a1d6d4f"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ballastmod-0.1.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8870/309/ballastmod-0.1.1.jar"
+      ],
+      "fileSize": 30381,
+      "hashes": {
+        "sha1": "dc7a83667104c1307e40de01468f0deb6702b400",
+        "sha512": "9b1aede6db9667d96f04efe0ee443d74fc56f7b1d336c73ee3d894bc31e850aae30ea816083e131e00a3be8690e99a7567bf36defed83d6772faf8c63bf18acb"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8055/151/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
+      ],
+      "fileSize": 353558,
+      "hashes": {
+        "sha1": "58204c60c8f8b983dcb184b6104193ebf488b79f",
+        "sha512": "821cee0ee2935debba7af392bb65b576252451076ea12d4a86bb9e245bceb0f68fbe4d2e609d2d638b9e0336c3623bc50ec5b7af682b38c0d6bc0d253ab93b84"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/shtreimel-neoforge-1.21.1-0.7.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9350/960/shtreimel-neoforge-1.21.1-0.7.0.jar"
+      ],
+      "fileSize": 494360,
+      "hashes": {
+        "sha1": "ba970c5e90677756bd03d7165e04ffa630149d8a",
+        "sha512": "8707a536c3d28d8f15b6c5fe201ae3eb720ea3522c63cb0db33b4d526cf0bb1efaa16623352e529dc26c79fdf4a50c63e39e943c22f820d1ab3481d1567eb71d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/Delightful-Backport-1.0-1.21.1-neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8392/795/Delightful-Backport-1.0-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 28449,
+      "hashes": {
+        "sha1": "2ab7909dcde4adc69586ca4a6030fecaa86b2598",
+        "sha512": "6b172a568c02a9e763c973e558c9905355f7ffb086f4f83837267b4bf570f8634bdd727ee7d5f8ea6a18fef4772e9c19fd2c19452bb1dc730bd246278d8ebfbc"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/VanillaBackportXNET-1.21-v1.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8142/579/VanillaBackportXNET-1.21-v1.0.jar"
+      ],
+      "fileSize": 108708,
+      "hashes": {
+        "sha1": "ef7ff527fbc7c864092b99442c9027491d34635f",
+        "sha512": "f40f123bd01258be04c04562c6140ff5b8818ebee3c4b0c50fb22f1deec6b4886b6cf7fc9b08b3355dac24fd7d1eace8dcdd035451ce4257390df16cb3b0531f"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/backportedspellbooks-0.1.2.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8158/731/backportedspellbooks-0.1.2.jar"
+      ],
+      "fileSize": 209868,
+      "hashes": {
+        "sha1": "747847c1f38c73250ebac05ea06b41a381187850",
+        "sha512": "72de64ddb8f1877c03d89cf375bf384234c8038bffa58a3a7d7562eee981dc01bf22ef12928fd2b847a43d0dd47ce4015b81a98f14f13e3072a14f7694dec7fd"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ExtremeSoundMuffler-3.57_NeoForge-1.21.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9039/351/ExtremeSoundMuffler-3.57_NeoForge-1.21.jar"
+      ],
+      "fileSize": 270493,
+      "hashes": {
+        "sha1": "c9f51a7a057230ae06ca1e830cad2752dcbfd08b",
+        "sha512": "b4fea77c1218b248b20a1a75a5e626f963e48bafc56f3c2f5e833ab2592f8ee745844f9e67a75c786f27b632601e9b543583d65c8dd43696401fd2164fc438d3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/maps3d_1.2.4-1.21.1-neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9058/757/maps3d_1.2.4-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 941147,
+      "hashes": {
+        "sha1": "0a8cde4af52b9073d334543ccc388c657a30b557",
+        "sha512": "4f9f55761fda4bb46ed62caf73d1b2c29584328ef976af88065748d8a9991985c9619bd5a521b9419199540c20dda3d791295545e94685650d505e7afe83968a"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/alex-mobs-tweaks-omni-1.3.7.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9350/198/alex-mobs-tweaks-omni-1.3.7.jar"
+      ],
+      "fileSize": 171401,
+      "hashes": {
+        "sha1": "c542509a0fcf007675fd4c7011c301dd348b061d",
+        "sha512": "64b0b0c4e311eb9f1c428b09b94164186a053bbefff78947beb9c54491a4d081ce6c1726b276090659dfbf9b9e9cb5b1036775efa9af7337f588ef2d4720a581"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/boids-1.21.1-NeoForge-1.0.5.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8495/512/boids-1.21.1-NeoForge-1.0.5.jar"
+      ],
+      "fileSize": 39885,
+      "hashes": {
+        "sha1": "207067b06c0597a048764bbf3285c0e768133ce2",
+        "sha512": "5d5dc55eacea558aa99eb24b3ee7c553271cd58fd70145247570664182cc03dfcf6828b1dab91708e4d77facfadf870b705d8d16d4c384e598d4b98655d29ad9"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/configured-neoforge-1.21.1-2.6.3.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7276/577/configured-neoforge-1.21.1-2.6.3.jar"
+      ],
+      "fileSize": 428793,
+      "hashes": {
+        "sha1": "e977d86eec39d49295df4e2c4265d6710ae065e8",
+        "sha512": "1e5037fc7aa998d372ee22868f422e78f375a199307114493bc0a3cbd198e3c171c3d086f4f4bd063763cb35304f72f0d72867f2cd28ec83e8e27b55c8dea203"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/framework-neoforge-1.21.1-0.13.11.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar"
+      ],
+      "fileSize": 387334,
+      "hashes": {
+        "sha1": "e46eb138fbb13a12f37154fb4ec407d64b326475",
+        "sha512": "bcc662c5588d0bd898f0878913b6d94d13e8fe7d58b54ae4fa15cf584a6ed5a4d202533f71f7ca40affcbd221da3d29d8b3af06329ae84faf75c68da99f27551"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5610/814/cosmeticarmorreworked-1.21.1-v1-neoforge.jar"
+      ],
+      "fileSize": 92722,
+      "hashes": {
+        "sha1": "5f1e699cd0888b857ec63f01adaeb3571848bfea",
+        "sha512": "0bfae4647f98b172edc8029b782b4d812eb9a439decfb9f30460890e565f5c684b64e2377e1b8a1b820e9dc69f65e6cd48fee5d1d9fcebb8cd3278e9a4b8b318"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cupboard-1.21.1-4.2.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8889/50/cupboard-1.21.1-4.2.jar"
+      ],
+      "fileSize": 30517,
+      "hashes": {
+        "sha1": "6c2d786a161f49470dad92b2edaefdac38a1e79b",
+        "sha512": "c8e929b64464529c8d1dbbc90459926ddcd1b23cf65899fa076da2eb2e27c0dcef40b95bd266fc7328abf7bea83ddf5efd81b428459db35f2423453393abb304"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/doespotatotick-1.21.1-5.6.4.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8405/504/doespotatotick-1.21.1-5.6.4.jar"
+      ],
+      "fileSize": 46635,
+      "hashes": {
+        "sha1": "d5fc5d18171da8465f5858550ed8b74e411e3131",
+        "sha512": "ca7c65dbba945e9aae8d8e4f3a0abdf234fb87a6bd77ff059c04ded84558eba82291493f3e5fab0f15ca19bd7ffb82e1c2e826f2d80cd0dffbfa1b5237361136"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/duplicationless-1.21.1-1.2.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8646/414/duplicationless-1.21.1-1.2.1.jar"
+      ],
+      "fileSize": 230919,
+      "hashes": {
+        "sha1": "c3f8e32ee4239bb14c11940518085b66ca1cd5f5",
+        "sha512": "573d84a63c6187af04c74dc357bf7e46cd6e333fc63450783e6086ce87658bd3e00fda78d1decec482d35316bee471a1b3bb6665733bd30ce04ecd5e1caded8a"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8130/121/FarmersStructures-1.0.6-1.21.1_neoforge.jar"
+      ],
+      "fileSize": 558909,
+      "hashes": {
+        "sha1": "94262398153d7ca5dc9ffb93e49acdbad85af223",
+        "sha512": "4784545886bcde8c46934136cf8c626e8621a6b8cdeb54e23865c2b7c7fb11010845f31c12ef0a40e365d96e47c14ac38bd324d18399ef223be32cb07fc1b71d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/goblintraders-neoforge-1.21.1-1.11.2.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6427/515/goblintraders-neoforge-1.21.1-1.11.2.jar"
+      ],
+      "fileSize": 462245,
+      "hashes": {
+        "sha1": "4507faefb977321b598daa3fb35d7e1a9a03eb80",
+        "sha512": "020a4c812b83edf4c5bbd6cf1dee61ada945792632571e5814ad31f254e4fe1bd7e20e64c195d2997949711888f18f7ae96f0375a1e19262ec0284015ac27d83"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/nomadictents-21.1.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7401/669/nomadictents-21.1.0.jar"
+      ],
+      "fileSize": 702008,
+      "hashes": {
+        "sha1": "49d4ad2de88a9e86143a948ba9744e9ea34d3d8e",
+        "sha512": "a1d48bb3688a5f99e6ed603f1ce582ff64e218a7c8b3fd4c5db2fba126a8a9231addc0ab194d520b053842546aff5e73d602eda28d9835c992239e8e25491f47"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/overloadedarmorbar-neoforge-1.21-2.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5537/850/overloadedarmorbar-neoforge-1.21-2.jar"
+      ],
+      "fileSize": 22307,
+      "hashes": {
+        "sha1": "250b3f1a34bcaee383545761f102834475e86819",
+        "sha512": "c68b66a2043354b7563509d9da6992b85d287cfeee0bf84c296d4af3d349dad053c481a95d49a80cae1e6ad566c95bdd1b4c063cbc1fee989ff781d75e0a8f57"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/solcarrot-1.21.1-1.16.6.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7374/98/solcarrot-1.21.1-1.16.6.jar"
+      ],
+      "fileSize": 105355,
+      "hashes": {
+        "sha1": "32e9bbe18ae1f2f7f672ce08af51ec1928599182",
+        "sha512": "41a98cbc3bce02d66c448496af853c351cb669e97ffb31b12d52c7ef84cbf8aa5a85d59e100b49d4c939d2ca093d96f413d8a6a155db43ab1d6f62f41f7289b3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/structureessentials-1.21.1-5.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9278/578/structureessentials-1.21.1-5.1.jar"
+      ],
+      "fileSize": 60923,
+      "hashes": {
+        "sha1": "03ec260f12627af514e0cf4644e03cb1975aab18",
+        "sha512": "8329555f54f672c4e33513e287d0832bad68b32bfbadfe6f0c593c0915eeca5fb4935b2c51dc3fbeb943650414e6fed66c894240807697b21978e2960098550a"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/chunksending-1.21-4.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9051/336/chunksending-1.21-4.1.jar"
+      ],
+      "fileSize": 27213,
+      "hashes": {
+        "sha1": "bb408feaf8f1e7b9f375475f87a4d96fe781af71",
+        "sha512": "40721b8f814048214dc95685e50f400163c3fc69d5c1f30d644a84493b0b4171819b0d7656d237eb255094f4b35863a29ab0eb27f5f94dbc54ec1806d02d9d10"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/clientcrafting-1.21-2.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7920/161/clientcrafting-1.21-2.1.jar"
+      ],
+      "fileSize": 7144,
+      "hashes": {
+        "sha1": "ed816decf1ce06bd17b3a446b4fddd33b07ace40",
+        "sha512": "99a7a64738fe4bb1494783a414c31785364089a1cd77fba9a736cf34e85e0b0a80eacfe41f622a604bf7e8506507d69b07acab3b41240d94286460ecc1826177"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/fastasyncworldsave-1.21-2.6.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/6935/204/fastasyncworldsave-1.21-2.6.jar"
+      ],
+      "fileSize": 11050,
+      "hashes": {
+        "sha1": "87e019715314631f2c8288cf7c73a52a61b2d61b",
+        "sha512": "ce27f97879cd7f2f5f00dfc6545d152482f70142158d2a378865adb6bbdb7beba716ea8f6e5dd9fb5d0912c48844974f009fcbb6fba0a9e379cb8cb771924f68"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/recipeessentials-1.21.1-4.7.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8463/998/recipeessentials-1.21.1-4.7.jar"
+      ],
+      "fileSize": 43983,
+      "hashes": {
+        "sha1": "77c1796d445683b237b7391fe277388cd2ea0ee7",
+        "sha512": "22bd8484483e9c2f73a001fae2e233eff0847945052b057d67638e8e329203b23e3f271e6207a7128dfe39074eeb33fac1adc16c960ed3745c0a2783b0a9a530"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/createoxidized-neoforge-1.21.1-1.0.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9682/933/createoxidized-neoforge-1.21.1-1.0.0.jar"
+      ],
+      "fileSize": 819014,
+      "hashes": {
+        "sha1": "bfe8d72417ac2269f328c19e000993b8768069c7",
+        "sha512": "d3f01a3bbaa7ef1e29c2d6242fd70115703a5c8f3a9bb6353f5f3ef96c14c56f75d7dd570f2ac2dd7e588c0da270b107b951af452e781985636bebb151d8ddc3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ftb-quests-neoforge-2101.1.41.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10134/835/ftb-quests-neoforge-2101.1.41.jar"
+      ],
+      "fileSize": 1748472,
+      "hashes": {
+        "sha1": "775d2baf1de8005db76b89dc88c8de566f535729",
+        "sha512": "50646e727f26f74ec7a2f4cc36a4aea443cf563cab63af9800edc29c2c6b39c57107ccbb2b321707d8051f91c47d4b1d70ce0b80810c7f967bcdcf554a042731"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ftb-teams-neoforge-2101.1.12.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar"
+      ],
+      "fileSize": 308430,
+      "hashes": {
+        "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
+        "sha512": "c2c8853615c1ec97e0ace07c320db8f0ad4a18c59746e1d30c86f7af0e6ad36d9bbfe0ca6a365aa63d29244e1690323296fb29d99a38bab97e2c19181a57e376"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/AstralSorcery-2.0.3.59.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9281/073/AstralSorcery-2.0.3.59.jar"
+      ],
+      "fileSize": 18168322,
+      "hashes": {
+        "sha1": "66f36655eae7cb404c9c16da6f33db31dff6ed9a",
+        "sha512": "aa3f130e1e61dccd199373b6ee39563faf7d2573090e25c36f305f247a8102338371da25a79dcf1518909b5d48de0d825c94dbcfb8a5534667906fa5b61cfb93"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/observerlib-1.10.3.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8726/128/observerlib-1.10.3.jar"
+      ],
+      "fileSize": 114651,
+      "hashes": {
+        "sha1": "f8b357513c22b62f0cdbe0259305620541a45fa2",
+        "sha512": "64c4f94f01c98c8ea039fc079ffc68ca25894c9de6c97a0e298a81779668dcc2c4e4ec751dc830ab6879d4ac92fd753d09fea20f3feaede33b1ff5c52dafcd34"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/sta-0.7.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10244/063/sta-0.7.0.jar"
+      ],
+      "fileSize": 11909803,
+      "hashes": {
+        "sha1": "233ef3ef7d6077abb8865c19ab95419116eac25c",
+        "sha512": "45ebd3e4ace634effc9bea56990bc31aaf9c78e148056161d467ca81d90e2dc982e4ca45399f22643a7aedf468dbbafa804d4a6d14f9be0601a8b7dbe5b10ade"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ruminate-0.7.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10248/201/ruminate-0.7.1.jar"
+      ],
+      "fileSize": 138355,
+      "hashes": {
+        "sha1": "ba0eb992acf8a3314e1248ce1e4dfeac8e42a354",
+        "sha512": "d656b95955b5785ef130162b07b6592deb5177452a2b89fdb2967dcfbfa20597aa369142b74bdd1538978e802d75c67549154b9a2e7467dc104561559b496943"
+      },
       "side": "CLIENT"
+    },
+    {
+      "path": "mods/planetary_expansion-1.0.5.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10227/149/planetary_expansion-1.0.5.1.jar"
+      ],
+      "fileSize": 7264606,
+      "hashes": {
+        "sha1": "7e17ca94ab41f8330b8733657301982f5ad95cb0",
+        "sha512": "9643b27ee6b597e1ef50ef405db511b81d7bb4703c8249538018e3cbdcdc36c94788e966fb9aea03ce3b1d8644ba02b5fe44dc7b927cecd47de76f96d3522fb0"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cosmonautics-asteroid-config-1.2.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10248/556/cosmonautics-asteroid-config-1.2.1.jar"
+      ],
+      "fileSize": 37402,
+      "hashes": {
+        "sha1": "3f8c1c081906fd37d4fe513fc2737ceec97de9e7",
+        "sha512": "99750e24f1fa0b6509a3ce9efbfd5b6b2bf24022ea86f10b8774012ae9aa85326eea10ff598b55bd41a68f31b9a3db96a6a9dc8f4eef16d8c6cc890cd16db926"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/kubejstweaks-1.0.7.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9360/127/kubejstweaks-1.0.7.jar"
+      ],
+      "fileSize": 421343,
+      "hashes": {
+        "sha1": "c5d664b4c1e109c1e1c8c3a74c950acba14c059f",
+        "sha512": "731b649d511ffc6217d6bf7321664af022a55db7200375654c850b771d83f96a3270b45c0e3409cb80924923b424e98cafe43751179b7530dca98948de9964a8"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturgeadditions-1.2.2-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.2.2-NeoForge-1.21.1/thaumaturgeadditions-1.2.2-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 261636,
+      "hashes": {
+        "sha1": "441c7fc5e6f12269f47baaf5266f85005de79cc2",
+        "sha512": "177e2c204098c9eb1c15a443af147110d2fb7eb08d90dfd2edaf4db8dbe6103243a6395de0e57c339dc6603419d57bd232faa92eccfdbef31c9adccd58de3877"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/lazycat-1.4.5-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Lazy-Cat/releases/download/v1.4.5-NeoForge-1.21.1/lazycat-1.4.5-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 683724,
+      "hashes": {
+        "sha1": "35595e6ea99604271dd9cdcbc31d7178f7ede930",
+        "sha512": "e812452751861ca4377f5d78f0c37f95f06d91ce9540fe303b5af2ca3864ebfbf99b6a5c8af6e1da16a0c6c7feab0a905c8bcb3c36077bc14381bf30c4a6b65b"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/expandability-12.0.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/5428/824/expandability-12.0.0.jar"
+      ],
+      "fileSize": 44765,
+      "hashes": {
+        "sha1": "70cf454b1217a350f1789fabb39b6622aac8be12",
+        "sha512": "f6a13c859ce5ccb025e4af3a8ed71733e20159d510d3e9f344520e6fe8b3827cdc52bfbe02f996d97eb27c9f5c9fc65d8bf82fe72c976aab702b56a7ee1a806b"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/greenhouseconfig-2.2.3+1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/GreenhouseModding/greenhouse-config/releases/download/2.2.3%2B1.21.1/greenhouseconfig-2.2.3%2B1.21.1-neoforge.jar"
+      ],
+      "fileSize": 88826,
+      "hashes": {
+        "sha1": "34fec3f83399b0c34e7b750b12e2cf6d2d1f7e74",
+        "sha512": "ca4b2b94274f61f2e7aca1bdf7874157ccc8125466c7c83b9619d075f34e13d2327fe5762b03c93c0a1ba89e21c75925b0d9b2c81ed30eb56f03a4fd42e4eb42"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ftb-library-neoforge-2101.1.41.jar",
+      "downloads": [
+        "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.41/ftb-library-neoforge-2101.1.41.jar"
+      ],
+      "fileSize": 1709635,
+      "hashes": {
+        "sha1": "74f01c5288fa370996e18260597b46ec58bc4c55",
+        "sha512": "aa924709204103a4bd60186e463d0172448c8f4806eb8799bf6facb80d98e9987581df50865033c9e7423d495836509e2b9ef7a9e5800480e0c02d3d4218820c"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Thaumaturge-Tweaks/releases/download/v2.2.0-NeoForge-1.21.1/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 128818,
+      "hashes": {
+        "sha1": "f0d26962798fd92714a258adbca819e74bc12836",
+        "sha512": "12f0eec052a1cb4e26c603f636b72caab41c9b7d3809a53f6528568e3e76121e86bd206d0c2fb09df6299aa6a939240f6902a0fa8790b629eeb66d8828909f83"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/as_jei_fix-neoforge-1.21.1-1.0.3.jar",
+      "downloads": [
+        "https://github.com/hydrogenfluoride233/Astral-Sorcery-JEI-Fix/releases/download/v1.0.3/as_jei_fix-neoforge-1.21.1-1.0.3.jar"
+      ],
+      "fileSize": 166116,
+      "hashes": {
+        "sha1": "68c9d08654d67a0c4ab2d2b54221c1f3e6f38175",
+        "sha512": "c096436f6182e54f92d14f0014728cf2a0abbd4526893dbf9e5c43c20ff08ab17c099058f673cd3ab8671e29527bc009f7f51e71fcb34072f44f17c4a2408a27"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/AstralSorceryKJS-2101.1.1-NeoForge.jar",
+      "downloads": [
+        "https://github.com/NadienDevMC/KubeJS-Astral-Sorcery/releases/download/v2101.1.1-build.10/AstralSorceryKJS-2101.1.1-NeoForge.jar"
+      ],
+      "fileSize": 361174,
+      "hashes": {
+        "sha1": "c260469b70eeb9a4b32e3438513061e677a29666",
+        "sha512": "0cc891c18ada9817a8f73c20b9096f7af8393de9971f7c21d7528e3e0f138dd94a0d57aa50efc201c302dea75b8e96a4e82abe7054c83b8d72b8515360343d98"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/srtg-1.0.1+1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/sprezmods/sprezs-realistic-terrain-generator/releases/download/srtg/1.0.1%2B1.21.1/srtg-1.0.1%2B1.21.1-neoforge.jar"
+      ],
+      "fileSize": 16651069,
+      "hashes": {
+        "sha1": "25a2b8fc8c7dd37340fb1bdfcc287c3a39fe8db7",
+        "sha512": "4b2b12d75d3d696f8a8681c75d93bf75d2e2d269e5029f7657d3ae65204a9f0d8fd00578ae7dfe16a738e1d2cadc5e7193b8757e791ee59535f4455c69f71f7a"
+      },
+      "side": "BOTH"
     }
   ],
   "embedded": {
-    "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49"
+    "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49",
+    "mods/mineaero-shipregistry-shim-1.0.0.jar": "e3927faa2c9fbe3f52fe88a38579c0d3eba783841fea2108f114a56d207d139bea5fa197ef96cb8eb4c0afc12a1f242e51cf40f50b5d6321ba32ec6f923203af",
+    "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar": "a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f"
   }
 }
