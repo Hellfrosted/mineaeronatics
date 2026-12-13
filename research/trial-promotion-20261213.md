@@ -137,8 +137,12 @@ Removed pins (595 Modrinth projects, 76 external, 639 server mods):
 - The minea-connected datapack selector `copycats:copycat_board` physics file was
   removed (tracked override + private input + sha256 line): with Copycats+ gone it logged
   Sable `Unknown block` errors. Remaining mentions are guarded optional-compat WARNs in
-  create_connected/railwaysuntold. Create Connected's dead `copycat_*` config toggles
-  were left in place (harmless; its own content is unaffected).
+  create_connected/railwaysuntold. Follow-up same day: Create Connected's own
+  `copycat_*` feature toggles and `copycats` category in
+  `create_connected-common.toml` set to `false` and the dead Copycats+ migration
+  settings deleted (tracked override + private input + sha256 refreshed); deleting
+  the lines alone would regenerate defaults. Rebuilt and re-booted clean
+  (`Done (105.417s)`, exit 0); remaining copycat log lines are the guarded WARNs.
 - Lock `required_dependencies` metadata on aeronautics-structures and
   aeronautics-military-structures still lists the removed Copycats+ project id; inert
   metadata, same as the pre-existing dangling entries tolerated since 0.1.3.
