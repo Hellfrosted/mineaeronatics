@@ -547,10 +547,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "flw-vanillin": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "very-many-players-neoforge": {
       "side": "BOTH",
       "update_strategy": "NONE"

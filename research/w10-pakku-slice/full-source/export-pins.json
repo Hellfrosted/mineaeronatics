@@ -911,6 +911,18 @@
         "sha512": "4b2b12d75d3d696f8a8681c75d93bf75d2e2d269e5029f7657d3ae65204a9f0d8fd00578ae7dfe16a738e1d2cadc5e7193b8757e791ee59535f4455c69f71f7a"
       },
       "side": "BOTH"
+    },
+    {
+      "path": "mods/create-easy-schematics-1.0.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10139/823/create-easy-schematics-1.0.0.jar"
+      ],
+      "fileSize": 616533,
+      "hashes": {
+        "sha1": "2b0cf7791a605915de5a6cdbc4a056dccccdd364",
+        "sha512": "a0b00ff4427466310e5b0b24fae2470332db7510d6a2c0d3bbc179ea4bdb02f78fc881d1faab53b45eedfcd7a279676798df738dbfca9eefa93b81b7395d5c0f"
+      },
+      "side": "CLIENT"
     }
   ],
   "embedded": {

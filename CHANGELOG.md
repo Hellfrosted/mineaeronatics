@@ -7,7 +7,10 @@ Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.
   Copyfoxies, Weightworks, Copycats+ Additions. Forced collateral (hard Copycats
   dependencies): Create: Modular Propellers (aeromodular) and Create MoreFix (hard mixin
   reference). Also removed the minea-connected copycat physics datapack selector.
-  Dedicated boot verified clean. [Receipt](research/trial-promotion-20261213.md#015-copycat-and-lift-patch-removal)
+  Dedicated boot verified clean. Also removed flw-vanillin (its nested Flywheel 1.0.4
+  raced Create's 1.0.6 in jarjar resolution and broke simulated/sable on the client) and
+  added Create: Easy Schematics 1.0.0 as a client-only pin.
+  [Receipt](research/trial-promotion-20261213.md#015-copycat-and-lift-patch-removal)
 
 - **0.1.4 (private, 2026-12-13):** Promoted the 473-row candidate intake index into the
   Pakku source: 424 additional Modrinth pins (600 total), 74 external pins (CurseForge,

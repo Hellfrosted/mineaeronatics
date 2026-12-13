@@ -149,6 +149,17 @@ Removed pins (595 Modrinth projects, 76 external, 639 server mods):
 
 Verified: Pakku pair + server ZIP rebuilt (639 server mods); fresh dedicated boot
 `Done (109.091s)`, all dimensions saved, clean stop exit 0, no copycat errors.
+
+Same-day follow-ups: `flw-vanillin` (pre-existing frozen-pack CLIENT mod) removed —
+its nested Flywheel 1.0.4 (legacy `META-INF/jars/` path, artifact id `neoforge`)
+races Create's jarjar Flywheel 1.0.6 in resolution and on the client resolves to
+1.0.4, fatally breaking simulated/simulatedcoasters/synaxis/sable (≥1.0.6);
+discovery-order dependent, hence removed for determinism. Create: Easy Schematics
+1.0.0 (`cmbrowser`, CF 10139823) added CLIENT-only; absent from server MRPACK/ZIP
+(verified), TwelveMonkeys 3.12.0 jarjar artifacts identical to YACL's (dedupes).
+Client-only boot reaches mod construction/registry and resource reload with
+Flywheel 1.0.6 resolved and cmbrowser loaded; full title/join still RAM-bound
+on the agent machine (6 GiB heap OOM in model bake) as noted above.
 Client join remains unverified as above (its Copycats removal also removes the
 PonderJS/Flywheel three-way conflict contributors in part — PonderJS itself was
 already excluded in 0.1.4).
