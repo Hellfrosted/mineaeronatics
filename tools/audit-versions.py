@@ -19,10 +19,13 @@ def newest_for_target(versions, exact='1.21.1', fallback='1.21', *, loader='neof
                 if any(g in v.get('game_versions', []) for g in accepted)
                 and loader in v.get('loaders', [])]
 
+    # Exact pins are reviewed releases: never recommend a beta/alpha as "newest"
+    # when a release for the same target exists. Fall back only if none does.
     for accepted in ((exact,), (fallback,)):
         candidates = matching(accepted)
-        if candidates:
-            return max(candidates, key=lambda v: v.get('date_published', ''))
+        releases = [v for v in candidates if v.get('version_type') == 'release']
+        if releases or candidates:
+            return max(releases or candidates, key=lambda v: v.get('date_published', ''))
     return None
 
 

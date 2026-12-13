@@ -6,7 +6,7 @@ reviewed=$(cd -- "$(dirname -- "$0")/full-source" && pwd)
 output=$(realpath -m "$2")
 mkdir -- "$output"
 cp -- "$reviewed/"{pakku.json,pakku-lock.json,export-pins.json} "$output/"
-while IFS= read -r line; do
+while IFS= read -r line || [[ -n $line ]]; do
   path=${line:66}
   [[ "$path" == .pakku/* && "$path" != *..* && -f "$private/$path" ]]
   install -D -- "$private/$path" "$output/$path"
