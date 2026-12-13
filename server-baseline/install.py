@@ -3,27 +3,18 @@
 
 Requires Java 21, Python 3, and network access. Does not accept Minecraft's EULA.
 """
-import hashlib
 import json
 import pathlib
+import runpy
 import subprocess
 import sys
-import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
-INSTALLER = 'https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-installer.jar'
-INSTALLER_SHA256 = '4f312ec39ff935c661f4053ef398056a8f946057b04be1c1eebf0518a18b2ba2'
-
-
-def fetch(url, path, algorithm, digest):
-    h = hashlib.new(algorithm)
-    with urllib.request.urlopen(url, timeout=120) as response, path.open('wb') as out:
-        while chunk := response.read(1024 * 1024):
-            h.update(chunk)
-            out.write(chunk)
-    if h.hexdigest() != digest:
-        path.unlink()
-        raise ValueError(f'Checksum mismatch for {url}')
+# One pin and one hash-checked fetcher, shared with the real server builder.
+BUILDER = runpy.run_path(str(HERE.parent / 'tools' / 'build-server-zip.py'))
+INSTALLER = BUILDER['INSTALLER_URL']
+INSTALLER_SHA256 = BUILDER['INSTALLER_SHA256']
+fetch = BUILDER['fetch']
 
 
 def main():

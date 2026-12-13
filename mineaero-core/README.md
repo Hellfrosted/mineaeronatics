@@ -38,6 +38,12 @@ the gate is active near origin and terrain is untouched.
 ## Status
 
 Scaffold v0.1.0: gradient gate implemented and verified near-origin.
+**Not shipped:** this jar is in no pack list the canonical build reads
+(not the Pakku lock/manifest, not `export-pins.json`, not
+`overrides.sha256`), so packs build without it until it is wired into
+the embedded pins like the patched Alternate Current jar. CI compiles
+it on every push so a compile break is visible, but nothing depends
+on the jar yet.
 Pending: distance-bucket density measurements at 5k/15k+ (needs a
 far-field generation run), per-mod underground set classification
-defaults, pack-side config tuning.
+defaults, pack-side config tuning, then the pin wiring above.
