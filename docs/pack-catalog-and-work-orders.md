@@ -2,11 +2,11 @@
 
 ## Pack direction
 
-Create and Aeronautics anchor engineering, exploration and logistics. Keep basic flight accessible without programming, avoid redundant storage and loot that skips progression, and target 10–15 players on server and a five-year-old gaming laptop on client. Shaders stay optional and off by default. [Gasbag maker](https://jagnat.github.io/aeronautics-gasbag-maker/)
+[Pack direction](learn.md#pack-direction): why this pack exists, and the constraints below are judged against.
 
 ## Work order
 
-1. Run the authenticated two-player flight, docking and reconnect checks in the [playtest checklist](../research/current-pack-verification-20261124.md#human-playtest-acceptance), starting from the [0.1.2 private build](../research/mod-upgrade-20261125.md). Local rendered joins and command-driven motion are not human flight tests.
+1. Run the authenticated two-player flight, docking and reconnect checks in the [playtest checklist](../research/current-pack-verification-20261124.md#human-playtest-acceptance), starting from the [0.1.2 private build](../research/mod-upgrade-20261125.md). Local rendered joins and command-driven motion are not human flight tests ([why](learn.md#verification-and-evidence)).
 2. Test survival progression separately with the [exact-JAR Geology alias trial](../research/current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation). Stock Geology 6.0.2 skips 75 uppercase recipe paths; four restored actions do not prove full progression. [Pin history](../research/w3-geology-pin-history.md)
 3. Measure frame pacing, optional shaders, new terrain generation and 10–15-player load. [Chunk workload evidence](../research/current-pack-verification-20261124.md#stock-dedicated-chunk-workload) does not establish a GA2 speedup or stall-free flight.
 
@@ -23,4 +23,4 @@ Freeze candidates during the controls. Defer Create Deco, Simulated Copycats, Wi
 
 ## Configuration
 
-[Config references](../overrides/config/) include Connected restrictions, Sparse Structures spacing, Tectonic height changes and generated ServerCore defaults. [Server defaults](../defaultconfigs/README.md) explain the separate Create and physics limits. [GA2](../research/generator-accelerator-2.md) stays CPU-first with takeover disabled; its experimental settings live in `config/` on both sides.
+How sides and overrides work: [Sides and overrides](learn.md#sides-and-overrides). The tracked files themselves live in [config references](../overrides/config/) — Connected restrictions, Sparse Structures spacing, Tectonic height changes, generated ServerCore defaults — and [server defaults](../defaultconfigs/README.md), which spell out the separate Create and physics limits. [GA2](../research/generator-accelerator-2.md) stays CPU-first with takeover disabled; its experimental settings live in `config/` on both sides.

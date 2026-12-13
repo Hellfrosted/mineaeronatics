@@ -1,0 +1,125 @@
+"""Perfect-docs fence for living docs: links, URL list, tool coverage, cross-links, examples."""
+import re
+import unittest
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVING = (
+    'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
+    'docs/building.md', 'docs/learn.md', 'docs/pack-catalog-and-work-orders.md',
+    'docs/distribution-release-gate.md', 'docs/release-snapshot.md', 'docs/reference.md',
+    'research/README.md', 'defaultconfigs/README.md', 'side-overrides/README.md',
+    'server-baseline/README.md', 'mineaero-core/README.md',
+)
+# The committed URL list: every heading anchor and explicit id in living docs.
+# A rename must add an <a id="old"> alias on the new heading, never just change this dict.
+PINNED = {
+    'README.md': ['mineaeronatics'],
+    'CONTRIBUTING.md': ['contributing', 'record-evidence', 'run-the-fence'],
+    'CHANGELOG.md': ['changelog'],
+    'docs/building.md': ['build-and-install-a-private-snapshot'],
+    'docs/learn.md': ['distribution-gate', 'java-runtimes', 'learn-the-pack', 'network-exposure',
+                      'operating-a-private-server', 'pack-direction', 'pakku-pipeline', 'private-snapshot',
+                      'sides-and-overrides', 'verification-and-evidence', 'worlds-and-rollback'],
+    'docs/pack-catalog-and-work-orders.md': ['configuration', 'data-warnings-at-startup', 'known-issues',
+                                             'pack-catalog-and-work-orders', 'pack-direction', 'playtest-status',
+                                             'work-order'],
+    'docs/distribution-release-gate.md': ['distribution-release-gate'],
+    'docs/release-snapshot.md': ['first-frozen-010', 'private-archive-receipts'],
+    'docs/reference.md': ['audit-pakku.py', 'audit-pakkupy', 'build-pakku.sh', 'build-pakkush',
+                          'build-server-zip.py', 'build-server-zippy', 'check.py', 'checkpy',
+                          'compare-pack-archives.py', 'compare-pack-archivespy', 'not-public-surface', 'receipt.py',
+                          'receiptpy', 'reference', 'validate-pack.py', 'validate-packpy'],
+    'research/README.md': ['research-and-test-evidence'],
+}
+PUBLIC_TOOLS = frozenset({
+    'build-pakku.sh', 'build-server-zip.py', 'check.py', 'audit-pakku.py', 'validate-pack.py', 'receipt.py',
+    'compare-pack-archives.py',
+})
+INTERNAL_TOOLS = frozenset({
+    'audit-versions.py', 'compat-generate.py',
+})
+LINK_RE = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)\)')
+FENCE_RE = re.compile(r'^```.*?^```', re.MULTILINE | re.DOTALL)
+
+
+def text(rel):
+    return (ROOT / rel).read_text(encoding='utf-8')
+
+
+def slug(heading):
+    return re.sub(r'\s+', '-', re.sub(r'[^\w\s-]', '', heading.strip().lower())).strip('-')
+
+
+def anchors_of(content):
+    found = set(re.findall(r'<a id="([^"]+)"', content))
+    seen = {}
+    for match in re.finditer(r'^#{1,6}\s+(.*)$', content, re.MULTILINE):
+        base = slug(match.group(1))
+        seen[base] = seen.get(base, -1) + 1
+        found.add(base if seen[base] == 0 else f'{base}-{seen[base]}')
+    return found
+
+
+class DocsTest(unittest.TestCase):
+
+    def test_internal_links_resolve(self):
+        cache = {}
+        broken = []
+        for rel in LIVING:
+            source = ROOT / rel
+            for target in LINK_RE.findall(FENCE_RE.sub('', text(rel))):
+                if target.startswith(('http://', 'https://', 'mailto:')):
+                    continue
+                path_part, _, fragment = target.partition('#')
+                dest = (source.parent / unquote(path_part)).resolve() if path_part else source.resolve()
+                if not dest.exists():
+                    broken.append(f'{rel}: {target} (missing file)')
+                elif fragment and dest.suffix == '.md':
+                    if dest not in cache:
+                        cache[dest] = anchors_of(dest.read_text(encoding='utf-8'))
+                    if fragment not in cache[dest]:
+                        broken.append(f'{rel}: {target} (missing anchor)')
+        self.assertEqual(broken, [])
+
+    def test_url_list_is_pinned(self):
+        actual = {rel: sorted(anchors_of(text(rel))) for rel in PINNED}
+        self.assertEqual(actual, PINNED, 'anchor changed: add an <a id="old"> alias, do not just re-pin')
+
+    def test_tool_coverage_both_ways(self):
+        on_disk = {path.name for path in (ROOT / 'tools').iterdir() if path.is_file()}
+        self.assertEqual(on_disk, PUBLIC_TOOLS | INTERNAL_TOOLS)
+        reference = text('docs/reference.md')
+        self.assertEqual(set(re.findall(r'<a id="([^"]+)"', reference)), PUBLIC_TOOLS)
+        for name in INTERNAL_TOOLS:
+            self.assertIn(name, reference)
+
+    def test_every_reference_entry_links_to_learn(self):
+        sections = re.split(r'<a id="([^"]+)"></a>', text('docs/reference.md'))
+        entries = {sections[i]: sections[i + 1] for i in range(1, len(sections), 2)}
+        for name in PUBLIC_TOOLS:
+            self.assertIn('](learn.md#', entries[name], name)
+
+    def test_tool_mentions_link_to_reference(self):
+        for rel in LIVING:
+            if rel == 'docs/reference.md':
+                continue
+            cleaned = LINK_RE.sub('', FENCE_RE.sub('', text(rel)))
+            for name in PUBLIC_TOOLS:
+                self.assertNotIn(name, cleaned, f'{rel}: unlinked mention of {name}')
+
+    def test_examples_name_real_commands(self):
+        blocks = [
+            block.splitlines()
+            for block in re.findall(r'```sh\n(.*?)```', text('CONTRIBUTING.md'), re.DOTALL)
+        ]
+        self.assertIn(['python3 tools/check.py --self-test', 'python3 tools/check.py'], blocks)
+        self.assertTrue(any(line.startswith('python3 tools/receipt.py --label') for b in blocks for line in b))
+        for rel in ('docs/building.md', 'docs/learn.md'):
+            for tool in re.findall(r'tools/[\w.-]+', text(rel)):
+                self.assertTrue((ROOT / tool).exists(), f'{rel}: {tool} does not exist')
+
+
+if __name__ == '__main__':
+    unittest.main()
