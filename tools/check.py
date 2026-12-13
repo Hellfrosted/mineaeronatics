@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # One definition, several surfaces: `python3 tools/check.py` locally, the same
 # command in CI, and `run()` with injected checks in the unit tests.
 CHECKS = (
-    ('ruff', (sys.executable, '-m', 'ruff', 'check', 'tools', 'tests')),
+    ('ruff', (sys.executable, '-m', 'ruff', 'check', 'tools', 'tests',
+              'research/w10-pakku-slice', 'server-baseline/install.py')),
     ('export pins and checksums', (sys.executable, 'tools/validate-pack.py')),
     # The inventory is machine-readable evidence, not fence output.
     ('pakku metadata', (sys.executable, 'tools/audit-pakku.py', '--inventory'), True),

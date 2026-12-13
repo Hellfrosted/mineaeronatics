@@ -75,6 +75,8 @@ class ArchiveComparatorTests(unittest.TestCase):
         self.assertIn('server ref EXTRA mods/server.jar', differences)
         self.assertNotIn('client ref EXTRA mods/shared.jar', differences)
         self.assertFalse(any('MISSING' in item for item in differences))
+        # Overrides are not path-filtered: identical archives must pass clean.
+        self.assertFalse(any('override EXTRA' in item for item in differences))
 
     def test_duplicate_case_insensitive_reference_path_is_rejected(self):
         self.make_pair(self.reference)

@@ -22,6 +22,9 @@ public final class DistanceGradient {
             double globalScale,
             boolean underground,
             double undergroundMultiplier) {
+        // Swapped bounds (end <= start) collapse to a step at rampStart;
+        // the mixin warns once when it sees this config.
+        rampEnd = Math.max(rampEnd, rampStart);
         double base;
         if (distanceBlocks <= rampStart) {
             base = floor;

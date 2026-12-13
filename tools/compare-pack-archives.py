@@ -71,8 +71,6 @@ def compare(reference, candidate, reference_paths=None):
                     if e_refs[path][key] != a_refs[path][key]:
                         differences.append(f'{side} ref {key} {path}: {e_refs[path][key]!r} != {a_refs[path][key]!r}')
         e_over, a_over = expected['overrides'], actual['overrides']
-        if reference_paths is not None:
-            e_over = {name: value for name, value in e_over.items() if name in reference_paths}
         for path in sorted(e_over.keys() | a_over.keys()):
             if path not in e_over:
                 differences.append(f'{side} override EXTRA {path} sha512={a_over[path]}')

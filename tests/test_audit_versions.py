@@ -61,6 +61,17 @@ class NewestForTargetTest(unittest.TestCase):
         versions = [version('prefix', '1.0.0+1.21', '2026-01-01T00:00:00Z', game=('1.21',))]
         self.assertEqual(self.pick(versions)['id'], 'prefix')
 
+    def test_prefers_release_over_newer_beta(self):
+        versions = [
+            version('beta', '2.0.0', '2026-09-15T00:00:00Z', kind='beta'),
+            version('release', '1.0.0', '2026-08-01T00:00:00Z'),
+        ]
+        self.assertEqual(self.pick(versions)['id'], 'release')
+
+    def test_beta_only_falls_back_when_no_release_exists(self):
+        versions = [version('beta', '2.0.0', '2026-09-15T00:00:00Z', kind='beta')]
+        self.assertEqual(self.pick(versions)['id'], 'beta')
+
     def test_returns_none_when_nothing_matches(self):
         versions = [version('nope', '1.0.0', '2026-01-01T00:00:00Z', game=('1.19.2',))]
         self.assertIsNone(self.pick(versions))

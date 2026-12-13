@@ -19,6 +19,7 @@ import sys
 import tempfile
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote
 
@@ -65,7 +66,7 @@ simulation-distance=6
 spawn-protection=16
 sync-chunk-writes=true
 view-distance=8
-white-list=false
+white-list=true
 """
 
 START_SH = """#!/usr/bin/env sh
@@ -149,6 +150,17 @@ def read_mrpack(path):
     return index, overrides
 
 
+def write_overrides(staged, overrides):
+    """Write pack overrides, refusing to clobber installer or downloaded files."""
+    for name, data in overrides.items():
+        safe(name)
+        target = staged / name
+        if target.exists():
+            fail(f"override would overwrite existing file: {name}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
 def build(args):
     source = args.source.resolve()
     output = args.output.resolve()
@@ -184,25 +196,29 @@ def build(args):
             capture_output=True,
         )
 
+        # Downloads are independent and IO-bound; fetch in parallel, move in order.
+        jobs = []
         for entry in server_files:
             name = safe(entry["path"])
             target = staged / name
             if target.exists():
                 fail(f"mod already provided by the installer: {name}")
             target.parent.mkdir(parents=True, exist_ok=True)
-            url = download_url(entry)
-            digest = entry["hashes"]["sha512"]
             cached = cache / name.replace("/", "_")
-            fetch(url, cached, "sha512", digest)
-            if cached.stat().st_size != entry["fileSize"]:
-                fail(f"size mismatch for {name}")
-            shutil.move(str(cached), str(target))
+            jobs.append((entry, name, target, cached))
 
-        for name, data in overrides.items():
-            safe(name)
-            target = staged / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+        def download(job):
+            entry, _, _, cached = job
+            fetch(download_url(entry), cached, "sha512", entry["hashes"]["sha512"])
+            return job
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for entry, name, target, cached in pool.map(download, jobs):
+                if cached.stat().st_size != entry["fileSize"]:
+                    fail(f"size mismatch for {name}")
+                shutil.move(str(cached), str(target))
+
+        write_overrides(staged, overrides)
 
         (staged / "server.properties").write_text(SERVER_PROPERTIES)
         (staged / "user_jvm_args.txt").write_text(USER_JVM_ARGS)

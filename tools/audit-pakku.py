@@ -3,6 +3,7 @@ import argparse
 import json
 import runpy
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -54,15 +55,23 @@ def main():
     if args.inventory:
         print(json.dumps(rows, indent=2))
         return 0
+    # One blocking request per project; fetch in parallel, keep rows in order.
     cache = {}
-    for row in rows:
-        if 'project' not in row:
-            continue
+
+    def lookup(row):
         try:
-            latest = AUDIT['newest_for_target'](AUDIT['fetch'](row['project'], 30, cache), loader=row['loader'])
+            return AUDIT['fetch'](row['project'], 30, cache), None
         except (urllib.error.URLError, OSError, ValueError) as exc:
-            row.update(status='error', detail=str(exc))
+            return None, exc
+
+    targets = [row for row in rows if 'project' in row]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(lookup, targets))
+    for row, (versions, error) in zip(targets, fetched):
+        if error is not None:
+            row.update(status='error', detail=str(error))
             continue
+        latest = AUDIT['newest_for_target'](versions, loader=row['loader'])
         if latest is None:
             row['status'] = 'no-target-version'
         else:
