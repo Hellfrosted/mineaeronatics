@@ -2,7 +2,7 @@
 
 Each receipt applies only to its exact archives — see [Private snapshot](learn.md#private-snapshot). None is a release designation.
 
-- [0.1.2 upgrade](../research/mod-upgrade-20261125.md) · [0.1.1 upgrade](../research/mod-upgrade-20261124.md) · [pre-upgrade 0.1.0 control](../research/current-pack-verification-20261124.md)
+- [0.1.4/0.1.5 promotion](../research/trial-promotion-20261213.md) · [0.1.3 promotion](../research/trial-promotion-20261204.md) · [0.1.2 upgrade](../research/mod-upgrade-20261125.md) · [0.1.1 upgrade](../research/mod-upgrade-20261124.md) · [pre-upgrade 0.1.0 control](../research/current-pack-verification-20261124.md)
 - [W10 Pakku cutover](../research/w10-pakku-cutover-20261119.md) · [delivered W5 baseline](../research/w5-playtest-validation-20261118.md) · [November 17 dedicated boot](../research/current-expanded-server-test.md)
 
 ## First frozen 0.1.0

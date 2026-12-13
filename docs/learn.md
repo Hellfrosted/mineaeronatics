@@ -14,7 +14,7 @@ Read top to bottom the first time. Each concept builds on the ones before it. To
 
 **Problem:** “the pack” drifts. A test result means nothing unless it names the exact files that were tested.
 
-**Concept:** a *snapshot* is a frozen set of build inputs plus the archives built from them, identified by SHA-256. A *receipt* applies only to its exact archives. [Archive receipts](release-snapshot.md) are the evidence home; versions are named in the [Pakku manifest](../research/w10-pakku-slice/full-source/pakku.json).
+**Concept:** a *snapshot* is a frozen set of build inputs plus the archives built from them, identified by SHA-256. A *receipt* applies only to its exact archives. [Archive receipts](release-snapshot.md) are the evidence home; versions are named in the [Pakku manifest](../research/w10-pakku-slice/full-source/pakku.json), and every mod ever evaluated — with its in-pack mark — is listed in the [mod registry](../research/mod-registry.csv) (current pack only: [pack mods](../research/pack-mods.csv)).
 
 **Unlocks:** the Pakku pipeline produces snapshots. The distribution gate judges them.
 

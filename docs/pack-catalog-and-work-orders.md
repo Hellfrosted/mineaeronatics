@@ -6,11 +6,11 @@
 
 ## Work order
 
-1. Run the authenticated two-player flight, docking and reconnect checks in the [playtest checklist](../research/current-pack-verification-20261124.md#human-playtest-acceptance), starting from the [0.1.2 private build](../research/mod-upgrade-20261125.md). Local rendered joins and command-driven motion are not human flight tests ([why](learn.md#verification-and-evidence)).
+1. Run the authenticated two-player flight, docking and reconnect checks in the [playtest checklist](../research/current-pack-verification-20261124.md#human-playtest-acceptance), starting from the current 0.1.5 pair ([0.1.4/0.1.5 receipt](../research/trial-promotion-20261213.md)). Local rendered joins and command-driven motion are not human flight tests ([why](learn.md#verification-and-evidence)).
 2. Test survival progression separately with the [exact-JAR Geology alias trial](../research/current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation). Stock Geology 6.0.2 skips 75 uppercase recipe paths; four restored actions do not prove full progression. [Pin history](../research/w3-geology-pin-history.md)
 3. Measure frame pacing, optional shaders, new terrain generation and 10–15-player load. [Chunk workload evidence](../research/current-pack-verification-20261124.md#stock-dedicated-chunk-workload) does not establish a GA2 speedup or stall-free flight.
 
-Freeze candidates during the controls. Defer Create Deco, Simulated Copycats, Windows transport, voice and publication. Do not replace the [delivered W5 build](../research/w5-playtest-validation-20261118.md); it predates Geology and is not the current pack. [Candidate decisions](../research/candidate-decisions.md)
+Freeze candidates during the controls. Defer Windows transport, voice and publication. (Create Deco shipped in 0.1.3; Simulated Copycats was removed again in 0.1.5 — see the [0.1.4/0.1.5 receipt](../research/trial-promotion-20261213.md).) [Candidate decisions](../research/candidate-decisions.md) · [Mod registry (all evaluated mods, in-pack marks)](../research/mod-registry.csv) · [Current pack mod list](../research/pack-mods.csv)
 
 <a id="data-warnings-at-startup"></a>
 <a id="playtest-status"></a>
