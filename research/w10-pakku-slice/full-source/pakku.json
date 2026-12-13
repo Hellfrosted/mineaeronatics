@@ -1,6 +1,6 @@
 {
   "name": "W10 full candidate",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "export_server_side_projects_to_client": false,
   "projects": {
     "aeroengine": {
@@ -216,10 +216,6 @@
       "update_strategy": "NONE"
     },
     "comforts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "copycats": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -579,19 +575,7 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "weightworks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-copyfoxes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create-aeronautics-x-curios-api-compat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-lift-patch": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -616,10 +600,6 @@
       "update_strategy": "NONE"
     },
     "create-aeronautics-burner-fuel": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "simulated-copycats": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

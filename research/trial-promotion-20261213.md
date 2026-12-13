@@ -122,6 +122,33 @@ mod-loading faults found and are excluded above. A rendered join on a machine wi
 ≥8 GiB client heap (separate from the server host) remains a required pre-play gate —
 see [playtest priorities](../docs/pack-catalog-and-work-orders.md).
 
+## 0.1.5 copycat and lift-patch removal
+
+User directive 2026-12-13: remove Create Aeronautics Lift Patch (quadratic Sable lift)
+and every mod whose sole purpose is adding copycat blocks or patching the added ones.
+Removed pins (595 Modrinth projects, 76 external, 639 server mods):
+
+- `create-aeronautics-lift-patch` (modid `ldfix`; no dependents found).
+- `copycats` (Copycats+), `simulated-copycats`, `create-copyfoxes` (Copycat Extension),
+  `copycats-plus-additions` (CF), `weightworks` (mass-values patch for Copycats blocks).
+- Forced collateral: `aeromodular` (hard-requires `copycats`) and Create MoreFix
+  (hard mixin reference to `com.copycatsplus.copycats…ICopycatBlockEntity`; FATAL without
+  Copycats+). No mod hard-requires either (verified by mods.toml scan).
+- The minea-connected datapack selector `copycats:copycat_board` physics file was
+  removed (tracked override + private input + sha256 line): with Copycats+ gone it logged
+  Sable `Unknown block` errors. Remaining mentions are guarded optional-compat WARNs in
+  create_connected/railwaysuntold. Create Connected's dead `copycat_*` config toggles
+  were left in place (harmless; its own content is unaffected).
+- Lock `required_dependencies` metadata on aeronautics-structures and
+  aeronautics-military-structures still lists the removed Copycats+ project id; inert
+  metadata, same as the pre-existing dangling entries tolerated since 0.1.3.
+
+Verified: Pakku pair + server ZIP rebuilt (639 server mods); fresh dedicated boot
+`Done (109.091s)`, all dimensions saved, clean stop exit 0, no copycat errors.
+Client join remains unverified as above (its Copycats removal also removes the
+PonderJS/Flywheel three-way conflict contributors in part — PonderJS itself was
+already excluded in 0.1.4).
+
 Interim boot iterations (all resolved as documented above): duplicate `dimensional_sable`,
 MagicLib `${mod_id}`, duplicate betterbiomeblend, Lightspeed bootstrap CNFE, spell_power
 missing (dep pin recorded the project id; keeper RFCD8Aio restored), LongNBTKiller →

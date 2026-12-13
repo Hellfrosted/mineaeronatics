@@ -2284,45 +2284,6 @@
       ]
     },
     {
-      "pakku_id": "ZNglkXLkcizyFUw6",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "copycats"
-      },
-      "name": {
-        "modrinth": "Create: Copycats+"
-      },
-      "id": {
-        "modrinth": "UT2M39wf"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/UT2M39wf/versions/zLlVJXf0/copycats-3.0.11+mc.1.21.1-neoforge.jar",
-          "id": "zLlVJXf0",
-          "parent_id": "UT2M39wf",
-          "hashes": {
-            "sha512": "2487a341060483e670a9fe5f5b4994470c6a9b048c7be061451f859b1861eae4cd15dc75e693a4588942b7c07f56f67b689c8fc8a99de93cc8cf531536684c84",
-            "sha1": "020a921b43794bb2172d48a5e6ec4a4f56a681b9"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 1805121,
-          "date_published": "2026-11-08T04:06:32.521717Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "HjoJn1fh34NNw2mH",
       "type": "MOD",
       "side": "BOTH",
@@ -5942,80 +5903,6 @@
       ]
     },
     {
-      "pakku_id": "ijPxGdxcTNvGi10R",
-      "type": "MOD",
-      "side": "SERVER",
-      "slug": {
-        "modrinth": "weightworks"
-      },
-      "name": {
-        "modrinth": "Create: Aeronautics Weightworks"
-      },
-      "id": {
-        "modrinth": "7mwMQRCA"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "gws_aeronautics_copycats-1.0.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/7mwMQRCA/versions/CFwGl4Gr/gws_aeronautics_copycats-1.0.1.jar",
-          "id": "CFwGl4Gr",
-          "parent_id": "7mwMQRCA",
-          "hashes": {
-            "sha512": "e6b9850bdda20f447b32030f378e46a2dcb04fa708fa1960b376c63a85e32a5cb9663838af6fcb3eed991792e00f5cc148b51d7c9d19e547c580ba704c9e77bd",
-            "sha1": "7ea4be78d660665af00757a29f7fa4cd02831900"
-          },
-          "required_dependencies": [],
-          "size": 15494,
-          "date_published": "2026-07-19T20:24:28.937227Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "5AdJpOHDZYB4wgXM",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-copyfoxes"
-      },
-      "name": {
-        "modrinth": "Create: Copyfoxes"
-      },
-      "id": {
-        "modrinth": "VmFTbxHn"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "copyfoxies-2.2.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/VmFTbxHn/versions/3p7AS7dV/copyfoxies-2.2.1.jar",
-          "id": "3p7AS7dV",
-          "parent_id": "VmFTbxHn",
-          "hashes": {
-            "sha512": "2f252c0a22e613aff2246cb01f67c25927099afcdc721183540cba6eab75afc3cf8b601ab9c95991df85b28188aef41c33219a3a9cdc284c39381483659a899d",
-            "sha1": "8834dec54b0abf6342f03c2b45d56e091ec94be9"
-          },
-          "required_dependencies": [],
-          "size": 515651,
-          "date_published": "2026-11-20T02:38:05.803239Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "2fOtcXlBYlgfIYck",
       "type": "MOD",
       "side": "BOTH",
@@ -6053,47 +5940,6 @@
           ],
           "size": 44697,
           "date_published": "2026-09-01T21:32:05.097088Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "6XJcMslmxoHzoIgh",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-aeronautics-lift-patch"
-      },
-      "name": {
-        "modrinth": "Create Aeronautics Lift Patch"
-      },
-      "id": {
-        "modrinth": "wEWnF0xx"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "create-aeronautics-lift-patch-1.1.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/wEWnF0xx/versions/b5GqYXEI/create-aeronautics-lift-patch-1.1.0.jar",
-          "id": "b5GqYXEI",
-          "parent_id": "wEWnF0xx",
-          "hashes": {
-            "sha512": "149484359f8fef802cb9e7796167d1e0e8a328cbed1d66f0fe3b5fedae420f2dbbbe0430675d192bd23adf2fbc613be5a590e1d2c6c223589403d63e32fe5524",
-            "sha1": "1baa3312d1b29414dd41a77ed5c665bbbd63cf44"
-          },
-          "required_dependencies": [
-            "T9PomCSv",
-            "LNytGWDc",
-            "oWaK0Q19"
-          ],
-          "size": 6360,
-          "date_published": "2026-04-27T05:34:55.958011Z"
         }
       ]
     },
@@ -6326,43 +6172,6 @@
           ],
           "size": 19565,
           "date_published": "2026-05-04T13:50:34.339252Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "N5rI8h7JysrlE9dH",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "simulated-copycats"
-      },
-      "name": {
-        "modrinth": "Aeronautics: simulated copycats"
-      },
-      "id": {
-        "modrinth": "NYBH9vVY"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sim_copycats-1.3.2.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/NYBH9vVY/versions/6zbD44Qe/sim_copycats-1.3.2.jar",
-          "id": "6zbD44Qe",
-          "parent_id": "NYBH9vVY",
-          "hashes": {
-            "sha512": "ee11cfd6f3616effd4dc2ec5c5cb3532e4f5155eb0684c07976ca11bfc673e7844b3834360d389db74e225cff4934f5ab0bb550f09adcfb39726e98ce889689c",
-            "sha1": "5191a4741acb58199f7bdb6f162c5fab6abb287f"
-          },
-          "required_dependencies": [],
-          "size": 388184,
-          "date_published": "2026-08-24T22:17:15.975822Z"
         }
       ]
     },

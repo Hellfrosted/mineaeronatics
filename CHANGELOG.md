@@ -2,6 +2,13 @@
 
 Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **0.1.5 (private, 2026-12-13):** Removed Create Aeronautics Lift Patch and every mod whose
+  sole purpose is adding Copycats blocks or patching them: Copycats+, Simulated Copycats,
+  Copyfoxies, Weightworks, Copycats+ Additions. Forced collateral (hard Copycats
+  dependencies): Create: Modular Propellers (aeromodular) and Create MoreFix (hard mixin
+  reference). Also removed the minea-connected copycat physics datapack selector.
+  Dedicated boot verified clean. [Receipt](research/trial-promotion-20261213.md#015-copycat-and-lift-patch-removal)
+
 - **0.1.4 (private, 2026-12-13):** Promoted the 473-row candidate intake index into the
   Pakku source: 424 additional Modrinth pins (600 total), 74 external pins (CurseForge,
   GitHub, FTB maven; 79 total), and the ShipRegistry shim + repacked MagicLib as embedded

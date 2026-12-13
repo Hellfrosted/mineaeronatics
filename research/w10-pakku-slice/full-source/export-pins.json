@@ -61,30 +61,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/create-more-fix-0.5.19-mc1.21.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9096/755/create-more-fix-0.5.19-mc1.21.1.jar"
-      ],
-      "fileSize": 1828762,
-      "hashes": {
-        "sha1": "8fe556b7fe4468a9ea1bbe5cebc5dcde1cd38f48",
-        "sha512": "5e7df834571eee8b0652e7f83a1f54bd530cfa95aa56a56e7693e8538f7ca69ee6513d28bea4b44b2972b83420371fc4609edf6cddeac7e2e491bff5270619f9"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/copycats-plus-additions-1.5.1-neo.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9511/957/copycats-plus-additions-1.5.1-neo.jar"
-      ],
-      "fileSize": 142198,
-      "hashes": {
-        "sha1": "72e83134ba7d87752f16fa864c62a97a6921dd86",
-        "sha512": "67e568b3de07d806b2656cd615e22ee53932255232bebea9abed9c4a034a6692532f03145608527733d8c3de1d2515a90dacf3f18f87d4dde96dd46e262e9948"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/KineticGrip-1.21.1-1.0.5.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8265/245/KineticGrip-1.21.1-1.0.5.jar"
@@ -249,18 +225,6 @@
       "hashes": {
         "sha1": "e2883bfcd3ef015242fdf07e72beace88ea659fa",
         "sha512": "2a2bfb9899ea9d2334cea901602720371acebfb78f37e7f37475d943625432551e0d92de2ceb43636ce2517da647f1bce869c53a5beb4543aa37e49b50a38b39"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/aeromodular-0.3.2.beta.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/10041/922/aeromodular-0.3.2.beta.jar"
-      ],
-      "fileSize": 1565033,
-      "hashes": {
-        "sha1": "a33d3b9394a3be30d7de376fd069878ff5ed75ff",
-        "sha512": "5c637d1623dd7b6e1a303db2b8424ce84a5540b5bebc1c36ac2a12101b20839a218377bfc153477e74da0a46f211f26516360bba670e70fd99174007b0f928e5"
       },
       "side": "BOTH"
     },
