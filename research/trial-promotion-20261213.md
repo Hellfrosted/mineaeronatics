@@ -160,6 +160,12 @@ discovery-order dependent, hence removed for determinism. Create: Easy Schematic
 Client-only boot reaches mod construction/registry and resource reload with
 Flywheel 1.0.6 resolved and cmbrowser loaded; full title/join still RAM-bound
 on the agent machine (6 GiB heap OOM in model bake) as noted above.
+
+Later same-day direct adds (user-requested): Easy Mob Farm 11.2.0, Glow Sticks
+7.5.1, Wicked Hands 1.0.0 with required Easy NPC Core 7.22.2 + Easy Model Entities
+2.6.0 (599 projects). Verified: present BOTH sides in both MRPACKs, fresh dedicated
+boot `Done (78.219s)` saved/clean stop, client construction clean into reload
+(same RAM bound as above).
 Client join remains unverified as above (its Copycats removal also removes the
 PonderJS/Flywheel three-way conflict contributors in part — PonderJS itself was
 already excluded in 0.1.4).

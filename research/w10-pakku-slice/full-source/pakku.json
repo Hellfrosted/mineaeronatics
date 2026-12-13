@@ -2378,6 +2378,26 @@
     "cc-terminals": {
       "side": "BOTH",
       "update_strategy": "NONE"
+    },
+    "easy-mob-farm": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "glow-sticks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "wicked-hands": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "easy-npc-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "easy-model-entities": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
     }
   }
 }

@@ -23869,6 +23869,194 @@
           "date_published": "2026-08-02T18:32:12.509356Z"
         }
       ]
+    },
+    {
+      "pakku_id": "f3dLFc6kZAMwYRnp",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "easy-mob-farm"
+      },
+      "name": {
+        "modrinth": "Easy Mob Farm"
+      },
+      "id": {
+        "modrinth": "crxsDbEo"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "easy_mob_farm-neoforge-1.21.1-11.2.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/crxsDbEo/versions/kD2icdGb/easy_mob_farm-neoforge-1.21.1-11.2.0.jar",
+          "id": "kD2icdGb",
+          "parent_id": "crxsDbEo",
+          "hashes": {
+            "sha512": "738ecd4953a344ecfc18d07d8fdb36de9c2d1e72aeb6c3f681ff2acbb43947f5ece993db4ba1acb57c5e6e1092f20ff0e8900ead95dc29d790be7aeae963770c",
+            "sha1": "dea23def3e8e9c2f96b2018367993b651ea50b42"
+          },
+          "required_dependencies": [],
+          "size": 923337,
+          "date_published": "2026-12-13T00:56:58.796504Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "7F056zOzltXHStU0",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "glow-sticks"
+      },
+      "name": {
+        "modrinth": "Glow Sticks"
+      },
+      "id": {
+        "modrinth": "pr7UDXB2"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "glow_sticks-neoforge-1.21.1-7.5.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/pr7UDXB2/versions/1dP9DxPC/glow_sticks-neoforge-1.21.1-7.5.1.jar",
+          "id": "1dP9DxPC",
+          "parent_id": "pr7UDXB2",
+          "hashes": {
+            "sha512": "7482c24b38f084a31999e93a59c95448edbec9f5ce8751eb0e0304eae34e8baa8ccab0bcb1357a85b71105d4d168f5cd908d94f4fe017b98a82f22fb08790d46",
+            "sha1": "9199bbaf1e11da96712ec3559617f3a4ce9838af"
+          },
+          "required_dependencies": [],
+          "size": 363394,
+          "date_published": "2026-09-19T12:10:41.988735Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "ttBukYjnIktfV929",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "wicked-hands"
+      },
+      "name": {
+        "modrinth": "Wicked Hands"
+      },
+      "id": {
+        "modrinth": "bxZ5kVBW"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "wicked_hands-neoforge-1.21.1-1.0.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/bxZ5kVBW/versions/hrXXjt1t/wicked_hands-neoforge-1.21.1-1.0.0.jar",
+          "id": "hrXXjt1t",
+          "parent_id": "bxZ5kVBW",
+          "hashes": {
+            "sha512": "86bbe169930cec9876250a733c1df5f85f9b8abad6935cc31b7730f4458ce027faf0035713f7404046aab9bd46a7b1209dcf9fb1bcb75e77f28e0e11811ab7cd",
+            "sha1": "593ce5b2816bbe2966b73427b59f4877c6d9a4d1"
+          },
+          "required_dependencies": [
+            "ngLoLP1P",
+            "Epm6R3P2"
+          ],
+          "size": 503027,
+          "date_published": "2026-10-28T19:38:32.662334Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "6u2jLkJp6XzTh0oS",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "easy-npc-core"
+      },
+      "name": {
+        "modrinth": "Easy NPC: Core"
+      },
+      "id": {
+        "modrinth": "Epm6R3P2"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "easy_npc-neoforge-1.21.1-7.22.2.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/Epm6R3P2/versions/a2kHLUMF/easy_npc-neoforge-1.21.1-7.22.2.jar",
+          "id": "a2kHLUMF",
+          "parent_id": "Epm6R3P2",
+          "hashes": {
+            "sha512": "27b40c81aa459c5933af9b90a732dea0e8cc32b7d8ca991f1ad4b3dceb73d3391033ffa7260ab1732e4bffbaf6dc98e7ae74501d40364059556ff7d442e0d879",
+            "sha1": "2682994c81594547fe9e479d04fc458a87e6e843"
+          },
+          "required_dependencies": [],
+          "size": 3184294,
+          "date_published": "2026-12-05T19:02:31.692034Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "PSF689c5vnr1BTE2",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "easy-model-entities"
+      },
+      "name": {
+        "modrinth": "Easy Model Entities"
+      },
+      "id": {
+        "modrinth": "ngLoLP1P"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "easy_model_entities-neoforge-1.21.1-2.6.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/ngLoLP1P/versions/9X141cCZ/easy_model_entities-neoforge-1.21.1-2.6.0.jar",
+          "id": "9X141cCZ",
+          "parent_id": "ngLoLP1P",
+          "hashes": {
+            "sha512": "1b54292deba89c2ccdc4751d6fee36d4ceb0ffecdfec155a2100c63ea3b0e66714343d24d32d74d507c1f98c266d2ae3bb3f06bee34fb178d077666a2bd8dba1",
+            "sha1": "1c32e6bcfe8234a7797764190a0960599f60b0b0"
+          },
+          "required_dependencies": [],
+          "size": 748159,
+          "date_published": "2026-10-16T00:33:08.918684Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2
