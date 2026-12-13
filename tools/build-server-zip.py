@@ -84,10 +84,11 @@ pause
 """
 
 USER_JVM_ARGS = """# JVM arguments for the dedicated server.
-# A modded server needs roughly 4-8 GB; the pack targets 10-15 players on a small Create base.
+# A modded server needs roughly 8 GB at ~650 mods (6 GB OOMs during datapack load, verified
+# 2026-12-13); the pack targets 10-15 players on a small Create base.
 # -Xms and -Xmx should match to avoid resize stalls.
--Xms4G
--Xmx6G
+-Xms8G
+-Xmx8G
 # Interim Java4Shell (CVE-2026-114938) mitigation for OpenJDK HotSpot.
 -XX:-UseBASE64Intrinsics
 """
@@ -112,7 +113,9 @@ def safe(name):
 
 def fetch(url, path, algorithm, digest):
     h = hashlib.new(algorithm)
-    with urllib.request.urlopen(url, timeout=180) as response, path.open("wb") as out:
+    # Some CDNs (e.g. maven.ftb.dev) refuse the default Python-urllib User-Agent.
+    request = urllib.request.Request(url, headers={'User-Agent': 'Mineaeronatics server-zip builder'})
+    with urllib.request.urlopen(request, timeout=180) as response, path.open("wb") as out:
         while chunk := response.read(1024 * 1024):
             h.update(chunk)
             out.write(chunk)

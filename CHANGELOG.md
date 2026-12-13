@@ -2,6 +2,16 @@
 
 Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **0.1.4 (private, 2026-12-13):** Promoted the 473-row candidate intake index into the
+  Pakku source: 424 additional Modrinth pins (600 total), 74 external pins (CurseForge,
+  GitHub, FTB maven; 79 total), and the ShipRegistry shim + repacked MagicLib as embedded
+  JARs, plus 19 user-requested direct adds. TMRV now ships server-side too, so its `jei`
+  provider resolves for rows 363/364/617/665. Combined-set exclusions (boot-tested):
+  row 642 (Refined Storage pin conflict), PonderJS + Delivery Required (Flywheel jarjar
+  resolution), vbextras, Lightspeed, and others — see the receipt. Dedicated boot,
+  restart, and SRTG preset world verified; combined client join not yet verified.
+  [Receipt](research/trial-promotion-20261213.md)
+
 - **0.1.3 (private, 2026-12-04):** Promoted the 0.1.2 trial winners and their exact
   dependencies into the Pakku source: 26 candidates plus six dependency pins, and the
   CurseForge More Envelopes pin. Kept Chunksmith, so Chunky and ChunkyBorder stay out.
