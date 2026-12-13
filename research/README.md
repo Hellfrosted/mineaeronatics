@@ -1,6 +1,6 @@
 # Research and test evidence
 
-Dated evidence applies only to the inputs and conditions it names. Historical Packwiz commands describe retired builds; use the [build guide](../docs/building.md) now. Paths under `run/` or `runs/` refer to local evidence, not files in a clone.
+Dated evidence applies only to the inputs and conditions it names. Historical Packwiz commands describe retired builds; use the [build guide](../docs/building.md) now. Paths under `run/` or `runs/` refer to local evidence, not files in a clone. Concepts live in [Learn](../docs/learn.md); this index is evidence only.
 
 - **Archives:** [Build receipts](../docs/release-snapshot.md) and [server-baseline evidence](../server-baseline/evidence/).
 - **Gameplay:** [Current priorities](../docs/pack-catalog-and-work-orders.md), [Geology history](w3-geology-pin-history.md), [feature probes](w3-current-feature-probes.md) and [playtest acceptance](current-pack-verification-20261124.md#human-playtest-acceptance).
