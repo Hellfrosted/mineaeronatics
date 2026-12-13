@@ -38,8 +38,7 @@ PUBLIC_TOOLS = frozenset({
     'compare-pack-archives.py',
 })
 INTERNAL_TOOLS = frozenset({
-    'audit-versions.py', 'compat-generate.py', 'install-tmrv-local.py', 'make-tmrv-test-mrpack.py',
-    'stage-geology-recipe-trial.py',
+    'audit-versions.py', 'compat-generate.py',
 })
 LINK_RE = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)\)')
 FENCE_RE = re.compile(r'^```.*?^```', re.MULTILINE | re.DOTALL)

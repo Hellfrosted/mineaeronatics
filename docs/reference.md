@@ -67,4 +67,4 @@ Read-only semantic comparison of client/server MRPACK archive pairs. `--referenc
 
 ## Not public surface
 
-`audit-versions.py` is a shared library with no CLI. `compat-generate.py`, `install-tmrv-local.py`, `make-tmrv-test-mrpack.py` and `stage-geology-recipe-trial.py` are trial apparatus for dated research records, not supported entry points. The Pakku manifest and lock are build inputs, not exports — see [Pakku pipeline](learn.md#pakku-pipeline). Coverage is enforced by `tests/test_docs.py`: every file in `tools/` is either an entry above or named here.
+`audit-versions.py` is a shared library with no CLI. `compat-generate.py` is trial apparatus for dated research records, not a supported entry point. (The one-off trial tools `install-tmrv-local.py`, `make-tmrv-test-mrpack.py` and `stage-geology-recipe-trial.py` were deleted in the 2026-12-13 ponytail-audit cleanup, PR #3.) The Pakku manifest and lock are build inputs, not exports — see [Pakku pipeline](learn.md#pakku-pipeline). Coverage is enforced by `tests/test_docs.py`: every file in `tools/` is either an entry above or named here.
