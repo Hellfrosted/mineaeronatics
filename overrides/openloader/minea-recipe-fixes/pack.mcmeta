@@ -1,0 +1,386 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics recipe format fixes (1.21.1 codec ports)"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "aerocables",
+        "path": "^recipe/ae_cable\\.json$"
+      },
+      {
+        "namespace": "aerocompact",
+        "path": "^recipe/small_airplane_engine\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_coal_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_copper_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_diamond_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_emerald_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_gold_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_iron_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_lapis_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_redstone_ore\\.json$"
+      },
+      {
+        "namespace": "bigtires",
+        "path": "^recipe/motorcycle_wheel_mount\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/rocket_pod_breech_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/rocket_pod_rail_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/twin_autocannon_barrel_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/munition/rocket/rocket_fuzing\\.json$"
+      },
+      {
+        "namespace": "cmpackagecouriers",
+        "path": "^recipe/deploying/jar_plane\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/mixing/dough_block\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/sandpaper_polishing/polished_rose_quartz_block\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_copper_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_gold_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_iron_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_zinc_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/galosphere/crushed_raw_silver_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/wheat_flour_pile\\.json$"
+      },
+      {
+        "namespace": "create_creative_assembly",
+        "path": "^recipe/creative_thruster\\.json$"
+      },
+      {
+        "namespace": "create_creative_assembly",
+        "path": "^recipe/creative_vector_thruster\\.json$"
+      },
+      {
+        "namespace": "createdeco",
+        "path": "^recipe/placard\\.json$"
+      },
+      {
+        "namespace": "createfood",
+        "path": "^recipe/brewinandchewin/fermenting/vinegar_from_fermenting\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/black_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/blue_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/brown_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/cyan_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/gray_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/green_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/light_blue_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/light_gray_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/lime_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/magenta_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/orange_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/pink_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/purple_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/red_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/white_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createframed",
+        "path": "^recipe/integration/smelting/yellow_radon_lamp\\.json$"
+      },
+      {
+        "namespace": "createtreadmill",
+        "path": "^recipe/maid_motor\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/cherry_cream_soda\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/escargot\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/passion_aloe_nectar\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/pickerelweed_juice\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/pike_with_beetroot\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/slabdish\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/autumnity/cooking/foul_soup\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/culturaldelights/cooking/eggplant_parmesan_block\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/culturaldelights/cooking/poached_eggplants\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/liveroot_beer\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/trollber_chutney\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/meals/aurora_ice_cream\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/misc/meef_wellington\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/farmersdelight/corn_chowder\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/farmersdelight/melon_lime_glazed_chicken\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/neapolitan/cooking/adzuki_curry\\.json$"
+      },
+      {
+        "namespace": "delightfulcreators",
+        "path": "^recipe/cooking_fallback/neapolitan/cooking/adzuki_stew\\.json$"
+      },
+      {
+        "namespace": "dragonsteel",
+        "path": "^recipe/star_alloy_block\\.json$"
+      },
+      {
+        "namespace": "dragonsteel",
+        "path": "^recipe/star_alloy_block_to_ingot\\.json$"
+      },
+      {
+        "namespace": "dungeonsdelight",
+        "path": "^recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/framed_glass\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/framed_glass_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/glass_shard\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/shingles\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/stool\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/framed_glass\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/framed_glass_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/glass_shard\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/shingles\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/stool\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum_cluster\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/crystal_lamp\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/waxed_corundum\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/breeding/alexsmobs/rattlesnake\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/breeding/alexsmobs/tasmanian_devil\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/breeding/alexsmobs/triops\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/taming/alexsmobs/warped_toad\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/transformation/alexsmobs/straddler\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/transformation/alexsmobs/warped_mosco\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/transformation/netherexp/false_carcass\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^recipe/dough\\.json$"
+      },
+      {
+        "namespace": "moretraffic",
+        "path": "^recipe/light\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/cooking/iron_nugget_from_iron_scrap\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/cooking/iron_nugget_from_iron_scrap_blasting\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/igneous_reeds_orange_dye\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/stonecutting/from_pale_soul_slate/indented\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/warphopper_fur_paper\\.json$"
+      }
+    ]
+  }
+}

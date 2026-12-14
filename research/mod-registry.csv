@@ -545,6 +545,7 @@ Cosmetics & Visuals,,[Let's Do] HerbalBrews,lets-do-herbalbrews,Eh11TaTm,modrint
 Cosmetics & Visuals,,Aether Addon: Emissivity,aether-emissivity,sKHHynnb,modrinth,WrVhiqkc,BOTH,yes,in-pack,row 89; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,AmbientSounds,ambientsounds,fM515JnW,modrinth,WGalCQAo,BOTH,yes,in-pack,row 224; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,Athena,athena-ctm,b1ZV3DIJ,modrinth,dJgL278E,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Cosmetics & Visuals,,Bathymetry,bathymetry,jn3yCCDl,modrinth,MVaUr2ix,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (CLIENT-only)
 Cosmetics & Visuals,,Bountiful Fares,bountiful-fares,YgrSDjlb,modrinth,w8uM2PS4,BOTH,yes,in-pack,row 508; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,CC: Graphics,cc-graphics,lMJdP3PH,modrinth,5oEeKdVn,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Cosmetics & Visuals,,CC: Terminals,cc-terminals,mbjglPPW,modrinth,3VT1i1B2,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
@@ -562,6 +563,7 @@ Cosmetics & Visuals,,Easy Model Entities,easy-model-entities,ngLoLP1P,modrinth,9
 Cosmetics & Visuals,,Emotecraft,emotecraft,pZ2wrerK,modrinth,fu6N0NgM,BOTH,yes,in-pack,row 550; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,Etcetera,etcetera,TaRVOwJr,modrinth,K5RYytzB,BOTH,yes,in-pack,row 554; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,Firmalife,firmalife,5bKeBHw2,modrinth,399OE1al,BOTH,no,hold,row 560
+Cosmetics & Visuals,,First-person Model,first-person-model,H5XMjpHi,modrinth,UnFqHSAN,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (CLIENT-only)
 Cosmetics & Visuals,,Forbidden and Arcanus ,forbidden-arcanus,MdlnLS7Q,modrinth,fNjxgZPH,BOTH,yes,in-pack,row 326; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,Fusion (Connected Textures),fusion-connected-textures,p19vrgc2,modrinth,bMsje0Q7,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,Highlight,highlight,Vz96hXMh,modrinth,AhmYRg22,BOTH,yes,in-pack,row 342; receipt in candidate-trials/receipts.md

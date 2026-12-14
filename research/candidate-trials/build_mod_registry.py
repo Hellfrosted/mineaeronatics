@@ -147,6 +147,8 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     'easy_npc-neoforge-1.21.1-7.22.2.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
     'easy_model_entities-neoforge-1.21.1-2.6.0.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
     'create_engines-2.9.0-1.21.1.jar': 'direct add 2026-12-13 (GitHub-only)',
+    'firstperson-neoforge-2.8.0-mc1.21.1.jar': 'direct add 2026-12-13 (CLIENT-only)',
+    'bathymetry-1.0.5+1.21.1+neoforge.jar': 'direct add 2026-12-13 (CLIENT-only)',
 }
 EMBEDDED = {'mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar', 'mods/mineaero-shipregistry-shim-1.0.0.jar',
             'mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar'}
