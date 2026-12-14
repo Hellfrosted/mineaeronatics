@@ -38,7 +38,7 @@ PUBLIC_TOOLS = frozenset({
     'compare-pack-archives.py',
 })
 INTERNAL_TOOLS = frozenset({
-    'audit-versions.py', 'compat-generate.py',
+    'audit-versions.py', 'compat-generate.py', 'validate-csvs.py',
 })
 LINK_RE = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)\)')
 FENCE_RE = re.compile(r'^```.*?^```', re.MULTILINE | re.DOTALL)

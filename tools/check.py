@@ -15,6 +15,7 @@ CHECKS = (
     ('ruff', (sys.executable, '-m', 'ruff', 'check', 'tools', 'tests',
               'research/w10-pakku-slice', 'server-baseline/install.py')),
     ('export pins and checksums', (sys.executable, 'tools/validate-pack.py')),
+    ('csv schemas', (sys.executable, 'tools/validate-csvs.py')),
     # The inventory is machine-readable evidence, not fence output.
     ('pakku metadata', (sys.executable, 'tools/audit-pakku.py', '--inventory'), True),
     ('unit tests', (sys.executable, '-m', 'unittest', 'discover', '-s', 'tests')),

@@ -45,7 +45,7 @@ Reports read-only drift from the reviewed Pakku lock and external-pin policy, wi
 python3 tools/validate-pack.py
 ```
 
-Validates tracked export pins and override checksums before a build or a test run. No arguments. Learn: [Sides and overrides](learn.md#sides-and-overrides).
+Validates tracked export pins and override checksums before a build or a test run. No arguments. Learn: [Sides and overrides](learn.md#sides-and-overrides). The internal `validate-csvs.py` applies the same before-build refusal to tracked research CSVs: header field counts, no blank rows, contiguous `row` ids.
 
 <a id="receipt.py"></a>
 ## `receipt.py`
