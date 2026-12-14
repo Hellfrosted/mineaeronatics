@@ -289,14 +289,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/MecanumWheels-1.21.1-1.0.1-1.0.1.jar",
+      "path": "mods/MecanumWheels-1.21.1-1.0.2.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9098/957/MecanumWheels-1.21.1-1.0.1-1.0.1.jar"
+        "https://edge.forgecdn.net/files/9373/137/MecanumWheels-1.21.1-1.0.2.jar"
       ],
-      "fileSize": 3195468,
+      "fileSize": 3191896,
       "hashes": {
-        "sha1": "0f8bfbaff30269cea689dc390d13017217c4904f",
-        "sha512": "9135c080c4735db2269d464f8067b2909343f4d03f7c0c8dcc90ffd7f3eb560198d75e28fbe16478d098d1f8c42f50abe0d3926793636f3aca56516ac64723ad"
+        "sha1": "ba2eff310cefb555a043cdeec8ba2d3c419638c7",
+        "sha512": "9231c973a970b3dc5dabc9986d4e8523597c444ba9ac57b8c5365c53d2389e9dfc5df22199ccc39e079e82d442756e7965fd918c212fbad975cf198f8e494e20"
       },
       "side": "BOTH"
     },
