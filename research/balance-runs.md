@@ -30,3 +30,37 @@ saved/clean stop; runtime configs show the new values live. CSV updated: Fantasi
 hydraulic/wind 8192→4096 (max 16384), Electro alternator typical 482→655 FE/t
 (cap 2941→4000), Vis typical 400→500 FE/t. Steam/Turboshaft/Treadmill breaches
 remain (no knob / meme tier) by design this sweep.
+
+## Sweep #2 — 2026-12-13 (grilled Q1–Q11, whole-diff approved)
+
+Trigger: balancing pass on decisions flagged from Sweep #1 (steam 17× no-knob,
+Fantasizing sculk/yin-yang untouched, dynamic-mass flight-feel, water-wheel vs fans).
+Medians (cleaned + frozen this sweep): kinetic **93.70** (Yin Yang excluded as
+creative-tier pending verification; band 23.4–468.5), FE **72.73** (converters
+excluded by type; band 18.2–363.6). The `unlock_era` ordering column (sibling
+tech-progression audit) now exists alongside these scores.
+
+Framework amendments: second-axis flag (typical SU/block >10× type median or
+typical >32,768 SU → named disposition required, not auto-nerf); median row judged
+vs pre-cut median; Steam Engines = endgame-anchor exemption (generation code-fixed
+per boiler level), rescore 35→45 / 40→55 deferred until metering proves a
+generation knob. Flags this sweep: Yin Yang (footprint) + Steam Large (absolute)
+only — sculk (7.6×/blk) does not flag; its halving rests on consistency (below).
+
+| Method | Change | Justification |
+|---|---|---|
+| Sculk Engine | stress_provide 8192 → 4096 (−50%) | hydraulic/wind precedent; was the median row (96.38), post-cut 48.19 = 0.50× pre-cut median; hidden-input metering pending |
+| Yin Yang Engine | stress_provide 32768 → 16384 (−50%) | explicit owner ask retunes a creative-tier-pending row (grilled Q3); excluded from median henceforth |
+| Water wheel (Sable Beyond) | realistic_thrust_mode false → true | **probe-gated, not yet applied**: formula verified in pinned v0.5.0 (both modes share \|RPM\|×thrust_per_rpm budget; normal mode applies full magnitude, centroid-vectored — a free thruster; realistic applies per-blade tangential, net ≤ normal). Apply after workstation submersion probe; fallback realistic + thrust_per_rpm 1.0 pre-approved if net <25% |
+| Fans / dynamic-mass | unchanged | fans ×0.2 utility push (props primary); dynamic-mass stays ON, flight A/B vs pre-registered thresholds (full-tank climb ≥70%, accel ≥60% of empty) — bucket-mass ladder 1.0→0.5→0.25 pre-approved on fail |
+
+Status: **applied 2026-12-13** (whole-diff approval). Shipped as tracked override +
+private Pakku input (sha256 refreshed), pair/ZIP rebuilt; extracted-ZIP runtime
+config carries sculk 4096 / yin_yang 16384. **Boot-verify BLOCKED on this machine:**
+three fresh-boot attempts (2026-12-13 17:53, 18:19, 18:24) froze deterministically
+at MythicUpgrades registration with no Done and no crash report (box contention:
+concurrent 8 GiB JVM boots from sibling threads on 19 GiB). Diff is two numeric
+TOML values inside the generated config's valid range; main thread owes a clean
+boot Done + clean stop before release. Open probes (workstation, tracked): steam
+generation-knob + large-steam metering, Fantasizing hidden inputs, dynamic-mass
+flight A/B, realistic-mode submersion probe.
