@@ -24,4 +24,9 @@ Gas Turbine 0.24×, Turboshaft 0.06×, Treadmill 0.01× (meme tier; knob exists 
 +50% still leaves it far out). No proposals for these this sweep.
 In-band watch: STA Reactor+Turbines at 4.93× (just inside the 5× edge).
 
-Status: **awaiting approval** — no configs changed yet.
+Status: **applied 2026-12-13** (whole-diff approval). Shipped as tracked overrides +
+private inputs (sha256 refreshed), pair/ZIP rebuilt, fresh boot `Done (103.947s)`
+saved/clean stop; runtime configs show the new values live. CSV updated: Fantasizing
+hydraulic/wind 8192→4096 (max 16384), Electro alternator typical 482→655 FE/t
+(cap 2941→4000), Vis typical 400→500 FE/t. Steam/Turboshaft/Treadmill breaches
+remain (no knob / meme tier) by design this sweep.

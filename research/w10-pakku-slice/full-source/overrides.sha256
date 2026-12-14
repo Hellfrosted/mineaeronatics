@@ -39,3 +39,6 @@ dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4  .pakku/overrid
 80814aad8873c18b80510f8e76e469dc498b2981dd368fd6f32a781edf7e7e9f  .pakku/overrides/mods/mineaero-shipregistry-shim-1.0.0.jar
 c5412ed7f0d5e918455359aa250cee4978db14024030997ad3a96b00214ca002  .pakku/overrides/mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar
 519c99bd641a9f77ed8f06c8e795b84663305014051d94e0c5d1b6a88aa5459c  .pakku/overrides/config/mods_optimizer/mods-database-override.json
+658ba2976f177dc8adda4903a833660ef254580ee8e8cb67c8ff86643c8fcc88  .pakku/overrides/config/create_fantasizing-server.toml
+12711ddec4603ea522ea1d51e137839819f98dd5af439553f6bfc6a7aa745720  .pakku/overrides/config/electroenergetics-server.toml
+71acfda1bcaa001c0a20b7a750771777dcff4f197e9ebda32537ff2f05457393  .pakku/overrides/config/thaumaturge-common.toml
