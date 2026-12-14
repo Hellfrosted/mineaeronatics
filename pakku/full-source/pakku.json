@@ -96,7 +96,7 @@
       "update_strategy": "NONE"
     },
     "reckless-trial-spawners": {
-      "side": "SERVER",
+      "side": "BOTH",
       "update_strategy": "NONE"
     },
     "shatterbyte-lib": {
