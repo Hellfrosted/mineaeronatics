@@ -1,0 +1,418 @@
+
+===== RUN3 /var/opencode-tmp/ca-run3.log =====
+[2026-12-14T12:14:58-0800] LOCK held; waiting 90s (waited 0s)
+[2026-12-14T12:16:28-0800] LOCK held; waiting 90s (waited 90s)
+[2026-12-14T12:17:58-0800] LOCK held; waiting 90s (waited 180s)
+[2026-12-14T12:19:28-0800] LOCK held; waiting 90s (waited 270s)
+[2026-12-14T12:20:58-0800] LOCK held; waiting 90s (waited 360s)
+[2026-12-14T12:22:28-0800] LOCK acquired; holder written
+[2026-12-14T12:22:28-0800] EVIDENCE === EV 2026-12-14T12:22:28-0800 label=chain-start === ;; pgrep java: EMPTY ;; flock probe exit=1 (HELD)
+[2026-12-14T12:22:28-0800] prep CA-only: ca_sha=c9744e07181a7425fdc9a4edd79ecfe94fe5fa5b0a02e1ae1c7682bb39f98023 atl_present=False mods=634
+[2026-12-14T12:22:28-0800] === MAIN ATTEMPT m1t1 maxThreads=1 skip_geoscan=False ===
+[2026-12-14T12:22:28-0800] CONFIG maxThreads=1 sha256=08cf58bd114f866d828f0173fe6d6b1044b93ff9055e5e28b453b9987993da3a
+[2026-12-14T12:22:28-0800] BOOT[m1t1] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T12:22:28-0800] EVIDENCE === EV 2026-12-14T12:22:28-0800 label=boot[m1t1]-started === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=0
+[2026-12-14T12:22:33-0800] EVIDENCE === EV 2026-12-14T12:22:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=1335
+[2026-12-14T12:23:33-0800] EVIDENCE === EV 2026-12-14T12:23:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=4908
+[2026-12-14T12:24:03-0800] [srv:m1t1] [12:24:03] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T12:24:03-0800] [srv:m1t1] [12:24:03] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T12:24:03-0800] [srv:m1t1] [12:24:03] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T12:24:33-0800] EVIDENCE === EV 2026-12-14T12:24:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=5340
+[2026-12-14T12:25:33-0800] EVIDENCE === EV 2026-12-14T12:25:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=7141
+[2026-12-14T12:26:33-0800] EVIDENCE === EV 2026-12-14T12:26:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=9560
+[2026-12-14T12:27:33-0800] EVIDENCE === EV 2026-12-14T12:27:33-0800 label=boot[m1t1]-waiting === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=11051
+[2026-12-14T12:28:13-0800] [srv:m1t1] [12:28:13] [Server thread/INFO] [minecraft/DedicatedServer]: Done (44.945s)! For help, type "help"
+[2026-12-14T12:28:13-0800] BOOT[m1t1] Done + alive pid=846891
+[2026-12-14T12:28:47-0800] [srv:m1t1] [12:28:47] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 86ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T12:28:47-0800] [srv:m1t1] [12:28:47] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 1
+[2026-12-14T12:28:47-0800] [srv:m1t1] [12:28:47] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 1 threads...
+[2026-12-14T12:28:47-0800] [srv:m1t1] [12:28:47] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T12:28:47-0800] [srv:m1t1] [12:28:47] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T12:28:49-0800] EVIDENCE === EV 2026-12-14T12:28:49-0800 label=[m1t1]-init-waited === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=11427
+[2026-12-14T12:28:49-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T12:28:53-0800] [srv:m1t1] [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 66ms
+[2026-12-14T12:28:54-0800] [srv:m1t1] [12:28:54] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1184ms
+[2026-12-14T12:28:54-0800] [srv:m1t1] [12:28:54] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 2ms
+[2026-12-14T12:28:55-0800] [srv:m1t1] [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:28:55-0800] [srv:m1t1] [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:28:55-0800] [srv:m1t1] [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:28:55-0800] [srv:m1t1] [12:28:55] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T12:29:04-0800] RECV[m1t1] 'complexity system status' filtered=53 total=11609
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T12:29:04-0800]   | [12:28:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 66ms
+[2026-12-14T12:29:04-0800]   | [12:28:54] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1184ms
+[2026-12-14T12:29:04-0800]   | [12:28:54] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 2ms
+[2026-12-14T12:29:04-0800]   | [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:29:04-0800]   | [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:29:04-0800]   | [12:28:55] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:29:04-0800]   | [12:28:55] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T12:29:04-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:29:16-0800] RECV[m1t1] 'complexity system status' filtered=2 total=11619
+[2026-12-14T12:29:16-0800] WAIT_READY[m1t1] poll=1 no Engine State (streak 1)
+[2026-12-14T12:29:22-0800] [srv:m1t1] [12:29:22] [Notification Thread/WARN] [GA2/Memory/]: heap 86% of 6144 MB after GC -> GA2 caches reduced
+[2026-12-14T12:29:41-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:29:53-0800] RECV[m1t1] 'complexity system status' filtered=0 total=11641
+[2026-12-14T12:29:53-0800] WAIT_READY[m1t1] poll=2 no Engine State (streak 2)
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initialized in 73006ms. Found 1393 products.
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: FarmingSource in 73035ms
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:30:08-0800] [srv:m1t1] [12:30:08] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:30:18-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:30:27-0800] [srv:m1t1] [12:30:27] [Server thread/INFO] [Complexity Analyzer/]: MobDropSource initialized. Processed 603 valid entities. Found drop info for 669 unique items. Time: 18390ms
+[2026-12-14T12:30:27-0800] [srv:m1t1] [12:30:27] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 18404ms
+[2026-12-14T12:30:27-0800] [srv:m1t1] [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:30:27-0800] [srv:m1t1] [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:30:27-0800] [srv:m1t1] [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:30:30-0800] RECV[m1t1] 'complexity system status' filtered=5 total=11681
+[2026-12-14T12:30:30-0800]   | [12:30:27] [Server thread/INFO] [Complexity Analyzer/]: MobDropSource initialized. Processed 603 valid entities. Found drop info for 669 unique items. Time: 18390ms
+[2026-12-14T12:30:30-0800]   | [12:30:27] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 18404ms
+[2026-12-14T12:30:30-0800]   | [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:30:30-0800]   | [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:30:30-0800]   | [12:30:27] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:30:30-0800] WAIT_READY[m1t1] ANALYZING poll=3
+[2026-12-14T12:30:55-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:31:07-0800] RECV[m1t1] 'complexity system status' filtered=0 total=11873
+[2026-12-14T12:31:07-0800] WAIT_READY[m1t1] poll=4 no Engine State (streak 3)
+[2026-12-14T12:31:32-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:31:44-0800] RECV[m1t1] 'complexity system status' filtered=0 total=11878
+[2026-12-14T12:31:44-0800] WAIT_READY[m1t1] poll=5 no Engine State (streak 4)
+[2026-12-14T12:31:44-0800] EVIDENCE === EV 2026-12-14T12:31:44-0800 label=waitready[m1t1]-noresponse === ;; pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=846891 total=11878
+[2026-12-14T12:31:57-0800] [srv:m1t1] [12:31:57] [c2me-worker-3/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T12:31:57-0800] [srv:m1t1] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:31:58-0800] [srv:m1t1] [12:31:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:32:01-0800] [srv:m1t1] [12:32:01] [integratedapi-1-thread-1/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:mining_complex/mining_complex_main_0
+[2026-12-14T12:32:01-0800] [srv:m1t1] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T12:32:02-0800] [srv:m1t1] Caused by: java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T12:32:02-0800] [srv:m1t1] Caused by: java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T12:32:09-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:32:21-0800] RECV[m1t1] 'complexity system status' filtered=0 total=12085
+[2026-12-14T12:32:21-0800] WAIT_READY[m1t1] poll=6 no Engine State (streak 5)
+[2026-12-14T12:32:40-0800] [srv:m1t1] [12:32:40] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:32:40-0800] [srv:m1t1] [12:32:40] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:32:40-0800] [srv:m1t1] [12:32:40] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:32:46-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:32:52-0800] [srv:m1t1] [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:32:52-0800] [srv:m1t1] [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:32:52-0800] [srv:m1t1] [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:32:58-0800] RECV[m1t1] 'complexity system status' filtered=3 total=12151
+[2026-12-14T12:32:58-0800]   | [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T12:32:58-0800]   | [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T12:32:58-0800]   | [12:32:52] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T12:32:58-0800] WAIT_READY[m1t1] ANALYZING poll=7
+[2026-12-14T12:33:10-0800] [srv:m1t1] [12:33:10] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.01 seconds (should be max 0.05)
+[2026-12-14T12:33:10-0800] [srv:m1t1] [12:33:10] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T12:33:12-0800] [srv:m1t1] [12:33:12] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 17dc2925-c3ed-48e4-909b-86cf1d3b633b
+[2026-12-14T12:33:12-0800] [srv:m1t1] java.lang.Error: ServerHangWatchdog detected that a single server tick took 180007136.00 seconds (should be max 0.05)
+[2026-12-14T12:33:12-0800] [srv:m1t1] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.resource.sources.UniversalLootSource.processLootTables(UniversalLootSource.java:179)
+[2026-12-14T12:33:12-0800] [srv:m1t1] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.resource.sources.UniversalLootSource.initialize(UniversalLootSource.java:84)
+[2026-12-14T12:33:12-0800] [srv:m1t1] [12:33:12] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID f540d661-54d2-41e4-83a6-f98460c2dcf3
+[2026-12-14T12:33:12-0800] [srv:m1t1] [12:33:12] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_12.33.12-server.txt
+[2026-12-14T12:33:23-0800] SEND[m1t1] >>> complexity system status
+[2026-12-14T12:33:35-0800] RECV[m1t1] 'complexity system status' filtered=0 total=15698
+[2026-12-14T12:33:35-0800] WAIT_READY[m1t1] poll=8 no Engine State (streak 6)
+[2026-12-14T12:34:00-0800] WAIT_READY[m1t1] DEAD rc=1
+[2026-12-14T12:34:00-0800] === GEOSCAN-ONLY g1t1 maxThreads=1 ===
+[2026-12-14T12:34:00-0800] CONFIG maxThreads=1 sha256=08cf58bd114f866d828f0173fe6d6b1044b93ff9055e5e28b453b9987993da3a
+[2026-12-14T12:34:00-0800] BOOT[g1t1] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T12:34:00-0800] EVIDENCE === EV 2026-12-14T12:34:00-0800 label=boot[g1t1]-started === ;; pgrep java: 853299 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=853299 total=0
+[2026-12-14T12:34:05-0800] EVIDENCE === EV 2026-12-14T12:34:05-0800 label=boot[g1t1]-waiting === ;; pgrep java: 853299 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=853299 total=1335
+[2026-12-14T12:34:50-0800] BOOT[g1t1] exited rc=143
+[2026-12-14T12:34:50-0800] === MAIN ATTEMPT m2t2 maxThreads=2 skip_geoscan=False ===
+[2026-12-14T12:34:50-0800] CONFIG maxThreads=2 sha256=546806cb9bc7e19bd6c1ce13e9cb05ac3392785192686bbcb76b829f555c4465
+[2026-12-14T12:34:50-0800] BOOT[m2t2] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T12:34:50-0800] EVIDENCE === EV 2026-12-14T12:34:50-0800 label=boot[m2t2]-started === ;; pgrep java: 853976 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=853976 total=0
+[COUNTS RUN3 srv_lines=20529 distxform_lines=233]
+
+===== RUN4 /var/opencode-tmp/ca-run4.log =====
+[2026-12-14T12:36:17-0800] LOCK held; waiting 90s (waited 0s)
+[2026-12-14T12:37:47-0800] LOCK held; waiting 90s (waited 90s)
+[2026-12-14T12:39:17-0800] LOCK held; waiting 90s (waited 180s)
+[2026-12-14T12:40:47-0800] LOCK held; waiting 90s (waited 270s)
+[2026-12-14T12:42:17-0800] LOCK held; waiting 90s (waited 360s)
+[2026-12-14T12:43:47-0800] LOCK held; waiting 90s (waited 450s)
+[2026-12-14T12:45:17-0800] LOCK held; waiting 90s (waited 540s)
+[2026-12-14T12:46:47-0800] LOCK held; waiting 90s (waited 630s)
+[2026-12-14T12:48:17-0800] LOCK held; waiting 90s (waited 720s)
+[2026-12-14T12:49:47-0800] LOCK held; waiting 90s (waited 810s)
+[2026-12-14T12:51:17-0800] LOCK held; waiting 90s (waited 900s)
+[2026-12-14T12:52:47-0800] LOCK held; waiting 90s (waited 990s)
+[2026-12-14T12:54:17-0800] LOCK held; waiting 90s (waited 1080s)
+[2026-12-14T12:55:47-0800] LOCK held; waiting 90s (waited 1170s)
+[2026-12-14T12:57:17-0800] LOCK held; waiting 90s (waited 1260s)
+[2026-12-14T12:58:47-0800] LOCK held; waiting 90s (waited 1350s)
+[2026-12-14T13:00:17-0800] LOCK acquired; holder written
+[2026-12-14T13:00:17-0800] EVIDENCE === EV 2026-12-14T13:00:17-0800 label=chain-start === ;; pgrep java: EMPTY ;; flock probe exit=1 (HELD)
+[2026-12-14T13:00:17-0800] prep CA-only: ca_sha=c9744e07181a7425fdc9a4edd79ecfe94fe5fa5b0a02e1ae1c7682bb39f98023 atl_present=False mods=634
+[2026-12-14T13:00:17-0800] === GEOSCAN-ONLY g1t1 maxThreads=1 ===
+[2026-12-14T13:00:17-0800] CONFIG maxThreads=1 sha256=08cf58bd114f866d828f0173fe6d6b1044b93ff9055e5e28b453b9987993da3a
+[2026-12-14T13:00:17-0800] BOOT[g1t1] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T13:00:17-0800] EVIDENCE === EV 2026-12-14T13:00:17-0800 label=boot[g1t1]-started === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=0
+[2026-12-14T13:00:22-0800] EVIDENCE === EV 2026-12-14T13:00:22-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=1335
+[2026-12-14T13:01:22-0800] EVIDENCE === EV 2026-12-14T13:01:22-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=4908
+[2026-12-14T13:01:55-0800] [srv:g1t1] [13:01:55] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:01:55-0800] [srv:g1t1] [13:01:55] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:01:55-0800] [srv:g1t1] [13:01:55] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:02:22-0800] EVIDENCE === EV 2026-12-14T13:02:22-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=5339
+[2026-12-14T13:03:23-0800] EVIDENCE === EV 2026-12-14T13:03:23-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=7141
+[2026-12-14T13:04:23-0800] EVIDENCE === EV 2026-12-14T13:04:23-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=7840
+[2026-12-14T13:05:23-0800] EVIDENCE === EV 2026-12-14T13:05:23-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=9553
+[2026-12-14T13:06:21-0800] [srv:g1t1] [13:06:21] [Server thread/INFO] [minecraft/DedicatedServer]: Done (44.053s)! For help, type "help"
+[2026-12-14T13:06:23-0800] EVIDENCE === EV 2026-12-14T13:06:23-0800 label=boot[g1t1]-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=11337
+[2026-12-14T13:06:23-0800] BOOT[g1t1] Done + alive pid=869535
+[2026-12-14T13:06:23-0800] SEND[g1t1] >>> complexity geoscan start normal
+[2026-12-14T13:06:55-0800] [srv:g1t1] [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 94ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T13:06:55-0800] [srv:g1t1] [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 1
+[2026-12-14T13:06:55-0800] [srv:g1t1] [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 1 threads...
+[2026-12-14T13:06:55-0800] [srv:g1t1] [13:06:55] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T13:06:55-0800] [srv:g1t1] [13:06:55] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T13:07:03-0800] [srv:g1t1] [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 57ms
+[2026-12-14T13:07:04-0800] [srv:g1t1] [13:07:04] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1545ms
+[2026-12-14T13:07:04-0800] [srv:g1t1] [13:07:04] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 1ms
+[2026-12-14T13:07:05-0800] [srv:g1t1] [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T13:07:05-0800] [srv:g1t1] [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Loaded 1393 products from cache (plant simulation skipped).
+[2026-12-14T13:07:05-0800] [srv:g1t1] [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: FarmingSource in 83ms
+[2026-12-14T13:07:05-0800] [srv:g1t1] [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [MobDropSource] Loaded 1765 drop entries from cache (loot simulation skipped).
+[2026-12-14T13:07:05-0800] [srv:g1t1] [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 8ms
+[2026-12-14T13:07:08-0800] RECV[g1t1] 'complexity geoscan start normal' filtered=67 total=11589
+[2026-12-14T13:07:08-0800]   | [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 94ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T13:07:08-0800]   | [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 1
+[2026-12-14T13:07:08-0800]   | [13:06:55] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 1 threads...
+[2026-12-14T13:07:08-0800]   | [13:06:55] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T13:07:08-0800]   | [13:06:55] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T13:07:08-0800]   | [13:07:03] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 57ms
+[2026-12-14T13:07:08-0800]   | [13:07:04] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1545ms
+[2026-12-14T13:07:08-0800]   | [13:07:04] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 1ms
+[2026-12-14T13:07:08-0800]   | [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T13:07:08-0800]   | [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Loaded 1393 products from cache (plant simulation skipped).
+[2026-12-14T13:07:08-0800]   | [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: FarmingSource in 83ms
+[2026-12-14T13:07:08-0800]   | [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: [MobDropSource] Loaded 1765 drop entries from cache (loot simulation skipped).
+[2026-12-14T13:07:08-0800]   | [13:07:05] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 8ms
+[2026-12-14T13:07:09-0800] [srv:g1t1] [13:07:09] [Notification Thread/WARN] [GA2/Memory/]: heap 86% of 6144 MB after GC -> GA2 caches reduced
+[2026-12-14T13:07:53-0800] SEND[g1t1] >>> complexity geoscan status
+[2026-12-14T13:08:13-0800] RECV[g1t1] 'complexity geoscan status' filtered=0 total=11609
+[2026-12-14T13:08:13-0800] EVIDENCE === EV 2026-12-14T13:08:13-0800 label=geoscan-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=11609
+[2026-12-14T13:08:42-0800] [srv:g1t1] [13:08:42] [c2me-worker-6/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T13:08:42-0800] [srv:g1t1] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:08:45-0800] [srv:g1t1] [13:08:45] [integratedapi-1-thread-2/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:mining_complex/mining_complex_main_0
+[2026-12-14T13:08:45-0800] [srv:g1t1] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:08:58-0800] SEND[g1t1] >>> complexity geoscan status
+[2026-12-14T13:09:18-0800] RECV[g1t1] 'complexity geoscan status' filtered=22 total=11736
+[2026-12-14T13:09:18-0800] EVIDENCE === EV 2026-12-14T13:09:18-0800 label=geoscan-waiting === ;; pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=869535 total=11736
+[2026-12-14T13:10:03-0800] SEND[g1t1] >>> complexity geoscan status
+[2026-12-14T13:10:08-0800] [srv:g1t1] [13:10:07] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.17 seconds (should be max 0.05)
+[2026-12-14T13:10:08-0800] [srv:g1t1] [13:10:07] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T13:10:12-0800] [srv:g1t1] [13:10:12] [c2me-worker-2/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T13:10:12-0800] [srv:g1t1] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:10:14-0800] [srv:g1t1] [13:10:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 11234761-11e0-41d1-969d-cddb81f37718
+[2026-12-14T13:10:14-0800] [srv:g1t1] java.lang.Error: ServerHangWatchdog detected that a single server tick took 180170496.00 seconds (should be max 0.05)
+[2026-12-14T13:10:14-0800] [srv:g1t1] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.resource.sources.UniversalLootSource.processLootTables(UniversalLootSource.java:179)
+[2026-12-14T13:10:14-0800] [srv:g1t1] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.resource.sources.UniversalLootSource.initialize(UniversalLootSource.java:84)
+[2026-12-14T13:10:15-0800] [srv:g1t1] WARN StatusConsoleListener [AsyncDefault] Ignoring log event after log4j was shut down: INFO [Complexity Analyzer] Initializing ThreadPoolManager with parallelism = 1
+[2026-12-14T13:10:15-0800] [srv:g1t1] [13:10:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID a79fdea4-a8b7-42e3-a75f-b780ffb95dc3
+[2026-12-14T13:10:15-0800] [srv:g1t1] [13:10:14] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_13.10.14-server.txt
+[2026-12-14T13:10:15-0800] [srv:g1t1] WARN StatusConsoleListener [AsyncDefault] Ignoring log event after log4j was shut down: DEBUG [Complexity Analyzer] [GameRegistryManager] Registry cache cleared.
+[2026-12-14T13:10:23-0800] RECV[g1t1] 'complexity geoscan status' filtered=308 total=15083
+[2026-12-14T13:10:23-0800]   | [13:10:07] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.17 seconds (should be max 0.05)
+[2026-12-14T13:10:23-0800]   | [13:10:07] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T13:10:23-0800]   | [13:10:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 11234761-11e0-41d1-969d-cddb81f37718
+[2026-12-14T13:10:23-0800]   | java.lang.Error: ServerHangWatchdog detected that a single server tick took 180170496.00 seconds (should be max 0.05)
+[2026-12-14T13:10:23-0800] GEOSCAN outcome=COMPLETE_STATUS seconds=195
+[2026-12-14T13:10:23-0800] === MAIN ATTEMPT m2t2 maxThreads=2 skip_geoscan=True ===
+[2026-12-14T13:10:23-0800] CONFIG maxThreads=2 sha256=546806cb9bc7e19bd6c1ce13e9cb05ac3392785192686bbcb76b829f555c4465
+[2026-12-14T13:10:23-0800] BOOT[m2t2] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T13:10:23-0800] EVIDENCE === EV 2026-12-14T13:10:23-0800 label=boot[m2t2]-started === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=0
+[2026-12-14T13:10:28-0800] EVIDENCE === EV 2026-12-14T13:10:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=1335
+[2026-12-14T13:11:28-0800] EVIDENCE === EV 2026-12-14T13:11:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=4908
+[2026-12-14T13:12:02-0800] [srv:m2t2] [13:12:02] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:12:02-0800] [srv:m2t2] [13:12:02] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:12:02-0800] [srv:m2t2] [13:12:02] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:12:28-0800] EVIDENCE === EV 2026-12-14T13:12:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=5340
+[2026-12-14T13:13:28-0800] EVIDENCE === EV 2026-12-14T13:13:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=7141
+[2026-12-14T13:14:28-0800] EVIDENCE === EV 2026-12-14T13:14:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=9635
+[2026-12-14T13:15:28-0800] EVIDENCE === EV 2026-12-14T13:15:28-0800 label=boot[m2t2]-waiting === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=10794
+[2026-12-14T13:16:11-0800] [srv:m2t2] [13:16:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (43.613s)! For help, type "help"
+[2026-12-14T13:16:13-0800] BOOT[m2t2] Done + alive pid=875787
+[2026-12-14T13:16:43-0800] [srv:m2t2] [13:16:43] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 90ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T13:16:43-0800] [srv:m2t2] [13:16:43] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 2
+[2026-12-14T13:16:43-0800] [srv:m2t2] [13:16:43] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 2 threads...
+[2026-12-14T13:16:43-0800] [srv:m2t2] [13:16:43] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T13:16:43-0800] [srv:m2t2] [13:16:43] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T13:16:44-0800] EVIDENCE === EV 2026-12-14T13:16:43-0800 label=[m2t2]-init-waited === ;; pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=875787 total=11502
+[2026-12-14T13:16:44-0800] SEND[m2t2] >>> complexity system status
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T13:16:49-0800] [srv:m2t2] [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 48ms
+[2026-12-14T13:16:51-0800] [srv:m2t2] [13:16:51] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1275ms
+[2026-12-14T13:16:51-0800] [srv:m2t2] [13:16:51] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 1ms
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Loaded 1393 products from cache (plant simulation skipped).
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: FarmingSource in 116ms
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [MobDropSource] Loaded 1765 drop entries from cache (loot simulation skipped).
+[2026-12-14T13:16:52-0800] [srv:m2t2] [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 9ms
+[2026-12-14T13:16:59-0800] RECV[m2t2] 'complexity system status' filtered=57 total=11682
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loaded recipe graph from cache: 54307 recipes (scan skipped).
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...
+[2026-12-14T13:16:59-0800]   | [13:16:49] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 48ms
+[2026-12-14T13:16:59-0800]   | [13:16:51] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 1275ms
+[2026-12-14T13:16:59-0800]   | [13:16:51] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 1ms
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Loaded 1393 products from cache (plant simulation skipped).
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: FarmingSource in 116ms
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: [MobDropSource] Loaded 1765 drop entries from cache (loot simulation skipped).
+[2026-12-14T13:16:59-0800]   | [13:16:52] [Server thread/INFO] [Complexity Analyzer/]: Initialized resource source: MobDropSource in 9ms
+[2026-12-14T13:16:59-0800] SEND[m2t2] >>> complexity system status
+[2026-12-14T13:17:05-0800] [srv:m2t2] [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:17:05-0800] [srv:m2t2] [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T13:17:05-0800] [srv:m2t2] [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T13:17:11-0800] RECV[m2t2] 'complexity system status' filtered=168 total=11863
+[2026-12-14T13:17:11-0800]   | [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:17:11-0800]   | [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T13:17:11-0800]   | [13:17:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T13:17:11-0800] WAIT_READY[m2t2] ANALYZING poll=1
+[2026-12-14T13:17:16-0800] [srv:m2t2] [13:17:16] [Notification Thread/WARN] [GA2/Memory/]: heap 86% of 6144 MB after GC -> GA2 caches reduced
+[2026-12-14T13:17:36-0800] SEND[m2t2] >>> complexity system status
+[2026-12-14T13:17:39-0800] [srv:m2t2] [13:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:17:39-0800] [srv:m2t2] [13:17:39] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T13:17:39-0800] [srv:m2t2] [13:17:39] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T13:17:44-0800] [srv:m2t2] [13:17:44] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: UniversalLootSource in 53316ms
+[2026-12-14T13:17:44-0800] [srv:m2t2] [13:17:44] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Block Break as Recipe] No geo-data loaded yet — skipping block-drop analysis (will run after a geo-scan).
+[2026-12-14T13:17:44-0800] [srv:m2t2] [13:17:44] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: Block Break as Recipe in 0ms
+[2026-12-14T13:17:44-0800] [srv:m2t2] [13:17:44] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources initialized: 7 success, 0 failed
+[2026-12-14T13:17:46-0800] [srv:m2t2] [13:17:46] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...
+[2026-12-14T13:17:46-0800] [srv:m2t2] [13:17:46] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).
+[2026-12-14T13:17:46-0800] [srv:m2t2] [13:17:46] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.
+[2026-12-14T13:17:48-0800] RECV[m2t2] 'complexity system status' filtered=6072 total=19196
+[2026-12-14T13:17:48-0800] WAIT_READY[m2t2] ANALYZING poll=2
+[2026-12-14T13:18:13-0800] SEND[m2t2] >>> complexity system status
+[2026-12-14T13:18:25-0800] RECV[m2t2] 'complexity system status' filtered=0 total=19202
+[2026-12-14T13:18:25-0800] WAIT_READY[m2t2] poll=3 no Engine State (streak 1)
+[2026-12-14T13:18:50-0800] SEND[m2t2] >>> complexity system status
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [c2me-worker-1/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:keep_kayra/keep_kayra_main_0
+[2026-12-14T13:18:59-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ✓ Engine State: READY
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Items with recipes: 30459
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Total recipes: 54668
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Base resources: 0
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ✓ Engine State: READY
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Items with recipes: 30459
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Total recipes: 54668
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Base resources: 0
+[2026-12-14T13:18:59-0800] [srv:m2t2] [13:18:59] [Server thread/INFO] [Complexity Analyzer/]: [Mspt] Scan PAUSED — 59.85659 > limit 30.0
+[2026-12-14T13:19:02-0800] RECV[m2t2] 'complexity system status' filtered=11 total=19269
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ✓ Engine State: READY
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Items with recipes: 30459
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Total recipes: 54668
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Base resources: 0
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ✓ Engine State: READY
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Items with recipes: 30459
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Total recipes: 54668
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]:     • Base resources: 0
+[2026-12-14T13:19:02-0800]   | [13:18:59] [Server thread/INFO] [Complexity Analyzer/]: [Mspt] Scan PAUSED — 59.85659 > limit 30.0
+[2026-12-14T13:19:02-0800] WAIT_READY[m2t2] READY poll=4 after 123s
+[2026-12-14T13:19:02-0800] SEND[m2t2] >>> complexity system stats
+[2026-12-14T13:19:03-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:19:03-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:19:03-0800] [srv:m2t2] [13:19:03] [Server thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID e4185143-4d13-40f6-bede-8ddf965e8b51
+[2026-12-14T13:19:03-0800] [srv:m2t2] [13:19:03] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_13.19.03-server.txt
+[2026-12-14T13:19:17-0800] RECV[m2t2] 'complexity system stats' filtered=10 total=19435
+[2026-12-14T13:19:17-0800]   | [13:19:03] [Server thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID e4185143-4d13-40f6-bede-8ddf965e8b51
+[2026-12-14T13:19:17-0800]   | [13:19:03] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_13.19.03-server.txt
+[2026-12-14T13:19:17-0800] SEND[m2t2] >>> complexity system cache info
+[2026-12-14T13:19:32-0800] RECV[m2t2] 'complexity system cache info' filtered=2 total=19458
+[2026-12-14T13:19:32-0800] SEND[m2t2] >>> complexity export items json all
+[2026-12-14T13:20:13-0800] [srv:m2t2] [13:20:13] [c2me-worker-6/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:keep_kayra/keep_kayra_main_0
+[2026-12-14T13:20:13-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:20:17-0800] [srv:m2t2] [13:20:17] [Worker-Main-3/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:scorched_mines/scorched_mines_well_0
+[2026-12-14T13:20:17-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:21:26-0800] [srv:m2t2] [13:21:26] [Worker-Main-3/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:keep_kayra/keep_kayra_main_0
+[2026-12-14T13:21:26-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:21:29-0800] [srv:m2t2] java.lang.OutOfMemoryError: Java heap space
+[2026-12-14T13:24:26-0800] [srv:m2t2] [13:24:26] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.00 seconds (should be max 0.05)
+[2026-12-14T13:24:26-0800] [srv:m2t2] [13:24:26] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T13:24:27-0800] [srv:m2t2] [13:24:27] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 977ca0b6-6e67-4924-822c-adcb82e3aa25
+[2026-12-14T13:24:27-0800] [srv:m2t2] java.lang.Error: ServerHangWatchdog detected that a single server tick took 180000000.00 seconds (should be max 0.05)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.checkMemoryAndThrottling(ScanExecutor.java:230)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.waitAndCheckStop(ScanExecutor.java:267)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.performScan(ScanExecutor.java:274)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.scanArea(ScanExecutor.java:258)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.workerLoop(ScanExecutor.java:211)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor.lambda$startWorker$0(ScanExecutor.java:159)
+[2026-12-14T13:24:27-0800] [srv:m2t2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.geoscan.scan.ScanExecutor$$Lambda/0x00000000902d4460.run(Unknown Source)
+[2026-12-14T13:24:31-0800] EXPORT DEAD 'complexity export items json all' rc=1
+[2026-12-14T13:24:31-0800] EXPORT_RESULT {"cmd": "complexity export items json all", "announced": null, "files": [{"path": "/var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_13.24.27-server.txt", "size": 299816}, {"path": "/var/opencode-tmp/server-test-ca/logs/debug.log", "size": 18182313}, {"path": "/var/opencode-tmp/server-test-ca/logs/latest.log", "size": 4011994}, {"path": "/var/opencode-tmp/server-test-ca/world/dimensions/planetary_expansion/velo/region/r.-8.17.mca", "size": 1
+[2026-12-14T13:24:31-0800] [m2t2] POST-READY DEATH during exports
+[2026-12-14T13:24:31-0800] === RESTORE+PROOF (post-ready-death-step3) ===
+[2026-12-14T13:24:31-0800] BOOT[proof] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T13:24:31-0800] EVIDENCE === EV 2026-12-14T13:24:31-0800 label=boot[proof]-started === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=0
+[2026-12-14T13:24:36-0800] EVIDENCE === EV 2026-12-14T13:24:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=1336
+[2026-12-14T13:25:36-0800] EVIDENCE === EV 2026-12-14T13:25:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=4934
+[2026-12-14T13:26:05-0800] [srv:proof] [13:26:05] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:26:05-0800] [srv:proof] [13:26:05] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:26:05-0800] [srv:proof] [13:26:05] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T13:26:36-0800] EVIDENCE === EV 2026-12-14T13:26:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=5366
+[2026-12-14T13:27:36-0800] EVIDENCE === EV 2026-12-14T13:27:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=7266
+[2026-12-14T13:28:36-0800] EVIDENCE === EV 2026-12-14T13:28:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=9684
+[2026-12-14T13:29:36-0800] EVIDENCE === EV 2026-12-14T13:29:36-0800 label=boot[proof]-waiting === ;; pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=883714 total=11212
+[2026-12-14T13:30:09-0800] [srv:proof] [13:30:09] [Server thread/INFO] [minecraft/DedicatedServer]: Done (42.972s)! For help, type "help"
+[2026-12-14T13:30:11-0800] BOOT[proof] Done + alive pid=883714
+[2026-12-14T13:30:11-0800] SEND[proof] >>> save-all
+[2026-12-14T13:30:26-0800] RECV[proof] 'save-all' filtered=0 total=11506
+[2026-12-14T13:30:26-0800] SEND[proof] >>> stop
+[2026-12-14T13:30:53-0800] STOP[proof] rc=0
+[2026-12-14T13:30:56-0800] EVIDENCE === EV 2026-12-14T13:30:56-0800 label=after-stop[proof] === ;; pgrep java: EMPTY ;; proc poll=0 pid=883714 total=11853
+[2026-12-14T13:30:56-0800] INVENTORY[chain-end] [{"path": "/var/opencode-tmp/server-test-ca/whitelist.json", "size": 2, "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, {"path": "/var/opencode-tmp/server-test-ca/banned-players.json", "size": 2, "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}, {"path": "/var/opencode-tmp/server-test-ca/banned-ips.json", "size": 2, "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b94
+[2026-12-14T13:30:56-0800] EVIDENCE === EV 2026-12-14T13:30:56-0800 label=chain-end === ;; pgrep java: EMPTY ;; flock probe exit=1 (HELD)
+[2026-12-14T13:30:56-0800] CHAIN COMPLETE end=post-ready-death-step3
+[2026-12-14T13:30:56-0800] FINALLY java=[] ours=[869535, 875787, 883714]
+[2026-12-14T13:30:56-0800] LOCK released; holder removed
+[COUNTS RUN4 srv_lines=49256 distxform_lines=402]

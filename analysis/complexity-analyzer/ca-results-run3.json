@@ -1,0 +1,13 @@
+{
+  "harness": "v3",
+  "chain": {
+    "m1t1": {
+      "ready_wait": "DEAD",
+      "threads": 1,
+      "time": "2026-12-14T12:34:00-0800"
+    },
+    "step1_m1t1": "PRE_READY_FAIL",
+    "step2_g1t1": "BOOT_FAIL"
+  },
+  "start": "2026-12-14T12:22:28-0800"
+}

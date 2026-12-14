@@ -12,6 +12,13 @@ compute thread). The normal mod set was then restored and **proven bootable** (D
 exit 0, hashes match server-027). No exports, top-20 lists, or geoscan data exist from this
 pack — claiming any would be fabrication; what exists is documented below with primary evidence.
 
+**Update (runs 3–4, grilling-confirmed chain):** the engine **did reach READY** at
+`maxThreads=2` on the warm-cache instance (30,459 items with recipes / 54,668 total recipes /
+0 base resources), then died of **heap OOM at Xmx6G** seconds later during finalization, before
+any export executed. Geoscan-only at 1 thread watchdog-died at geoscan start with zero status
+output. Chain ended per the pre-agreed post-READY-death rule; ATL restore re-proven. See
+"Addendum — prototype chain (runs 3–4)" below.
+
 ## Provenance (source snapshot, jars, commands)
 
 | Item | Value |
@@ -136,7 +143,77 @@ Method per addendum: at start/mid/end of long phases the harness sampled `pgrep 
 1. **Permanent ATL-vs-CA swap in the pack** — product decision. Evidence for the user: CA-only boots but its default-thread analysis does not complete on this pack (two watchdog deaths, never READY, no exports); ATL-only set boots and stops cleanly (proven again post-restore).
 2. **Repacked CA jar with the `alltheleaks` incompatibility stripped, plus `maxThreads=1`** — acceptability is the user’s call. Note stripping the declaration does not remove the underlying “multithreaded recipe harvesting conflicts” the declaration cites; run 1 showed CA’s own reload can orphan a harvesting thread even without ATL. My recommendation: before any repack decision, run one throwaway-instance prototype at `maxThreads=1` and `maxThreads=2` (config only, no repack needed for the test), require boot-build READY + all six exports + geoscan-stop behaviour, all under the heavy-JVM lock. Only if that passes cleanly is a repacked coexistence jar worth discussing.
 
-## Committed artefacts (this directory; 2.4 MB total)
+## Addendum — prototype chain (runs 3–4, decision tree confirmed with user)
+
+Decisions settled by grilling before acting: purpose = all three outputs (item balance, mob
+danger, geoscan); warm-cache instance reuse; repacked CA test-instance-only, shipped pack
+untouched; 90-min READY-wait per main attempt, no total lock cap; exports before geoscan,
+geoscan slot guaranteed (25-min cap); fallback chain main@1 → geoscan-only@1 → main@2 →
+main@4 → client attempt → details pack to user (user files upstream themselves, agent does not);
+**any post-READY death ends the chain** (salvage → restore → report). Drivers:
+`/var/opencode-tmp/ca_harness3.py` (run 3), `ca_harness4.py` (run 4, background-launched after
+the foreground shell tool SIGTERMed run 3's process group at ~12:34:50 — that killed the first
+geoscan-only boot rc=143 and orphaned main@2; both re-run validly in run 4).
+
+**Step 1 main@1 (run 3, warm cache):** Done 12:28:13 (44.945s); `Starting full build on 1
+threads…`; `Loaded recipe graph from cache: 54307 recipes (scan skipped)`; FarmingSource
+initialized uncached in 73,006 ms (1,393 products — the phase that stalled run 2 completed at
+1 thread); MobDropSource initialized (603 entities, 669 items, 18,404 ms). Then watchdog:
+tick 180.01s at 12:33:10, crash `…_12.33.12-server.txt` — server thread RUNNABLE in C2ME DFC
+density-function noise sampling ← biome sampling during the next resource-source probe.
+Heap warning seen en route: `heap 86% of 6144 MB after GC` (12:29:22). Result: PRE_READY_FAIL.
+
+**Step 2 geoscan-only@1 (run 4):** Done 13:06:21 (44.053s), build on 1 thread, cache-loaded
+sources (Farming/MobDrop from cache in ms). `geoscan start normal` sent 13:06:23 (queued behind
+init); status polls at 13:07:53 and 13:09:18 returned **zero geoscan status text** (only
+ChunkMap watch-distance lines); watchdog tick 180.17s at 13:10:07, crash `…_13.10.14-server.txt`,
+server thread in sync chunk loads (`managedBlock`/`getChunk`). **Geoscan died at start; no
+status, no progress, no geo-data collected** (boot log: `Finished loading geo-data. Found data
+for 0 dimensions`). Harness v4 initially misclassified this as COMPLETE_STATUS because the
+crash-dump batch contained “done/idle” keywords — corrected here from primary log lines;
+`ca-results-run4.json` step2 value is the harness’s wrong label, this section is the truth.
+DISTXFORM spam in runs 3–4 was trivial (233 / 402 lines) because warm cache skipped the
+reflection-heavy registry scan.
+
+**Step 3 main@2 (run 4): READY reached, then OOM.** Done 13:16:11 (43.613s); build on 2
+threads; cache graph + all 7 resource sources initialized (UniversalLootSource last, 53,316 ms,
+13:17:44). At 13:18:59 status printed, twice (two polls queued):
+`✓ Engine State: READY` · `Items with recipes: 30459` · `Total recipes: 54668` ·
+`Base resources: 0` (anomaly: zero base resources — every resource classified craftable/derived;
+flagged for upstream). `[Mspt] Scan PAUSED — 59.86 > limit 30.0` also printed. Seconds later
+the server died: crash `…_13.19.03-server.txt`, `Description: Exception in server tick loop`,
+`java.lang.OutOfMemoryError: Java heap space` — at **Xmx6G during finalization immediately
+after READY**. `system stats` (sent 13:19:02) and `system cache info` were sent into the dying
+server (`RejectedExecutionException: Server already shutting down`); `export items json all`
+(13:19:32) never executed. Shutdown then hung unloading 841 overworld + 650 velo chunks;
+watchdog tick 180.00s at 13:24:26, second crash `…_13.24.27-server.txt`; JVM exited ≈13:24:31.
+Filesystem search confirms **no export files were written** (no CA json/csv anywhere in the
+instance). Analyze samples and geoscan were never sent in this step. The Xmx6G OOM vindicates
+the zip’s own `user_jvm_args.txt` warning for the analysis phase (boots fine at 6G; CA
+finalization does not).
+
+**Chain end (per post-READY-death rule):** salvage (nothing exportable existed) → ATL restored
+(sha256 matches) → proof boot Done 13:30:09 (42.972s) + clean stop rc=0. Steps main@4 and the
+client attempt were **not** run — the confirmed rule terminates the chain on post-READY death.
+They remain available only on explicit user override.
+
+**New cache artefacts from runs 3–4** (all under `world/data/complexityanalyzer/`, copied to
+`cache/`): `farming.bin` (21,021 B, 12:30), `mob_drop.bin` (18,833 B, 12:30),
+`universal_loot.bin` (64,928 B, 13:17) — written as each source initialized. `cabin/latest.cabin`
+(4,244,455 B, mtime 13:18) + `metadata.json` `{"scanPhase":"RECONNAISSANCE"}` were written
+during the m2t2 analysis chunk scans — this is CA’s internal geo-data store mid-reconnaissance,
+**not** geoscan output (geoscan never completed a single status response in any run).
+
+**Updated recommendation:** READY *is* reachable on this pack (@2 threads + warm cache), so CA
+value is plausibly extractable if the server survives finalization + export. Levers not yet
+tried, in order: (1) Xmx8G (zip default; needs MemAvailable ≥ 11 GiB under the lock protocol)
+@2 threads — directly targets the observed OOM; (2) client/singleplayer attempt (no dedicated
+watchdog/heap profile identical — unproven); (3) details pack to user for upstream filing:
+crashes 11.13.14 / 11.53.42 / 12.33.12 / 13.10.14 / 13.19.03 / 13.24.27, DISTXFORM counts,
+PlantSimulator + biome-sampling stalls, reload orphaning, Base-resources-0 anomaly. ATL remains
+the shipped set; nothing on main was changed.
+
+## Committed artefacts (this directory; 8.1 MB total)
 
 | File | Bytes | sha256 |
 |---|---:|---|
@@ -150,6 +227,19 @@ Method per addendum: at start/mid/end of long phases the harness sampled `pgrep 
 | `evidence-excerpts.txt` | 88,856 | `f0cf60b9a020262d1ff181e52fdd87801598e3217206cb57509e285b72faba53` |
 | `ca-results-run1.json` | 153 | `3425cee8d3dd87bb8072ca77c2f8cb607b056c02fe8f548c3eb7cad304d7b303` |
 | `ca-results-run2.json` | 36,456 | `9ea7ca4b7fd9e08b8c95aa852e43ddecf6b807f116ad885d849b1330138d125b` |
+| `crash-2026-12-14_12.33.12-server.txt` | 481,763 | `a9ea436051c6df0f92c3921773eb21699c160d944ea9fda0dd108cd6ff3e5cc7` |
+| `crash-2026-12-14_13.10.14-server.txt` | 489,808 | `e0c68665749afa76cea8790a4d09a4f31e7996765c9a1f1a89a4c8661d7296a2` |
+| `crash-2026-12-14_13.19.03-server.txt` | 184,179 | `e3b44c46761dc693e2f72504190a6eb6982c3eb868e68078e6d51afac397c6bd` |
+| `crash-2026-12-14_13.24.27-server.txt` | 299,816 | `75cc48d23da6f32cdb8a5ebcd2b429d23162a5fd791191058373f7a3bae8eb6e` |
+| `cache/farming.bin` | 21,021 | `75e874713c5072d1a35a4ecd4a077bd151e10f259b40cdf4566e54b78c30cc01` |
+| `cache/mob_drop.bin` | 18,833 | `7641b131431662470da234af4a3cff1543c15fcc7afd0da98e190754739a70a0` |
+| `cache/universal_loot.bin` | 64,928 | `1ccf0259a7a0651a06d38570a0773bd8663d98efd09451477684d186878f88ac` |
+| `cache/metadata.json` | 35 | `4300b0c76b14433824e4e2cb7df7f9775ad559209ef61eba656e4b4ab3faf8ef` |
+| `cache/cabin/latest.cabin` | 4,244,455 | `d0416d96d1a7477d2f04e7472984b6850f42a6093adc174b3b64783768a4dd4e` |
+| `ca-run34-excerpts.txt` | 57,614 | `040fa6cf7ead9faa0203d284ec38e42679f784062f3be112e80d36ce3f2b6020` |
+| `evidence34-excerpts.txt` | 22,447 | `5f140d18960c41a42db51ad3cc919aaa4651c49c2affa95790d1a7800e2db7bd` |
+| `ca-results-run3.json` | 254 | `0d7718cfb36c2600fb5b320e10e40671ab41d8bb26bcb5443d36ca2c56eac213` |
+| `ca-results-run4.json` | 37,762 | `4d08da3e64e4456c031f1a41dd0f34eba74abbe115d5ef8e4a39b98adee187d4` |
 
 Original artefact locations: cache → `server-test-ca/world/data/complexityanalyzer/`; config →
 `server-test-ca/config/`; crash reports → `server-test-ca/crash-reports/`. Full raw logs

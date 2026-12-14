@@ -1,0 +1,354 @@
+
+===== EVIDENCE RUN3 /var/opencode-tmp/ca-evidence3.log (lines truncated to 500 chars) =====
+=== EV 2026-12-14T12:22:28-0800 label=chain-start ===
+pgrep java: EMPTY
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:22:28-0800 label=boot[m1t1]-started ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         00:00 00:00:00  0.0  0.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.00s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:22:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=1335
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         00:05 00:00:15  300  5.3
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=15.13s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:23:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=4908
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         01:05 00:04:13  389 36.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=253.69s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:24:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=5340
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         02:05 00:06:00  287 36.9
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=360.21s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:25:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=7141
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         03:05 00:08:31  276 37.6
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=511.11s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:26:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=9560
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         04:05 00:10:45  263 37.9
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=645.73s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:27:33-0800 label=boot[m1t1]-waiting ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=11051
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         05:05 00:12:54  253 38.3
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=774.88s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:28:49-0800 label=[m1t1]-init-waited ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=11427
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         06:20 00:15:58  251 38.7
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=958.10s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:31:44-0800 label=waitready[m1t1]-noresponse ===
+pgrep java: 846891 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=846891 total=11878
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  846891  841569 Sl         09:15 00:38:14  412 39.5
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=2294.45s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:34:00-0800 label=boot[g1t1]-started ===
+pgrep java: 853299 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=853299 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  853299  841569 Sl         00:00 00:00:00  0.0  0.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.00s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:34:05-0800 label=boot[g1t1]-waiting ===
+pgrep java: 853299 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=853299 total=1335
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  853299  841569 Sl         00:05 00:00:16  321  6.2
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=16.22s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+=== EV 2026-12-14T12:34:50-0800 label=boot[m2t2]-started ===
+pgrep java: 853976 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=853976 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  853976  841569 Sl         00:00 00:00:00  0.0  0.1
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.01s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T12:22:28-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=841569
+
+===== EVIDENCE RUN4 /var/opencode-tmp/ca-evidence4.log (lines truncated to 500 chars) =====
+=== EV 2026-12-14T13:00:17-0800 label=chain-start ===
+pgrep java: EMPTY
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:00:17-0800 label=boot[g1t1]-started ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         00:00 00:00:00  0.0  0.1
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.01s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:00:22-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=1335
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         00:05 00:00:15  312  8.3
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=15.77s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:01:22-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=4908
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         01:05 00:04:14  390 34.9
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=254.20s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:02:22-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=5339
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         02:05 00:06:11  297 37.2
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=371.89s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:03:23-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=7141
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         03:05 00:08:42  282 37.7
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=522.77s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:04:23-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=7840
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         04:05 00:10:28  256 37.9
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=628.65s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:05:23-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=9553
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         05:05 00:13:07  257 38.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=787.32s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:06:23-0800 label=boot[g1t1]-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=11337
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         06:05 00:15:42  257 38.8
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=942.23s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:08:13-0800 label=geoscan-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=11609
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         07:55 00:27:49  351 39.3
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=1669.54s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:09:18-0800 label=geoscan-waiting ===
+pgrep java: 869535 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=869535 total=11736
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  869535  855548 Sl         09:00 00:37:19  414 40.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=2240.01s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:10:23-0800 label=boot[m2t2]-started ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         00:00 00:00:00 50.0  0.1
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.01s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:10:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=1335
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         00:05 00:00:15  316  4.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=15.97s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:11:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=4908
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         01:05 00:04:26  409 35.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=266.23s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:12:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=5340
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         02:05 00:06:17  301 37.1
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=377.18s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:13:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=7141
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         03:05 00:08:47  285 38.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=527.74s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:14:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=9635
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         04:05 00:11:13  274 38.2
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=673.76s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:15:28-0800 label=boot[m2t2]-waiting ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=10794
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         05:05 00:13:19  261 38.3
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=799.52s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:16:43-0800 label=[m2t2]-init-waited ===
+pgrep java: 875787 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=875787 total=11502
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  875787  855548 Sl         06:20 00:16:30  260 38.9
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=990.65s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:24:31-0800 label=boot[proof]-started ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         00:00 00:00:00  0.0  0.0
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=0.00s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:24:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=1336
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         00:05 00:00:15  311  7.5
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=15.66s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:25:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=4934
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         01:05 00:04:14  391 35.7
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=254.69s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:26:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=5366
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         02:05 00:06:24  307 37.8
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=384.36s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:27:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=7266
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         03:05 00:08:52  287 38.6
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=532.52s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:28:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=9684
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         04:05 00:11:15  275 39.6
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=675.39s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:29:36-0800 label=boot[proof]-waiting ===
+pgrep java: 883714 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=883714 total=11212
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM  883714  855548 Sl         05:05 00:13:32  266 40.2
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime=812.15s
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:30:56-0800 label=after-stop[proof] ===
+pgrep java: EMPTY
+proc poll=0 pid=883714 total=11853
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548
+=== EV 2026-12-14T13:30:56-0800 label=chain-end ===
+pgrep java: EMPTY
+flock probe exit=1 (HELD)
+holder: 2026-12-14T13:00:17-0800 thread=complexity-analyzer-chain server Xmx6G shell pid=855548

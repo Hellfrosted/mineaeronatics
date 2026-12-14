@@ -1,0 +1,355 @@
+{
+  "harness": "v3",
+  "chain": {
+    "step1_m1t1": "PRE_READY_FAIL (harness3 run: watchdog tick 180.01s during post-MobDropSource probe; biome noise sampling stack)",
+    "g1t1": {
+      "geoscan": "COMPLETE_STATUS",
+      "time": "2026-12-14T13:10:23-0800"
+    },
+    "step2_g1t1": "GEOSCAN_OK",
+    "m2t2": {
+      "ready_wait": "READY",
+      "threads": 2,
+      "time": "2026-12-14T13:19:02-0800"
+    },
+    "m2t2_exports": [
+      {
+        "cmd": "complexity export items json all",
+        "announced": null,
+        "files": [
+          {
+            "path": "/var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_13.24.27-server.txt",
+            "size": 299816
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/logs/debug.log",
+            "size": 18182313
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/logs/latest.log",
+            "size": 4011994
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/dimensions/planetary_expansion/velo/region/r.-8.17.mca",
+            "size": 1036737
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/dimensions/planetary_expansion/velo/region/r.-8.18.mca",
+            "size": 1122752
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/dimensions/planetary_expansion/velo/region/r.-9.17.mca",
+            "size": 250306
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/dimensions/planetary_expansion/velo/region/r.-9.18.mca",
+            "size": 270786
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.-14.27.srn",
+            "size": 292172
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.-14.28.srn",
+            "size": 125624
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.-17.25.srn",
+            "size": 214348
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.-19.-29.srn",
+            "size": 555680
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.-26.-3.srn",
+            "size": 149772
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.13.-13.srn",
+            "size": 855356
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.19.8.srn",
+            "size": 84080
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.20.-26.srn",
+            "size": 446800
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.20.3.srn",
+            "size": 51360
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.22.-26.srn",
+            "size": 205756
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.24.-14.srn",
+            "size": 64000
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.25.-24.srn",
+            "size": 371760
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.8.25.srn",
+            "size": 38472
+          },
+          {
+            "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/overworld/structure_promises.txt",
+            "size": 3345
+          }
+        ],
+        "timed_out": false,
+        "batch": [
+          "java.util.concurrent.RejectedExecutionException: Server already shutting down",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.executeIfPossible(MinecraftServer.java:1438) ~[?:?] {re:mixin,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:wover.event.mixins.common.json:MinecraftServerMixin from mod wover,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:servercore.common.mixins.json:features.misc.MinecraftServerMixin from mod servercore,pl:mixin:APP:openpartiesandclaims.mixins.json:MixinMinecraftServer from mod openpartiesandclaims,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:biolith.mixins.json:MixinMinecraftServer from mod biolith,pl:mixin:APP:exposure-common.mixins.json:MinecraftServerMixin from mod exposure,pl:mixin:APP:terraintool.mixins.json:MinecraftServerMixin from mod terraintool,pl:mixin:APP:rechiseled.mixins.json:MinecraftServerMixin from mod rechiseled,pl:mixin:APP:immersive_optimization.mixins.json:MinecraftServerMixin from mod immersive_optimization,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:APP:fabric-message-api-v1.mixins.json:MinecraftServerMixin from mod fabric_message_api_v1,pl:mixin:APP:caravans.mixins.json:MixinMinecraftServer from mod caravans,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:MinecraftServerMixin from mod fabric_resource_loader_v0,pl:mixin:APP:littletiles.mixins.json:server.level.MinecraftServerAccessor from mod littletiles,pl:mixin:APP:createthreadedtrains.mixins.json:MinecraftServerMixin from mod createthreadedtrains,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:tcdcommons.mixin.events.json:MixinMinecraftServer from mod tcdcommons,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:simple-datapacks.mixins.json:MinecraftServerMixin from mod simple_datapacks,pl:mixin:APP:lmft-common.mixins.json:MinecraftServerMixin from mod lmft,pl:mixin:APP:servercore.common.mixins.json:MinecraftServerMixin from mod servercore,pl:mixin:APP:adventure-platform-mod-shared.mixins.json:minecraft.server.MinecraftServerMixin from mod adventure_platform_neoforge,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:magiclib-minecraft-api.mixins.json:event.MinecraftServerMixin from mod magiclib_core,pl:mixin:APP:wover.event.mixins.common.json:resource_manager.MinecraftServerMixin from mod wover,pl:mixin:APP:aether.mixins.json:common.accessor.MinecraftServerAccessor from mod aether,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:fabric-lifecycle-events-v1.mixins.json:MinecraftServerMixin from mod fabric_lifecycle_events_v1,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:tabtps-neoforge.mixins.json:MinecraftServerMixin from mod tabtps,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:chunksmith.mixins.json:MinecraftServerMixin from mod chunksmith,pl:mixin:APP:blueprint.mixins.json:MinecraftServerMixin from mod blueprint,pl:mixin:APP:alexscaves.mixins.json:MinecraftServerMixin from mod alexscaves,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:railwaysuntold.mixins.json:GameTestTerrainMixin from mod railwaysuntold,pl:mixin:APP:electroenergetics.mixins.json:MinecraftServerMixin from mod electroenergetics,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:asynccatchers.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:shutdown.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-opts-scheduling.mixins.json:idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-opts-scheduling.mixins.json:shutdown.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-rewrites-chunk-system.mixins.json:MixinMinecraftServer from mod c2me_rewrites_chunk_system,pl:mixin:APP:c2me-notickvd.mixins.json:MixinMinecraftServer from mod c2me_notickvd,pl:mixin:APP:generatoraccelerator2.mixins.json:join.MinecraftServerJoinMixin from mod generatoraccelerator2,pl:mixin:A}",
+          "[13:21:26] [Server thread/INFO] [minecraft/MinecraftServer]: ServerLevel[world]/minecraft:overworld: waiting for 2 chunks to unload",
+          "[13:21:26] [Server thread/INFO] [minecraft/MinecraftServer]: ServerLevel[world]/planetary_expansion:velo: waiting for 650 chunks to unload",
+          "[13:21:29] [Server thread/ERROR] [minecraft/MinecraftServer]: Exception stopping the server",
+          "java.util.concurrent.RejectedExecutionException: Server already shutting down",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.executeIfPossible(MinecraftServer.java:1438) ~[?:?] {re:mixin,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:wover.event.mixins.common.json:MinecraftServerMixin from mod wover,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:servercore.common.mixins.json:features.misc.MinecraftServerMixin from mod servercore,pl:mixin:APP:openpartiesandclaims.mixins.json:MixinMinecraftServer from mod openpartiesandclaims,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:biolith.mixins.json:MixinMinecraftServer from mod biolith,pl:mixin:APP:exposure-common.mixins.json:MinecraftServerMixin from mod exposure,pl:mixin:APP:terraintool.mixins.json:MinecraftServerMixin from mod terraintool,pl:mixin:APP:rechiseled.mixins.json:MinecraftServerMixin from mod rechiseled,pl:mixin:APP:immersive_optimization.mixins.json:MinecraftServerMixin from mod immersive_optimization,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:APP:fabric-message-api-v1.mixins.json:MinecraftServerMixin from mod fabric_message_api_v1,pl:mixin:APP:caravans.mixins.json:MixinMinecraftServer from mod caravans,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:MinecraftServerMixin from mod fabric_resource_loader_v0,pl:mixin:APP:littletiles.mixins.json:server.level.MinecraftServerAccessor from mod littletiles,pl:mixin:APP:createthreadedtrains.mixins.json:MinecraftServerMixin from mod createthreadedtrains,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:tcdcommons.mixin.events.json:MixinMinecraftServer from mod tcdcommons,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:simple-datapacks.mixins.json:MinecraftServerMixin from mod simple_datapacks,pl:mixin:APP:lmft-common.mixins.json:MinecraftServerMixin from mod lmft,pl:mixin:APP:servercore.common.mixins.json:MinecraftServerMixin from mod servercore,pl:mixin:APP:adventure-platform-mod-shared.mixins.json:minecraft.server.MinecraftServerMixin from mod adventure_platform_neoforge,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:magiclib-minecraft-api.mixins.json:event.MinecraftServerMixin from mod magiclib_core,pl:mixin:APP:wover.event.mixins.common.json:resource_manager.MinecraftServerMixin from mod wover,pl:mixin:APP:aether.mixins.json:common.accessor.MinecraftServerAccessor from mod aether,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:fabric-lifecycle-events-v1.mixins.json:MinecraftServerMixin from mod fabric_lifecycle_events_v1,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:tabtps-neoforge.mixins.json:MinecraftServerMixin from mod tabtps,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:chunksmith.mixins.json:MinecraftServerMixin from mod chunksmith,pl:mixin:APP:blueprint.mixins.json:MinecraftServerMixin from mod blueprint,pl:mixin:APP:alexscaves.mixins.json:MinecraftServerMixin from mod alexscaves,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:railwaysuntold.mixins.json:GameTestTerrainMixin from mod railwaysuntold,pl:mixin:APP:electroenergetics.mixins.json:MinecraftServerMixin from mod electroenergetics,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:asynccatchers.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:shutdown.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-opts-scheduling.mixins.json:idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-opts-scheduling.mixins.json:shutdown.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-rewrites-chunk-system.mixins.json:MixinMinecraftServer from mod c2me_rewrites_chunk_system,pl:mixin:APP:c2me-notickvd.mixins.json:MixinMinecraftServer from mod c2me_notickvd,pl:mixin:APP:generatoraccelerator2.mixins.json:join.MinecraftServerJoinMixin from mod generatoraccelerator2,pl:mixin:A}",
+          "java.util.concurrent.RejectedExecutionException: Server already shutting down",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.executeIfPossible(MinecraftServer.java:1438) ~[?:?] {re:mixin,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:wover.event.mixins.common.json:MinecraftServerMixin from mod wover,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:servercore.common.mixins.json:features.misc.MinecraftServerMixin from mod servercore,pl:mixin:APP:openpartiesandclaims.mixins.json:MixinMinecraftServer from mod openpartiesandclaims,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:biolith.mixins.json:MixinMinecraftServer from mod biolith,pl:mixin:APP:exposure-common.mixins.json:MinecraftServerMixin from mod exposure,pl:mixin:APP:terraintool.mixins.json:MinecraftServerMixin from mod terraintool,pl:mixin:APP:rechiseled.mixins.json:MinecraftServerMixin from mod rechiseled,pl:mixin:APP:immersive_optimization.mixins.json:MinecraftServerMixin from mod immersive_optimization,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:APP:fabric-message-api-v1.mixins.json:MinecraftServerMixin from mod fabric_message_api_v1,pl:mixin:APP:caravans.mixins.json:MixinMinecraftServer from mod caravans,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:MinecraftServerMixin from mod fabric_resource_loader_v0,pl:mixin:APP:littletiles.mixins.json:server.level.MinecraftServerAccessor from mod littletiles,pl:mixin:APP:createthreadedtrains.mixins.json:MinecraftServerMixin from mod createthreadedtrains,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:tcdcommons.mixin.events.json:MixinMinecraftServer from mod tcdcommons,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:simple-datapacks.mixins.json:MinecraftServerMixin from mod simple_datapacks,pl:mixin:APP:lmft-common.mixins.json:MinecraftServerMixin from mod lmft,pl:mixin:APP:servercore.common.mixins.json:MinecraftServerMixin from mod servercore,pl:mixin:APP:adventure-platform-mod-shared.mixins.json:minecraft.server.MinecraftServerMixin from mod adventure_platform_neoforge,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:magiclib-minecraft-api.mixins.json:event.MinecraftServerMixin from mod magiclib_core,pl:mixin:APP:wover.event.mixins.common.json:resource_manager.MinecraftServerMixin from mod wover,pl:mixin:APP:aether.mixins.json:common.accessor.MinecraftServerAccessor from mod aether,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:fabric-lifecycle-events-v1.mixins.json:MinecraftServerMixin from mod fabric_lifecycle_events_v1,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:tabtps-neoforge.mixins.json:MinecraftServerMixin from mod tabtps,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:chunksmith.mixins.json:MinecraftServerMixin from mod chunksmith,pl:mixin:APP:blueprint.mixins.json:MinecraftServerMixin from mod blueprint,pl:mixin:APP:alexscaves.mixins.json:MinecraftServerMixin from mod alexscaves,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:railwaysuntold.mixins.json:GameTestTerrainMixin from mod railwaysuntold,pl:mixin:APP:electroenergetics.mixins.json:MinecraftServerMixin from mod electroenergetics,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:asynccatchers.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:shutdown.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-opts-scheduling.mixins.json:idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-opts-scheduling.mixins.json:shutdown.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-rewrites-chunk-system.mixins.json:MixinMinecraftServer from mod c2me_rewrites_chunk_system,pl:mixin:APP:c2me-notickvd.mixins.json:MixinMinecraftServer from mod c2me_notickvd,pl:mixin:APP:generatoraccelerator2.mixins.json:join.MinecraftServerJoinMixin from mod generatoraccelerator2,pl:mixin:A}",
+          "java.util.concurrent.RejectedExecutionException: Server already shutting down",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.executeIfPossible(MinecraftServer.java:1438) ~[?:?] {re:mixin,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:wover.event.mixins.common.json:MinecraftServerMixin from mod wover,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.fix_loop_spin_waiting.MinecraftServerMixin from mod modernfix,pl:mixin:APP:servercore.common.mixins.json:features.misc.MinecraftServerMixin from mod servercore,pl:mixin:APP:openpartiesandclaims.mixins.json:MixinMinecraftServer from mod openpartiesandclaims,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:core.MinecraftServerMixin from mod modernfix,pl:mixin:APP:veil.network.mixins.json:NetworkMinecraftServerMixin from mod veil,pl:mixin:APP:veil.scheduler.mixins.json:MinecraftServerMixin from mod veil,pl:mixin:APP:biolith.mixins.json:MixinMinecraftServer from mod biolith,pl:mixin:APP:exposure-common.mixins.json:MinecraftServerMixin from mod exposure,pl:mixin:APP:terraintool.mixins.json:MinecraftServerMixin from mod terraintool,pl:mixin:APP:rechiseled.mixins.json:MinecraftServerMixin from mod rechiseled,pl:mixin:APP:immersive_optimization.mixins.json:MinecraftServerMixin from mod immersive_optimization,pl:mixin:APP:lootr-common.mixins.json:accessor.AccessorMixinMinecraftServer from mod lootr,pl:mixin:APP:fabric-message-api-v1.mixins.json:MinecraftServerMixin from mod fabric_message_api_v1,pl:mixin:APP:caravans.mixins.json:MixinMinecraftServer from mod caravans,pl:mixin:APP:fabric-resource-loader-v0.mixins.json:MinecraftServerMixin from mod fabric_resource_loader_v0,pl:mixin:APP:littletiles.mixins.json:server.level.MinecraftServerAccessor from mod littletiles,pl:mixin:APP:createthreadedtrains.mixins.json:MinecraftServerMixin from mod createthreadedtrains,pl:mixin:APP:ponder-common.mixins.json:accessor.MinecraftServerAccessor from mod ponder,pl:mixin:APP:tcdcommons.mixin.events.json:MixinMinecraftServer from mod tcdcommons,pl:mixin:APP:balm.neoforge.mixins.json:MinecraftServerMixin from mod balm,pl:mixin:APP:simple-datapacks.mixins.json:MinecraftServerMixin from mod simple_datapacks,pl:mixin:APP:lmft-common.mixins.json:MinecraftServerMixin from mod lmft,pl:mixin:APP:servercore.common.mixins.json:MinecraftServerMixin from mod servercore,pl:mixin:APP:adventure-platform-mod-shared.mixins.json:minecraft.server.MinecraftServerMixin from mod adventure_platform_neoforge,pl:mixin:APP:xaerohud.mixins.json:MixinMinecraftServer from mod xaerominimap,pl:mixin:APP:magiclib-minecraft-api.mixins.json:event.MinecraftServerMixin from mod magiclib_core,pl:mixin:APP:wover.event.mixins.common.json:resource_manager.MinecraftServerMixin from mod wover,pl:mixin:APP:aether.mixins.json:common.accessor.MinecraftServerAccessor from mod aether,pl:mixin:APP:xaeroworldmap.mixins.json:MixinMinecraftServer from mod xaeroworldmap,pl:mixin:APP:citadel.mixins.json:MinecraftServerMixin from mod citadel,pl:mixin:APP:fabric-lifecycle-events-v1.mixins.json:MinecraftServerMixin from mod fabric_lifecycle_events_v1,pl:mixin:APP:kubejs.mixins.json:MinecraftServerMixin from mod kubejs,pl:mixin:APP:tabtps-neoforge.mixins.json:MinecraftServerMixin from mod tabtps,pl:mixin:APP:alternate-current.mixins.json:MinecraftServerMixin from mod alternate_current,pl:mixin:APP:chunksmith.mixins.json:MinecraftServerMixin from mod chunksmith,pl:mixin:APP:blueprint.mixins.json:MinecraftServerMixin from mod blueprint,pl:mixin:APP:alexscaves.mixins.json:MinecraftServerMixin from mod alexscaves,pl:mixin:APP:moonlight.mixins.json:MinecraftServerMixin from mod moonlight,pl:mixin:APP:sable.mixins.json:udp.MinecraftServerMixin from mod sable,pl:mixin:APP:railwaysuntold.mixins.json:GameTestTerrainMixin from mod railwaysuntold,pl:mixin:APP:electroenergetics.mixins.json:MinecraftServerMixin from mod electroenergetics,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:asynccatchers.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-fixes-general-threading-issues.mixins.json:shutdown.MixinMinecraftServer from mod c2me_fixes_general_threading_issues,pl:mixin:APP:c2me-opts-scheduling.mixins.json:idle_tasks.autosave.enhanced_autosave.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-opts-scheduling.mixins.json:shutdown.MixinMinecraftServer from mod c2me_opts_scheduling,pl:mixin:APP:c2me-rewrites-chunk-system.mixins.json:MixinMinecraftServer from mod c2me_rewrites_chunk_system,pl:mixin:APP:c2me-notickvd.mixins.json:MixinMinecraftServer from mod c2me_notickvd,pl:mixin:APP:generatoraccelerator2.mixins.json:join.MinecraftServerJoinMixin from mod generatoraccelerator2,pl:mixin:A}",
+          "[13:24:26] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.00 seconds (should be max 0.05)",
+          "[13:24:26] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.",
+          "[13:24:27] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 977ca0b6-6e67-4924-822c-adcb82e3aa25",
+          "[13:24:27] [Server Watchdog/INFO] [STDOUT/]: [net.minecraft.server.Bootstrap:realStdoutPrintln:135]: Crash report:",
+          "---- Minecraft Crash Report ----",
+          "    (+2 idle dimensions with no samples and no sub-levels)",
+          "java.lang.Error: ServerHangWatchdog detected that a single server tick took 180000000.00 seconds (should be max 0.05)",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.ServerWatchdog.run(ServerWatchdog.java:52) [server-1.21.1-20240808.144430-srg.jar%23739!/:?] {re:mixin,re:classloading,pl:mixin:APP:c2me-base.mixins.json:report.MixinDedicatedServerWatchdog from mod c2me_base,pl:mixin:A}",
+          "Thread: Server Watchdog",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.ServerWatchdog.run(ServerWatchdog.java:52) ~[server-1.21.1-20240808.144430-srg.jar%23739!/:?] {re:mixin,re:classloading,pl:mixin:APP:c2me-base.mixins.json:report.MixinDedicatedServerWatchdog from mod c2me_base,pl:mixin:A}",
+          "    Sync load chunk [1003, 205] to status minecraft:structure_starts in world minecraft:overworld (create=true) (2.956 min elapsed)",
+          "    Sync load chunk [-638, 1256] to status minecraft:structure_starts in world minecraft:overworld (create=true) (2.954 min elapsed)",
+          "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.ServerWatchdog.run(ServerWatchdog.java:52) [server-1.21.1-20240808.144430-srg.jar%23739!/:?] {re:mixin,re:classloading,pl:mixin:APP:c2me-base.mixins.json:report.MixinDedicatedServerWatchdog from mod c2me_base,pl:mixin:A}",
+          "\"tcdcommons:cachedresourcemanager/maid\" daemon prio=5 Id=107 TIMED_WAITING on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@6a946eb4",
+          "\"Integrated API Template Cache Cleanup\" daemon prio=5 Id=187 TIMED_WAITING on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@1520e5e2",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)",
+          "\tat TRANSFORMER/c2me_rewrites_chunkio@0.4.0-alpha.0.124+1.21.1/com.ishland.c2me.rewrites.chunkio.common.C2MEStorageThread.run(C2MEStorageThread.java:139)"
+        ]
+      }
+    ],
+    "step3_m2t2": "POST_READY_DEATH",
+    "final_inventory": [
+      {
+        "path": "/var/opencode-tmp/server-test-ca/whitelist.json",
+        "size": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/banned-players.json",
+        "size": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/banned-ips.json",
+        "size": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/ops.json",
+        "size": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/usercache.json",
+        "size": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeonsdelight/rotten_dungeon/dungeon_small.nbt",
+        "size": 1548,
+        "sha256": "1b1e0a0405fb47d5111d3e6ee0510e1f37d03a5224eeb34307a0c1f0ce059030"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/deep_aether/brass_dungeon/brass_dungeon_room_3.nbt",
+        "size": 84233,
+        "sha256": "b9ed1bebdc5e63d9e43afdeffb22030a1c793f4d5fa9fb3a2c77a213cb60ede4"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/deep_aether/brass_dungeon/brass_dungeon_room_3_boss.nbt",
+        "size": 84875,
+        "sha256": "712bc11b73e3775dbb7b01106efb8c13541782bc6adc176a706d5c3df6127244"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/structory/harvest/dungeon1.nbt",
+        "size": 22552,
+        "sha256": "795c27f59e8aaa03a8d076669948862f4dcc1b515d3268ce756846a695312863"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/mining_complex/mining_complex_blimp_1.nbt",
+        "size": 14708,
+        "sha256": "962f6170a335df210cf861243fae29a16908bb01b49e11c22e227e4fcce3ab56"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/mining_complex/mining_complex_blimp_0.nbt",
+        "size": 3503,
+        "sha256": "366fe2c6123ae6af07191d4ea9826d6bdeb30baaba82a94fb80f6f05a5d3adbc"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/shrine/shrine_combat/room_content/shrine_room_3_dungeon.nbt",
+        "size": 23536,
+        "sha256": "dc58d92a2ffc1b76980318f3774e8428b99a3088a8a99760cf822a1bc08cf04a"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/shrine/shrine_combat/room_content/shrine_room_4_dungeon.nbt",
+        "size": 25390,
+        "sha256": "f5e475a379ac2623f8617ffe6894773fd7478d2d1beec5bb824b531304f0c860"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/shrine/shrine_combat/room_content/shrine_room_1_dungeon.nbt",
+        "size": 5537,
+        "sha256": "7bbebbe5ac51ab038179e9c71d85c3730efca08bf3843e66c515f2ac3bb6e6bc"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/shrine/shrine_combat/room_content/shrine_room_5_dungeon.nbt",
+        "size": 46362,
+        "sha256": "426f5d35c4ec71cddf14f2ddd687ea37dd67fda5b532fbc5c2f579a77faa1369"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/shrine/shrine_combat/room_content/shrine_room_2_dungeon.nbt",
+        "size": 10537,
+        "sha256": "0bfcbaaf7e33df27dd39586c75c5cb561351f416bf027ee6fef74977af672816"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/terralith/mage/complex.nbt",
+        "size": 98418,
+        "sha256": "217a61d68c7861313709bd071a8e34a2155525bd5e0fa399ee9a28a47e1ee6f6"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/terralith/cave/dungeon1.nbt",
+        "size": 22452,
+        "sha256": "af78e7fce4401cc9c2ae331e7e9428c8441a1685fb8e66eb657497835754573a"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/cache/structures/terralith/underground/dungeon1.nbt",
+        "size": 32441,
+        "sha256": "2f684c34e81e7c499af01c1764fb91dc930eeae66ec62d5f1829d0e8e51d15f8"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.4.0.jar",
+        "size": 480986,
+        "sha256": "7897b0660b03f82573b13af340a6bedfb203e4fc1f7fb97f20537354027dc40d"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar",
+        "size": 244981,
+        "sha256": "549040fbd81d1b33aea38681109685e86d63985785246a831112c4ba5740d2df"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/GeophilicBackported-v1.3.3 1.21.1.jar",
+        "size": 196983,
+        "sha256": "e6869edf6d91660f45d0eceb3db599161a35dcacadbf550b951d2c783f509631"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+        "size": 782160,
+        "sha256": "61816c3b7c9d92c6b44f93dce87ceb0a22827f20285d5d9c4d10d519d734de04"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/neoforge-dungeonsdelight-1.21.1-1.5.2.jar",
+        "size": 7079620,
+        "sha256": "d3c2e2ab54d840d314528fcb21b97f171559cb39efe9d56c233045fe0262b041"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/Geophilic v3.7.mod.jar",
+        "size": 1115993,
+        "sha256": "9e6a98b438e078f2e4f5b79f71bfc715a730369f8cf42fd287c6e43c7441cfae"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/DungeonsArise-1.21.1-2.1.68-release.jar",
+        "size": 11842679,
+        "sha256": "7eee1eca7e3b2c6c1bede055934f391ae2e8349ffe33e106f451176d2cfcf0e4"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/dungeons-and-taverns-v4.4.4.jar",
+        "size": 24859622,
+        "sha256": "1db28e89e0cb76aebe9e40955d1866e8ac1779575d15c2a1e250ac804a762d05"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/mods/create_geology-6.0.2-neoforge-1.21.1.jar",
+        "size": 4362673,
+        "sha256": "46d755fa3160ebe20478982ce571be8f3bd4ce9a2122fd80afb247dfc2ca2c8f"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/universal_loot.bin",
+        "size": 64928,
+        "sha256": "1ccf0259a7a0651a06d38570a0773bd8663d98efd09451477684d186878f88ac"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/mob_drop.bin",
+        "size": 18833,
+        "sha256": "7641b131431662470da234af4a3cff1543c15fcc7afd0da98e190754739a70a0"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/machine_registry.bin",
+        "size": 4114,
+        "sha256": "5bd9d60830858f6c477e4f881878260cfe60929dd53a78d629a3a07c188e5d35"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/recipe_graph.bin",
+        "size": 1123496,
+        "sha256": "9711893e4dbda3a610492ffb9339adfbf4b350f6aa5d69a59918dccc4a230cb8"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/farming.bin",
+        "size": 21021,
+        "sha256": "75e874713c5072d1a35a4ecd4a077bd151e10f259b40cdf4566e54b78c30cc01"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/metadata.json",
+        "size": 35,
+        "sha256": "4300b0c76b14433824e4e2cb7df7f9775ad559209ef61eba656e4b4ab3faf8ef"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/config/betterdungeons-neoforge-1_21.toml",
+        "size": 3419,
+        "sha256": "3bedf4e1c213bf204faf5f56bdd22f2fa7b045cbcb3da2d6285a4bdb116aeb37"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/config/complexityanalyzer-common.toml",
+        "size": 3368,
+        "sha256": "546806cb9bc7e19bd6c1ce13e9cb05ac3392785192686bbcb76b829f555c4465"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/config/dungeonsdelight-config.toml",
+        "size": 868,
+        "sha256": "f5c6d92ce720dbc7216163cdd79af777ae7292a63b5aa37e5fd8a5608b181794"
+      },
+      {
+        "path": "/var/opencode-tmp/server-test-ca/config/dungeonconfig/dungeonconfig.json5",
+        "size": 1007,
+        "sha256": "5df33a55d688eb2dea2e918cd698ccbbd84fc9993bb9f74849bac5482e7c1595"
+      }
+    ]
+  },
+  "start": "2026-12-14T13:00:17-0800",
+  "restore": {
+    "reason": "post-ready-death-step3",
+    "atl_hash_ok": true,
+    "proof_done": true,
+    "proof_rc_at_done": null,
+    "time": "2026-12-14T13:30:11-0800",
+    "pid": 883714,
+    "proof_stop_rc": 0
+  },
+  "chain_end": "post-ready-death-step3"
+}
