@@ -104,6 +104,35 @@ MANUAL = {  # filename -> (status, license, project_url, notes)
    'license unverified: JAR not in local artifact cache; no Modrinth project found ('+CHECKED+')'),
  'generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar': ('unknown','','https://github.com/DenisMasterHerobrine/GeneratorAccelerator',
    'license unverified: JAR not in local artifact cache; GitHub repo license NOASSERTION; no modpack statement in README (checked '+CHECKED+')'),
+
+  'aerowarptics-1.3.0.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/create-aerowarptics',
+    'CurseForge description: "Happy for you to use it in your modpacks... Please go ahead and add it to modpacks!" (screenshot proof 2026-12-14)'),
+  'alex-mobs-tweaks-omni-1.3.7.jar': ('permission_in_description_ready','BRSSLA','https://www.curseforge.com/minecraft/mc-mods/amt',
+    'BRSSLA license text: "Non-commercial modpacks may use and distribute covered BlackRift Studios software" (screenshot proof 2026-12-14); non-commercial condition'),
+  'AstralSorcery-2.0.3.59.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/astral-sorcery',
+    'CurseForge Modpack policy: use in packs allowed if no monetization beyond Mojang TOS and link back to the page (screenshot proof 2026-12-14)'),
+  'backportedspellbooks-0.1.2.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/backported-spells-irons-spells-x-vanilla-backport',
+    'CurseForge description: "Fell free to add to modpacks" (screenshot proof 2026-12-14)'),
+  'CA_Ship_Front_Decorations_1.21.1(v.1.2).jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-ship-front-decorations',
+    'CurseForge description Modpacks section: "Yeah, you can use it in your modpack!" (screenshot proof 2026-12-14)'),
+  'thaumic_aeronautics-1.21.1-1.0.3.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/thaumic-aeronautics',
+    "CurseForge description: free to include in any modpack as long as pack downloads it directly from the page (CurseForge/Modrinth) and does not ship or re-host a copy (screenshot proof 2026-12-14); reference-only condition"),
+  'visual_keybinder-1.21.1-0.1.13-neoforge.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/raws-visual-keybinder',
+    'CurseForge description: "Use in modpack is allowed without asking" (screenshot proof 2026-12-14)'),
+  'cosmeticarmorreworked-1.21.1-v1-neoforge.jar': ('open_license_ready','Minecraft Mod Public License 1.0.1','https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/license',
+    'MMPL section 6 allows redistribution included in a distribution; conditions: provide source means at no cost, remain under MMPL (license text supplied by user 2026-12-14)'),
+  'thaumicbases-3.6.023.5-1.21.1.jar': ('open_license_ready','MIT','https://www.curseforge.com/minecraft/mc-mods/thaumic-bases-unofficial/license',
+    'CurseForge license page: MIT License (screenshot proof 2026-12-14); pinned JAR mods.toml says All Rights Reserved (discrepancy)'),
+  'VanillaBackportXNET-1.21-v1.0.jar': ('open_license_ready','MIT','https://www.curseforge.com/minecraft/mc-mods/vanilla-backport-x-not-enough-trials/license',
+    'CurseForge license page: MIT License (screenshot proof 2026-12-14); pinned JAR mods.toml says All Rights Reserved (discrepancy)'),
+  'overloadedarmorbar-neoforge-1.21-2.jar': ('open_license_ready','MIT','https://www.curseforge.com/minecraft/mc-mods/overloaded-armor-bar/license',
+    'CurseForge license page: MIT License (screenshot proof 2026-12-14); pinned JAR mods.toml says CC0-1.0 (discrepancy)'),
+  'sta-0.7.0.jar': ('open_license_ready','GPL-3.0','https://github.com/multyfora/Split-the-Atom?tab=License-1-ov-file',
+    'GitHub repo license: GPLv3 (user directive 2026-12-14); pinned JAR mods.toml says code GPL-3.0, assets All Rights Reserved'),
+  'create_dual_guage_track-2.0.1-neoforge-1.21.1.jar': ('rejected_arr_cant_redistribute','All Rights Reserved','https://modrinth.com/mod/create-dual-gauge-track',
+    'project now on Modrinth (v2.0.0 1.21.1 NeoForge) but pinned CF 2.0.1 file hash not on Modrinth (checked 2026-12-14); switching pin to the Modrinth file would make it auto-ready'),
+  'FarmersStructures-1.0.6-1.21.1_neoforge.jar': ('rejected_arr_cant_redistribute','All Right Reserved','https://modrinth.com/mod/aures-farmers-structures',
+    'project on Modrinth as Aures - Farmers Structures (1.0.2) but pinned CF 1.0.6 file hash not on Modrinth (checked 2026-12-14)'),
 }
 
 def external_info(ref):
@@ -129,6 +158,41 @@ def external_info(ref):
     return (status, lic, url, notes)
 
 ext_info = {r['path'].split('/')[-1]: external_info(r) for r in exp['external_refs']}
+
+REMOVED_INFO = {  # filename -> licensing tuple; rows are flipped to in_pack=no in process()
+ 'cupboard-1.21.1-4.2.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/8889/50/cupboard-1.21.1-4.2.jar', 'removed from pack 2026-12-14 (user directive: Cupboard + all Someaddon mods out); license from pinned JAR'),
+ 'fastasyncworldsave-1.21-2.6.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/6935/204/fastasyncworldsave-1.21-2.6.jar', 'removed from pack 2026-12-14 (user directive: Fast Async World Save + all Someaddon mods out); license from pinned JAR'),
+ 'chunksending-1.21-4.1.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/9051/336/chunksending-1.21-4.1.jar', 'removed from pack 2026-12-14 (user directive); license from pinned JAR'),
+ 'structureessentials-1.21.1-5.1.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/9278/578/structureessentials-1.21.1-5.1.jar', 'removed from pack 2026-12-14 (user directive: all Someaddon mods out); license from pinned JAR'),
+ 'recipeessentials-1.21.1-4.7.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/8463/998/recipeessentials-1.21.1-4.7.jar', 'removed from pack 2026-12-14 (user directive: all Someaddon mods out); license from pinned JAR'),
+ 'clientcrafting-1.21-2.1.jar': ('rejected_arr_cant_redistribute', 'ARR', 'https://edge.forgecdn.net/files/7920/161/clientcrafting-1.21-2.1.jar', 'optional mod users add on their own (user directive 2026-12-14); removed from pack pins; license from pinned JAR'),
+ 'let_it_walk-0.1.5.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/9540/966/let_it_walk-0.1.5.jar', 'removed from pack 2026-12-14 (user directive); license from pinned JAR'),
+ 'shield_generators-1.4.0.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/8427/886/shield_generators-1.4.0.jar', 'removed from pack 2026-12-14 (user directive: Create Aeronautics Shield Generators out); license from pinned JAR'),
+ 'shipmanager-1.1.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/8281/390/shipmanager-1.1.jar', 'removed from pack 2026-12-14 (user directive: Create Aeronautics Ship Manager out); license from pinned JAR'),
+ 'thaumaturge_null_field-1.21.1-1.0.0.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/9611/882/thaumaturge_null_field-1.21.1-1.0.0.jar', 'removed from pack 2026-12-14 (user directive); license from pinned JAR'),
+ 'sable-trees-neoforge-1.21.1-1.3.0.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/10027/901/sable-trees-neoforge-1.21.1-1.3.0.jar', 'replaced by Tree Physics (Modrinth) 2026-12-14 (user directive); license from pinned JAR'),
+ 'ftb-quests-neoforge-2101.1.41.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/10134/835/ftb-quests-neoforge-2101.1.41.jar', 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly; license from pinned JAR'),
+ 'ftb-teams-neoforge-2101.1.12.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://edge.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar', 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly; license from pinned JAR'),
+ 'ftb-library-neoforge-2101.1.41.jar': ('rejected_arr_cant_redistribute', 'All Rights Reserved', 'https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.41/ftb-library-neoforge-2101.1.41.jar', 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly; license from pinned JAR'),
+}
+REMOVED_NOTES = {
+ 'cupboard-1.21.1-4.2.jar': 'removed from pack 2026-12-14 (user directive: Cupboard + all Someaddon mods out)',
+ 'fastasyncworldsave-1.21-2.6.jar': 'removed from pack 2026-12-14 (user directive: Fast Async World Save + all Someaddon mods out)',
+ 'chunksending-1.21-4.1.jar': 'removed from pack 2026-12-14 (user directive)',
+ 'structureessentials-1.21.1-5.1.jar': 'removed from pack 2026-12-14 (user directive: all Someaddon mods out)',
+ 'recipeessentials-1.21.1-4.7.jar': 'removed from pack 2026-12-14 (user directive: all Someaddon mods out)',
+ 'clientcrafting-1.21-2.1.jar': 'optional mod users add on their own (user directive 2026-12-14); removed from pack pins',
+ 'let_it_walk-0.1.5.jar': 'removed from pack 2026-12-14 (user directive)',
+ 'shield_generators-1.4.0.jar': 'removed from pack 2026-12-14 (user directive: Create Aeronautics Shield Generators out)',
+ 'shipmanager-1.1.jar': 'removed from pack 2026-12-14 (user directive: Create Aeronautics Ship Manager out)',
+ 'thaumaturge_null_field-1.21.1-1.0.0.jar': 'removed from pack 2026-12-14 (user directive)',
+ 'sable-trees-neoforge-1.21.1-1.3.0.jar': 'replaced by Tree Physics (Modrinth) 2026-12-14 (user directive)',
+ 'ftb-quests-neoforge-2101.1.41.jar': 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly',
+ 'ftb-teams-neoforge-2101.1.12.jar': 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly',
+ 'ftb-library-neoforge-2101.1.41.jar': 'replaced by FTBChecker (Modrinth, CLIENT) 2026-12-14: FTB mods cannot be hosted on Modrinth directly',
+}
+for _fn, _info in REMOVED_INFO.items():
+    ext_info.setdefault(_fn, _info)
 ext_by_lower = {k.lower(): v for k, v in ext_info.items()}
 
 # lock slug -> (license, url)
@@ -148,10 +212,18 @@ for p in lock:
     lic = ((mr610.get(pid) or {}).get('license') or {}).get('id', '')
     lock_by_version[p['files'][0]['id']] = (lic, f'https://modrinth.com/mod/{slug}')
 
+lock_by_compact = {}
+for _slug, (_lic, _url, _pid) in lock_info.items():
+    lock_by_compact.setdefault(norm(_slug), (_lic, _url))
+
 SPECIAL = {  # registry slug -> (status, license, url, notes)
  'toomanyrecipeviewers': MANUAL['toomanyrecipeviewers-0.9.4-mc.21.1.jar'],
  'magiclib': ('unknown','LGPL-3.0-only','https://modrinth.com/mod/magiclib',
    'embedded locally repacked JAR (malilib-extra dropped, see promotions.md); pinned bytes are not the Modrinth file'),
+ 'tree-physics': ('on_modrinth_auto_ready','LicenseRef-All-Rights-Reserved','https://modrinth.com/mod/tree-physics',
+   'pinned file hosted on Modrinth (external pin, Modrinth CDN); replaces Sable Trees (user directive 2026-12-14)'),
+  'ftbchecker': ('on_modrinth_auto_ready','MIT','https://modrinth.com/mod/ftbchecker',
+   'CLIENT-only on Modrinth; prompts players to download FTB mods (FTB mods cannot be hosted on Modrinth directly); replaces FTB Quests/Teams/Library pins (user directive 2026-12-14)'),
  'alternate current': ('unknown','','https://modrinth.com/mod/alternate-current',
    'embedded mineaeronatics repack (alternate_current-...-mineaeronatics.jar), not a Modrinth file reference'),
 }
@@ -188,6 +260,9 @@ def enrich_row(row):
             u = cf_url(row)
             if u:
                 url = u
+        if status == 'unknown' and lic and lic.startswith(OPEN_PREFIXES):
+            status = 'open_license_ready'
+            notes = notes + '; open license per user rule MIT/GPL/Apache/LGPL/MPL/CC0 = good to go (2026-12-14)'
         return status, lic, url, notes
     if slug_l in SPECIAL and row.get('in_pack') == 'yes':
         return SPECIAL[slug_l]
@@ -195,6 +270,10 @@ def enrich_row(row):
         return ('unknown','','','own local embedded shim JAR (not third-party)')
     if row.get('in_pack') == 'yes' and row.get('version_pin') in lock_by_version:
         lic, url = lock_by_version[row['version_pin']]
+        notes = 'OSL-3.0 but pinned file is Modrinth-hosted, so on-Modrinth status governs' if lic == 'OSL-3.0' else ''
+        return ('on_modrinth_auto_ready', lic, url, notes)
+    if row.get('in_pack') == 'yes' and norm(slug_l) in lock_by_compact:
+        lic, url = lock_by_compact[norm(slug_l)]
         notes = 'OSL-3.0 but pinned file is Modrinth-hosted, so on-Modrinth status governs' if lic == 'OSL-3.0' else ''
         return ('on_modrinth_auto_ready', lic, url, notes)
     if row.get('source') == 'modrinth' and slug_l in lock_info:
@@ -214,7 +293,26 @@ def enrich_row(row):
         return ('unknown', '', cf_url(row), 'not in current pack' if row.get('in_pack') != 'yes' else 'no license data recorded')
     return ('unknown', '', '', 'not in current pack' if row.get('in_pack') != 'yes' else 'no license data recorded')
 
+OPEN_PREFIXES = ('MIT', 'Apache-2.0', 'GPL-', 'LGPL', 'MPL-2.0', 'CC0-1.0', 'GNU', 'Minecraft')
+
 NEWCOLS = ['licensing_status', 'license', 'project_url', 'licensing_notes']
+
+ADDITIONS = {  # slug -> full registry row (Modrinth-CDN external pins added 2026-12-14)
+ 'tree-physics': dict(category='World Generation', parent_mod='Sable', name='Tree Physics',
+                      slug='tree-physics', project_id='AlVH5pr8', source='modrinth',
+                      version_pin='nRQrvQIW', side='BOTH', in_pack='yes', status='in-pack',
+                      detail='replaces sable-trees (user directive 2026-12-14); external pin (export-pins.json, Modrinth CDN)',
+                      licensing_status='on_modrinth_auto_ready', license='LicenseRef-All-Rights-Reserved',
+                      project_url='https://modrinth.com/mod/tree-physics',
+                      licensing_notes='pinned file hosted on Modrinth (external pin); replaces Sable Trees'),
+ 'ftbchecker': dict(category='Quality of Life & Utility', parent_mod='', name='FTB Checker',
+                    slug='ftbchecker', project_id='ocEZ7tc1', source='modrinth',
+                    version_pin='LGU6sxeX', side='CLIENT', in_pack='yes', status='in-pack',
+                    detail='replaces FTB Quests/Teams/Library pins (user directive 2026-12-14); external pin (export-pins.json, Modrinth CDN)',
+                    licensing_status='on_modrinth_auto_ready', license='MIT',
+                    project_url='https://modrinth.com/mod/ftbchecker',
+                    licensing_notes='CLIENT-only; prompts players to download FTB mods (FTB mods cannot be hosted on Modrinth directly)'),
+}
 
 def process(path, append_missing):
     rows = list(csv.DictReader(open(path)))
@@ -223,9 +321,30 @@ def process(path, append_missing):
         if c not in fields:
             fields.append(c)
     have_slugs = {(r.get('slug') or '').lower() for r in rows}
+    is_pack_file = path.name == 'pack-mods.csv'
+    kept = []
     for r in rows:
+        fn = matched_filename(r)
+        if fn and fn in REMOVED_NOTES:
+            if is_pack_file:
+                continue  # pack-mods.csv is the in-pack subset only
+            st, lic, url, notes = REMOVED_INFO[fn]
+            r['licensing_status'], r['license'], r['project_url'] = st, lic, url
+            r['licensing_notes'] = notes
+            r['in_pack'] = 'no'
+            r['status'] = 'removed'
+            if REMOVED_NOTES[fn] not in r.get('detail', ''):
+                r['detail'] = (r.get('detail', '') + '; ' + REMOVED_NOTES[fn]).strip('; ')
+            kept.append(r)
+            continue
         st, lic, url, notes = enrich_row(r)
         r['licensing_status'], r['license'], r['project_url'], r['licensing_notes'] = st, lic, url, notes
+        kept.append(r)
+    rows = kept
+    for slug, arow in ADDITIONS.items():
+        if slug not in have_slugs:
+            rows.append(dict(arow))
+            have_slugs.add(slug)
     if append_missing and 'complexity-analyzer' not in have_slugs:
         lic, url, pid = lock_info['complexity-analyzer']
         rows.append(dict(category='Content', parent_mod='', name='Complexity Analyzer',

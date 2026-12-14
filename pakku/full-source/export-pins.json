@@ -73,18 +73,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/shield_generators-1.4.0.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8427/886/shield_generators-1.4.0.jar"
-      ],
-      "fileSize": 153307,
-      "hashes": {
-        "sha1": "050371fd20177994e225fb6d397c6f2318167c59",
-        "sha512": "7f262450b3310c246e86c54dd4e08219e0e4a403abef5455d63737bcc0063e53d053cbd54dd0428a508a1ce0d51d0b7dfed8dfe01717c0b53f1a7d4c560e6587"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/cbcaeronauticsmissiles-0.2.0.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8746/555/cbcaeronauticsmissiles-0.2.0.jar"
@@ -181,18 +169,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/shipmanager-1.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8281/390/shipmanager-1.1.jar"
-      ],
-      "fileSize": 77766,
-      "hashes": {
-        "sha1": "b5e8f21424b705dcf9d2143923ba70cfb035676a",
-        "sha512": "d05fc45b5f11da38743545bb95dcfb854076931a04e0f6d1c504e2e3b58f9d328f6a52961aac2bc0e299746ccca76e76259fdeb491d055164a22a63bbee77f24"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/create-roboleg-1.21.1-0.2.171.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/9567/494/create-roboleg-1.21.1-0.2.171.jar"
@@ -213,18 +189,6 @@
       "hashes": {
         "sha1": "dc69aba62b958f2fd8606808ebf861d9efc2ffaa",
         "sha512": "c4960c5101cd80681f7e8095309a2f7e58075dbe9f61a57a71d37dc44ac676348e03faaf897210a889ee0a66805de3a3243916112de44c1b95f6426430408a8c"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/sable-trees-neoforge-1.21.1-1.3.0.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/10027/901/sable-trees-neoforge-1.21.1-1.3.0.jar"
-      ],
-      "fileSize": 320960,
-      "hashes": {
-        "sha1": "e2883bfcd3ef015242fdf07e72beace88ea659fa",
-        "sha512": "2a2bfb9899ea9d2334cea901602720371acebfb78f37e7f37475d943625432551e0d92de2ceb43636ce2517da647f1bce869c53a5beb4543aa37e49b50a38b39"
       },
       "side": "BOTH"
     },
@@ -261,18 +225,6 @@
       "hashes": {
         "sha1": "89c6320f8dc0b50b72ee1e6d38314e7573beb316",
         "sha512": "2366e5c089dce26aae4344eb6d36afc8c59a76209a2e9428d20d678d0ec0aeb7354cfc79a8770db80e7a94219b542aeb2663e8aa51fdd6dc488c69a70bbcd128"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/thaumaturge_null_field-1.21.1-1.0.0.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9611/882/thaumaturge_null_field-1.21.1-1.0.0.jar"
-      ],
-      "fileSize": 297103,
-      "hashes": {
-        "sha1": "ce4275a81c49d499c077258899143c3f914541de",
-        "sha512": "e5d2f7ec3712a66be61c844a4dd98b276e27928a04771b4194393239d503094ce506759e2269cbf53e986dc067eb66d6e1041feca5d3e8299c2c38d062cb465c"
       },
       "side": "BOTH"
     },
@@ -357,18 +309,6 @@
       "hashes": {
         "sha1": "c663b8c9d434dcbbfcdf804c5fc9efc03d573508",
         "sha512": "17411065d3b4a8555986eb3cf03a5e588b3c4c50d35eff8c385684ab9b40bce6e1d1a5b0628d4a7ae1378715a2721a482377f27aa09811f5e50ead3e98673675"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/let_it_walk-0.1.5.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9540/966/let_it_walk-0.1.5.jar"
-      ],
-      "fileSize": 730661,
-      "hashes": {
-        "sha1": "2c780a37abc3252e7f03440244aad0ddb3ac90f2",
-        "sha512": "96c762ec2128c2dd090aa6df9fc970d008178dbd103324543a0c377e2f9808593395ebbfb83114ea702bbfac53202cea3a5f061fe040db1ed3fbef183a1d6d4f"
       },
       "side": "BOTH"
     },
@@ -529,18 +469,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/cupboard-1.21.1-4.2.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8889/50/cupboard-1.21.1-4.2.jar"
-      ],
-      "fileSize": 30517,
-      "hashes": {
-        "sha1": "6c2d786a161f49470dad92b2edaefdac38a1e79b",
-        "sha512": "c8e929b64464529c8d1dbbc90459926ddcd1b23cf65899fa076da2eb2e27c0dcef40b95bd266fc7328abf7bea83ddf5efd81b428459db35f2423453393abb304"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/doespotatotick-1.21.1-5.6.4.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8405/504/doespotatotick-1.21.1-5.6.4.jar"
@@ -625,66 +553,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/structureessentials-1.21.1-5.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9278/578/structureessentials-1.21.1-5.1.jar"
-      ],
-      "fileSize": 60923,
-      "hashes": {
-        "sha1": "03ec260f12627af514e0cf4644e03cb1975aab18",
-        "sha512": "8329555f54f672c4e33513e287d0832bad68b32bfbadfe6f0c593c0915eeca5fb4935b2c51dc3fbeb943650414e6fed66c894240807697b21978e2960098550a"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/chunksending-1.21-4.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9051/336/chunksending-1.21-4.1.jar"
-      ],
-      "fileSize": 27213,
-      "hashes": {
-        "sha1": "bb408feaf8f1e7b9f375475f87a4d96fe781af71",
-        "sha512": "40721b8f814048214dc95685e50f400163c3fc69d5c1f30d644a84493b0b4171819b0d7656d237eb255094f4b35863a29ab0eb27f5f94dbc54ec1806d02d9d10"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/clientcrafting-1.21-2.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/7920/161/clientcrafting-1.21-2.1.jar"
-      ],
-      "fileSize": 7144,
-      "hashes": {
-        "sha1": "ed816decf1ce06bd17b3a446b4fddd33b07ace40",
-        "sha512": "99a7a64738fe4bb1494783a414c31785364089a1cd77fba9a736cf34e85e0b0a80eacfe41f622a604bf7e8506507d69b07acab3b41240d94286460ecc1826177"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/fastasyncworldsave-1.21-2.6.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/6935/204/fastasyncworldsave-1.21-2.6.jar"
-      ],
-      "fileSize": 11050,
-      "hashes": {
-        "sha1": "87e019715314631f2c8288cf7c73a52a61b2d61b",
-        "sha512": "ce27f97879cd7f2f5f00dfc6545d152482f70142158d2a378865adb6bbdb7beba716ea8f6e5dd9fb5d0912c48844974f009fcbb6fba0a9e379cb8cb771924f68"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/recipeessentials-1.21.1-4.7.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8463/998/recipeessentials-1.21.1-4.7.jar"
-      ],
-      "fileSize": 43983,
-      "hashes": {
-        "sha1": "77c1796d445683b237b7391fe277388cd2ea0ee7",
-        "sha512": "22bd8484483e9c2f73a001fae2e233eff0847945052b057d67638e8e329203b23e3f271e6207a7128dfe39074eeb33fac1adc16c960ed3745c0a2783b0a9a530"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/createoxidized-neoforge-1.21.1-1.0.0.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/9682/933/createoxidized-neoforge-1.21.1-1.0.0.jar"
@@ -693,30 +561,6 @@
       "hashes": {
         "sha1": "bfe8d72417ac2269f328c19e000993b8768069c7",
         "sha512": "d3f01a3bbaa7ef1e29c2d6242fd70115703a5c8f3a9bb6353f5f3ef96c14c56f75d7dd570f2ac2dd7e588c0da270b107b951af452e781985636bebb151d8ddc3"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/ftb-quests-neoforge-2101.1.41.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/10134/835/ftb-quests-neoforge-2101.1.41.jar"
-      ],
-      "fileSize": 1748472,
-      "hashes": {
-        "sha1": "775d2baf1de8005db76b89dc88c8de566f535729",
-        "sha512": "50646e727f26f74ec7a2f4cc36a4aea443cf563cab63af9800edc29c2c6b39c57107ccbb2b321707d8051f91c47d4b1d70ce0b80810c7f967bcdcf554a042731"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/ftb-teams-neoforge-2101.1.12.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar"
-      ],
-      "fileSize": 308430,
-      "hashes": {
-        "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
-        "sha512": "c2c8853615c1ec97e0ace07c320db8f0ad4a18c59746e1d30c86f7af0e6ad36d9bbfe0ca6a365aa63d29244e1690323296fb29d99a38bab97e2c19181a57e376"
       },
       "side": "BOTH"
     },
@@ -853,18 +697,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/ftb-library-neoforge-2101.1.41.jar",
-      "downloads": [
-        "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.41/ftb-library-neoforge-2101.1.41.jar"
-      ],
-      "fileSize": 1709635,
-      "hashes": {
-        "sha1": "74f01c5288fa370996e18260597b46ec58bc4c55",
-        "sha512": "aa924709204103a4bd60186e463d0172448c8f4806eb8799bf6facb80d98e9987581df50865033c9e7423d495836509e2b9ef7a9e5800480e0c02d3d4218820c"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
       "downloads": [
         "https://github.com/Black-Moss/Thaumaturge-Tweaks/releases/download/v2.2.0-NeoForge-1.21.1/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar"
@@ -959,6 +791,30 @@
         "sha512": "91ecb8f7878f9d79f24c21ce58ac2ab5bf14e6df2a2eeff141fa171dddc14d071319d1ef7662e458678d469297efec40b3fde78a8f1d2dbc6ceb37f81918f0b3"
       },
       "side": "BOTH"
+    },
+    {
+      "path": "mods/treephysics-neoforge-1.21.1-2.4.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/AlVH5pr8/versions/nRQrvQIW/treephysics-neoforge-1.21.1-2.4.jar"
+      ],
+      "fileSize": 450891,
+      "hashes": {
+        "sha1": "3f7f2c9058876865aa5c7d8d0bb7467df3d94499",
+        "sha512": "5afefda3cc910f02b099b32360bc742f12ef3816c14e264671c8077bf67159c5239f66b0aadf2c9e53b916390a9b8baf791aa76668ce416513257f50a9a43479"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ftbchecker-neoforge-1.21.1-1.3.0.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/ocEZ7tc1/versions/LGU6sxeX/ftbchecker-neoforge-1.21.1-1.3.0.jar"
+      ],
+      "fileSize": 1136629,
+      "hashes": {
+        "sha1": "43b449e956947113ed3a142468546f33a9b1a3e4",
+        "sha512": "93010b3d8e8d666a2dafe4ec1063f4fff06790136b2ffa4104e5fd40e922718c9ddb885609212383ab94dce4574c1a93078c3cb520be4086f5784554daf9980f"
+      },
+      "side": "CLIENT"
     }
   ],
   "embedded": {
