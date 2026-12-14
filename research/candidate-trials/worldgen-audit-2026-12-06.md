@@ -4,7 +4,8 @@ Three generated worlds at fixed seed 20261124, same forceloaded
 48×48-chunk area (~5,500 saved chunks each), analysed from region files
 (heightmaps, biome palettes, structure starts):
 `research/candidate-trials/wg_audit.py` (generator) +
-`wg_analyze.py` (analyser). Worlds retained under
+`wg_analyze.py` (analyser; `wg_audit.py` itself is not in the
+repository — only the analyser survives). Worlds retained under
 `run/candidate-intake/control-101-a1b2c3d4` (control),
 `control-102-a1b2c3d4` (verified), `control-103-a1b2c3d4` (big).
 

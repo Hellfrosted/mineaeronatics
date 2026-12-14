@@ -1,6 +1,6 @@
 # Generator Accelerator 2 trial
 
-Owner-requested alpha trial, 2026-11-17. NeoForge 1.21.1 build `2.0.21.259` from [tag v2.0.21.1](https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/tag/v2.0.21.1), not the moving dev branch. SHA-256 `b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638`; exact pin, size and SHA-512 in the [Pakku source](w10-pakku-slice/full-source/). PolyForm Shield 1.0.0; private publisher reference, not mirror permission.
+Owner-requested alpha trial, 2026-11-17. NeoForge 1.21.1 build `2.0.21.259` from [tag v2.0.21.1](https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/tag/v2.0.21.1), not the moving dev branch. SHA-256 `b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638`; exact pin, size and SHA-512 in the [Pakku source](../pakku/full-source/). PolyForm Shield 1.0.0; private publisher reference, not mirror permission.
 
 ## Overlap and controls
 

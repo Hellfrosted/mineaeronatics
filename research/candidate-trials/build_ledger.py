@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 RESEARCH = Path(__file__).resolve().parents[1]
-CONTROL = RESEARCH / "w10-pakku-slice/full-source"
+CONTROL = RESEARCH.parent / "pakku/full-source"
 MR = re.compile(r"modrinth\.com/(?:data/[^/]+/versions|version)/([A-Za-z0-9]{8})(?:/|$)")
 CF = "https://www.curseforge.com/minecraft/mc-mods/"
 MR_PINS = {

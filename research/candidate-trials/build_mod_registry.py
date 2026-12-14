@@ -276,8 +276,8 @@ def main():
         if line.strip():
             q = json.loads(line)
             queue[q['row']] = q
-    lock = json.loads((ROOT / 'research/w10-pakku-slice/full-source/pakku-lock.json').read_text())
-    exp = json.loads((ROOT / 'research/w10-pakku-slice/full-source/export-pins.json').read_text())
+    lock = json.loads((ROOT / 'pakku/full-source/pakku-lock.json').read_text())
+    exp = json.loads((ROOT / 'pakku/full-source/export-pins.json').read_text())
     by_id, by_slug, by_file = {}, {}, {}
 
     def rec():
