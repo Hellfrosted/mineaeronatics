@@ -1,7 +1,7 @@
 # Power generation balance framework
 
 [data: power-generation.csv](power-generation.csv) — every shaft-power (kinetic/SU)
-and Forge Energy method shipped in 0.1.5, with minimal/typical/maximum setups,
+and Forge Energy method shipped in 0.1.0, with minimal/typical/maximum setups,
 footprints, and two 0–100 scores so methods can be compared and tuned by config.
 
 ## Reading the CSV
