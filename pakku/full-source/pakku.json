@@ -35,10 +35,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "complexity-analyzer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "controlling": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -49,6 +45,10 @@
     },
     "create-dragons-plus": {
       "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "item-descriptions": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "numismatics": {
@@ -89,6 +89,10 @@
     },
     "mouse-tweaks": {
       "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "reckless-trial-spawners": {
+      "side": "SERVER",
       "update_strategy": "NONE"
     },
     "shatterbyte-lib": {
