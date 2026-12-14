@@ -58,9 +58,14 @@ Capped at 100. Minimal/maximum setup materials are in the setup description colu
   reach level 9 without oversizing. DnD boiler blocks, Burner Fuel reserve, and the
   Create Engines Reboiler are *multipliers on this ladder*, not separate generators —
   balance them via boiler heat/water config, not engine count.
-- **AeroEngine gearboxes**: gas turbine is constant-64 RPM with redstone-scaled SU
-  capacity to 1,024; turboshaft trades capacity for 16–256 RPM range. Throttle curves
-  are the knob.
+- **AeroEngine gearboxes**: gas turbine is constant-64 RPM; its gearbox returns a
+  capacity *coefficient* lerped 128→1,024 by redstone, which Create multiplies by
+  RPM — actual 8,192→65,536 SU. Turboshaft's coefficient is a constant 512 across
+  its 16–256 RPM range — actual 8,192→131,072 SU. Module count scales thrust, not
+  SU (one combustor binds one gearbox). Throttle curves are the knob.
+- **Portable Engine (Simulated)**: config capacity 64 is likewise a per-RPM
+  coefficient; generated speed is 32 RPM (64 superheated on blaze cake), so one
+  engine delivers 2,048 SU (4,096 superheated) — not 64.
 - **Fantasizing engines** (8,192 SU free-input, Yin Yang 32,768) dwarf every survival
   source per footprint — either they have hidden inputs (verify in-game) or
   `create_fantasizing-server.toml [engines] *_stress_provide` is the first knob to turn.
