@@ -1,7 +1,0 @@
-# W4 — Simulated Copycats 1.3.2 (2026-11-18)
-
-[Exact artifact `6zbD44Qe`](https://modrinth.com/mod/simulated-copycats/version/6zbD44Qe), SHA-512 `ee11cfd6f3616effd4dc2ec5c5cb3532e4f5155eb0684c07976ca11bfc673e7844b3834360d389db74e225cff4934f5ab0bb550f09adcfb39726e98ce889689c`. Single-candidate overlay on frozen revision `5d26a5229a64aa7f97fbe9cf0851feb87b161f8d`, no Create Deco. Exactly one extra JAR per side (139 vs 138 client, 110 vs 109 server). JAR has no mixins, depends on both-side NeoForge ≥21.1.228, Create [6.0.10,6.1.0), Sable/Aeronautics [1.1.0,3.0.0), Copycats+; loads after the latter three. JAR ARR vs Modrinth GPL-3.0-or-later unresolved.
-
-Dedicated `Done (8.866s)` and exit 0; Xvfb client reached resource reload/atlas and started in 48.619 s, no join. `setblock`/block checks passed for sticky block, slab, stairs, envelope and levitite. The [#1](https://github.com/multyfora/sim-copycats/issues/1) unknown slab registry key and recipe failures (closed, fixed in 1.1.5) did not recur. [#5](https://github.com/multyfora/sim-copycats/issues/5) module export clash was fixed by 1.3.1 namespace rename; [#3](https://github.com/multyfora/sim-copycats/issues/3) hardness feedback remains open. No candidate-only ERROR lines versus W5.
-
-Deferred. Registry probes do not prove Sable handling, balance or authenticated play. Local evidence: `run/w4-sim-copycats-20261118/` (`EVIDENCE.md`, `results.json`, server/client logs).

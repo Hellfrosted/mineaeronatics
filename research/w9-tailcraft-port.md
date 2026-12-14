@@ -8,7 +8,7 @@ Go helper tests, six native platform builds, packaged checksum checks and 13 Jav
 
 The dedicated helper became ready, preserved its address across restart and changed it on confirmed regeneration; the new address joined. Multiplayer list ping, join, disconnect/rejoin and ordinary direct localhost join passed with an offline development profile. Integrated LAN hosting started only when enabled and the helper exited on world close. No online-authentication, whitelist or direct-vs-DERP proof.
 
-The full-pack pre-menu crash reproduced without Tailcraft: see the [Accessories control](w9-accessories-control.md). With standalone beta49 and Tailcraft, the full client generated a world and started LAN hosting; no second full-pack client joined that LAN world.
+The full-pack pre-menu crash reproduced without Tailcraft: see the [Accessories control](archive/nov-2026-receipts.md#w9-accessories-renderer-ab-2026-11-17). With standalone beta49 and Tailcraft, the full client generated a world and started LAN hosting; no second full-pack client joined that LAN world.
 
 <a id="full-pack-localhost"></a>
 
