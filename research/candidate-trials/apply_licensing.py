@@ -180,7 +180,7 @@ def enrich_row(row):
     fn = matched_filename(row)
     if row.get('in_pack') == 'yes' and fn and row.get('name', '').lower() != 'magiclib':
         status, lic, url, notes = ext_by_lower[fn.lower()]
-        if row.get('source') == 'curseforge' and (not url.startswith('https://www.curseforge') or 'forgecdn' in url):
+        if fn not in MANUAL and row.get('source') == 'curseforge' and (not url.startswith('https://www.curseforge') or 'forgecdn' in url):
             u = cf_url(row)
             if u:
                 url = u
