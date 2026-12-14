@@ -1,0 +1,443 @@
+#.
+#Thrust, airflow and medium (air/water) tuning
+[physics]
+	#.
+	#.
+	#Thrust scaling for the copper_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 1.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	copperPropellerThrust = 1.25
+	#.
+	#Airflow scaling for the copper_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 3.4028234663852886E38
+	copperPropellerAirflow = 0.11999999731779099
+	#.
+	#Thrust scaling for the brass_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 2.0
+	# Range: 0.0 ~ 3.4028234663852886E38
+	brassPropellerThrust = 2.0
+	#.
+	#Airflow scaling for the brass_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.15000000596046448
+	# Range: 0.0 ~ 3.4028234663852886E38
+	brassPropellerAirflow = 0.15000000596046448
+	#.
+	#Thrust scaling for the industrial_iron_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 3.0
+	# Range: 0.0 ~ 3.4028234663852886E38
+	industrialIronPropellerThrust = 3.0
+	#.
+	#Airflow scaling for the industrial_iron_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.18000000715255737
+	# Range: 0.0 ~ 3.4028234663852886E38
+	industrialIronPropellerAirflow = 0.18000000715255737
+	#.
+	#Thrust scaling for the netherite_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 4.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	netheritePropellerThrust = 4.5
+	#.
+	#Airflow scaling for the netherite_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	netheritePropellerAirflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the marine_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 1.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	marinePropellerThrust = 1.5
+	#.
+	#Airflow scaling for the marine_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.10000000149011612
+	# Range: 0.0 ~ 3.4028234663852886E38
+	marinePropellerAirflow = 0.10000000149011612
+	#.
+	#Thrust scaling for the variable_pitch_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 2.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	variablePitchPropellerThrust = 2.5
+	#.
+	#Airflow scaling for the variable_pitch_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.1599999964237213
+	# Range: 0.0 ~ 3.4028234663852886E38
+	variablePitchPropellerAirflow = 0.1599999964237213
+	#.
+	#Thrust scaling for the large_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 8.0
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropellerThrust = 8.0
+	#.
+	#Airflow scaling for the large_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropellerAirflow = 0.25
+	#.
+	#Thrust scaling for the large_propeller_7x7 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 15.679999351501465
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller7x7Thrust = 15.679999351501465
+	#.
+	#Airflow scaling for the large_propeller_7x7 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller7x7Airflow = 0.25
+	#.
+	#Thrust scaling for the large_propeller_9x9 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 25.919998168945312
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller9x9Thrust = 25.919998168945312
+	#.
+	#Airflow scaling for the large_propeller_9x9 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller9x9Airflow = 0.25
+	#.
+	#Thrust scaling for the large_propeller_11x11 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 38.71999740600586
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller11x11Thrust = 38.71999740600586
+	#.
+	#Airflow scaling for the large_propeller_11x11 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller11x11Airflow = 0.25
+	#.
+	#Thrust scaling for the large_propeller_13x13 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 54.07999038696289
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller13x13Thrust = 54.07999038696289
+	#.
+	#Airflow scaling for the large_propeller_13x13 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25
+	# Range: 0.0 ~ 3.4028234663852886E38
+	largePropeller13x13Airflow = 0.25
+	#.
+	#Thrust scaling for the tail_rotor (Aeronautics' wooden propeller uses 1.0)
+	# Default: 1.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	tailRotorThrust = 1.5
+	#.
+	#Airflow scaling for the tail_rotor (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 3.4028234663852886E38
+	tailRotorAirflow = 0.11999999731779099
+	#.
+	#Thrust scaling for the ducted_fan (Aeronautics' wooden propeller uses 1.0)
+	# Default: 2.0
+	# Range: 0.0 ~ 3.4028234663852886E38
+	ductedFanThrust = 2.0
+	#.
+	#Airflow scaling for the ducted_fan (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.20000000298023224
+	# Range: 0.0 ~ 3.4028234663852886E38
+	ductedFanAirflow = 0.20000000298023224
+	#.
+	#Thrust scaling for the drone_rotor (Aeronautics' wooden propeller uses 1.0)
+	# Default: 0.800000011920929
+	# Range: 0.0 ~ 3.4028234663852886E38
+	droneRotorThrust = 0.800000011920929
+	#.
+	#Airflow scaling for the drone_rotor (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.10000000149011612
+	# Range: 0.0 ~ 3.4028234663852886E38
+	droneRotorAirflow = 0.10000000149011612
+	#.
+	#Thrust scaling for the helicopter_rotor (Aeronautics' wooden propeller uses 1.0)
+	# Default: 7.0
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotorThrust = 7.0
+	#.
+	#Airflow scaling for the helicopter_rotor (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotorAirflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the helicopter_rotor_7x7 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 13.719999313354492
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor7x7Thrust = 13.719999313354492
+	#.
+	#Airflow scaling for the helicopter_rotor_7x7 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor7x7Airflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the helicopter_rotor_9x9 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 22.67999839782715
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor9x9Thrust = 22.67999839782715
+	#.
+	#Airflow scaling for the helicopter_rotor_9x9 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor9x9Airflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the helicopter_rotor_11x11 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 33.87999725341797
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor11x11Thrust = 33.87999725341797
+	#.
+	#Airflow scaling for the helicopter_rotor_11x11 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor11x11Airflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the helicopter_rotor_13x13 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 47.31999206542969
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor13x13Thrust = 47.31999206542969
+	#.
+	#Airflow scaling for the helicopter_rotor_13x13 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	helicopterRotor13x13Airflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the coaxial_rotor (Aeronautics' wooden propeller uses 1.0)
+	# Default: 12.600000381469727
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotorThrust = 12.600000381469727
+	#.
+	#Airflow scaling for the coaxial_rotor (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25999999046325684
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotorAirflow = 0.25999999046325684
+	#.
+	#Thrust scaling for the coaxial_rotor_7x7 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 24.695999145507812
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor7x7Thrust = 24.695999145507812
+	#.
+	#Airflow scaling for the coaxial_rotor_7x7 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25999999046325684
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor7x7Airflow = 0.25999999046325684
+	#.
+	#Thrust scaling for the coaxial_rotor_9x9 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 40.823997497558594
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor9x9Thrust = 40.823997497558594
+	#.
+	#Airflow scaling for the coaxial_rotor_9x9 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25999999046325684
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor9x9Airflow = 0.25999999046325684
+	#.
+	#Thrust scaling for the coaxial_rotor_11x11 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 60.98399353027344
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor11x11Thrust = 60.98399353027344
+	#.
+	#Airflow scaling for the coaxial_rotor_11x11 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25999999046325684
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor11x11Airflow = 0.25999999046325684
+	#.
+	#Thrust scaling for the coaxial_rotor_13x13 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 85.17597961425781
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor13x13Thrust = 85.17597961425781
+	#.
+	#Airflow scaling for the coaxial_rotor_13x13 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.25999999046325684
+	# Range: 0.0 ~ 3.4028234663852886E38
+	coaxialRotor13x13Airflow = 0.25999999046325684
+	#.
+	#Thrust scaling for the contra_rotating_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 5.599999904632568
+	# Range: 0.0 ~ 3.4028234663852886E38
+	contraRotatingPropellerThrust = 5.599999904632568
+	#.
+	#Airflow scaling for the contra_rotating_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.2199999988079071
+	# Range: 0.0 ~ 3.4028234663852886E38
+	contraRotatingPropellerAirflow = 0.2199999988079071
+	#.
+	#Thrust scaling for the pusher_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 3.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropellerThrust = 3.5
+	#.
+	#Airflow scaling for the pusher_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.20000000298023224
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropellerAirflow = 0.20000000298023224
+	#.
+	#Thrust scaling for the pusher_propeller_5x5 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 9.722221374511719
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropeller5x5Thrust = 9.722221374511719
+	#.
+	#Airflow scaling for the pusher_propeller_5x5 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.20000000298023224
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropeller5x5Airflow = 0.20000000298023224
+	#.
+	#Thrust scaling for the pusher_propeller_7x7 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 19.055553436279297
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropeller7x7Thrust = 19.055553436279297
+	#.
+	#Airflow scaling for the pusher_propeller_7x7 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.20000000298023224
+	# Range: 0.0 ~ 3.4028234663852886E38
+	pusherPropeller7x7Airflow = 0.20000000298023224
+	#.
+	#Thrust scaling for the submarine_propeller (Aeronautics' wooden propeller uses 1.0)
+	# Default: 2.5
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropellerThrust = 2.5
+	#.
+	#Airflow scaling for the submarine_propeller (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropellerAirflow = 0.11999999731779099
+	#.
+	#Thrust scaling for the submarine_propeller_5x5 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 6.944444179534912
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropeller5x5Thrust = 6.944444179534912
+	#.
+	#Airflow scaling for the submarine_propeller_5x5 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropeller5x5Airflow = 0.11999999731779099
+	#.
+	#Thrust scaling for the submarine_propeller_7x7 (Aeronautics' wooden propeller uses 1.0)
+	# Default: 13.611109733581543
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropeller7x7Thrust = 13.611109733581543
+	#.
+	#Airflow scaling for the submarine_propeller_7x7 (Aeronautics' wooden propeller uses 0.1)
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 3.4028234663852886E38
+	submarinePropeller7x7Airflow = 0.11999999731779099
+	#.
+	#Thrust multiplier in air for propellers designed for: air
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	airPropellerAirEfficiency = 1.0
+	#.
+	#Thrust multiplier under water for propellers designed for: air
+	# Default: 0.10000000149011612
+	# Range: 0.0 ~ 10.0
+	airPropellerWaterEfficiency = 0.10000000149011612
+	#.
+	#Thrust multiplier in air for propellers designed for: water
+	# Default: 0.0
+	# Range: 0.0 ~ 10.0
+	waterPropellerAirEfficiency = 0.0
+	#.
+	#Thrust multiplier under water for propellers designed for: water
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	waterPropellerWaterEfficiency = 1.0
+	#.
+	#Thrust multiplier in air for propellers designed for: universal
+	# Default: 0.8500000238418579
+	# Range: 0.0 ~ 10.0
+	universalPropellerAirEfficiency = 0.8500000238418579
+	#.
+	#Thrust multiplier under water for propellers designed for: universal
+	# Default: 0.6000000238418579
+	# Range: 0.0 ~ 10.0
+	universalPropellerWaterEfficiency = 0.6000000238418579
+	#.
+	#How much more thrust water gives compared to air at sea level, before efficiency multipliers
+	# Default: 4.0
+	# Range: 0.0 ~ 1000.0
+	waterDensity = 4.0
+	#.
+	#If true, large propellers stop when a solid block intersects their blade disc
+	largePropellerNeedsClearance = true
+	#.
+	#How fast variable-pitch blades move towards their target pitch (fraction per tick)
+	# Default: 0.05000000074505806
+	# Range: 0.0010000000474974513 ~ 1.0
+	pitchChangeSpeed = 0.05000000074505806
+	#.
+	#How fast the tilt of steerable propellers (swivelling ship propellers, helicopter cyclic) moves towards the angle the side-face redstone signals ask for. Fraction of the full tilt per tick, 0.08 is about 0.6 seconds from straight to full
+	# Default: 0.07999999821186066
+	# Range: 0.004999999888241291 ~ 1.0
+	steeringResponse = 0.07999999821186066
+	#.
+	#Largest swivel angle in degrees of a small ship propeller (marine, 3x3 submarine) at full signal on a side face. The thrust leans that far; entity pushing keeps its un-tilted box, so very large angles push entities less reliably
+	# Default: 35.0
+	# Range: 0.0 ~ 60.0
+	azimuthMaxAngle = 35.0
+	#.
+	#Largest tilt angle in degrees of a helicopter or coaxial rotor disc at full signal on a side face (cyclic pitch). A tilted rotor loses no thrust but pushes the aircraft sideways
+	# Default: 12.0
+	# Range: 0.0 ~ 30.0
+	cyclicMaxAngle = 12.0
+	#.
+	#Largest deflection in degrees of a rudder blade at full signal on a side face
+	# Default: 35.0
+	# Range: 0.0 ~ 60.0
+	rudderMaxAngle = 35.0
+	#.
+	#Sideways force of a rudder = this * medium density * flow speed squared * sin(deflection). Flow speed is the speed of the vehicle along the rudder plus the wash of a propeller behind which the rudder sits, in blocks per second
+	# Default: 3.0
+	# Range: 0.0 ~ 1000.0
+	rudderLiftCoefficient = 3.0
+	#.
+	#Drag of a deflected rudder = this * medium density * flow speed squared * (1 - cos(deflection)), against the flow
+	# Default: 1.5
+	# Range: 0.0 ~ 1000.0
+	rudderDragCoefficient = 1.5
+	#.
+	#Flow speed in blocks per second that the active propeller within 4 blocks along the rudder's chord adds: this * square root of the propeller's thrust. Lets a rudder steer a vehicle that has not started moving yet
+	# Default: 0.30000001192092896
+	# Range: 0.0 ~ 10.0
+	rudderWashScale = 0.30000001192092896
+	#.
+	#How well a rudder works in air compared to water (medium density 1.0 in water). Rudders are made for boats and are weak in the air
+	# Default: 0.11999999731779099
+	# Range: 0.0 ~ 1.0
+	rudderAirEfficiency = 0.11999999731779099
+	#.
+	#Only with Drive-By-Wire installed: propellers and rudders send their telemetry signals (thrust, rpm, fault, ...) down a cable whenever one changes, and repeat all of them every this many ticks so a cable connected later, or after a restart, learns the current values. Larger values save a little server time, 20 is one second
+	# Default: 20
+	# Range: 1 ~ 1200
+	wireHeartbeatTicks = 20
+
+	#.
+	#Stress impact of each propeller
+	[stressValues.v2]
+
+		#.
+		#.
+		#[in Stress Units]
+		#Configure the individual stress impact of each propeller. Note that this cost is doubled for every speed increase it receives.
+		[stressValues.v2.impact]
+			pusher_propeller_7x7 = 43.55555209265822
+			helicopter_rotor_9x9 = 45.3599961212704
+			submarine_propeller = 9.0
+			helicopter_rotor = 14.0
+			coaxial_rotor_11x11 = 116.15998571841413
+			helicopter_rotor_13x13 = 94.63997815039444
+			ducted_fan = 5.0
+			copper_propeller = 3.0
+			pusher_propeller = 8.0
+			helicopter_rotor_7x7 = 27.439998865127563
+			helicopter_rotor_11x11 = 67.7599916690749
+			variable_pitch_propeller = 8.0
+			contra_rotating_propeller = 14.0
+			large_propeller_11x11 = 77.43999047894275
+			coaxial_rotor = 24.0
+			coaxial_rotor_9x9 = 77.75999335074926
+			industrial_iron_propeller = 8.0
+			brass_propeller = 5.0
+			large_propeller_7x7 = 31.35999870300293
+			netherite_propeller = 10.0
+			large_propeller = 16.0
+			drone_rotor = 1.5
+			large_propeller_13x13 = 108.15997502902222
+			large_propeller_9x9 = 51.83999556716617
+			coaxial_rotor_13x13 = 162.23996254353335
+			coaxial_rotor_7x7 = 47.039998054504395
+			pusher_propeller_5x5 = 22.22222137451172
+			marine_propeller = 6.0
+			tail_rotor = 4.0
+			submarine_propeller_7x7 = 48.999996104240495
+			submarine_propeller_5x5 = 24.999999046325684
