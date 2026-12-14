@@ -19500,43 +19500,6 @@
       ]
     },
     {
-      "pakku_id": "Pcr5GX1tfa2znp2l",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ftb-quests-optimizer"
-      },
-      "name": {
-        "modrinth": "FTB Quests Optimizer"
-      },
-      "id": {
-        "modrinth": "oPwMsrcf"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "FTBQuestsOptimizer-neoforge-3.2.0-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/oPwMsrcf/versions/T0bGa7Hg/FTBQuestsOptimizer-neoforge-3.2.0-1.21.1.jar",
-          "id": "T0bGa7Hg",
-          "parent_id": "oPwMsrcf",
-          "hashes": {
-            "sha512": "06f26506641451d733bbe6ae3db3abe026b6483738fcff67e39d762740ceeb1feafc11c45720246bcf8a5cd91a3cbba1bf50110bf1e89e1f3fcc10202ed29891",
-            "sha1": "28e4926c62f9f010aea43a091f7fc113200175be"
-          },
-          "required_dependencies": [],
-          "size": 18059,
-          "date_published": "2026-02-08T02:28:38.323160Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "qMqhWcpWkdZlYL89",
       "type": "MOD",
       "side": "BOTH",

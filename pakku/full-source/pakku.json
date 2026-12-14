@@ -1939,10 +1939,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ftb-quests-optimizer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "graphene": {
       "side": "BOTH",
       "update_strategy": "NONE"

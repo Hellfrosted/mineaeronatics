@@ -819,7 +819,6 @@
   ],
   "embedded": {
     "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49",
-    "mods/mineaero-shipregistry-shim-1.0.0.jar": "e3927faa2c9fbe3f52fe88a38579c0d3eba783841fea2108f114a56d207d139bea5fa197ef96cb8eb4c0afc12a1f242e51cf40f50b5d6321ba32ec6f923203af",
     "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar": "a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f"
   }
 }
