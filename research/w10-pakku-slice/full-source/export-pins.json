@@ -935,6 +935,30 @@
         "sha512": "d20fa7c662e96df84d264197c86aeb5ef01745b12e7ea951e2940a636488819996fc889354d970d6a83cff35e87d94ffe5f7602ebbcd73f0f36522869aee7220"
       },
       "side": "BOTH"
+    },
+    {
+      "path": "mods/tryitout-neoforge-0.2.1-beta.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10169/943/tryitout-neoforge-0.2.1-beta.jar"
+      ],
+      "fileSize": 568750,
+      "hashes": {
+        "sha1": "0e2e03d801918556c3575acfa022f39caa5637eb",
+        "sha512": "ce58ee981b4fcf7b8725ec240de473789b1b785951927a2c364178c8c390c235ec7ea2d35015ac183d0e16155dc50dcd79aef6abb1f594c5a3dd62230ccf49be"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/yammo-1.0.6.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/7372/662/yammo-1.0.6.jar"
+      ],
+      "fileSize": 44539,
+      "hashes": {
+        "sha1": "27e48e9b5b9c523dd5cb0ebae6afb780e37789ba",
+        "sha512": "91ecb8f7878f9d79f24c21ce58ac2ab5bf14e6df2a2eeff141fa171dddc14d071319d1ef7662e458678d469297efec40b3fde78a8f1d2dbc6ceb37f81918f0b3"
+      },
+      "side": "BOTH"
     }
   ],
   "embedded": {

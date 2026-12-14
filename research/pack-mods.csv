@@ -49,6 +49,7 @@ Libraries & Core,,SnAssets Library - General,snassets-library-general,E40iGlJ7,m
 Libraries & Core,,Structure Pool API,structure-pool-api,LrYZi08Q,modrinth,kdWVYKdx,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,SuperMartijn642's Config Lib,supermartijn642s-config-lib,LN9BxssP,modrinth,qKL9jM75,BOTH,yes,in-pack,row 435; receipt in candidate-trials/receipts.md
 Libraries & Core,,SuperMartijn642's Core Lib,supermartijn642s-core-lib,rOUBggPv,modrinth,Bmsxj5pY,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,ToadLib,toadlib,CYQ7VYrM,modrinth,Ljldqqcx,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,TxniLib,txnilib,vBbPDuOs,modrinth,tbo2cy4H,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Valhelsia Core,valhelsia-core,HsdNFinx,modrinth,cttRekq9,BOTH,yes,in-pack,row 448; receipt in candidate-trials/receipts.md
 Libraries & Core,,WunderLib: New Dawn,wunderlib-neoforge,HZmhgdJk,modrinth,OMcJPqz0,BOTH,yes,in-pack,row 456; receipt in candidate-trials/receipts.md
@@ -65,6 +66,7 @@ Performance,,Async Logger,asynclogger,zvNzKfGF,modrinth,z6QoWGKq,CLIENT,yes,in-p
 Performance,,AsyncParticles,asyncparticles,c3onkd5k,modrinth,3Svh1w9H,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,BadOptimizations,badoptimizations,g96Z4WVZ,modrinth,S2qthD5S,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Better Biome Reblend,bbrb,Xh8hkQmD,modrinth,HZlLCOct,BOTH,yes,in-pack,row 501; receipt in candidate-trials/receipts.md
+Performance,,Better Block Entities,better-block-entities,ONZm0H7Y,modrinth,JgYqDEaQ,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,CreateBetterFps,createbetterfps,,,dxmPYimo,CLIENT,yes,in-pack,row 283
 Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials/receipts.md
 Performance,,Fast Item Frames,fast-item-frames,FsoeTIV0,modrinth,gAkkWcSn,BOTH,yes,in-pack,row 558; receipt in candidate-trials/receipts.md
@@ -76,16 +78,19 @@ Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials/receipts.md
 Performance,,FTB Quests Optimizer,ftb-quests-optimizer,oPwMsrcf,modrinth,T0bGa7Hg,BOTH,yes,in-pack,row 563; receipt in candidate-trials/receipts.md
 Performance,,generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar,generatoraccelerator2-neoforge,,github,,BOTH,yes,in-pack,external pin (export-pins.json)
+Performance,,GPUBooster,gputape,5CTSrY8X,modrinth,jJBnRYkf,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Graphene,graphene,rmZ2S4Yi,modrinth,tJWeR9F1,BOTH,yes,in-pack,row 564; receipt in candidate-trials/receipts.md
 Performance,,Guard Villagers,guard-villagers,,,JyXugpy2,BOTH,yes,in-pack,row 341
 Performance,,Immersive Optimization,immersive-optimization,vNZgQmjg,modrinth,8pYXaw9M,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Integrated Patches,integrated-patches,Yysh5NsL,modrinth,IFnJrqmy,BOTH,yes,in-pack,row 349; receipt in candidate-trials/receipts.md
 Performance,,Krypton Reno,krypton-fnp,JkxWVYwU,modrinth,SUeOFygw,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Let Me Despawn,lmd,vE2FN5qn,modrinth,83U4ROV4,SERVER,yes,in-pack,row 372; receipt in candidate-trials/receipts.md
+Performance,,Mixin Helper,mixin-helper,r6BhGlY3,modrinth,UfiezbIj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Model Gap Fix,modelfix,QdG47OkI,modrinth,X2U8ceG9,BOTH,yes,in-pack,row 382; receipt in candidate-trials/receipts.md
 Performance,,Mods Optimizer,mods-optimizer,hlVtb1H0,modrinth,YsuxMxVa,BOTH,yes,in-pack,row 588; receipt in candidate-trials/receipts.md
 Performance,,"No See, No Tick",no-see-no-tick,G3Ib70DM,modrinth,jfiXrYaK,BOTH,yes,in-pack,row 597; receipt in candidate-trials/receipts.md
 Performance,,Optimized Block Entities [OBE],obe,AtOSAunf,modrinth,W0jhVSEw,BOTH,yes,in-pack,row 600; receipt in candidate-trials/receipts.md
+Performance,,Packet Fixer,packet-fixer,c7m1mi73,modrinth,2C41Q8WX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Particle Core,particle-core,RSeLon5O,modrinth,2QF4NhZD,BOTH,yes,in-pack,row 397; receipt in candidate-trials/receipts.md
 Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,Fuex2ZXs,BOTH,yes,in-pack,row 603; receipt in candidate-trials/receipts.md
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,5n7HtT4g,BOTH,yes,in-pack,row 605; receipt in candidate-trials/receipts.md
@@ -121,7 +126,6 @@ World Generation,,Geophilic Backport,geophilic-backport,uTfd4Kbj,modrinth,gA1uuN
 World Generation,,Integrated Villages,integrated-villages,o1qh5qIF,modrinth,B5BcNY1z,BOTH,yes,in-pack,row 352; receipt in candidate-trials/receipts.md
 World Generation,,It Takes a Pillage Continuation,it-takes-a-pillage-continuation,QOJOg1gE,modrinth,m8qvxZIS,BOTH,yes,in-pack,row 356; receipt in candidate-trials/receipts.md
 World Generation,,Jaden's Nether Expansion,jadens-nether-expansion,v3UlehfS,modrinth,NactTrv2,BOTH,yes,in-pack,row 359; receipt in candidate-trials/receipts.md
-World Generation,,LocalizedWeather,localizedweather,YnpwPXVk,modrinth,O9My5XWz,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 World Generation,,Mythic Upgrades,mythic-upgrades,ERH7cFoy,modrinth,VBEYC2jr,BOTH,yes,in-pack,row 595; receipt in candidate-trials/receipts.md
 World Generation,,Not Enough Trials,not-enough-trials,1W5PhsYU,modrinth,8k3cwiQv,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 World Generation,,Nullscape,nullscape,LPjGiSO4,modrinth,3fv8O3xX,BOTH,yes,in-pack,row 599; receipt in candidate-trials/receipts.md
@@ -288,6 +292,9 @@ Content,,flerovium,flerovium,,,PHD5rYo3,CLIENT,yes,in-pack,row 175
 Content,,Forcemaster (RPG Series Plus),forcemaster-rpg-class,K3yHebFL,modrinth,fyug07lZ,BOTH,yes,in-pack,row 562; receipt in candidate-trials/receipts.md
 Content,,Forgified Fabric API,forgified-fabric-api,,,C4eskNuR,BOTH,yes,in-pack,row 327
 Content,,Framework,framework,549225,curseforge,CF 7530361,BOTH,yes,in-pack,row 329; receipt in candidate-trials/receipts.md
+Content,,Fresh Animations,fresh-animations,50dA9Sha,modrinth,HC1XRKGD,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
+Content,,Fresh Animations: Extensions,fresh-animations-extensions,YAVTU8mK,modrinth,bQvLff4B,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
+Content,,Fresh Animations: Player Extension,fa-player-extension,TAIMVZCL,modrinth,Wj7NeGjP,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,ftb-quests-neoforge-2101.1.41.jar,ftb-quests-neoforge,835,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,ftb-teams-neoforge-2101.1.12.jar,ftb-teams-neoforge,81,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,functional-storage,functional-storage,,,FWnouoF2,BOTH,yes,in-pack,row 128
@@ -383,6 +390,7 @@ Content,,Theurgy,theurgy,uOVMgoil,modrinth,lFzzW1Ux,BOTH,yes,in-pack,row 639; re
 Content,,titanium,titanium,,,ipoFMkfv,BOTH,yes,in-pack,row 129
 Content,,Track API,track-api,JMOE5Khs,modrinth,HUL3JKm5,BOTH,yes,in-pack,row 641; receipt in candidate-trials/receipts.md
 Content,,TrashSlot,trashslot,,,HY8Ybozd,BOTH,yes,in-pack,row 446
+Content,,tryitout-neoforge-0.2.1-beta.jar,tryitout-neoforge,943,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,UniLib,unilib,,,ClsEQJGw,CLIENT,yes,in-pack,row 447
 Content,,vanilla-backport-x-not-enough-trials,vanilla-backport-x-not-enough-trials,1543678,curseforge,CF 8142579,BOTH,yes,in-pack,row 169; receipt in candidate-trials/receipts.md
 Content,,vanillabackport-x-farmers-delight-compat,vanillabackport-x-farmers-delight-compat,1560060,curseforge,CF 8392795,BOTH,yes,in-pack,row 168; receipt in candidate-trials/receipts.md
@@ -395,6 +403,7 @@ Content,,Wizards (RPG Series),wizards,NkGaQMDA,modrinth,lxbf57N2,BOTH,yes,in-pac
 Content,,Xaero's Minimap,xaeros-minimap,,,irjR7dHk,CLIENT,yes,in-pack,row 459
 Content,,Xaero's World Map,xaeros-world-map,,,SnQ4SoDe,CLIENT,yes,in-pack,row 460
 Content,,XP From Harvest,xp-from-harvest,hkUEIF0f,modrinth,ULyMKurb,BOTH,yes,in-pack,row 457; receipt in candidate-trials/receipts.md
+Content,,yammo-1.0.6.jar,yammo,662,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,Create,Alloyed,create-alloyed,KUInlTFo,modrinth,VtGEohEU,BOTH,yes,in-pack,row 131; receipt in candidate-trials/receipts.md
 Content,Create,Azimuth API,azimuth-api,RpH8tmT1,modrinth,dxtZVosY,BOTH,yes,in-pack,row 500; receipt in candidate-trials/receipts.md
 Content,Create,Coasters: Engineered,coasters-engineered,guKf87OB,modrinth,pzBMM4ER,BOTH,yes,in-pack,row 35; receipt in candidate-trials/receipts.md
@@ -482,6 +491,7 @@ Content,Sable,IronSable (Create Aeronautics),ironsable,WB9oQ4EQ,modrinth,gJ94u27
 Content,Sable,Sable Photomancy,sable-schematic-tool,hNGBYvQN,modrinth,hwxjOCxE,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Sable,sable-floaters,sable-floaters,,,PjmCUp0h,BOTH,yes,in-pack,row 77
 Content,Sable,sable-trees-aeronautics-falling-trees,sable-trees-aeronautics-falling-trees,1756903,curseforge,CF 10027901,BOTH,yes,in-pack,row 104; receipt in candidate-trials/receipts.md
+Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc1,modrinth,ds8cqZB1,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,[Let's Do] HerbalBrews,lets-do-herbalbrews,Eh11TaTm,modrinth,kGYbyn9P,BOTH,yes,in-pack,row 578; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,Aether Addon: Emissivity,aether-emissivity,sKHHynnb,modrinth,WrVhiqkc,BOTH,yes,in-pack,row 89; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,,AmbientSounds,ambientsounds,fM515JnW,modrinth,WGalCQAo,BOTH,yes,in-pack,row 224; receipt in candidate-trials/receipts.md
@@ -552,6 +562,7 @@ Cosmetics & Visuals,Create Aeronautics,Create: Assembly Animations,create-assemb
 Cosmetics & Visuals,Create Aeronautics,Create: Wings Plus,create-wings-plus,Nrxm0WXj,modrinth,NmJER9Ru,BOTH,yes,in-pack,row 92; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,Farmer's Delight,Abnormals Delight,abnormals-delight,ts3qjo5t,modrinth,Awq3tnNj,BOTH,yes,in-pack,row 216; receipt in candidate-trials/receipts.md
 Cosmetics & Visuals,Sable,Create: Armored Constructs,create-armored-constructs,3kX39rX0,modrinth,qLUonIb7,BOTH,yes,in-pack,row 144; receipt in candidate-trials/receipts.md
+Quality of Life & Utility,,[EMF] Entity Model Features,entity-model-features,4I1XuqiY,modrinth,aGnXZLgh,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Quality of Life & Utility,,[Let's Do] Camping,lets-do-camping,uJXTNuf0,modrinth,GdYcZwHn,BOTH,yes,in-pack,row 576; receipt in candidate-trials/receipts.md
 Quality of Life & Utility,,[NTGL] NukaTeam's Gun Lib,ntgl,5m2kV8xK,modrinth,zd7xJnqO,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Quality of Life & Utility,,Almanac,almanac,Gi02250Z,modrinth,hvOxynOa,SERVER,yes,in-pack,row 221; receipt in candidate-trials/receipts.md

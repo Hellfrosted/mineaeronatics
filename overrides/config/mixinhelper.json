@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "blacklist": {
+    "mixins": [
+      "com.judiraal.yammo.mixin.minecraft.DataFixersMixin"
+    ]
+  }
+}
