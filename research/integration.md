@@ -1,8 +1,0 @@
-# Integration screening — 2026-11-16
-
-Static checks; [current configuration and issues](../docs/pack-catalog-and-work-orders.md#configuration) supersede proposed pins.
-
-- **EMI:** EMI++ adds collapsible groups and trades (not rebalanced trades), so avoid a duplicate trade viewer by default. Validate EMI Ores/EMI Loot against actual generated ores and effective loot, not display alone. [Chosen stack and runtime evidence](recipe-viewer-conflict.md)
-- **Tectonic 3.0.28:** Declares Lithostitched and Apollib ≥1.1.6; bundles Apollib 1.1.6. Do not add a second copy based only on platform metadata. [3.0.25 config source](https://github.com/Apollounknowndev/tectonic/blob/34241bdb35acda67b5367d49f354c66c05e098e2/src/common/java/dev/worldgen/tectonic/config/ConfigState.java) distinguishes above-sea-level stretching (`vertical_scale`) from peak/plateau elevation (`elevation_boost`); verify exact release and mountain clearance in-world.
-- **Sparse Structures 3.0:** [`spreadFactor`](https://modrinth.com/mod/qwvI41y9) scales linear spacing/separation, not structure count. Check `/dumpstructuresets`, custom factors and the Alex's Caves factor-1 exception on new terrain.
-- **Connected 1.3.3:** [Feature keys](https://github.com/hlysine/create_connected/blob/be43db74eec507325aa29c19cdef11e25f7d02c1/src/main/java/com/hlysine/create_connected/config/CFeatures.java) follow registry paths. Server common settings win; disabling `empty_fan_catalyst` controls dependent variants. `allowDualWildcardLink` alone does not disable wildcard links. Verify existing items, recipes, EMI and multiplayer separately.

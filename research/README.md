@@ -9,3 +9,4 @@ Dated evidence applies only to the inputs and conditions it names. Historical Pa
 - **Flight physics:** [Aeronautics/Sable thrust, push, and lever configs](aeronautics-physics.csv) (knob inventory with formulas and per-SU/top-speed metrics).
 - **Candidates:** [Decisions and source ledger](candidate-decisions.md). Canonical mod lists: [mod registry](mod-registry.csv) (every evaluated mod, grouped by function with add-ons under their main mod, `in_pack` mark) and [pack mods](pack-mods.csv) (current pack only) — regenerate with `python3 candidate-trials/build_mod_registry.py`.
 - **Distribution:** [Release gate and rights evidence](../docs/distribution-release-gate.md).
+- **Layout (2026-12-14 consolidation):** the Pakku build pipeline moved from `research/w10-pakku-slice/` to top-level [`pakku/`](../pakku/full-source/pakku.json); zero-reference Nov-2026 receipts and the superseded reconsideration cluster were deleted (recoverable from git history).

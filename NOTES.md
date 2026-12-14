@@ -32,7 +32,7 @@ in [workflows/](workflows/).
 7. **Commit** to `main`, push, report a tight brief. Fence: `tools/check.py`
    (ruff 0.17.5, export pins, Pakku inventory, unit tests incl. docs fence).
 8. Private build inputs live outside git (`canonical-0.1.2/private/.pakku/…`),
-   checksummed by `research/w10-pakku-slice/full-source/overrides.sha256`;
+   checksummed by `pakku/full-source/overrides.sha256`;
    tracked `overrides/` mirrors them. Keep both in sync.
 
 ## Canonical vocabulary

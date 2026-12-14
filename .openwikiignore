@@ -13,8 +13,8 @@
 !/tools/*.py
 !/tests/*.py
 !/.github/workflows/validate.yml
-!/research/w10-pakku-slice/full-source/*.json
-!/research/w10-pakku-slice/full-source/overrides.sha256
+!/pakku/full-source/*.json
+!/pakku/full-source/overrides.sha256
 !/overrides/config/generatoraccelerator2/compat.toml
 !/overrides/config/generatoraccelerator2/gpu.toml
 !/overrides/config/openloader/packs/**/pack.mcmeta
