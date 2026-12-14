@@ -1,0 +1,807 @@
+{
+  "harness": "v2",
+  "events": [],
+  "boot_ca2": {
+    "done": true,
+    "rc": null,
+    "time": "2026-12-14T11:23:14-0800",
+    "pid": 785518
+  },
+  "boot_build_ready": "TIMEOUT",
+  "reload_ready": "SKIPPED (boot build not READY: TIMEOUT)",
+  "exports": [
+    {
+      "cmd": "complexity export items json all",
+      "announced": null,
+      "files": [
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/alexscaves/underground_cabin_5.nbt",
+          "size": 3036
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_leaf.nbt",
+          "size": 7821
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_main.nbt",
+          "size": 8604
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_sand.nbt",
+          "size": 7364
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_spruce.nbt",
+          "size": 9984
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/betterarcheology/stonehenge_grassy.nbt",
+          "size": 9334
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/betterarcheology/temple_jungle.nbt",
+          "size": 57370
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/betterarcheology/tumulus_grassy.nbt",
+          "size": 7902
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/betterarcheology/underwater_1.nbt",
+          "size": 1948
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_entrance1.nbt",
+          "size": 31799
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_entrance2.nbt",
+          "size": 122203
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_entrance3.nbt",
+          "size": 12772
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_entrance4.nbt",
+          "size": 84309
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower.nbt",
+          "size": 246877
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_east.nbt",
+          "size": 150825
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_north.nbt",
+          "size": 145074
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_northeast.nbt",
+          "size": 6981
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_northwest.nbt",
+          "size": 134994
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_prison.nbt",
+          "size": 9079
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_south.nbt",
+          "size": 146302
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_southeast.nbt",
+          "size": 7135
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_southwest.nbt",
+          "size": 148384
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/cataclysm/sunken_city_lower_treasureroom.nbt",
+          "size": 22120
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/thornborn_towers/thornborn_towers_start.nbt",
+          "size": 18027
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/typhon/typhon_part_0.nbt",
+          "size": 3566
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/typhon/typhon_part_1.nbt",
+          "size": 8257
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/dungeons_arise/typhon/typhon_part_2.nbt",
+          "size": 3611
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/minecraft/trial_chambers/reward/coal_pot.nbt",
+          "size": 420
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/minecraft/trial_chambers/reward/lapis_pot.nbt",
+          "size": 425
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/minecraft/trial_chambers/reward/pot_pot.nbt",
+          "size": 447
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/minecraft/trial_chambers/reward/wind_pot.nbt",
+          "size": 424
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/minecraft/village_swamp/swamp_village_center1.nbt",
+          "size": 1766
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_1.nbt",
+          "size": 40591
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_2.nbt",
+          "size": 42039
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_3.nbt",
+          "size": 42479
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_1.nbt",
+          "size": 2437
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_10.nbt",
+          "size": 1594
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_10b.nbt",
+          "size": 2093
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_11.nbt",
+          "size": 1646
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_11b.nbt",
+          "size": 2192
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_12.nbt",
+          "size": 2132
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_12b.nbt",
+          "size": 2181
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_13.nbt",
+          "size": 3772
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_14.nbt",
+          "size": 4084
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_14b.nbt",
+          "size": 4128
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_15.nbt",
+          "size": 4879
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_15b.nbt",
+          "size": 6091
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_1b.nbt",
+          "size": 2477
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_2.nbt",
+          "size": 2403
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_2b.nbt",
+          "size": 2436
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_3.nbt",
+          "size": 2172
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_3b.nbt",
+          "size": 2223
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_4.nbt",
+          "size": 1644
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_4b.nbt",
+          "size": 2188
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_5.nbt",
+          "size": 2026
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_5b.nbt",
+          "size": 2077
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_6.nbt",
+          "size": 1705
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_6b.nbt",
+          "size": 2257
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_7.nbt",
+          "size": 1649
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_7b.nbt",
+          "size": 2191
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_8.nbt",
+          "size": 2143
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_8b.nbt",
+          "size": 2198
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_9.nbt",
+          "size": 2233
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_event_9b.nbt",
+          "size": 2263
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_path_1.nbt",
+          "size": 450
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_path_2.nbt",
+          "size": 518
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_path_3.nbt",
+          "size": 567
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_path_4.nbt",
+          "size": 393
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_plaza.nbt",
+          "size": 30888
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_1.nbt",
+          "size": 16156
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_2.nbt",
+          "size": 16219
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_3.nbt",
+          "size": 16224
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_1.nbt",
+          "size": 10944
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_2.nbt",
+          "size": 11115
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_3.nbt",
+          "size": 11141
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_left_1.nbt",
+          "size": 7502
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_left_2.nbt",
+          "size": 8267
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_left_3.nbt",
+          "size": 8356
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_right_1.nbt",
+          "size": 8065
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_right_2.nbt",
+          "size": 8267
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_back_right_3.nbt",
+          "size": 8379
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_1.nbt",
+          "size": 10837
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_2.nbt",
+          "size": 10912
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_3.nbt",
+          "size": 11017
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_left_1.nbt",
+          "size": 7487
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_left_2.nbt",
+          "size": 8231
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_left_3.nbt",
+          "size": 8266
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_right_1.nbt",
+          "size": 8028
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_right_2.nbt",
+          "size": 8207
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_front_right_3.nbt",
+          "size": 8224
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_1.nbt",
+          "size": 16214
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_2.nbt",
+          "size": 16303
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_3.nbt",
+          "size": 16291
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_back_1.nbt",
+          "size": 11035
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_back_2.nbt",
+          "size": 11184
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_back_3.nbt",
+          "size": 11173
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_front_1.nbt",
+          "size": 10909
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_front_2.nbt",
+          "size": 11003
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_front_3.nbt",
+          "size": 11087
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_short_1.nbt",
+          "size": 8002
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_short_2.nbt",
+          "size": 8117
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_gate_short_3.nbt",
+          "size": 8125
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_short_1.nbt",
+          "size": 7939
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_short_2.nbt",
+          "size": 8068
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/stray_fort/stray_fort_wall_short_3.nbt",
+          "size": 8065
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/trident_trials_monument/main/trident_trial_main_drowned_layer_core.nbt",
+          "size": 4085
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/undead_crypt/undead_crypt_spawner_room_3.nbt",
+          "size": 13688
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/underground_house/underground_house_trap_4.nbt",
+          "size": 2837
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/nova_structures/wild_ruin/wild_ruin_3.nbt",
+          "size": 1258
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/3_way.nbt",
+          "size": 803
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/4_way.nbt",
+          "size": 807
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/chest_corridor.nbt",
+          "size": 1097
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/crossing.nbt",
+          "size": 3569
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/divider_1.nbt",
+          "size": 741
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/divider_2.nbt",
+          "size": 725
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/divider_3.nbt",
+          "size": 760
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/empty_crossing.nbt",
+          "size": 2966
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/fountain_crossing.nbt",
+          "size": 3312
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/library_big.nbt",
+          "size": 7902
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/library_small.nbt",
+          "size": 4498
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/mobs/enderman.nbt",
+          "size": 779
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/mobs/endermite.nbt",
+          "size": 812
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/pillar_crossing.nbt",
+          "size": 3368
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/portal_room.nbt",
+          "size": 6201
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/prison.nbt",
+          "size": 2282
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/stairs.nbt",
+          "size": 1288
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/stairs_straight.nbt",
+          "size": 1780
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/start_crossing.nbt",
+          "size": 3580
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/start_stairs.nbt",
+          "size": 3076
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/storage_crossing.nbt",
+          "size": 4411
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/straight.nbt",
+          "size": 931
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/terminator.nbt",
+          "size": 349
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/end/turn.nbt",
+          "size": 760
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/3_way.nbt",
+          "size": 823
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/4_way.nbt",
+          "size": 802
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/chest_corridor.nbt",
+          "size": 1105
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/crossing.nbt",
+          "size": 3589
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/divider_1.nbt",
+          "size": 718
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/divider_2.nbt",
+          "size": 770
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/divider_3.nbt",
+          "size": 710
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/empty_crossing.nbt",
+          "size": 2901
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/fountain_crossing.nbt",
+          "size": 3181
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/library_big.nbt",
+          "size": 7502
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/library_small.nbt",
+          "size": 4286
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/mobs/wither_skeleton.nbt",
+          "size": 838
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/pillar_crossing.nbt",
+          "size": 3226
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/portal_room.nbt",
+          "size": 4975
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/prison.nbt",
+          "size": 2168
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/stairs.nbt",
+          "size": 1269
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/stairs_straight.nbt",
+          "size": 1795
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/start_crossing.nbt",
+          "size": 3595
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/start_stairs.nbt",
+          "size": 1262
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/storage_crossing.nbt",
+          "size": 3470
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/straight.nbt",
+          "size": 965
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/terminator.nbt",
+          "size": 412
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/repurposed_structures/strongholds/nether/turn.nbt",
+          "size": 809
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/terralith/underground/giant_bee_hive_2.nbt",
+          "size": 6723
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/cache/structures/villagesandpillages/village_witch/center/center_01.nbt",
+          "size": 3613
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/config/spark/tmp-client/spark-205ff7128cc41-profile-data.jfr.tmp",
+          "size": 28715
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/config/spark/tmp-client/spark-2060ddaa9c18c-profile-data.jfr.tmp",
+          "size": 25432
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_11.53.42-server.txt",
+          "size": 657519
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/logs/debug.log",
+          "size": 37866491
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/logs/latest.log",
+          "size": 232845584
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/recipe_graph.bin",
+          "size": 1123496
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/entities/r.39062.39062.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.-15.17.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.-7.20.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.1.3.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.19.-17.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.20.-18.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.3.-2.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.3.11.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.35.-37.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.39062.39062.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.39062.39063.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.39063.39062.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.39063.39063.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.4.-8.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/poi/r.8.-14.mca",
+          "size": 0
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.26041.26041.srn",
+          "size": 101024
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/minecraft_overworld/r.3.-6.srn",
+          "size": 827372
+        },
+        {
+          "path": "/var/opencode-tmp/server-test-ca/world/streamsreflowing/overworld/structure_promises.txt",
+          "size": 454
+        }
+      ],
+      "timed_out": false,
+      "batch": [
+        "[11:50:15] [Server thread/INFO] [minecraft/MinecraftServer]: \u26a0 Analysis engine is not ready yet!",
+        "[11:50:15] [Server thread/INFO] [minecraft/MinecraftServer]: \ud83d\udce6 Analysis Caches",
+        "[11:50:15] [Server thread/INFO] [minecraft/MinecraftServer]:     \u2022 machine_registry: present (4.0 KB, 4m 32s old) /var/opencode-tmp/server-test-ca/world/data/complexityanalyzer/machine_registry.bin",
+        "[11:50:15] [Server thread/INFO] [minecraft/MinecraftServer]: \u26a0 Analysis engine is not ready yet!",
+        "[11:50:15] [Server thread/INFO] [minecraft/MinecraftServer]:     \ud83d\udca1 Tip: Current state: ANALYZING",
+        "\u001b[1;31m[11:50:19.636] [Complexity-Compute-1/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/components/Button for invalid dist DEDICATED_SERVER ",
+        "\u001b[m\u001b[1;31m[11:50:19.637] [Complexity-Compute-1/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/components/Button for invalid dist DEDICATED_SERVER ",
+        "\u001b[m\u001b[1;31m[11:50:19.638] [Complexity-Compute-1/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/components/Button for invalid dist DEDICATED_SERVER ",
+        "[11:50:27] [Complexity-ForkJoin-5/INFO] [fastsuite/]: Constructed recipe list for minecraft:crafting in 31.97 ms. 21412/28817 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-7/INFO] [fastsuite/]: Constructed recipe list for justenoughbreeding:transformation in 82.59 \u03bcs. 0/126 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-3/INFO] [fastsuite/]: Constructed recipe list for minecraft:smelting in 386.9 \u03bcs. 702/702 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-2/INFO] [fastsuite/]: Constructed recipe list for minecraft:campfire_cooking in 1.074 ms. 250/250 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-0/INFO] [fastsuite/]: Constructed recipe list for create:mechanical_crafting in 145.6 \u03bcs. 0/292 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-1/INFO] [fastsuite/]: Constructed recipe list for aether:enchanting in 78.57 \u03bcs. 0/138 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-6/INFO] [fastsuite/]: Constructed recipe list for minecraft:stonecutting in 3.780 ms. 6850/6850 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-3/INFO] [fastsuite/]: Constructed recipe list for minecraft:smoking in 146.9 \u03bcs. 270/270 recipes are parallelized.",
+        "[11:50:27] [Complexity-ForkJoin-4/INFO] [fastsuite/]: Constructed recipe list for minecraft:blasting in 177.8 \u03bcs. 310/310 recipes are parallelized.",
+        "[11:50:29] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Autonomous dynamic probe complete: discovered 0 new recipes across 0 dynamic type(s).",
+        "[11:50:29] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Runtime scan complete: 55298 scanned, 54705 harvested, 593 rejected, 0 failed",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MobPropertyProvider...",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Loading all final geo-data from disk...",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Global block rarity cache is empty (no data loaded).",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Finished loading geo-data. Found data for 0 dimensions.",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Resource sources configured with 7 providers. Initializing all...",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing 7 resource sources concurrently...",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [VTS] Starting VillagerTradeSource initialization...",
+        "[11:50:30] [Server thread/INFO] [Complexity Analyzer/]: [FarmingSource] Initializing...",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: VillagerTradeSource in 172ms",
+        "[11:50:30] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [HardcodedSources] Initializing dynamic sources...",
+        "[11:51:01] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [HardcodedSources] Initialized in 31010ms. Static entries: 457",
+        "[11:51:01] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: HardcodedSources in 31010ms",
+        "[11:51:01] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initialized resource source: PassiveProductionSource in 8ms",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}",
+        "[11:51:18] [Complexity-Compute-2/INFO] [Supplementaries/]: Searching for closest structure among [dungeons_arise:monastery] from position BlockPos{x=480, y=72, z=-640}"
+      ]
+    }
+  ],
+  "analyze_picks": [
+    "minecraft:netherite_ingot"
+  ],
+  "stop_ca2_rc": 1,
+  "restore": {
+    "atl_sha256": "05dea4e7a7ca3c6e11804adc79cee3534eb3f2ef1ea49bbf9afb839227e3bba5",
+    "expected": "05dea4e7a7ca3c6e11804adc79cee3534eb3f2ef1ea49bbf9afb839227e3bba5",
+    "ca_present_after": false
+  },
+  "boot_atl2": {
+    "done": true,
+    "rc": null,
+    "time": "2026-12-14T12:00:33-0800",
+    "pid": 823572
+  },
+  "stop_atl2_rc": 0
+}

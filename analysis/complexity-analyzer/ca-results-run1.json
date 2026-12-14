@@ -1,0 +1,9 @@
+{
+  "events": [],
+  "boot_ca": {
+    "done_in_log": true,
+    "exited_early": false,
+    "rc_at_done": null,
+    "time": "2026-12-14T10:55:19-0800"
+  }
+}

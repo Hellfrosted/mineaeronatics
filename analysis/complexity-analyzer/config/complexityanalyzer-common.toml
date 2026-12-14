@@ -1,0 +1,90 @@
+[system]
+	# Maximum number of threads for analysis and geo-scanning.
+	# 0 = unlimited (uses all available CPU cores minus 2)
+	# 
+	# NOTE: If set higher than available CPU cores, the config value will automatically reset to 0.
+	maxThreads = 0
+	# Cache expensive analysis results to disk (per-world). Covers:
+	#   - the harvested recipe graph (static scan + dynamic probe + fluid scan)
+	#   - the machine registry (block/BlockEntity reflective scan)
+	#   - block-break drops, loot tables, crop farming and mob drops
+	# When enabled, those scans run only once per recipe/mod set; later loads restore
+	# the data instantly. The caches auto-invalidate when recipes, blocks, items, mods,
+	# entities, the geo-scan or graph-affecting config change. Disable to always rebuild.
+	# Manage with /complexity system cache info|clear.
+	enableCache = true
+
+[solver]
+	# Default: 1.0
+	# Range: 0.1 ~ 1000.0
+	baseComplexity = 1.0
+	# Default: 1000
+	# Range: 10 ~ 10000
+	maxIterations = 1000
+	# Default: 1.0E-9
+	# Range: 1.0E-12 ~ 0.001
+	convergenceThreshold = 1.0E-9
+	# Max item variants kept per ingredient slot (e.g. for tag ingredients like 'any plank').
+	# Higher = more accurate cost for broad tags, at a bit more solver work.
+	# Default: 100
+	# Range: 1 ~ 1000
+	maxIngredientVariants = 100
+	# [DEPRECATED] This option is scheduled for removal in future updates.
+	# Items probed per recipe type when detecting dynamically generated recipes,
+	# spread evenly across the item registry. Higher = better chance to catch generators
+	# that fire on only a few items, at slightly more startup cost.
+	# Default: 1024
+	# Range: 16 ~ 1048576
+	detectionSampleSize = 1024
+
+[costs]
+	# Default: 0.1
+	# Range: 0.0 ~ 100.0
+	mobDifficultyScaler = 0.1
+	# Default: 20.0
+	# Range: 1.0 ~ 500.0
+	bossRarityMultiplier = 20.0
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	timeCostMultiplier = 0.01
+	# Default: 0.005
+	# Range: 0.0 ~ 1.0
+	farmingTimeCostMultiplier = 0.005
+	# Default: 10.0
+	# Range: 0.0 ~ 1000.0
+	baseActionCost = 10.0
+	# Multiplier for fluid costs in recipes
+	# Default: 1.0
+	# Range: 0.01 ~ 10.0
+	fluidNormalizationFactor = 1.0
+
+[machine_tax]
+	# Machine Tax - adds a percentage of machine/equipment complexity
+	# to the final complexity of crafted items.
+	# 
+	# Example: If Furnace has complexity 10.0 and tax is 7.5%,
+	# then smelted items get +0.75 complexity added to their recipe cost.
+	# Enable machine tax calculation
+	enabled = true
+	# Tax percentage in user-friendly format (0.0 to 100.0)
+	# Default: 5.0 means 5.0% of machine complexity is added as tax
+	# Default: 5.0
+	# Range: 0.0 ~ 100.0
+	percentage = 5.0
+	# Base complexity for machines when they are not yet calculated (used as fallback)
+	# Default: 100.0
+	# Range: 0.0 ~ 1000000.0
+	baseComplexity = 100.0
+
+[web_server]
+	# IP address or domain of the server for the web dashboard.
+	# If set to 127.0.0.1, players will see a tip suggesting to change it to a public IP for remote connections.
+	ip = "127.0.0.1"
+	# Dedicated port for the web dashboard server.
+	# 0 = multiplex on the main Minecraft server port (default).
+	# 1024-65535 = bind a separate standalone HTTP/WebSocket server to this port.
+	port = 0
+	# Secret access token for the web dashboard URL.
+	# Automatically generated on first launch and saved to config.
+	# You can change this to any custom secret string (e.g. 'my-secret-key') to keep a permanent URL.
+	token = ""
