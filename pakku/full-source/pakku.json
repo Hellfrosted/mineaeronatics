@@ -47,6 +47,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "irisbonk": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "item-descriptions": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -120,6 +124,10 @@
       "update_strategy": "NONE"
     },
     "unilib": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "veil-bonk": {
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
