@@ -1,0 +1,742 @@
+
+===== RUN1 /var/opencode-tmp/ca-run.log =====
+[2026-12-14T10:48:42-0800] LOCK acquired; holder written
+[2026-12-14T10:48:42-0800] EVIDENCE === EV 2026-12-14T10:48:42-0800 label=start-of-run === :: pgrep java: EMPTY ;; server proc: none ;; flock -n probe exit=1 (HELD)
+[2026-12-14T10:48:42-0800] BOOT[ca] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T10:48:42-0800] EVIDENCE === EV 2026-12-14T10:48:42-0800 label=boot[ca]-just-started === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pt
+[2026-12-14T10:48:47-0800] EVIDENCE === EV 2026-12-14T10:48:47-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:48:55-0800] [srv:ca] [m[33m[10:48:55.777] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[DISTXFORM-SAMPLE] [2026-12-14T10:48:56-0800] [srv:ca] [m[1;31m[10:48:56.582] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/components/AbstractWidget for invalid dist DEDICATED_SERVER
+[DISTXFORM-SAMPLE] [2026-12-14T10:48:58-0800] [srv:ca] [m[1;31m[10:48:58.431] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER
+[DISTXFORM-SAMPLE] [2026-12-14T10:48:58-0800] [srv:ca] [m[1;31m[10:48:58.520] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/mojang/blaze3d/systems/RenderSystem for invalid dist DEDICATED_SERVER
+[2026-12-14T10:49:09-0800] [srv:ca] [10:49:09] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.StateTestingPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinOffsetPredicate, dev.streamsreflowing.neoforge.mixin.StateTestingPredicateMixin] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.StateTestingPredicate.force=true)
+[2026-12-14T10:49:09-0800] [srv:ca] [10:49:09] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AnyOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAnyOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AnyOfPredicate.force=true)
+[2026-12-14T10:49:09-0800] [srv:ca] [10:49:09] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AllOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAllOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AllOfPredicate.force=true)
+[2026-12-14T10:49:47-0800] EVIDENCE === EV 2026-12-14T10:49:47-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:50:19-0800] [srv:ca] [10:50:19] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T10:50:20-0800] [srv:ca] [10:50:20] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T10:50:20-0800] [srv:ca] [10:50:20] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T10:50:47-0800] EVIDENCE === EV 2026-12-14T10:50:47-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:51:47-0800] EVIDENCE === EV 2026-12-14T10:51:47-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:52:47-0800] EVIDENCE === EV 2026-12-14T10:52:47-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:53:48-0800] EVIDENCE === EV 2026-12-14T10:53:48-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:54:49-0800] EVIDENCE === EV 2026-12-14T10:54:49-0800 label=boot[ca]-waiting === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746
+[2026-12-14T10:55:19-0800] [srv:ca] [10:55:19] [Server thread/INFO] [minecraft/DedicatedServer]: Done (100.848s)! For help, type "help"
+[2026-12-14T10:55:19-0800] BOOT[ca] 'Done (' seen in log; proc alive=True
+[2026-12-14T10:55:19-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:55:39-0800] RECV[ca] after 'complexity system status' (52 lines):
+[2026-12-14T10:55:39-0800] SEND[ca] >>> complexity system reload
+[2026-12-14T10:55:53-0800] [srv:ca] [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 81ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T10:55:53-0800] [srv:ca] [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 8
+[2026-12-14T10:55:53-0800] [srv:ca] [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 8 threads...
+[2026-12-14T10:55:53-0800] [srv:ca] [10:55:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T10:55:56-0800] [srv:ca] [m[10:55:56] [Server thread/INFO] [ne.sp.cr.CreateAeronauticsAutomatedLogistics/]: Ship body directory migration complete: migrated=0, ambiguous=0, conflicts=0, refused=0. No Sable storage was modified.
+[2026-12-14T10:56:05-0800] [srv:ca] [m[10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:56:05-0800] [srv:ca] [10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:56:05-0800] [srv:ca] [m[10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:56:05-0800] [srv:ca] [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: Reload requested. Scheduling on server thread...
+[2026-12-14T10:56:05-0800] [srv:ca] [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 1: Shutdown ===
+[2026-12-14T10:56:05-0800] [srv:ca] [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: All caches cleared.
+[2026-12-14T10:56:05-0800] [srv:ca] [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 2: Shutdown Thread Pools ===
+[2026-12-14T10:56:05-0800] [srv:ca] [m[10:56:05] [Server thread/WARN] [Complexity Analyzer/]: ComputePool did not terminate gracefully. Forcing shutdownNow...
+[2026-12-14T10:56:07-0800] [srv:ca] [m[10:56:07] [Server thread/WARN] [Complexity Analyzer/]: 1 worker threads still active after shutdown (Compute: 1, ForkJoin: 0) — will terminate with JVM
+[2026-12-14T10:56:07-0800] [srv:ca] [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 3: Restart ===
+[2026-12-14T10:56:07-0800] [srv:ca] [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 8
+[2026-12-14T10:56:07-0800] [srv:ca] [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Starting fresh analysis...
+[2026-12-14T10:56:07-0800] [srv:ca] [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 8 threads...
+[2026-12-14T10:56:07-0800] [srv:ca] [m[10:56:07] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T10:56:09-0800] RECV[ca] after 'complexity system reload' (13479 lines):
+[2026-12-14T10:56:09-0800]   | [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 81ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T10:56:09-0800]   | [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 8
+[2026-12-14T10:56:09-0800]   | [10:55:53] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 8 threads...
+[2026-12-14T10:56:09-0800]   | [10:55:53] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T10:56:09-0800]   | [m[10:55:56] [Server thread/INFO] [ne.sp.cr.CreateAeronauticsAutomatedLogistics/]: Ship body directory migration complete: migrated=0, ambiguous=0, conflicts=0, refused=0. No Sable storage was modified.
+[2026-12-14T10:56:09-0800]   | [m[10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:56:09-0800]   | [10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:56:09-0800]   | [m[10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:56:09-0800]   | [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: Reload requested. Scheduling on server thread...
+[2026-12-14T10:56:09-0800]   | [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 1: Shutdown ===
+[2026-12-14T10:56:09-0800]   | [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: All caches cleared.
+[2026-12-14T10:56:09-0800]   | [10:56:05] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 2: Shutdown Thread Pools ===
+[2026-12-14T10:56:09-0800]   | [m[10:56:05] [Server thread/WARN] [Complexity Analyzer/]: ComputePool did not terminate gracefully. Forcing shutdownNow...
+[2026-12-14T10:56:09-0800]   | [m[10:56:07] [Server thread/WARN] [Complexity Analyzer/]: 1 worker threads still active after shutdown (Compute: 1, ForkJoin: 0) — will terminate with JVM
+[2026-12-14T10:56:09-0800]   | [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: === RELOAD Phase 3: Restart ===
+[2026-12-14T10:56:09-0800]   | [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 8
+[2026-12-14T10:56:09-0800]   | [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Starting fresh analysis...
+[2026-12-14T10:56:09-0800]   | [10:56:07] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 8 threads...
+[2026-12-14T10:56:09-0800]   | [m[10:56:07] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T10:56:09-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:56:09-0800] [srv:ca] [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:56:09-0800] [srv:ca] [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:56:09-0800] [srv:ca] [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:56:29-0800] RECV[ca] after 'complexity system status' (22890 lines):
+[2026-12-14T10:56:29-0800]   | [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:56:29-0800]   | [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:56:29-0800]   | [10:56:09] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:56:30-0800] EVIDENCE === EV 2026-12-14T10:56:29-0800 label=reload-poll-1 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T10:57:00-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:57:00-0800] [srv:ca] [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:57:00-0800] [srv:ca] [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:57:00-0800] [srv:ca] [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:57:20-0800] RECV[ca] after 'complexity system status' (23376 lines):
+[2026-12-14T10:57:20-0800]   | [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:57:20-0800]   | [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:57:20-0800]   | [10:57:00] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:57:20-0800] EVIDENCE === EV 2026-12-14T10:57:20-0800 label=reload-poll-2 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T10:57:50-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:57:50-0800] [srv:ca] [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:57:50-0800] [srv:ca] [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:57:50-0800] [srv:ca] [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:58:10-0800] RECV[ca] after 'complexity system status' (19191 lines):
+[2026-12-14T10:58:10-0800]   | [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:58:10-0800]   | [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:58:10-0800]   | [10:57:50] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:58:10-0800] EVIDENCE === EV 2026-12-14T10:58:10-0800 label=reload-poll-3 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 771571 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve             
+[2026-12-14T10:58:40-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:58:40-0800] [srv:ca] [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:58:40-0800] [srv:ca] [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:58:40-0800] [srv:ca] [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:59:00-0800] RECV[ca] after 'complexity system status' (21552 lines):
+[2026-12-14T10:59:00-0800]   | [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:59:00-0800]   | [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:59:00-0800]   | [10:58:40] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:59:01-0800] EVIDENCE === EV 2026-12-14T10:59:01-0800 label=reload-poll-4 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T10:59:31-0800] SEND[ca] >>> complexity system status
+[2026-12-14T10:59:31-0800] [srv:ca] [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:59:31-0800] [srv:ca] [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:59:31-0800] [srv:ca] [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:59:51-0800] RECV[ca] after 'complexity system status' (19650 lines):
+[2026-12-14T10:59:51-0800]   | [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T10:59:51-0800]   | [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T10:59:51-0800]   | [10:59:31] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T10:59:51-0800] EVIDENCE === EV 2026-12-14T10:59:51-0800 label=reload-poll-5 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T11:00:21-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:00:41-0800] RECV[ca] after 'complexity system status' (20 lines):
+[2026-12-14T11:00:41-0800] EVIDENCE === EV 2026-12-14T11:00:41-0800 label=reload-poll-6 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T11:00:41-0800] [srv:ca] [mException in thread "Immersive Optimization Worker" [11:00:41] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure idas:collectors_museum/collectors_museum1
+[2026-12-14T11:00:41-0800] [srv:ca] [11:00:41] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:00:41-0800] [srv:ca] [11:00:41] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:00:41-0800] [srv:ca] [11:00:41] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:01:11-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:01:26-0800] [srv:ca] [m[11:01:26] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure idas:collectors_museum/collectors_museum2
+[2026-12-14T11:01:26-0800] [srv:ca] [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:01:26-0800] [srv:ca] [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:01:26-0800] [srv:ca] [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:01:31-0800] RECV[ca] after 'complexity system status' (202 lines):
+[2026-12-14T11:01:31-0800]   | [m[11:01:26] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure idas:collectors_museum/collectors_museum2
+[2026-12-14T11:01:31-0800]   | [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:01:31-0800]   | [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:01:31-0800]   | [11:01:26] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:01:31-0800] EVIDENCE === EV 2026-12-14T11:01:31-0800 label=reload-poll-7 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T11:02:01-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:02:01-0800] [srv:ca] [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:02:01-0800] [srv:ca] [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:02:01-0800] [srv:ca] [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:02:21-0800] RECV[ca] after 'complexity system status' (20787 lines):
+[2026-12-14T11:02:21-0800]   | [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:02:21-0800]   | [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:02:21-0800]   | [11:02:01] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:02:22-0800] EVIDENCE === EV 2026-12-14T11:02:22-0800 label=reload-poll-8 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T11:02:52-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:02:53-0800] [srv:ca] [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:02:53-0800] [srv:ca] [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:02:53-0800] [srv:ca] [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:03:12-0800] RECV[ca] after 'complexity system status' (12699 lines):
+[2026-12-14T11:03:12-0800]   | [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:03:12-0800]   | [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:03:12-0800]   | [11:02:53] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:03:12-0800] EVIDENCE === EV 2026-12-14T11:03:12-0800 label=reload-poll-9 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946
+[2026-12-14T11:03:42-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:03:42-0800] [srv:ca] [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:03:42-0800] [srv:ca] [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:03:42-0800] [srv:ca] [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:04:02-0800] RECV[ca] after 'complexity system status' (21825 lines):
+[2026-12-14T11:04:02-0800]   | [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:04:02-0800]   | [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:04:02-0800]   | [11:03:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:04:02-0800] EVIDENCE === EV 2026-12-14T11:04:02-0800 label=reload-poll-10 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:04:32-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:04:33-0800] [srv:ca] [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:04:33-0800] [srv:ca] [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:04:33-0800] [srv:ca] [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:04:52-0800] RECV[ca] after 'complexity system status' (20163 lines):
+[2026-12-14T11:04:52-0800]   | [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:04:52-0800]   | [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:04:52-0800]   | [11:04:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:04:53-0800] EVIDENCE === EV 2026-12-14T11:04:53-0800 label=reload-poll-11 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:05:23-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:05:43-0800] RECV[ca] after 'complexity system status' (471 lines):
+[2026-12-14T11:05:43-0800] EVIDENCE === EV 2026-12-14T11:05:43-0800 label=reload-poll-12 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:06:13-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:06:13-0800] [srv:ca] [m[11:06:13] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure taxtg:giant_jungle_tree
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:06:13-0800] [srv:ca] [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:06:17-0800] [srv:ca] [m[11:06:17] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure graveyard:giant_mushroom/brown_cap/giant_brown_mushroom_cap_01
+[2026-12-14T11:06:33-0800] RECV[ca] after 'complexity system status' (13224 lines):
+[2026-12-14T11:06:33-0800]   | [m[11:06:13] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure taxtg:giant_jungle_tree
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:06:33-0800]   | [11:06:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:06:33-0800]   | [m[11:06:17] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure graveyard:giant_mushroom/brown_cap/giant_brown_mushroom_cap_01
+[2026-12-14T11:06:33-0800] EVIDENCE === EV 2026-12-14T11:06:33-0800 label=reload-poll-13 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:07:03-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:07:04-0800] [srv:ca] [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:07:04-0800] [srv:ca] [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:07:04-0800] [srv:ca] [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:07:23-0800] RECV[ca] after 'complexity system status' (20078 lines):
+[2026-12-14T11:07:23-0800]   | [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:07:23-0800]   | [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:07:23-0800]   | [11:07:04] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:07:23-0800] EVIDENCE === EV 2026-12-14T11:07:23-0800 label=reload-poll-14 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:07:53-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:07:54-0800] [srv:ca] [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:07:54-0800] [srv:ca] [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:07:54-0800] [srv:ca] [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:08:13-0800] RECV[ca] after 'complexity system status' (18376 lines):
+[2026-12-14T11:08:13-0800]   | [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:08:13-0800]   | [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:08:13-0800]   | [11:07:54] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:08:14-0800] EVIDENCE === EV 2026-12-14T11:08:14-0800 label=reload-poll-15 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 778812 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve            
+[2026-12-14T11:08:44-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:08:44-0800] [srv:ca] [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:08:44-0800] [srv:ca] [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:08:44-0800] [srv:ca] [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:09:04-0800] RECV[ca] after 'complexity system status' (11626 lines):
+[2026-12-14T11:09:04-0800]   | [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:09:04-0800]   | [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:09:04-0800]   | [11:08:44] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:09:04-0800] EVIDENCE === EV 2026-12-14T11:09:04-0800 label=reload-poll-16 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:09:34-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:09:34-0800] [srv:ca] [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:09:34-0800] [srv:ca] [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:09:34-0800] [srv:ca] [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:09:54-0800] RECV[ca] after 'complexity system status' (1800 lines):
+[2026-12-14T11:09:54-0800]   | [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:09:54-0800]   | [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:09:54-0800]   | [11:09:34] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:09:54-0800] EVIDENCE === EV 2026-12-14T11:09:54-0800 label=reload-poll-17 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:10:24-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:10:44-0800] RECV[ca] after 'complexity system status' (772 lines):
+[2026-12-14T11:10:45-0800] EVIDENCE === EV 2026-12-14T11:10:44-0800 label=reload-poll-18 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:11:15-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:11:35-0800] RECV[ca] after 'complexity system status' (62 lines):
+[2026-12-14T11:11:35-0800] EVIDENCE === EV 2026-12-14T11:11:35-0800 label=reload-poll-19 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:11:58-0800] [srv:ca] [m[11:11:58] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:keep_kayra/keep_kayra_main_0
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:11:58-0800] [srv:ca] [11:11:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:12:05-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:12:25-0800] RECV[ca] after 'complexity system status' (501 lines):
+[2026-12-14T11:12:25-0800] EVIDENCE === EV 2026-12-14T11:12:25-0800 label=reload-poll-20 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:12:38-0800] [srv:ca] [m[11:12:38] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.30 seconds (should be max 0.05)
+[2026-12-14T11:12:38-0800] [srv:ca] [11:12:38] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T11:12:55-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:13:10-0800] [srv:ca] [m[11:13:10] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:13:10-0800] [srv:ca] [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:13:14-0800] [srv:ca] [m[11:13:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID b7950186-64e5-46c5-9c5d-384ddd7452fc
+[2026-12-14T11:13:14-0800] [srv:ca] java.lang.Error: ServerHangWatchdog detected that a single server tick took 180298112.00 seconds (should be max 0.05)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.processBlock(MachineRegistry.java:209)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:161)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.processBlock(MachineRegistry.java:209)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:161)
+[2026-12-14T11:13:14-0800] [srv:ca] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62)
+[2026-12-14T11:13:14-0800] [srv:ca] [11:13:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 49a635da-6784-453a-bbfa-9e404eb07b37
+[2026-12-14T11:13:14-0800] [srv:ca] [11:13:14] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_11.13.14-server.txt
+[2026-12-14T11:13:15-0800] RECV[ca] after 'complexity system status' (2980 lines):
+[2026-12-14T11:13:15-0800]   | [m[11:13:10] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:13:15-0800]   | [11:13:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:13:15-0800]   | [m[11:13:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID b7950186-64e5-46c5-9c5d-384ddd7452fc
+[2026-12-14T11:13:15-0800]   | java.lang.Error: ServerHangWatchdog detected that a single server tick took 180298112.00 seconds (should be max 0.05)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.processBlock(MachineRegistry.java:209)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:161)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.processBlock(MachineRegistry.java:209)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:161)
+[2026-12-14T11:13:15-0800]   | 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62)
+[2026-12-14T11:13:15-0800]   | [11:13:14] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 49a635da-6784-453a-bbfa-9e404eb07b37
+[2026-12-14T11:13:15-0800]   | [11:13:14] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_11.13.14-server.txt
+[2026-12-14T11:13:15-0800] EVIDENCE === EV 2026-12-14T11:13:15-0800 label=reload-poll-21 === :: pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; server pid=758224 poll=None ;; pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,74694
+[2026-12-14T11:13:45-0800] SEND[ca] >>> complexity system status
+[2026-12-14T11:13:45-0800] FINALLY: java still present [758224]; pgrep=[758224] (check ancestry before kill)
+[2026-12-14T11:13:45-0800] EVIDENCE === EV 2026-12-14T11:13:45-0800 label=finally-java-present === :: pgrep java: 758224 [java] <defunct> ;; server proc: none ;; flock -n probe exit=1 (HELD)
+[2026-12-14T11:13:45-0800] LOCK released; holder removed
+
+===== RUN2 /var/opencode-tmp/ca-run2.log =====
+[2026-12-14T11:16:43-0800] LOCK acquired; holder written
+[2026-12-14T11:16:43-0800] EVIDENCE === EV 2026-12-14T11:16:43-0800 label=v2-start === ;; pgrep java: EMPTY ;; flock -n probe exit=1 (HELD)
+[2026-12-14T11:16:43-0800] BOOT[ca2] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T11:16:43-0800] EVIDENCE === EV 2026-12-14T11:16:43-0800 label=boot[ca2]-just-started === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=0
+[2026-12-14T11:16:48-0800] EVIDENCE === EV 2026-12-14T11:16:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1390
+[2026-12-14T11:16:57-0800] [srv:ca2] [m[33m[11:16:57.724] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[2026-12-14T11:17:11-0800] [srv:ca2] [11:17:11] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.StateTestingPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinOffsetPredicate, dev.streamsreflowing.neoforge.mixin.StateTestingPredicateMixin] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.StateTestingPredicate.force=true)
+[2026-12-14T11:17:11-0800] [srv:ca2] [11:17:11] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AnyOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAnyOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AnyOfPredicate.force=true)
+[2026-12-14T11:17:11-0800] [srv:ca2] [11:17:11] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AllOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAllOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AllOfPredicate.force=true)
+[2026-12-14T11:17:48-0800] EVIDENCE === EV 2026-12-14T11:17:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=4954
+[2026-12-14T11:18:16-0800] [srv:ca2] [11:18:16] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:18:16-0800] [srv:ca2] [11:18:16] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:18:16-0800] [srv:ca2] [11:18:16] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:18:48-0800] EVIDENCE === EV 2026-12-14T11:18:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=5392
+[2026-12-14T11:19:48-0800] EVIDENCE === EV 2026-12-14T11:19:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=7896
+[2026-12-14T11:20:48-0800] EVIDENCE === EV 2026-12-14T11:20:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=11131
+[2026-12-14T11:21:48-0800] EVIDENCE === EV 2026-12-14T11:21:48-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=12832
+[2026-12-14T11:22:49-0800] EVIDENCE === EV 2026-12-14T11:22:49-0800 label=boot[ca2]-waiting === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=13213
+[2026-12-14T11:23:10-0800] [srv:ca2] [11:23:10] [Server thread/INFO] [minecraft/DedicatedServer]: Done (86.793s)! For help, type "help"
+[2026-12-14T11:23:14-0800] BOOT[ca2] Done in log + alive=True pid=785518
+[2026-12-14T11:23:46-0800] [srv:ca2] [11:23:46] [Server thread/INFO] [Complexity Analyzer/]: [GameRegistryManager] Initialized in 155ms. Blocks: 56709, Items: 64185, Fluids: 870, RecipeTypes: 236, EntityTypes: 1736, Professions: 30
+[2026-12-14T11:23:46-0800] [srv:ca2] [11:23:46] [Server thread/INFO] [Complexity Analyzer/]: Initializing ThreadPoolManager with parallelism = 8
+[2026-12-14T11:23:46-0800] [srv:ca2] [11:23:46] [Server thread/INFO] [Complexity Analyzer/]: Starting full build on 8 threads...
+[2026-12-14T11:23:46-0800] [srv:ca2] [11:23:46] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Initializing MachineRegistry...
+[2026-12-14T11:23:48-0800] [srv:ca2] [m[11:23:48] [Server thread/INFO] [ne.sp.cr.CreateAeronauticsAutomatedLogistics/]: Ship body directory migration complete: migrated=0, ambiguous=0, conflicts=0, refused=0. No Sable storage was modified.
+[2026-12-14T11:23:49-0800] CA init line wait done after 35s alive=True
+[2026-12-14T11:23:49-0800] EVIDENCE === EV 2026-12-14T11:23:49-0800 label=ca-init-waited === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=13632
+[2026-12-14T11:23:49-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:23:57-0800] [srv:ca2] [m[11:23:57] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:23:57-0800] [srv:ca2] [m[11:23:57] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:23:57-0800] [srv:ca2] [11:23:57] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:24:04-0800] RECV[ca2] 'complexity system status' filtered=12989 total_srv=26722
+[2026-12-14T11:24:04-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:24:04-0800] [srv:ca2] [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:24:04-0800] [srv:ca2] [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:24:04-0800] [srv:ca2] [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:24:16-0800] RECV[ca2] 'complexity system status' filtered=13657 total_srv=40389
+[2026-12-14T11:24:16-0800]   | [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:24:16-0800]   | [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:24:16-0800]   | [11:24:04] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:24:16-0800] WAIT_READY[boot-build] state=ANALYZING poll=1
+[2026-12-14T11:24:41-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:24:41-0800] [srv:ca2] [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:24:41-0800] [srv:ca2] [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:24:41-0800] [srv:ca2] [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:24:53-0800] RECV[ca2] 'complexity system status' filtered=13303 total_srv=83549
+[2026-12-14T11:24:53-0800]   | [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:24:53-0800]   | [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:24:53-0800]   | [11:24:41] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:24:53-0800] WAIT_READY[boot-build] state=ANALYZING poll=2
+[2026-12-14T11:25:18-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:25:18-0800] [srv:ca2] [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:25:18-0800] [srv:ca2] [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:25:18-0800] [srv:ca2] [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:25:30-0800] RECV[ca2] 'complexity system status' filtered=7576 total_srv=120908
+[2026-12-14T11:25:30-0800]   | [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:25:30-0800]   | [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:25:30-0800]   | [11:25:18] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:25:30-0800] WAIT_READY[boot-build] state=ANALYZING poll=3
+[2026-12-14T11:25:55-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:25:55-0800] [srv:ca2] [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:25:55-0800] [srv:ca2] [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:25:55-0800] [srv:ca2] [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:26:07-0800] RECV[ca2] 'complexity system status' filtered=14334 total_srv=157778
+[2026-12-14T11:26:07-0800]   | [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:26:07-0800]   | [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:26:07-0800]   | [11:25:55] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:26:07-0800] WAIT_READY[boot-build] state=ANALYZING poll=4
+[2026-12-14T11:26:32-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:26:32-0800] [srv:ca2] [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:26:32-0800] [srv:ca2] [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:26:32-0800] [srv:ca2] [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:26:44-0800] RECV[ca2] 'complexity system status' filtered=12128 total_srv=201522
+[2026-12-14T11:26:44-0800]   | [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:26:44-0800]   | [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:26:44-0800]   | [11:26:32] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:26:44-0800] WAIT_READY[boot-build] state=ANALYZING poll=5
+[2026-12-14T11:27:09-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:27:09-0800] [srv:ca2] [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:27:09-0800] [srv:ca2] [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:27:09-0800] [srv:ca2] [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:27:21-0800] RECV[ca2] 'complexity system status' filtered=14207 total_srv=243524
+[2026-12-14T11:27:21-0800]   | [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:27:21-0800]   | [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:27:21-0800]   | [11:27:09] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:27:21-0800] WAIT_READY[boot-build] state=ANALYZING poll=6
+[2026-12-14T11:27:46-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:27:46-0800] [srv:ca2] [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:27:46-0800] [srv:ca2] [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:27:46-0800] [srv:ca2] [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:27:58-0800] RECV[ca2] 'complexity system status' filtered=13816 total_srv=283176
+[2026-12-14T11:27:58-0800]   | [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:27:58-0800]   | [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:27:58-0800]   | [11:27:46] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:27:58-0800] WAIT_READY[boot-build] state=ANALYZING poll=7
+[2026-12-14T11:28:23-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:28:35-0800] RECV[ca2] 'complexity system status' filtered=19 total_srv=295231
+[2026-12-14T11:28:35-0800] WAIT_READY[boot-build] poll=8 NO Engine State line (streak 1)
+[2026-12-14T11:28:44-0800] [srv:ca2] [m[11:28:44] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure idas:collectors_museum/collectors_museum1
+[2026-12-14T11:28:44-0800] [srv:ca2] [11:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:28:44-0800] [srv:ca2] [11:28:44] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:28:44-0800] [srv:ca2] [11:28:44] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:29:00-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:29:12-0800] RECV[ca2] 'complexity system status' filtered=3 total_srv=295869
+[2026-12-14T11:29:12-0800] WAIT_READY[boot-build] poll=9 NO Engine State line (streak 2)
+[2026-12-14T11:29:29-0800] [srv:ca2] [m[11:29:29] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure idas:collectors_museum/collectors_museum2
+[2026-12-14T11:29:33-0800] [srv:ca2] [11:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:29:33-0800] [srv:ca2] [11:29:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:29:33-0800] [srv:ca2] [11:29:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:29:37-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:29:37-0800] [srv:ca2] [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:29:37-0800] [srv:ca2] [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:29:37-0800] [srv:ca2] [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:29:49-0800] RECV[ca2] 'complexity system status' filtered=13813 total_srv=314072
+[2026-12-14T11:29:49-0800]   | [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:29:49-0800]   | [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:29:49-0800]   | [11:29:37] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:29:49-0800] WAIT_READY[boot-build] state=ANALYZING poll=10
+[2026-12-14T11:30:14-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:30:14-0800] [srv:ca2] [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:30:14-0800] [srv:ca2] [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:30:14-0800] [srv:ca2] [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:30:26-0800] RECV[ca2] 'complexity system status' filtered=13896 total_srv=356480
+[2026-12-14T11:30:26-0800]   | [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:30:26-0800]   | [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:30:26-0800]   | [11:30:14] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:30:26-0800] WAIT_READY[boot-build] state=ANALYZING poll=11
+[2026-12-14T11:30:51-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:30:51-0800] [srv:ca2] [11:30:51] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:30:51-0800] [srv:ca2] [11:30:51] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:30:51-0800] [srv:ca2] [m[11:30:51] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:31:03-0800] RECV[ca2] 'complexity system status' filtered=12901 total_srv=398182
+[2026-12-14T11:31:03-0800] WAIT_READY[boot-build] state=ANALYZING poll=12
+[2026-12-14T11:31:28-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:31:40-0800] RECV[ca2] 'complexity system status' filtered=1611 total_srv=416972
+[2026-12-14T11:31:40-0800] WAIT_READY[boot-build] poll=13 NO Engine State line (streak 3)
+[2026-12-14T11:31:47-0800] [srv:ca2] [11:31:47] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:31:47-0800] [srv:ca2] [11:31:47] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:31:47-0800] [srv:ca2] [11:31:47] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:32:05-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:32:05-0800] [srv:ca2] [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:32:05-0800] [srv:ca2] [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:32:05-0800] [srv:ca2] [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:32:17-0800] RECV[ca2] 'complexity system status' filtered=14789 total_srv=453373
+[2026-12-14T11:32:17-0800]   | [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:32:17-0800]   | [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:32:17-0800]   | [11:32:05] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:32:17-0800] WAIT_READY[boot-build] state=ANALYZING poll=14
+[2026-12-14T11:32:42-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:32:42-0800] [srv:ca2] [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:32:42-0800] [srv:ca2] [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:32:42-0800] [srv:ca2] [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:32:54-0800] RECV[ca2] 'complexity system status' filtered=13883 total_srv=497979
+[2026-12-14T11:32:54-0800]   | [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:32:54-0800]   | [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:32:54-0800]   | [11:32:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:32:54-0800] WAIT_READY[boot-build] state=ANALYZING poll=15
+[2026-12-14T11:33:19-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:33:19-0800] [srv:ca2] [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:33:19-0800] [srv:ca2] [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:33:19-0800] [srv:ca2] [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:33:31-0800] RECV[ca2] 'complexity system status' filtered=3275 total_srv=522023
+[2026-12-14T11:33:31-0800]   | [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:33:31-0800]   | [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:33:31-0800]   | [11:33:19] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:33:31-0800] WAIT_READY[boot-build] state=ANALYZING poll=16
+[2026-12-14T11:33:56-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:34:08-0800] RECV[ca2] 'complexity system status' filtered=46 total_srv=522558
+[2026-12-14T11:34:08-0800] WAIT_READY[boot-build] poll=17 NO Engine State line (streak 4)
+[2026-12-14T11:34:08-0800] EVIDENCE === EV 2026-12-14T11:34:08-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=522558
+[2026-12-14T11:34:13-0800] [srv:ca2] [m[11:34:13] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure taxtg:giant_jungle_tree
+[2026-12-14T11:34:13-0800] [srv:ca2] [11:34:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:34:13-0800] [srv:ca2] [11:34:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:34:13-0800] [srv:ca2] [11:34:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:34:33-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:34:33-0800] [srv:ca2] [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:34:33-0800] [srv:ca2] [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:34:33-0800] [srv:ca2] [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:34:45-0800] RECV[ca2] 'complexity system status' filtered=13719 total_srv=552103
+[2026-12-14T11:34:45-0800]   | [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:34:45-0800]   | [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:34:45-0800]   | [11:34:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:34:45-0800] WAIT_READY[boot-build] state=ANALYZING poll=18
+[2026-12-14T11:34:45-0800] EVIDENCE === EV 2026-12-14T11:34:45-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=552136
+[2026-12-14T11:35:10-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:35:10-0800] [srv:ca2] [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:35:10-0800] [srv:ca2] [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:35:10-0800] [srv:ca2] [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:35:22-0800] RECV[ca2] 'complexity system status' filtered=12593 total_srv=592889
+[2026-12-14T11:35:22-0800]   | [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:35:22-0800]   | [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:35:22-0800]   | [11:35:10] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:35:22-0800] WAIT_READY[boot-build] state=ANALYZING poll=19
+[2026-12-14T11:35:22-0800] EVIDENCE === EV 2026-12-14T11:35:22-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=592925
+[2026-12-14T11:35:47-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:35:48-0800] [srv:ca2] [11:35:48] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:35:48-0800] [srv:ca2] [11:35:48] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:35:48-0800] [srv:ca2] [11:35:48] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:35:59-0800] RECV[ca2] 'complexity system status' filtered=12292 total_srv=634431
+[2026-12-14T11:35:59-0800] WAIT_READY[boot-build] state=ANALYZING poll=20
+[2026-12-14T11:36:00-0800] EVIDENCE === EV 2026-12-14T11:35:59-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=634470
+[2026-12-14T11:36:25-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:36:25-0800] [srv:ca2] [11:36:25] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:36:25-0800] [srv:ca2] [11:36:25] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:36:25-0800] [srv:ca2] [11:36:25] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:36:37-0800] RECV[ca2] 'complexity system status' filtered=12611 total_srv=673419
+[2026-12-14T11:36:37-0800] WAIT_READY[boot-build] state=ANALYZING poll=21
+[2026-12-14T11:36:37-0800] EVIDENCE === EV 2026-12-14T11:36:37-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 804744 javap -c -p -cp /home/debian/.t3/projects/mineaeronatics/run/candidate-intake/artifacts/Toadlib-1.3.2-1.21-1.21.1.jar com.mr_toad.lib.api.config.ToadConfig ;; proc poll=None pid=785518 total_srv_lines=673459
+[2026-12-14T11:37:02-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:37:14-0800] RECV[ca2] 'complexity system status' filtered=618 total_srv=688732
+[2026-12-14T11:37:14-0800] WAIT_READY[boot-build] poll=22 NO Engine State line (streak 5)
+[2026-12-14T11:37:14-0800] EVIDENCE === EV 2026-12-14T11:37:14-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=688732
+[2026-12-14T11:37:33-0800] [srv:ca2] [11:37:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:37:33-0800] [srv:ca2] [11:37:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:37:33-0800] [srv:ca2] [11:37:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:37:39-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:37:39-0800] [srv:ca2] [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:37:39-0800] [srv:ca2] [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:37:39-0800] [srv:ca2] [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:37:51-0800] RECV[ca2] 'complexity system status' filtered=11782 total_srv=707909
+[2026-12-14T11:37:51-0800]   | [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:37:51-0800]   | [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:37:51-0800]   | [11:37:39] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:37:51-0800] WAIT_READY[boot-build] state=ANALYZING poll=23
+[2026-12-14T11:37:51-0800] EVIDENCE === EV 2026-12-14T11:37:51-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=707917
+[2026-12-14T11:38:16-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:38:28-0800] RECV[ca2] 'complexity system status' filtered=153 total_srv=708560
+[2026-12-14T11:38:28-0800] WAIT_READY[boot-build] poll=24 NO Engine State line (streak 6)
+[2026-12-14T11:38:28-0800] EVIDENCE === EV 2026-12-14T11:38:28-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=708560
+[2026-12-14T11:38:46-0800] [srv:ca2] [m[11:38:46] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:keep_kayra/keep_kayra_main_0
+[2026-12-14T11:38:46-0800] [srv:ca2] [11:38:46] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:38:46-0800] [srv:ca2] [11:38:46] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:38:46-0800] [srv:ca2] [11:38:46] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:38:53-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:39:05-0800] RECV[ca2] 'complexity system status' filtered=195 total_srv=710322
+[2026-12-14T11:39:05-0800] WAIT_READY[boot-build] poll=25 NO Engine State line (streak 7)
+[2026-12-14T11:39:05-0800] EVIDENCE === EV 2026-12-14T11:39:05-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=710322
+[2026-12-14T11:39:28-0800] [srv:ca2] [m[11:39:28] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_main_0
+[2026-12-14T11:39:28-0800] [srv:ca2] [11:39:28] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:39:28-0800] [srv:ca2] [11:39:28] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:39:28-0800] [srv:ca2] [11:39:28] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:39:30-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:39:32-0800] [srv:ca2] [m[11:39:32] [Server thread/ERROR] [minecraft/StructureTemplateManager]: Couldn't load structure dungeons_arise:kisegi_sanctuary/kisegi_sanctuary_middle_room_0
+[2026-12-14T11:39:32-0800] [srv:ca2] [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:39:32-0800] [srv:ca2] [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:39:32-0800] [srv:ca2] [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:39:42-0800] RECV[ca2] 'complexity system status' filtered=10709 total_srv=721172
+[2026-12-14T11:39:42-0800]   | [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:39:42-0800]   | [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:39:42-0800]   | [11:39:32] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:39:42-0800] WAIT_READY[boot-build] state=ANALYZING poll=26
+[2026-12-14T11:39:42-0800] EVIDENCE === EV 2026-12-14T11:39:42-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=721207
+[2026-12-14T11:40:07-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:40:07-0800] [srv:ca2] [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:40:07-0800] [srv:ca2] [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:40:07-0800] [srv:ca2] [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:40:19-0800] RECV[ca2] 'complexity system status' filtered=10464 total_srv=755839
+[2026-12-14T11:40:19-0800]   | [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:40:19-0800]   | [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:40:19-0800]   | [11:40:07] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:40:19-0800] WAIT_READY[boot-build] state=ANALYZING poll=27
+[2026-12-14T11:40:20-0800] EVIDENCE === EV 2026-12-14T11:40:19-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=755881
+[2026-12-14T11:40:45-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:40:45-0800] [srv:ca2] [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:40:45-0800] [srv:ca2] [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:40:45-0800] [srv:ca2] [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:40:57-0800] RECV[ca2] 'complexity system status' filtered=13239 total_srv=795063
+[2026-12-14T11:40:57-0800]   | [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:40:57-0800]   | [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:40:57-0800]   | [11:40:45] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:40:57-0800] WAIT_READY[boot-build] state=ANALYZING poll=28
+[2026-12-14T11:40:57-0800] EVIDENCE === EV 2026-12-14T11:40:57-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=795108
+[2026-12-14T11:41:22-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:41:22-0800] [srv:ca2] [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:41:22-0800] [srv:ca2] [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:41:22-0800] [srv:ca2] [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:41:34-0800] RECV[ca2] 'complexity system status' filtered=14201 total_srv=837782
+[2026-12-14T11:41:34-0800]   | [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:41:34-0800]   | [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:41:34-0800]   | [11:41:22] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:41:34-0800] WAIT_READY[boot-build] state=ANALYZING poll=29
+[2026-12-14T11:41:34-0800] EVIDENCE === EV 2026-12-14T11:41:34-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=837843
+[2026-12-14T11:41:59-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:41:59-0800] [srv:ca2] [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:41:59-0800] [srv:ca2] [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:41:59-0800] [srv:ca2] [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:42:11-0800] RECV[ca2] 'complexity system status' filtered=12142 total_srv=878078
+[2026-12-14T11:42:11-0800]   | [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:42:11-0800]   | [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:42:11-0800]   | [11:41:59] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:42:11-0800] WAIT_READY[boot-build] state=ANALYZING poll=30
+[2026-12-14T11:42:11-0800] EVIDENCE === EV 2026-12-14T11:42:11-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=878117
+[2026-12-14T11:42:36-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:42:36-0800] [srv:ca2] [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:42:36-0800] [srv:ca2] [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:42:36-0800] [srv:ca2] [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:42:48-0800] RECV[ca2] 'complexity system status' filtered=10335 total_srv=913931
+[2026-12-14T11:42:48-0800]   | [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:42:48-0800]   | [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:42:48-0800]   | [11:42:36] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:42:48-0800] WAIT_READY[boot-build] state=ANALYZING poll=31
+[2026-12-14T11:42:48-0800] EVIDENCE === EV 2026-12-14T11:42:48-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=913931
+[2026-12-14T11:43:13-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:43:13-0800] [srv:ca2] [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:43:13-0800] [srv:ca2] [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:43:13-0800] [srv:ca2] [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:43:25-0800] RECV[ca2] 'complexity system status' filtered=11201 total_srv=946411
+[2026-12-14T11:43:25-0800]   | [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:43:25-0800]   | [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:43:25-0800]   | [11:43:13] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:43:25-0800] WAIT_READY[boot-build] state=ANALYZING poll=32
+[2026-12-14T11:43:25-0800] EVIDENCE === EV 2026-12-14T11:43:25-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 812554 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export ;; proc poll=None pid=785518 total_srv_lines=946466
+[2026-12-14T11:43:50-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:43:50-0800] [srv:ca2] [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:43:50-0800] [srv:ca2] [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:43:50-0800] [srv:ca2] [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:44:02-0800] RECV[ca2] 'complexity system status' filtered=13301 total_srv=984344
+[2026-12-14T11:44:02-0800]   | [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:44:02-0800]   | [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:44:02-0800]   | [11:43:50] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:44:02-0800] WAIT_READY[boot-build] state=ANALYZING poll=33
+[2026-12-14T11:44:03-0800] EVIDENCE === EV 2026-12-14T11:44:02-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=984385
+[2026-12-14T11:44:28-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:44:28-0800] [srv:ca2] [11:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:44:28-0800] [srv:ca2] [11:44:28] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:44:28-0800] [srv:ca2] [11:44:28] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:44:40-0800] RECV[ca2] 'complexity system status' filtered=13680 total_srv=1025182
+[2026-12-14T11:44:40-0800] WAIT_READY[boot-build] state=ANALYZING poll=34
+[2026-12-14T11:44:40-0800] EVIDENCE === EV 2026-12-14T11:44:40-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1025229
+[2026-12-14T11:45:05-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:45:06-0800] [srv:ca2] [11:45:06] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:45:06-0800] [srv:ca2] [11:45:06] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:45:06-0800] [srv:ca2] [11:45:06] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:45:17-0800] RECV[ca2] 'complexity system status' filtered=12278 total_srv=1065064
+[2026-12-14T11:45:17-0800] WAIT_READY[boot-build] state=ANALYZING poll=35
+[2026-12-14T11:45:17-0800] EVIDENCE === EV 2026-12-14T11:45:17-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1065105
+[2026-12-14T11:45:38-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:171) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:38-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:38-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:171) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:38-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:40-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.registerModdedMachines(MachineRegistry.java:171) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:40-0800] [srv:ca2] 	at TRANSFORMER/complexityanalyzer@0.9.6-alpha-1.21.1/org.complexityanalyzer.harvest.machine.MachineRegistry.initialize(MachineRegistry.java:62) ~[?:?] {re:mixin,re:classloading}
+[2026-12-14T11:45:42-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:45:42-0800] [srv:ca2] [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:45:42-0800] [srv:ca2] [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:45:42-0800] [srv:ca2] [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:45:42-0800] [srv:ca2] [m[11:45:42] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [MachineRegistry] Total registered 483 machines
+[2026-12-14T11:45:42-0800] [srv:ca2] [11:45:42] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T11:45:45-0800] [srv:ca2] [11:45:45] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Starting runtime recipe scan (Total: 55298 recipes)...
+[2026-12-14T11:45:54-0800] RECV[ca2] 'complexity system status' filtered=17 total_srv=1085011
+[2026-12-14T11:45:54-0800]   | [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:45:54-0800]   | [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:45:54-0800]   | [11:45:42] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:45:54-0800]   | [m[11:45:42] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [MachineRegistry] Total registered 483 machines
+[2026-12-14T11:45:54-0800]   | [11:45:42] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: Building recipe graph...
+[2026-12-14T11:45:54-0800]   | [11:45:45] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Starting runtime recipe scan (Total: 55298 recipes)...
+[2026-12-14T11:45:54-0800] WAIT_READY[boot-build] state=ANALYZING poll=36
+[2026-12-14T11:45:54-0800] EVIDENCE === EV 2026-12-14T11:45:54-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1085011
+[2026-12-14T11:46:19-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:46:19-0800] [srv:ca2] [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:46:19-0800] [srv:ca2] [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:46:19-0800] [srv:ca2] [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:46:31-0800] RECV[ca2] 'complexity system status' filtered=3 total_srv=1085057
+[2026-12-14T11:46:31-0800]   | [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:46:31-0800]   | [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:46:31-0800]   | [11:46:19] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:46:31-0800] WAIT_READY[boot-build] state=ANALYZING poll=37
+[2026-12-14T11:46:31-0800] EVIDENCE === EV 2026-12-14T11:46:31-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1085057
+[2026-12-14T11:46:56-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:46:58-0800] [srv:ca2] [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:46:58-0800] [srv:ca2] [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:46:58-0800] [srv:ca2] [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:47:08-0800] RECV[ca2] 'complexity system status' filtered=3 total_srv=1085081
+[2026-12-14T11:47:08-0800]   | [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:47:08-0800]   | [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:47:08-0800]   | [11:46:58] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:47:08-0800] WAIT_READY[boot-build] state=ANALYZING poll=38
+[2026-12-14T11:47:08-0800] EVIDENCE === EV 2026-12-14T11:47:08-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1085081
+[2026-12-14T11:47:33-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:47:33-0800] [srv:ca2] [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:47:33-0800] [srv:ca2] [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:47:33-0800] [srv:ca2] [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:47:45-0800] RECV[ca2] 'complexity system status' filtered=3 total_srv=1085096
+[2026-12-14T11:47:45-0800]   | [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:47:45-0800]   | [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:47:45-0800]   | [11:47:33] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:47:45-0800] WAIT_READY[boot-build] state=ANALYZING poll=39
+[2026-12-14T11:47:45-0800] EVIDENCE === EV 2026-12-14T11:47:45-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1085096
+[2026-12-14T11:48:10-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:48:14-0800] [srv:ca2] [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:48:14-0800] [srv:ca2] [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:48:14-0800] [srv:ca2] [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:48:22-0800] RECV[ca2] 'complexity system status' filtered=7 total_srv=1085115
+[2026-12-14T11:48:22-0800]   | [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:48:22-0800]   | [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:48:22-0800]   | [11:48:14] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:48:22-0800] WAIT_READY[boot-build] state=ANALYZING poll=40
+[2026-12-14T11:48:22-0800] EVIDENCE === EV 2026-12-14T11:48:22-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=785518 total_srv_lines=1085115
+[2026-12-14T11:48:47-0800] SEND[ca2] >>> complexity system status
+[2026-12-14T11:48:47-0800] [srv:ca2] [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:48:47-0800] [srv:ca2] [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:48:47-0800] [srv:ca2] [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:48:59-0800] RECV[ca2] 'complexity system status' filtered=3 total_srv=1085128
+[2026-12-14T11:48:59-0800]   | [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]: ⚙ Complexity Analyzer Status
+[2026-12-14T11:48:59-0800]   | [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]:   ⏳ Engine State: ANALYZING
+[2026-12-14T11:48:59-0800]   | [11:48:47] [Server thread/INFO] [minecraft/MinecraftServer]:     💡 Tip: Engine not ready. Statistics unavailable.
+[2026-12-14T11:48:59-0800] WAIT_READY[boot-build] state=ANALYZING poll=41
+[2026-12-14T11:48:59-0800] EVIDENCE === EV 2026-12-14T11:48:59-0800 label=waitready[boot-build]-noresponse === ;; pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 818756 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export ;; proc poll=None pid=785518 total_srv_lines=1085128
+[2026-12-14T11:49:24-0800] WAIT_READY[boot-build] TIMEOUT 1500s
+[2026-12-14T11:49:24-0800] SKIP reload: boot build did not reach READY (TIMEOUT)
+[2026-12-14T11:49:24-0800] SEND[ca2] >>> complexity system stats
+[2026-12-14T11:49:39-0800] RECV[ca2] 'complexity system stats' filtered=0 total_srv=1085128
+[2026-12-14T11:49:39-0800] SEND[ca2] >>> complexity system cache info
+[2026-12-14T11:49:54-0800] RECV[ca2] 'complexity system cache info' filtered=0 total_srv=1085129
+[2026-12-14T11:49:55-0800] SEND[ca2] >>> complexity export items json all
+[2026-12-14T11:50:29-0800] [srv:ca2] [11:50:29] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Autonomous dynamic probe complete: discovered 0 new recipes across 0 dynamic type(s).
+[2026-12-14T11:50:29-0800] [srv:ca2] [11:50:29] [Complexity-Compute-1/INFO] [Complexity Analyzer/]: [Harvest] Runtime scan complete: 55298 scanned, 54705 harvested, 593 rejected, 0 failed
+[2026-12-14T11:53:30-0800] [srv:ca2] [11:53:28] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: A single server tick took 180.26 seconds (should be max 0.05)
+[2026-12-14T11:53:30-0800] [srv:ca2] [11:53:28] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[2026-12-14T11:53:42-0800] [srv:ca2] [11:53:42] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID fb143792-e71b-4391-b29d-925195888afa
+[2026-12-14T11:53:42-0800] [srv:ca2] java.lang.Error: ServerHangWatchdog detected that a single server tick took 180260032.00 seconds (should be max 0.05)
+[2026-12-14T11:53:43-0800] [srv:ca2] [11:53:42] [Server Watchdog/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 1382b210-8e79-4683-9a0d-2c55af7e93d7
+[2026-12-14T11:53:43-0800] [srv:ca2] [11:53:42] [Server Watchdog/ERROR] [minecraft/ServerWatchdog]: This crash report has been saved to: /var/opencode-tmp/server-test-ca/crash-reports/crash-2026-12-14_11.53.42-server.txt
+[2026-12-14T11:53:57-0800] EXPORT DEAD during 'complexity export items json all' rc=1
+[2026-12-14T11:53:57-0800] EXPORT_RESULT {"cmd": "complexity export items json all", "announced": null, "files": [{"path": "/var/opencode-tmp/server-test-ca/cache/structures/alexscaves/underground_cabin_5.nbt", "size": 3036}, {"path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_leaf.nbt", "size": 7821}, {"path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheosis/tower_main.nbt", "size": 8604}, {"path": "/var/opencode-tmp/server-test-ca/cache/structures/apotheos
+[2026-12-14T11:53:57-0800] EXPORTS abort before 'complexity export items csv all': dead
+[2026-12-14T11:53:57-0800] EVIDENCE === EV 2026-12-14T11:53:57-0800 label=ca-phase-finished === ;; pgrep java: EMPTY ;; flock -n probe exit=1 (HELD)
+[2026-12-14T11:53:57-0800] RESTORE atl_sha=05dea4e7a7ca3c6e11804adc79cee3534eb3f2ef1ea49bbf9afb839227e3bba5 ca_present=False
+[2026-12-14T11:53:57-0800] BOOT[atl2] cmd=java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui cwd=/var/opencode-tmp/server-test-ca
+[2026-12-14T11:53:57-0800] EVIDENCE === EV 2026-12-14T11:53:57-0800 label=boot[atl2]-just-started === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=0
+[2026-12-14T11:54:02-0800] EVIDENCE === EV 2026-12-14T11:54:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=807
+[2026-12-14T11:54:14-0800] [srv:atl2] [m[33m[11:54:14.316] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[2026-12-14T11:54:30-0800] [srv:atl2] [11:54:30] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.StateTestingPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinOffsetPredicate, dev.streamsreflowing.neoforge.mixin.StateTestingPredicateMixin] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.StateTestingPredicate.force=true)
+[2026-12-14T11:54:30-0800] [srv:atl2] [11:54:30] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AnyOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAnyOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AnyOfPredicate.force=true)
+[2026-12-14T11:54:30-0800] [srv:atl2] [11:54:30] [main/WARN] [GA2/Compat/]: feature hook 'blockPredicate.AllOfPredicate' conflicts with [com.ishland.c2me.opts.allocs.mixin.predicates.MixinAllOfBlockPredicate] -> disabled (force: -Dgeneratoraccelerator2.features.blockPredicate.AllOfPredicate.force=true)
+[2026-12-14T11:55:02-0800] EVIDENCE === EV 2026-12-14T11:55:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=4935
+[2026-12-14T11:55:47-0800] [srv:atl2] [11:55:47] [modloading-worker-0/INFO] [or.co.st.Structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:55:47-0800] [srv:atl2] [11:55:47] [modloading-worker-0/INFO] [ae.ae.Aeronautics_military_structures/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:55:47-0800] [srv:atl2] [11:55:47] [modloading-worker-0/INFO] [ne.ei.cr.CreateEngenieering/]: DIRT BLOCK >> minecraft:dirt
+[2026-12-14T11:56:02-0800] EVIDENCE === EV 2026-12-14T11:56:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=5345
+[2026-12-14T11:57:02-0800] EVIDENCE === EV 2026-12-14T11:57:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=7199
+[2026-12-14T11:58:02-0800] EVIDENCE === EV 2026-12-14T11:58:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=7754
+[2026-12-14T11:59:02-0800] EVIDENCE === EV 2026-12-14T11:59:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=9617
+[2026-12-14T12:00:02-0800] EVIDENCE === EV 2026-12-14T12:00:02-0800 label=boot[atl2]-waiting === ;; pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui ;; proc poll=None pid=823572 total_srv_lines=11350
+[2026-12-14T12:00:30-0800] [srv:atl2] [12:00:30] [Server thread/INFO] [minecraft/DedicatedServer]: Done (68.919s)! For help, type "help"
+[2026-12-14T12:00:33-0800] BOOT[atl2] Done in log + alive=True pid=823572
+[2026-12-14T12:00:33-0800] SEND[atl2] >>> save-all
+[2026-12-14T12:00:48-0800] RECV[atl2] 'save-all' filtered=0 total_srv=11516
+[2026-12-14T12:00:48-0800] SEND[atl2] >>> stop
+[2026-12-14T12:01:17-0800] STOP[atl2] rc=0
+[2026-12-14T12:01:20-0800] EVIDENCE === EV 2026-12-14T12:01:20-0800 label=after-stop[atl2] === ;; pgrep java: EMPTY ;; proc poll=0 pid=823572 total_srv_lines=11864
+[2026-12-14T12:01:20-0800] EVIDENCE === EV 2026-12-14T12:01:20-0800 label=v2-end === ;; pgrep java: EMPTY ;; flock -n probe exit=1 (HELD)
+[2026-12-14T12:01:20-0800] V2 RUN COMPLETE
+[2026-12-14T12:01:20-0800] FINALLY java_pids=[] ours=[785518, 823572] filter_note=only-ours-killed
+[2026-12-14T12:01:20-0800] LOCK released; holder removed
+
+[DISTXFORM total across both runs counted in analysis: see SUMMARY.md]

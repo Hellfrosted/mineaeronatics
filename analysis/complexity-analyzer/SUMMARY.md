@@ -23,7 +23,7 @@ pack — claiming any would be fabrication; what exists is documented below with
 | Incompatibility (primary artifact) | CA `META-INF/neoforge.mods.toml`: `[[dependencies."complexityanalyzer"]] modId="alltheleaks" type="incompatible" reason="Incompatible with AllTheLeaks due to multithreaded recipe harvesting conflicts."` |
 | JVM | `-Xms6G -Xmx6G` per brief (zip ships 8G; its comment warns 6G OOMed in datapack load on 2026-12-13 — did **not** happen in either CA boot; Xmx6G worked here). Kept `-XX:-UseBASE64Intrinsics`. OpenJDK 25.0.5.1, 10 cores |
 | Config | untouched defaults, snapshot in `config/complexityanalyzer-common.toml` (`system.maxThreads = 0`, `enableCache = true`) |
-| Drivers | `/var/opencode-tmp/ca_harness.py` (v1), `/var/opencode-tmp/ca_harness2.py` (v2, sequencing fix); full logs `/var/opencode-tmp/ca-run.log` (202 MB), `ca-run2.log` (247 MB) — too big to commit, curated excerpts in `ca-run-excerpts.log` |
+| Drivers | `/var/opencode-tmp/ca_harness.py` (v1), `/var/opencode-tmp/ca_harness2.py` (v2, sequencing fix); full logs `/var/opencode-tmp/ca-run.log` (202 MB), `ca-run2.log` (247 MB) — too big to commit, curated excerpts in `ca-run-excerpts.txt` |
 
 RAM protocol held for both runs: flock on `/tmp/opencode/mineaeronatics/heavy-jvm.lock` held for
 the whole run, holder file written, boots only with no other `java` and MemAvailable ≥ 9 GiB,
@@ -120,7 +120,7 @@ Recommendation: the pack’s normal set is intact after a CA test; restore proce
 
 What was **not** obtained (brief steps 2–3 partial): `system stats` numbers, `system cache info` report, all six exports, top-20 complex items, top-20 dangerous mobs, `analyze item` samples (netherite pick was computed but the command was never successfully sent), and geoscan (never started). Engine never reached READY, so none of these could legitimately be produced.
 
-## Kernel-state evidence (start / mid / end; full samples in `evidence-excerpts.log`)
+## Kernel-state evidence (start / mid / end; full samples in `evidence-excerpts.txt`)
 
 Method per addendum: at start/mid/end of long phases the harness sampled `pgrep -a java`,
 `ps -o pid,ppid,stat,etime,time,pcpu,pmem`, truncated `pstree -aps <pid>` ancestry,
@@ -146,8 +146,8 @@ Method per addendum: at start/mid/end of long phases the harness sampled `pgrep 
 | `cache/machine_registry.bin` | 4,114 | `5bd9d60830858f6c477e4f881878260cfe60929dd53a78d629a3a07c188e5d35` |
 | `cache/recipe_graph.bin` | 1,123,496 | `9711893e4dbda3a610492ffb9339adfbf4b350f6aa5d69a59918dccc4a230cb8` |
 | `config/complexityanalyzer-common.toml` | 3,368 | `35a9ccaf4d8cbf2cc3e96949653f1720e131cbf1826beddf994d555ad5281467` |
-| `ca-run-excerpts.log` | 110,621 | `7f5ea6e55b534e5cf7c3c93b2d8330efac686a5100859a7ca7c842724630b62c` |
-| `evidence-excerpts.log` | 88,856 | `f0cf60b9a020262d1ff181e52fdd87801598e3217206cb57509e285b72faba53` |
+| `ca-run-excerpts.txt` | 110,621 | `7f5ea6e55b534e5cf7c3c93b2d8330efac686a5100859a7ca7c842724630b62c` |
+| `evidence-excerpts.txt` | 88,856 | `f0cf60b9a020262d1ff181e52fdd87801598e3217206cb57509e285b72faba53` |
 | `ca-results-run1.json` | 153 | `3425cee8d3dd87bb8072ca77c2f8cb607b056c02fe8f548c3eb7cad304d7b303` |
 | `ca-results-run2.json` | 36,456 | `9ea7ca4b7fd9e08b8c95aa852e43ddecf6b807f116ad885d849b1330138d125b` |
 

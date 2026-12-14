@@ -1,0 +1,866 @@
+
+===== EVIDENCE RUN1 /var/opencode-tmp/ca-evidence.log (lines truncated to 500 chars) =====
+=== EV 2026-12-14T10:48:42-0800 label=start-of-run ===
+pgrep java: EMPTY
+server proc: none
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=11GiB
+runlog size=57 mtime=10:48:42
+=== EV 2026-12-14T10:48:42-0800 label=boot[ca]-just-started ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=0.04s stime=0.01s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=11GiB
+runlog size=455 mtime=10:48:42
+=== EV 2026-12-14T10:48:47-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=15.13s stime=0.98s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=9GiB
+runlog size=324786 mtime=10:48:45
+=== EV 2026-12-14T10:49:47-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=221.55s stime=11.72s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=4GiB
+runlog size=929503 mtime=10:49:38
+=== EV 2026-12-14T10:50:47-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=335.20s stime=13.88s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=4GiB
+runlog size=1015229 mtime=10:50:44
+=== EV 2026-12-14T10:51:47-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=473.67s stime=15.17s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=4GiB
+runlog size=1664531 mtime=10:51:21
+=== EV 2026-12-14T10:52:47-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=616.35s stime=16.42s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=4GiB
+runlog size=2503195 mtime=10:52:36
+=== EV 2026-12-14T10:53:48-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=767.23s stime=17.71s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=4GiB
+runlog size=2942438 mtime=10:53:47
+=== EV 2026-12-14T10:54:49-0800 label=boot[ca]-waiting ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=1310.20s stime=23.65s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=2963406 mtime=10:54:49
+=== EV 2026-12-14T10:56:29-0800 label=reload-poll-1 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=1585.14s stime=29.00s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=19851917 mtime=10:56:30
+=== EV 2026-12-14T10:57:20-0800 label=reload-poll-2 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=1748.41s stime=36.08s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=38491064 mtime=10:57:20
+=== EV 2026-12-14T10:58:10-0800 label=reload-poll-3 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 771571 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=2005.21s stime=42.80s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=50895768 mtime=10:58:10
+=== EV 2026-12-14T10:59:01-0800 label=reload-poll-4 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=2154.45s stime=49.05s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=67947025 mtime=10:59:01
+=== EV 2026-12-14T10:59:51-0800 label=reload-poll-5 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=2338.53s stime=60.20s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=84263458 mtime=10:59:51
+=== EV 2026-12-14T11:00:41-0800 label=reload-poll-6 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=2657.09s stime=63.48s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=89281309 mtime=11:00:41
+=== EV 2026-12-14T11:01:31-0800 label=reload-poll-7 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=3071.49s stime=68.46s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=89502174 mtime=11:01:31
+=== EV 2026-12-14T11:02:22-0800 label=reload-poll-8 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=3255.35s stime=72.52s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=106517496 mtime=11:02:22
+=== EV 2026-12-14T11:03:12-0800 label=reload-poll-9 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=3483.32s stime=77.60s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=119484663 mtime=11:03:12
+=== EV 2026-12-14T11:04:02-0800 label=reload-poll-10 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=3784.38s stime=82.11s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=130535658 mtime=11:04:02
+=== EV 2026-12-14T11:04:53-0800 label=reload-poll-11 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=3946.90s stime=88.19s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=148025866 mtime=11:04:53
+=== EV 2026-12-14T11:05:43-0800 label=reload-poll-12 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=4284.56s stime=91.46s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=152581402 mtime=11:05:43
+=== EV 2026-12-14T11:06:33-0800 label=reload-poll-13 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=4635.13s stime=96.95s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=158761355 mtime=11:06:33
+=== EV 2026-12-14T11:07:23-0800 label=reload-poll-14 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=4800.94s stime=102.83s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=175989118 mtime=11:07:23
+=== EV 2026-12-14T11:08:14-0800 label=reload-poll-15 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 778812 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=4976.55s stime=108.08s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=2GiB
+runlog size=191540733 mtime=11:08:14
+=== EV 2026-12-14T11:09:04-0800 label=reload-poll-16 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=5205.89s stime=111.90s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=203690060 mtime=11:09:04
+=== EV 2026-12-14T11:09:54-0800 label=reload-poll-17 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=5537.90s stime=116.75s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=208658303 mtime=11:09:54
+=== EV 2026-12-14T11:10:44-0800 label=reload-poll-18 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=5962.35s stime=119.27s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=209201015 mtime=11:10:44
+=== EV 2026-12-14T11:11:35-0800 label=reload-poll-19 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=6388.82s stime=122.91s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=209403696 mtime=11:11:35
+=== EV 2026-12-14T11:12:25-0800 label=reload-poll-20 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=6806.54s stime=125.67s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=210130048 mtime=11:12:25
+=== EV 2026-12-14T11:13:15-0800 label=reload-poll-21 ===
+pgrep java: 758224 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+server pid=758224 poll=None
+pstree: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,758207 -c python3 -u /var/opencode-tmp/ca_harness.py 2>&1 | tail -100                               `-python3,758211 -u /var/opencode-tmp/ca_harness.py
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime=7225.42s stime=127.93s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=3GiB
+runlog size=211149926 mtime=11:13:15
+=== EV 2026-12-14T11:13:45-0800 label=finally-java-present ===
+pgrep java: 758224 [java] <defunct>
+server proc: none
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T10:48:42-0800 thread=complexity-analyzer-analysis server Xmx6G shell pid=758211 java_pids=[] MemAvailable=11GiB
+MemAvailable=11GiB
+runlog size=211161549 mtime=11:13:45
+
+===== EVIDENCE RUN2 /var/opencode-tmp/ca-evidence2.log (lines truncated to 500 chars) =====
+=== EV 2026-12-14T11:16:43-0800 label=v2-start ===
+pgrep java: EMPTY
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=57 mtime=11:16:43
+=== EV 2026-12-14T11:16:43-0800 label=boot[ca2]-just-started ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 D          00:00 00:00:00  0.0  0.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=0.00s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=414 mtime=11:16:43
+=== EV 2026-12-14T11:16:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1390
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         00:05 00:00:15  306  6.9 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=15.55s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=324710 mtime=11:16:47
+=== EV 2026-12-14T11:17:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=4954
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         01:05 00:03:55  361 35.2 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=235.71s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=930332 mtime=11:17:34
+=== EV 2026-12-14T11:18:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=5392
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         02:05 00:05:55  283 36.9 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=355.62s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=1012631 mtime=11:18:41
+=== EV 2026-12-14T11:19:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=7896
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         03:05 00:08:27  273 37.5 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=507.09s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=1655675 mtime=11:19:28
+=== EV 2026-12-14T11:20:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=11131
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         04:05 00:10:50  265 37.7 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=650.54s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=2489532 mtime=11:20:41
+=== EV 2026-12-14T11:21:48-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=12832
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         05:05 00:13:03  256 38.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=783.19s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=2912879 mtime=11:21:47
+=== EV 2026-12-14T11:22:49-0800 label=boot[ca2]-waiting ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=13213
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         06:05 00:20:47  341 38.6 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=1247.43s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=3219338 mtime=11:22:48
+=== EV 2026-12-14T11:23:49-0800 label=ca-init-waited ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=13632
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         07:05 00:23:06  325 38.9 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=1386.82s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=3303985 mtime=11:23:49
+=== EV 2026-12-14T11:34:08-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=522558
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         17:25 01:14:01  424 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=4442.68s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=122758019 mtime=11:34:08
+=== EV 2026-12-14T11:34:45-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=552136
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         18:02 01:16:50  425 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=4610.73s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=129722395 mtime=11:34:45
+=== EV 2026-12-14T11:35:22-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=592925
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         18:39 01:19:08  424 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=4748.37s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=139287749 mtime=11:35:22
+=== EV 2026-12-14T11:35:59-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=634470
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         19:16 01:21:18  421 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=4879.11s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=149041552 mtime=11:36:00
+=== EV 2026-12-14T11:36:37-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 804744 javap -c -p -cp /home/debian/.t3/projects/mineaeronatics/run/candidate-intake/artifacts/Toadlib-1.3.2-1.21-1.21.1.jar com.mr_toad.lib.api.config.ToadConfig
+proc poll=None pid=785518 total_srv_lines=673459
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         19:53 01:23:41  420 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=5021.43s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=158191502 mtime=11:36:37
+=== EV 2026-12-14T11:37:14-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=688732
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         20:30 01:27:40  427 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=5261.71s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=161778692 mtime=11:37:14
+=== EV 2026-12-14T11:37:51-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=707917
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         21:08 01:31:26  432 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=5487.08s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=166293897 mtime=11:37:51
+=== EV 2026-12-14T11:38:28-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=708560
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         21:45 01:36:41  444 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=5802.36s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=166472312 mtime=11:38:28
+=== EV 2026-12-14T11:39:05-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=710322
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         22:22 01:41:45  454 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6106.41s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=166911342 mtime=11:39:05
+=== EV 2026-12-14T11:39:42-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=721207
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         22:59 01:46:07  461 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6368.04s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=169498785 mtime=11:39:42
+=== EV 2026-12-14T11:40:19-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=755881
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         23:36 01:48:32  459 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6512.89s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=177644642 mtime=11:40:20
+=== EV 2026-12-14T11:40:57-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=795108
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         24:13 01:50:23  455 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6623.76s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=186850196 mtime=11:40:57
+=== EV 2026-12-14T11:41:34-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=837843
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         24:51 01:52:11  451 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6731.76s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=196874768 mtime=11:41:34
+=== EV 2026-12-14T11:42:11-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=878117
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         25:28 01:54:06  448 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6846.51s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=206324837 mtime=11:42:11
+=== EV 2026-12-14T11:42:48-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=913931
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         26:05 01:56:19  445 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=6981.07s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=214716695 mtime=11:42:48
+=== EV 2026-12-14T11:43:25-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 812554 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export
+proc poll=None pid=785518 total_srv_lines=946466
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         26:42 01:58:24  443 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7104.93s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=222387340 mtime=11:43:25
+=== EV 2026-12-14T11:44:02-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=984385
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         27:19 02:00:37  441 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7237.96s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=231269614 mtime=11:44:03
+=== EV 2026-12-14T11:44:40-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1025229
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         27:56 02:02:41  438 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7361.22s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=240854129 mtime=11:44:40
+=== EV 2026-12-14T11:45:17-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1065105
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         28:33 02:04:41  436 40.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7481.78s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=250215078 mtime=11:45:17
+=== EV 2026-12-14T11:45:54-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1085011
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         29:11 02:06:54  434 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7614.92s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254860970 mtime=11:45:54
+=== EV 2026-12-14T11:46:31-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1085057
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         29:48 02:09:11  433 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7752.09s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254869803 mtime=11:46:31
+=== EV 2026-12-14T11:47:08-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1085081
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         30:25 02:12:44  436 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=7964.85s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254875230 mtime=11:47:08
+=== EV 2026-12-14T11:47:45-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1085096
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         31:02 02:16:16  439 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=8176.99s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254878496 mtime=11:47:45
+=== EV 2026-12-14T11:48:22-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=785518 total_srv_lines=1085115
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         31:39 02:20:19  443 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=8419.99s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254883745 mtime=11:48:22
+=== EV 2026-12-14T11:48:59-0800 label=waitready[boot-build]-noresponse ===
+pgrep java: 785518 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui | 818756 java -jar /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar export
+proc poll=None pid=785518 total_srv_lines=1085128
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  785518  785510 Sl         32:16 02:23:13  443 40.1 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,785518 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=8594.04s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=254886532 mtime=11:48:59
+=== EV 2026-12-14T11:53:57-0800 label=ca-phase-finished ===
+pgrep java: EMPTY
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=255976038 mtime=11:53:57
+=== EV 2026-12-14T11:53:57-0800 label=boot[atl2]-just-started ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=0
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 R          00:00 00:00:00  0.0  0.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=0.01s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=255976478 mtime=11:53:57
+=== EV 2026-12-14T11:54:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=807
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         00:05 00:00:14  279  4.0 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=14.38s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=256158887 mtime=11:54:02
+=== EV 2026-12-14T11:55:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=4935
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         01:05 00:04:32  418 33.4 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=273.57s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=256908047 mtime=11:54:58
+=== EV 2026-12-14T11:56:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=5345
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         02:05 00:06:26  308 37.2 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=386.98s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=256979254 mtime=11:55:55
+=== EV 2026-12-14T11:57:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=7199
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         03:05 00:08:51  286 37.5 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=531.89s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=257456135 mtime=11:57:01
+=== EV 2026-12-14T11:58:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=7754
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         04:05 00:10:42  261 37.6 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=642.74s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=257608130 mtime=11:58:02
+=== EV 2026-12-14T11:59:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=9617
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         05:05 00:13:10  258 37.8 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=790.48s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=258091224 mtime=11:58:17
+=== EV 2026-12-14T12:00:02-0800 label=boot[atl2]-waiting ===
+pgrep java: 823572 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+proc poll=None pid=823572 total_srv_lines=11350
+ps: PID    PPID STAT     ELAPSED     TIME %CPU %MEM CMD  823572  785510 Sl         06:05 00:15:33  255 38.3 java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+pstree-head: systemd,1 --system --deserialize=58   `-systemd,1866964 --user       `-t3,1869605 __service-launcher           `-t3,227904 serve               `-t3,227939 __process-launcher                   `-opencode.exe,746209                       `-opencode-pty,746946 daemon --runtime-dir/home/debian/.local/state/ope                           `-bash,785506 -c ...                               `-python3,785510 -u /var/opencode-tmp/ca_harness2.py                                   `-java,823572 @
+cmdline: java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+cwd: /var/opencode-tmp/server-test-ca
+cputime utime+stime=933.39s
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=258517166 mtime=12:00:02
+=== EV 2026-12-14T12:01:20-0800 label=after-stop[atl2] ===
+pgrep java: EMPTY
+proc poll=0 pid=823572 total_srv_lines=11864
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=258623176 mtime=12:01:17
+=== EV 2026-12-14T12:01:20-0800 label=v2-end ===
+pgrep java: EMPTY
+flock -n probe exit=1 (HELD)
+holder: 2026-12-14T11:16:43-0800 thread=complexity-analyzer-analysis-v2 server Xmx6G shell pid=785510
+meminfo failed: 'NoneType' object has no attribute 'group'
+runlog size=258623340 mtime=12:01:20
