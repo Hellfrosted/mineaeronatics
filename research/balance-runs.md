@@ -87,3 +87,33 @@ TOML values inside the generated config's valid range; main thread owes a clean
 boot Done + clean stop before release. Open probes (workstation, tracked): steam
 generation-knob + large-steam metering, Fantasizing hidden inputs, dynamic-mass
 flight A/B, realistic-mode submersion probe.
+
+## CA-driven mini-sweep — 2026-12-14 (grilled P1–P4 + R2, whole-diff approved)
+
+Trigger: Complexity Analyzer extraction runs (analysis/complexity-analyzer/:
+READY reached @ maxThreads=2 warm-cache — 30,459 items / 54,668 recipes / 0 base
+resources — then heap OOM at Xmx6G in finalization; geoscan watchdog-died at
+start; exports never completed). Proposals derived from CA cache bins + a
+51,711-file jar recipe census (primary artifacts), grilled via question tool.
+
+| # | Proposal | Disposition |
+|---|---|---|
+| P1 | Rocketnautics splashing crushed titanium: 5% netherite-scrap side-result → **1%** | **Applied**: override in `overrides/openloader/minea-recipe-fixes/data/rocketnautics/recipe/splashing/crushed_raw_titanium.json` (chance only; 9 nuggets unchanged) |
+| P2 | CA vs ATL permanent pack fate | **Keep ATL only**; CA stays test-instance-only (evidence: 5 watchdog/OOM deaths, exports never completed) |
+| P3 | Source audit (audit-first, no gating yet) | Delivered: `analysis/complexity-analyzer/source-audit.md` — 954 gated-but-sourced candidates, top-50 ranked with evidence; gating decisions deferred to a later grill round |
+| P4 | Heap floor guardrail | **Codified**: Xmx ≥ 8G for analysis-class workloads in `workflows/balance-tuning.md` Guardrails + `NOTES.md` pointer |
+
+Boot evidence (P1 proof, ATL set + override, shipped Xmx8G from server-027.zip,
+heavy-JVM lock held, MemAvailable ≥ 11 GiB gate): lock acquired 14:13:28 after
+queueing behind config-audit boot; datapack `minea-recipe-fixes` found/loading
+14:16:01; instance override parses chance=0.01; **Done + alive 14:19:18, save-all
++ stop rc=0**; zero rocketnautics recipe errors (14 pre-existing parse-error
+lines from create_continuum/brewinandchewin baseline recipes, unchanged by P1).
+Full record: `analysis/complexity-analyzer/proof-p1-results.json` + SUMMARY.md
+addendum. Upstream details pack drafted at
+`analysis/complexity-analyzer/UPSTREAM-ISSUE.md` (user files upstream).
+
+Status: **applied 2026-12-14** on branch `chore/complexity-analyzer-analysis`
+(push only, no PR/merge per standing instruction). No CSV rows affected (no
+power-knob changes). Open: P3 gating round; CA main@4/client steps not run
+(post-READY-death chain rule).
