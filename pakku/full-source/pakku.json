@@ -35,6 +35,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "complexity-analyzer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "controlling": {
       "side": "CLIENT",
       "update_strategy": "NONE"

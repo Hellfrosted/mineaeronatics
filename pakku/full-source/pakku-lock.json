@@ -24559,6 +24559,43 @@
           "date_published": "2025-05-19T14:05:30.726732Z"
         }
       ]
+    },
+    {
+      "pakku_id": "yqg8bbP0ZvT0XC3C",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "complexity-analyzer"
+      },
+      "name": {
+        "modrinth": "Complexity Analyzer"
+      },
+      "id": {
+        "modrinth": "RQjlpUyI"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "complexity-analyzer-0.9.6-alpha-1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "alpha",
+          "url": "https://cdn.modrinth.com/data/RQjlpUyI/versions/cQQnqbqd/complexity-analyzer-0.9.6-alpha-1.21.1.jar",
+          "id": "cQQnqbqd",
+          "parent_id": "RQjlpUyI",
+          "hashes": {
+            "sha512": "ed12cc35b80f4166d45dce8abfc98d40b0815af79b0b7b410ae38e3730fb4aaf676be8846d7615721c5877ea66c3be261d6884b16e94e019111ee7b76eb47ce8",
+            "sha1": "a15962bd9ef1f02707ac2d452a4c4fb5b590fe8c"
+          },
+          "required_dependencies": [],
+          "size": 8604831,
+          "date_published": "2026-11-11T19:18:03.011034Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2
