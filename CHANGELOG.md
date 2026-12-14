@@ -1,6 +1,6 @@
 # Changelog
 
-Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
+Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
 - **0.1.5 (private, 2026-12-13):** Removed Create Aeronautics Lift Patch and every mod whose
   sole purpose is adding Copycats blocks or patching them: Copycats+, Simulated Copycats,
@@ -18,7 +18,7 @@ Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.
   (both sides) and the preserved side-chat pins First-person Model 2.8.0 and
   Bathymetry 1.0.5 (client-only). Also removed LocalizedWeather (user request,
   2026-12-13; Create: Sky stays for world generation).
-  [Receipt](research/trial-promotion-20261213.md#015-copycat-and-lift-patch-removal)
+  [Receipt](research/promotions.md#015-copycat-and-lift-patch-removal)
 
 - **0.1.4 (private, 2026-12-13):** Promoted the 473-row candidate intake index into the
   Pakku source: 424 additional Modrinth pins (600 total), 74 external pins (CurseForge,
@@ -28,14 +28,14 @@ Versions follow the [Pakku manifest](research/w10-pakku-slice/full-source/pakku.
   row 642 (Refined Storage pin conflict), PonderJS + Delivery Required (Flywheel jarjar
   resolution), vbextras, Lightspeed, and others — see the receipt. Dedicated boot,
   restart, and SRTG preset world verified; combined client join not yet verified.
-  [Receipt](research/trial-promotion-20261213.md)
+  [Receipt](research/promotions.md#trial-promotion-2026-12-13-014)
 
 - **0.1.3 (private, 2026-12-04):** Promoted the 0.1.2 trial winners and their exact
   dependencies into the Pakku source: 26 candidates plus six dependency pins, and the
   CurseForge More Envelopes pin. Kept Chunksmith, so Chunky and ChunkyBorder stay out.
-  [Receipt](research/trial-promotion-20261204.md)
+  [Receipt](research/promotions.md#trial-promotion-2026-12-04)
 
-- **0.1.2 (private, 2026-11-25):** Eight mod updates. Held Sodium 0.8.13 and Flerovium 1.2.0 together after the newer pair failed with Sable's bundled Veil. [Receipt](research/mod-upgrade-20261125.md)
-- **0.1.1 (private, 2026-11-24):** Updated 20 mods and Complementary Reimagined r5.10. Held Sodium after a beta crash. [Receipt](research/mod-upgrade-20261124.md)
-- **November 2026 development:** [Pakku replaced Packwiz](research/w10-pakku-cutover-20261119.md), with a runnable ZIP built from the server MRPACK. Server-environment mods needed in single-player now ship on both sides. Added [Geology/TFMG and recipe fixes](research/w3-geology-pin-history.md), [partial server defaults](defaultconfigs/README.md), and [four W4 trial pins](research/w4-combined-candidate-trial-20261117.md). [Pre-upgrade verification](research/current-pack-verification-20261124.md)
+- **0.1.2 (private, 2026-11-25):** Eight mod updates. Held Sodium 0.8.13 and Flerovium 1.2.0 together after the newer pair failed with Sable's bundled Veil. [Receipt](research/promotions.md#private-pack-upgrade-to-012-2026-11-25)
+- **0.1.1 (private, 2026-11-24):** Updated 20 mods and Complementary Reimagined r5.10. Held Sodium after a beta crash. [Receipt](research/promotions.md#private-pack-mod-upgrade-2026-11-24)
+- **November 2026 development:** [Pakku replaced Packwiz](pakku/w10-pakku-cutover-20261119.md), with a runnable ZIP built from the server MRPACK. Server-environment mods needed in single-player now ship on both sides. Added [Geology/TFMG and recipe fixes](research/archive/nov-2026-receipts.md#w3-geology-and-tfmg-pin-history), [partial server defaults](defaultconfigs/README.md), and [four W4 trial pins](research/archive/nov-2026-receipts.md#w4-four-candidate-trial-2026-11-17). [Pre-upgrade verification](research/current-pack-verification-20261124.md)
 - **0.1.0 (2026-11-16):** First playable frozen archive: Create/Aeronautics, Aether, EMI, terrain mods, and optional shaders. The frozen artifact and later experimental pins are distinct. [Frozen archive evidence](docs/release-snapshot.md#first-frozen-010)

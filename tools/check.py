@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # command in CI, and `run()` with injected checks in the unit tests.
 CHECKS = (
     ('ruff', (sys.executable, '-m', 'ruff', 'check', 'tools', 'tests',
-              'research/w10-pakku-slice', 'server-baseline/install.py')),
+              'pakku', 'server-baseline/install.py')),
     ('export pins and checksums', (sys.executable, 'tools/validate-pack.py')),
     ('csv schemas', (sys.executable, 'tools/validate-csvs.py')),
     # The inventory is machine-readable evidence, not fence output.

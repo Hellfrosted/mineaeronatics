@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 TOOL = runpy.run_path(
-    str(Path(__file__).resolve().parents[1] / "research/w10-pakku-slice/prism-payload.py")
+    str(Path(__file__).resolve().parents[1] / "pakku/prism-payload.py")
 )
 
 

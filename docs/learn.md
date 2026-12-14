@@ -14,7 +14,7 @@ Read top to bottom the first time. Each concept builds on the ones before it. To
 
 **Problem:** “the pack” drifts. A test result means nothing unless it names the exact files that were tested.
 
-**Concept:** a *snapshot* is a frozen set of build inputs plus the archives built from them, identified by SHA-256. A *receipt* applies only to its exact archives. [Archive receipts](release-snapshot.md) are the evidence home; versions are named in the [Pakku manifest](../research/w10-pakku-slice/full-source/pakku.json), and every mod ever evaluated — with its in-pack mark — is listed in the [mod registry](../research/mod-registry.csv) (current pack only: [pack mods](../research/pack-mods.csv)).
+**Concept:** a *snapshot* is a frozen set of build inputs plus the archives built from them, identified by SHA-256. A *receipt* applies only to its exact archives. [Archive receipts](release-snapshot.md) are the evidence home; versions are named in the [Pakku manifest](../pakku/full-source/pakku.json), and every mod ever evaluated — with its in-pack mark — is listed in the [mod registry](../research/mod-registry.csv) (current pack only: [pack mods](../research/pack-mods.csv)).
 
 **Unlocks:** the Pakku pipeline produces snapshots. The distribution gate judges them.
 
@@ -30,7 +30,7 @@ Read top to bottom the first time. Each concept builds on the ones before it. To
 
 **Problem:** Pakku's native exports are a reference list, not a runnable pair. Installing them directly gives the wrong pack.
 
-**Concept:** Pakku [source](../research/w10-pakku-slice/full-source/) exports a projected pair, `client.mrpack` and `server.mrpack`. The server ZIP is built from that `server.mrpack` by [`build-server-zip.py`](reference.md#build-server-zip.py), never from Pakku's native server pack. Private `.pakku/` inputs are verified against [`overrides.sha256`](../research/w10-pakku-slice/full-source/overrides.sha256), and tracked Geology recipe fixes ship on both sides — not the experimental lowercase aliases.
+**Concept:** Pakku [source](../pakku/full-source/) exports a projected pair, `client.mrpack` and `server.mrpack`. The server ZIP is built from that `server.mrpack` by [`build-server-zip.py`](reference.md#build-server-zip.py), never from Pakku's native server pack. Private `.pakku/` inputs are verified against [`overrides.sha256`](../pakku/full-source/overrides.sha256), and tracked Geology recipe fixes ship on both sides — not the experimental lowercase aliases.
 
 **Unlocks:** [building](building.md) runs this pipeline. The gate below controls what may leave it.
 

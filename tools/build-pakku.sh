@@ -5,7 +5,7 @@ if [[ $# != 3 ]]; then
   echo 'usage: build-pakku.sh PRIVATE_OVERRIDES PAKKU_JAR NEW_OUTPUT' >&2
   exit 2
 fi
-candidate=$(cd -- "$(dirname -- "$0")/../research/w10-pakku-slice" && pwd)
+candidate=$(cd -- "$(dirname -- "$0")/../pakku" && pwd)
 private=$(realpath -e -- "$1")
 jar=$(realpath -e -- "$2")
 output=$3

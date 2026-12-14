@@ -9,7 +9,7 @@ from pathlib import Path
 
 TOOL = runpy.run_path(
     str(Path(__file__).resolve().parents[1]
-        / 'research/w10-pakku-slice/project-exports.py'))
+        / 'pakku/project-exports.py'))
 EMBEDDED = b'embedded jar bytes'
 
 

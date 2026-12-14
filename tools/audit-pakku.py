@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-SOURCE = TOOLS.parent / 'research/w10-pakku-slice/full-source'
+SOURCE = TOOLS.parent / 'pakku/full-source'
 AUDIT = runpy.run_path(str(TOOLS / 'audit-versions.py'))
 
 

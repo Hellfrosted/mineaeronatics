@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import TypeGuard
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'research/w10-pakku-slice/full-source'
+SOURCE = ROOT / 'pakku/full-source'
 
 SIDES = {'CLIENT', 'SERVER', 'BOTH'}
 SHA256 = re.compile(r'^[0-9a-f]{64}$')
