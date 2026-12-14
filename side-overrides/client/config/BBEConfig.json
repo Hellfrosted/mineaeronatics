@@ -1,0 +1,12 @@
+{
+  "bbe.config.storage.main": [
+    {
+      "option": "misc.shademode",
+      "value": 0
+    },
+    {
+      "option": "misc.update_scheduler",
+      "value": 1
+    }
+  ]
+}
