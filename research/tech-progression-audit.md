@@ -71,10 +71,10 @@ none 1.
 
 | # | Method | Finding | Basis |
 |---|---|---|---|
-| F1 | Reactor + Turbines (STA) | Typical setup scores 80 = `endgame`, one era above the large-steam (`late`) anchor. Create Nuclear (70) and Geology turbine (65) sit `late`, in-era. | CSV typical scores. If the smallest-reactor entry cost measures `late`, F1 downgrades to in-era; probe decides. |
+| F1 | Reactor + Turbines (STA) | Typical setup scores 80 = `endgame`, one era above the large-steam (`late`) anchor. Create Nuclear (70) and Geology turbine (65) sit `late`, in-era. | CSV typical scores. **Downgraded by probe:** entry materials cost `late` for all three — see Probe results. |
 | F2 | All three reactors | Cheapest *entry* (smallest reactor materials + rod fabrication chain) is unmeasured — CSV minimal powers are estimates pending metering, and no minimal-setup cost score exists. The processing-cost gate (settled design) cannot be verified until entry is costed. STA has no config knob for rates (hardcoded per CSV), so its processing cost is whatever the default chain is. | Probe P2/P3 |
-| F3 | Steel (all chains) | **Blocker for the flight era.** Powered flight is materials-gated, but no steel chain is costed in-repo: TFMG, Geology (svack alloying), STA (`steel_ingot`), and Alloyed (fueled stationary forge produced steel in its trial) all imply steel routes. Cheapest-by-material-cost cannot be named yet. | Probe P1 |
-| F4 | Compact Hydraulic / Wind Engine (Fantasizing) | `late` (45) with free input (10) and minimal = typical = 1 block: entry *is* the typical setup, so the late score rests entirely on unverified block materials. If the block is honestly mid-tier materials, this is a cross-era skip (4,096 SU free-input beside mid steam). Sweep #1 already halved output; ordering needs the recipe, not another nerf. | Probe P4 |
+| F3 | Steel (all chains) | **Blocker for the flight era.** Powered flight is materials-gated, but no steel chain is costed in-repo: TFMG, Geology (svack alloying), STA (`steel_ingot`), and Alloyed (fueled stationary forge produced steel in its trial) all imply steel routes. Cheapest-by-material-cost cannot be named yet. | **Resolved by probe** — canonical = Alloyed heated mixing, `early` band. See Probe results. |
+| F4 | Compact Hydraulic / Wind Engine (Fantasizing) | `late` (45) with free input (10) and minimal = typical = 1 block: entry *is* the typical setup, so the late score rests entirely on unverified block materials. If the block is honestly mid-tier materials, this is a cross-era skip (4,096 SU free-input beside mid steam). Sweep #1 already halved output; ordering needs the recipe, not another nerf. | **Closed by probe:** conduit/heavy-core access + sequenced assembly justify `late`. See Probe results. |
 | F5 | Sculk Engine | `late` (70) by setup score, but entry requires capturing/using a warden frame — access-gated, not materials-gated. Likely `endgame` in practice. | CSV notes; verify at probe |
 | F6 | Vis Generator, Enigmatic Engine | `late` by score, but progression depth (Thaumaturge node infrastructure) and fuel/output (Enigmatic: TBD) are unverified. Era placement provisional. | CSV pending-metering notes |
 
@@ -130,6 +130,74 @@ Private JARs are not in this clone; each probe names the exact pin.
 - **P5 — Sculk/Vis/Enigmatic entry (F5/F6).** Warden-frame acquisition,
   node-infrastructure depth, Enigmatic fuel/output — in-game, per the
   framework's existing pending-metering list.
+
+## Probe results (2026-12-13, JAR-static)
+
+Recipes extracted from the pinned JARs in the promote-473 run
+(TFMG 1.3.3a, Geology 6.0.2, STA 0.7.0, Alloyed 3.0.12, Create Nuclear
+2.0.2, Fantasizing 1.2.1-hotfix, Create 6.0.10). Result-based sweep over
+all recipe JSONs; disabled (`neoforge:false`) stubs excluded.
+
+**F3 resolved — canonical steel.** Entry recipes:
+
+| Chain | Recipe | Machinery |
+|---|---|---|
+| Alloyed | heated mixing: 3× iron ingot + coal/charcoal → `alloyed:steel_ingot` | basin + lit blaze burner |
+| STA | superheated mixing: iron tag + coal tag → `sta:steel_ingot` | basin + superheated burner (blaze-cake fuel) |
+| Geology | filling: iron ingot in 250 mB lava → `unprocessedsteel`; deploying + reductant → `steelingot` | fluid handling + deployer |
+| TFMG | industrial blasting: crushed raw iron/raw iron/dust + flux → molten steel; casting → `tfmg:steel_ingot` | industrial blast furnace multiblock |
+
+Basin (andesite alloy) and blaze burner (iron plate + netherrack) are
+iron-tier, so the canonical chain — **Alloyed heated mixing** — is the
+cheapest by material/setup cost and lands in the `early` band
+(borderline `mid` on the netherrack ingredient). Steel stops being the
+binding constraint on the powered-flight era; engine-block recipes
+(AeroEngine, in the bundled Aeronautics JAR) are the next probe if the
+flight era needs tightening. Unification is tag-ready: Create Nuclear
+casing/core and STA turbines already consume `c:ingots/steel` /
+`c:plates/steel`, so the later datapack round needs conversions, not
+recipe rewrites.
+
+**F4 closed — no skip.** Hydraulic engine: sequenced assembly (32 loops)
+on `sturdy_conduit` (conduit + obsidian plate) + prismarine fan blades.
+Wind engine: sequenced assembly on `sturdy_heavy_core` (heavy core +
+obsidian plate) + wool + wind charges. Conduit/heavy-core access plus
+precision automation honestly justify `late`; the free-input anomaly is
+inside the balance workflow's existing band handling, not ordering.
+
+**F5 confirmed.** Sculk engine frame: mechanical crafting with sculk
+catalyst + recovery compass (echo shards) + sculk shrieker. Entry is
+deep-dark access-gated; effective era `endgame` despite the `late` score.
+Column stays score-derived; treat F5 as the known exception.
+
+**F1 downgraded; F2 mostly resolved.** Entry materials: Geology reactor
+casing is stripped log/wood + zirconium ingot (cheapest casing; zirconium
+access is the gate); STA entry is zirconium heat pipes/control rods +
+steel-plate turbines via mechanical crafting; Create Nuclear casing is
+brass casing + steel tag, core is uranium bucket + precision mechanisms +
+steel. All three entries cost as `late` machinery/materials — in-era
+against the large-steam anchor on an entry basis. F1 survives only as a
+typicals artifact (STA typical 80). One open sub-item: Create Nuclear's
+`reactor_controller` recipe consumes netherite + nether star; whether
+the smallest blueprint reactor requires a controller is not decidable
+from the recipe graph (assembly requirement lives in code/blueprints) —
+in-game blueprint check still needed. Rod chains: Create Nuclear
+yellowcake → enriched (custom machine) → mechanical-crafting rods; STA
+oxide powder → pressing → pellet → `sta:enrichment_shaped` fuel rod
+(zirconium); Geology five-stage canister/fluid chain (deepest).
+Processing machinery exists in all three, so the processing-cost gate is
+real but, for STA, untunable (hardcoded rates, no knob).
+
+**P-cond resolved negative-ish.** No `create_geology` server config was
+found in any searched run config directory (promote-473 client/server/
+srtg), and the Create Nuclear knob is confirmed in generated config:
+`createnuclear-server.toml [rods] uranium_rod_lifetime_ticks = 3600`
+(graphite/thorium twins alongside). P-core stands exactly as proposed;
+the Geology mirror has no verified knob to turn.
+
+**Residual probes:** Create Nuclear controller requirement (in-game),
+AeroEngine engine-block recipes (bundled JAR), Vis/Enigmatic in-game
+depth and fuel (P5 remainder: only Sculk resolved statically).
 
 ## Non-goals of this pass
 
