@@ -11,8 +11,10 @@ footprints, and two 0–100 scores so methods can be compared and tuned by confi
   `power_64/128/256rpm` therefore repeat the capacity for kinetic rows, and only vary
   where the source itself is RPM-bound (e.g. AeroEngine turboshaft 16→256 RPM).
   Fixed-output sources (Creative Motor, AeroEngine gas turbine) ignore the axis.
-- **FE rows** are FE/t at the stated setup. Converters (alternators/generators) price
-  their kinetic input at the source row, not here.
+- **FE rows** are FE/t at the stated setup. Converters (alternators/generators/motors)
+  carry a `conversion_ratio`: the sustained exchange rate between shaft SU and FE/t
+  (e.g. STA Generator 0.125 FE/t per SU load from bytecode; Electro Energetics
+  alternator 1 SU/W ÷ 34 W per FE/t ≈ 0.029 FE/t per SU, capped at 100 kW).
 - **Footprint** counts blocks the typical setup occupies including its boiler/tank/
   fuel infrastructure, estimated from build recipes. `power_per_footprint_typical`
   is typical power ÷ footprint in the row's own unit — compare within a type only.
