@@ -1,0 +1,44 @@
+section,system,knob,current_value,upstream_default,formula_or_role,metrics,action_taken
+Thrust,Aeronautics,propellerBearingThrust,0.2,0.2,multiplier in bearing thrust = sailPower^1.5 * speed * this,see Metrics rows,pinned as-is
+Thrust,Aeronautics,propellerBearingAirflow,0.05,0.05,airflow = sqrt(sailPower) * speed * this; sets top-speed cap via Sable airflowScaling,see Metrics,pinned as-is
+Thrust,Aeronautics,woodenPropellerThrust,0.8,1.0,small prop thrust = this * speed (speed ~ RPM * 10/3 * angular factor),per-SU 1.12 @256RPM,tiered 2026-12-13 (was 1.0)
+Thrust,Aeronautics,woodenPropellerAirflow,0.08,0.1,airflow = this * speed; top-speed cap,see Metrics,tiered with thrust
+Thrust,Aeronautics,andesitePropellerThrust,1.0,1.0,as wooden (anchor tier),per-SU 1.40 @256RPM,pinned (anchor)
+Thrust,Aeronautics,smartPropellerThrust,1.15,1.0,as wooden; smart also auto-pitches vertical + thrust reversal,per-SU 1.60 @256RPM,tiered 2026-12-13 (was 1.0)
+Thrust,Aeronautics,smartPropellerAirflow,0.115,0.1,as wooden,see Metrics,tiered with thrust
+Thrust,Aeronautics,hotAirStrength,1.5,1.5,kg lifted per m3 of hot air (balloon buoyancy),envelope m3 * 1.5 kg capacity,pinned as-is
+Thrust,Aeronautics,steamStrength,1.5,1.5,kg lifted per m3 of steam,as hot air,pinned as-is
+Thrust,Aeronautics,[blocks] hot_air_burner_max / ranges,500 / 80,500 / 80,burner heat cap and steam-vent range block counts,balloon lift ceiling,pinned as-is
+Thrust,Create Propellers,copperPropellerThrust/Airflow,1.25 / 0.12,same,thrust = this * speed (Aeronautics BasePropeller formula reused); impact 3 SU,per-SU 2.33 @256RPM,pinned; ladder is per-SU flat (see Metrics)
+Thrust,Create Propellers,brassPropellerThrust/Airflow,2.0 / 0.15,same,as copper; impact 5 SU,per-SU 2.23,pinned
+Thrust,Create Propellers,industrialIronPropellerThrust/Airflow,3.0 / 0.18,same,impact 8 SU,per-SU 2.09,pinned
+Thrust,Create Propellers,netheritePropellerThrust/Airflow,4.5 / 0.22,same,impact 10 SU,per-SU 2.51,pinned
+Thrust,Create Propellers,largePropellerThrust 5x5..13x13,8.0 / 15.68 / 25.92 / 38.72 / 54.08,same,thrust * speed; impacts 16..108 SU; airflow capped 0.25 all sizes,per-SU 2.79 at every size (53x raw thrust costs 36x copper SU),"pinned; 54x is paid in SU, not free"
+Thrust,Create Propellers,helicopterRotorThrust 5x5..13x13,7.0 / 13.72 / 22.68 / 33.88 / 47.32,same,as large propellers; impacts 14..94.6 SU,per-SU ~2.79,pinned
+Thrust,Create Propellers,coaxialRotorThrust 5x5..13x13,12.6 / 24.7 / 40.8 / ~57 / ~76 (config),same,counter-rotating pairs; impacts 24..162 SU,per-SU ~2.7-2.8,pinned
+Thrust,Create Propellers,ductedFanThrust/Airflow,2.0 / 0.20,same,impact 5 SU,per-SU 3.57 (best small-form factor),pinned
+Thrust,Create Propellers,tailRotorThrust / droneRotorThrust,1.5 / 0.8,same,impacts 4 / 1.5 SU,"control rotors, not lifters",pinned
+Thrust,Sable (core),getScaledThrust formula,-thrust * airflowScaling * airPressure,n/a (code),"airflowScaling = clamp((airflow + v.thrustDir)/airflow, 0, 1); pressure from dimension physics (altitude)",top speed cap = airflow value; thrust fades linearly to it,no knob; documented
+Thrust,Sable (core),lift/drag scalars,parallel 0.75 / directionless 0.0689 / lift 0.475,same (code defaults),per-block-face forces linear in local velocity x pressure x dt; stability constraint documented in source,terminal velocity proportional to force (no quadratic runaway),no knob; documented
+Push,Sable,sub_level_punch_strength_multiplier,2.1,2.1,player punch impulse on sublevels,primary manual push,pinned as-is
+Push,Sable,sub_level_punch_downward_strength_multiplier,0.175,0.175,downward punch asymmetry (anti-launch),intentional,pinned as-is
+Push,Sable Beyond,water_wheel.thrust_per_rpm,2.0,2.0,boat thrust = 2.0 * RPM (small wheel x0.5); realistic mode off,"at 256 RPM = 512 force units (Beyond pipeline, not directly comparable to propeller pN)",pinned; flagged vs fan weakness below
+Push,Sable Beyond,encased_fan.fan_force_multiplier,0.2,0.2,fans push sublevels at 20% strength,an order below water wheels at speed,pinned; revisit if boats dominate
+Push,Sable Beyond,flowingFluid force/lava/max,1.5 / x0.6 / 120,same,current push on hulls,cap 120,pinned as-is
+Push,Simulated,redstoneMagnetStrength + accel clamps,1000 / 500 lin / 50 ang,same,docking attraction force with acceleration clamps,clamps shape feel more than strength,pinned as-is
+Push,Simulated,dockingConnectorStrength + clamps,1000 / 500 / 50,same,physical docking latch force,as magnets,pinned as-is
+Push,Aeronautics,recoil_magnitude,0.2,0.2,mounted potato cannon recoil impulse,weapon push,pinned as-is
+Push,Sable Floaters,floaterForce / floaterMaxLoad,1.0 / 10.0,same,buoyancy assist force per floater,=documented,pinned as-is
+Levers & controls,Simulated,swivel_stiffness,1600,1600,swivel bearing spring torque = stiffness * angle error,lever feel knob,pinned as-is
+Levers & controls,Simulated,torsion_spring (stress),impact 16 / capacity 8 SU,same,spring lever storage,"cheap attach, stiff effect",pinned as-is
+Levers & controls,Simulated,steering_wheel (stress),impact 16 SU,same,control input cost only,not a power source,pinned as-is
+Levers & controls,Simulated,rope_winch / auger (stress),4 / 0.5 SU impact,same,near-free transmission pieces,documented,pinned as-is
+Levers & controls,Cable Cars,cableway wheel distance / turn angle,20-256 / 60 deg,same,cableway geometry limits; physical sag OFF (experimental),documented,pinned as-is
+Levers & controls,Offroad,borehead_bearing_*,radius 1.5 / divisor 4.0 / stall recovery 10t,same,drilling bearing grip and stall behavior,documented,pinned as-is
+Levers & controls,Sable,sub_level_substeps_per_tick,2,2,physics substeps per tick (fidelity vs cost),"perf knob, not feel",pinned as-is
+Mass,Sable Beyond,dynamic-mass.enabled,true,false (upstream default),fluids in tanks/basins/spouts/drains gain mass (mass_of_bucket 1.0),closes filled-tank free-lift exploit,ENABLED 2026-12-13 per owner directive
+Mass,Sable Beyond,entity-mass living formula,"min(auto_mass, 15), base 0.5 x4 vol",same,"mobs/players mass on ships, capped",documented,pinned as-is
+Mass,Sable Beyond,entity-mass item formula,"min(block_mass*count, 120)",same,item entity cargo mass cap,documented,pinned as-is
+Metrics,Propeller comparison,thrust_per_SU @256RPM (higher=more efficient),small aero 1.12-1.60 | Create Propellers 2.09-2.79 | bearing sails 1.12 (4 sails) -> 6.31 (128 sails),n/a,thrust = config * speedFactor (89.3 @256RPM shared); SU cost = impact * 16,ladder is per-SU flat; big sail rigs earn a 2.8x endgame bonus - intended progression,no retune warranted; 54x raw thrust is paid in SU
+Metrics,Propeller comparison,top-speed cap @256RPM (airflow m/s),small aero 7-10 | CP props 11-22 | bearing sails 9 (4) .. 50 (128),n/a,cap = airflow value; ship speed toward thrust where Sable scaling hits 0,sail area raises cap as sqrt(sails); CP large props cap at 0.25 airflow,documented
+Metrics,Propeller comparison,thrust_per_footprint,CP ducted fan best small-form; large props scale with disc area,n/a,thrust / disc blocks^2,see CSV power-generation for SU sources,documented
