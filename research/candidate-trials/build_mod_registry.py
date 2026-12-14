@@ -119,6 +119,8 @@ REMOVED = {
     'moonlight-1.21.1-3.9.3-neoforge.jar': '0.1.4 promoted at locked 3.8.5 pin instead',
     'flywheel-neoforge-1.21.1-1.0.6.jar': 'standalone JAR dropped: bundled inside Create (duplicate modid)',
     'spell_power-neoforge-1.6.0+1.21.1.jar': 'dep variant dropped: keeper RFCD8Aio (row 622) promoted',
+    'localweather-1.4.3+1.21.1-neoforge.jar': 'user directive 2026-12-13: remove LocalizedWeather',
+    'async-neoforge-0.1.8+alpha.1-1.21.1.jar': 'boot 0.1.5: lithium accessor IllegalClassLoadError; 0.2.0 incompatible with Open Parties and Claims',
 }
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
     'electroenergetics-1.21.1-1.1.4.jar': 'direct add 2026-12-13',
@@ -129,7 +131,6 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     'Pehkui-3.8.3+1.21-neoforge.jar': 'direct add 2026-12-13 (Upsizing dep)',
     'create_delete_and_repeat-1.3.0-neoforge-1.21.1.jar': 'direct add 2026-12-13',
     'createtreadmill-1.17.jar': 'direct add 2026-12-13',
-    'localweather-1.4.3+1.21.1-neoforge.jar': 'direct add 2026-12-13',
     'planetary_expansion-1.0.5.1.jar': 'direct add 2026-12-13 (CF beta)',
     'cosmonautics-asteroid-config-1.2.1.jar': 'direct add 2026-12-13',
     'createnuclear-2.0.2-neoforge.jar': 'direct add 2026-12-13 (Planetary dep)',
@@ -147,6 +148,8 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     'easy_npc-neoforge-1.21.1-7.22.2.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
     'easy_model_entities-neoforge-1.21.1-2.6.0.jar': 'direct add 2026-12-13 (Wicked Hands dep)',
     'create_engines-2.9.0-1.21.1.jar': 'direct add 2026-12-13 (GitHub-only)',
+    'firstperson-neoforge-2.8.0-mc1.21.1.jar': 'direct add 2026-12-13 (CLIENT-only)',
+    'bathymetry-1.0.5+1.21.1+neoforge.jar': 'direct add 2026-12-13 (CLIENT-only)',
 }
 EMBEDDED = {'mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar', 'mods/mineaero-shipregistry-shim-1.0.0.jar',
             'mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar'}

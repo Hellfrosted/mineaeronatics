@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quark"
+    }
+  ],
+  "type": "garnished:blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "quark:shards"
+    }
+  ],
+  "results": [
+    {
+      "id": "quark:indigo_shard",
+      "count": 1
+    }
+  ]
+}

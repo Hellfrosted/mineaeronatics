@@ -2351,10 +2351,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "localizedweather": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "createnuclear": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -2397,6 +2393,54 @@
     },
     "easy-model-entities": {
       "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "first-person-model": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "bathymetry": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "entitytexturefeatures": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "entity-model-features": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "fresh-animations": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "fresh-animations-extensions": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "fa-player-extension": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "mixin-helper": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "better-block-entities": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "packet-fixer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "gputape": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "toadlib": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     }
   }

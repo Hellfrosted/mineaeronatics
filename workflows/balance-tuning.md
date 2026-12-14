@@ -17,13 +17,23 @@ FE rows vs FE rows. Excluded from scoring and targeting:
 
 - Converters (alternators/generators/motors): priced via their source rows.
 - Modifier rows (boiler upgrades etc.), propulsion rows, placeholders (power 0).
-- Creative-tier reference rows (Creative Motor, Creative Gear Motor): never retuned
-  without explicit user ask, and excluded from the median.
+- Creative-tier reference rows (Creative Motor, Creative Gear Motor, Yin Yang Engine
+  pending hidden-input verification since Sweep #2): never retuned without explicit
+  user ask, and excluded from the median.
+- Converters are excluded from FE medians by type, not by input_score accident
+  (Sweep #2 hygiene; cleaned medians frozen per sweep, see `research/balance-runs.md`).
 
 **Band:** a source is in-band when its score is within **[0.25×, 5×] of its type's
 median score** — wide by design: effort willingness varies per player, and
 input_score already prices effort. Out-of-band sources get a knob proposal moving
 them toward the nearer band edge (not the median), preserving method identity.
+
+**Second axis (Sweep #2, grilled Q1/Q6):** score in-band is necessary, not
+sufficient. Flag for explicit disposition (exempt / cap / rescore / verify-first,
+recorded in `balance-runs.md` before any knob moves) when typical SU/block exceeds
+**10× the type median SU/block** OR typical absolute power exceeds **32,768 SU**.
+Flag ≠ auto-nerf; it prevents absurd footprints laundering into compliance via an
+inflated input_score. The median row itself is always judged vs the pre-cut median.
 
 ## Loop
 
@@ -49,6 +59,9 @@ them toward the nearer band edge (not the median), preserving method identity.
 
 - Creative-tier reference sources are never retuned without explicit user ask.
   Everything else — including Fantasizing engines — is tunable like any source.
+- Steam Engines are an endgame-anchor exemption (Sweep #2, grilled Q2): generation
+  is code-fixed per boiler level, so they sit outside the band by design; rescore
+  and any indirect guardrail wait on in-game metering proof of a generation knob.
 - No method is removed by a balance run; removal is a separate user directive.
 - Every applied change must boot Done + clean stop before commit.
 - One sweep = one commit (plus bisect remainder as follow-up commit if needed).
