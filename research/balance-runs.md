@@ -30,3 +30,26 @@ saved/clean stop; runtime configs show the new values live. CSV updated: Fantasi
 hydraulic/wind 8192→4096 (max 16384), Electro alternator typical 482→655 FE/t
 (cap 2941→4000), Vis typical 400→500 FE/t. Steam/Turboshaft/Treadmill breaches
 remain (no knob / meme tier) by design this sweep.
+
+## Ordering run #1 — 2026-12-13/14 (P-core rod lifetime)
+
+Trigger: tech-progression ordering audit ([tech-progression-audit.md](tech-progression-audit.md))
+settled rod lifetime as a "middle ground" via config proposal.
+
+Change: `createnuclear-server.toml [rods]` uranium/graphite/thorium rod
+lifetimes 3600 → 5000 ticks (+39%). The mod's config range caps lifetimes
+at 5000, so the ±50% policy edge (5400) is unreachable; 5000 is the
+maximum legal step. No CSV row values change (power estimates are
+unchanged by lifetime), so `power-generation.csv` is untouched.
+
+Boot evidence (dedicated, fresh world, Xmx6G):
+- Attempt 1 (2026-12-13 22:20): SIGKILLed by memory pressure from an
+  unlocked neighbor JVM (server-test-018, 10.4G) — not clean evidence.
+- Attempt 2 (23:17): stalled at "Preparing spawn area: 63%" for 40 min
+  at Xmx6G alone under the lock; timeout-killed. Diagnosed as a
+  half-generated test world from the died attempts, not a config verdict.
+- Attempt 3 (00:11, world moved aside as `world-stalled-backup`):
+  **passed** — `Done (124.569s)`, saved, clean stop (exit 0).
+
+Status: **applied 2026-12-14**. Server-only config (Create Nuclear server
+config); no client mixin/config touched.
