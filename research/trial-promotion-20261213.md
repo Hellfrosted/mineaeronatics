@@ -173,6 +173,34 @@ Client join remains unverified as above (its Copycats removal also removes the
 PonderJS/Flywheel three-way conflict contributors in part — PonderJS itself was
 already excluded in 0.1.4).
 
+Later same-day direct adds (user-requested): First-person Model 2.8.0
+(`UnFqHSAN`, tr7zw Protective License) and Bathymetry 1.0.5 (`MVaUr2ix`,
+CC-BY-ND-4.0 per Modrinth; repo LICENSE takes precedence), both CLIENT-only
+exact Modrinth pins (601 projects), sha512 verified against the downloaded
+JARs. Bathymetry's required MossyLib is already pinned at 2.0.0 (needs
+>=1.5.0) and optional YACL is present. Firstperson's jar hard-requires only
+Minecraft/NeoForge (TRansition/TRender are jarjar-bundled); the
+Modrinth-metadata required Not Enough Animations (`MPCX6s5C`, recorded in
+lock `required_dependencies`) was deliberately not added — it is not
+jar-required and would change third-person animations pack-wide. Verified:
+rebuilt pair (678 client / 642 server files) carries both JARs client-only
+and absent from the server MRPACK; client staged from the new
+`client.mrpack` completes mod construction and resource reload with
+`mod/firstperson` and `mod/bathymetry` packs loaded (FPM `PlayerModelMixin`
+applied; `getCloak` overwrite conflict vs PlayerAnimator skipped as WARN;
+GA2 disabled its `fluids.hiddenWater` hook over the
+StreamsReflowing+Bathymetry `FluidTintMixin` conflict). Title/join NOT
+reached: agent-machine RAM bound — at 6 GiB heap the client was host-OOM
+killed (the unchanged 0.1.5 control client was killed identically the same
+evening) and at 4 GiB it heap-OOM'd in the model bake/rendering overlay;
+machine-wide one-heavy-JVM lock now queues any retest. Upstream issues on
+record: FPM × Epic Fight camera-in-head reports and an open FPM × Sable
+physics-chair offset report (tr7zw/FirstPersonModel; FPM also warns
+non-vanilla player-model mods may show the inside of the head), and
+Bathymetry notes some shaders overwrite/ignore its water colour.
+Human playtesting of the first-person body view (Epic Fight, Sable ships)
+and water tint vs Complementary remains outstanding.
+
 Interim boot iterations (all resolved as documented above): duplicate `dimensional_sable`,
 MagicLib `${mod_id}`, duplicate betterbiomeblend, Lightspeed bootstrap CNFE, spell_power
 missing (dep pin recorded the project id; keeper RFCD8Aio restored), LongNBTKiller →
