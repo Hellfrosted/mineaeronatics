@@ -5648,7 +5648,7 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "ComplementaryReimagined_r5.10.zip",
+          "file_name": "ComplementaryReimagined_r5.10.1.zip",
           "mc_versions": [
             "26.3",
             "26.2",
@@ -5725,23 +5725,24 @@
             "1.8.2",
             "1.8.1",
             "1.8",
-            "1.7.10"
+            "1.7.10",
+            "26.4"
           ],
           "loaders": [
             "iris",
             "optifine"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/RKfUB9VC/ComplementaryReimagined_r5.10.zip",
-          "id": "RKfUB9VC",
+          "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+          "id": "oejeqDvb",
           "parent_id": "HVnmMxH1",
           "hashes": {
-            "sha512": "edced01fb330af215ac73b8d9d31011565089f971f87145b87f413f40ee2128b48970aed26f8e5e879899647ec847b3eefca64bfc013aabbcf25275a207f663d",
-            "sha1": "ce5f303920c12f858c6b4c27a521fe7a1ba70aea"
+            "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
+            "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807"
           },
           "required_dependencies": [],
-          "size": 567387,
-          "date_published": "2026-11-18T17:18:09.316616Z"
+          "size": 567666,
+          "date_published": "2026-12-03T19:11:47.398138Z"
         }
       ]
     },
