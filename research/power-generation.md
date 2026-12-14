@@ -69,6 +69,16 @@ Capped at 100. Minimal/maximum setup materials are in the setup description colu
   (3 min uranium sets) — input score is dominated by rod replacement logistics and
   radiation handling, both config-tunable (`[rods]`, `[ReactorHeat]`).
 
+## Tech progression ordering (2026-12-13)
+
+The CSV's `unlock_era` column places each method in an era band derived
+from `setup_cost_score` (early ≤25 · mid 26–44 · late 45–70 · endgame
+71–99, plus `creative`/`none`). [Tech progression audit](tech-progression-audit.md)
+judges *when* methods unlock against settled anchors (balloon early,
+powered flight materials-gated, nuclear at large steam, cheapest steel
+wins) and flags cross-era inversions. Ordering proposals obey the same
+±50%/knob cap as balance sweeps.
+
 ## Config audit (2026-12-13)
 
 Performance/server mods checked against upstream guidance; shipped configs live in
