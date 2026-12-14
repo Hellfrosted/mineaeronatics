@@ -1,6 +1,6 @@
 # Pre-upgrade 0.1.0 verification — 2026-11-24
 
-Pakku inputs `dbb6327`, not W5. [Build commands](../docs/building.md); local witness overrides `run/w10-migration.B7Sy5V/witness/overrides`, Pakku JAR `run/tfmg-geology.b0HmgG/pakku.jar`. The guarded rebuild matched both MRPACKs and the ZIP hashes. Local logs, screenshots and drivers: `run/current-verification.aNStRR/`. Later upgrades: [0.1.1](mod-upgrade-20261124.md) and [0.1.2](mod-upgrade-20261125.md).
+Pakku inputs `dbb6327`, not W5. [Build commands](../docs/building.md); local witness overrides `run/w10-migration.B7Sy5V/witness/overrides`, Pakku JAR `run/tfmg-geology.b0HmgG/pakku.jar`. The guarded rebuild matched both MRPACKs and the ZIP hashes. Local logs, screenshots and drivers: `run/current-verification.aNStRR/`. Later upgrades: [0.1.1](promotions.md#private-pack-mod-upgrade-2026-11-24) and [0.1.2](promotions.md#private-pack-upgrade-to-012-2026-11-25).
 
 | Artifact | Contents | SHA-256 |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Java 21, Minecraft 1.21.1 / NeoForge 21.1.266, seed `20261124`, dedicated offlin
 
 ## Recipe defect and isolated mitigation
 
-Geology 6.0.2 (`fEowlQGd`) skips 75 uppercase paths even with zero recipe parse errors: `Invalid path in pack: create_geology:recipe/research/tier1/research_Sn.json, ignoring`. Stock rejected lowercase `create_geology:research/tier1/research_sn`, but recognized Create's `create:crushing/asurine`. No public exact-version fix was verified; 6.0.2 fixed a pickaxe tag and the project lists a private inquiry form. [Pin history and separate shipped fixes](w3-geology-pin-history.md)
+Geology 6.0.2 (`fEowlQGd`) skips 75 uppercase paths even with zero recipe parse errors: `Invalid path in pack: create_geology:recipe/research/tier1/research_Sn.json, ignoring`. Stock rejected lowercase `create_geology:research/tier1/research_sn`, but recognized Create's `create:crushing/asurine`. No public exact-version fix was verified; 6.0.2 fixed a pickaxe tag and the project lists a private inquiry form. [Pin history and separate shipped fixes](archive/nov-2026-receipts.md#w3-geology-and-tfmg-pin-history)
 
 ```sh
 python3 tools/stage-geology-recipe-trial.py EXACT_GEOLOGY_JAR SCRATCH_INSTANCE/config/openloader/packs/minea-geology-paths
@@ -39,7 +39,7 @@ The original uppercase warnings and missing tags remain. `create_geology:schist`
 
 ## Isolated trials and diagnostics
 
-- `copycats/`: SHA-512-verified Simulated Copycats 1.3.2 (`6zbD44Qe`) alone added to both sides. Rendered Sable UDP join, grant of three Sticky Copycats, verified placement, save and exit 0. `assembly-copycats/`: stone + Sticky Copycat fell as a mass-3.0 body; UUID `a3cf3179-b3f8-460c-8332-1eb2aed9a677` survived restart. Both JVMs exited 0; shutdown log for `pool-13-thread-1` showed `ThreadPoolExecutor.getTask()`, not attribution to Copycats. Keep out of baseline: friction, gameplay assembly/disassembly and observer sync not tested. [Earlier W4](w4-sim-copycats-trial-20261118.md)
+- `copycats/`: SHA-512-verified Simulated Copycats 1.3.2 (`6zbD44Qe`) alone added to both sides. Rendered Sable UDP join, grant of three Sticky Copycats, verified placement, save and exit 0. `assembly-copycats/`: stone + Sticky Copycat fell as a mass-3.0 body; UUID `a3cf3179-b3f8-460c-8332-1eb2aed9a677` survived restart. Both JVMs exited 0; shutdown log for `pool-13-thread-1` showed `ThreadPoolExecutor.getTask()`, not attribution to Copycats. Keep out of baseline: friction, gameplay assembly/disassembly and observer sync not tested. [Earlier W4](archive/nov-2026-receipts.md#w4-simulated-copycats-132-2026-11-18)
 - AllTheLeaks `alltheleaks-1.1.16-1.21.1-neoforge.jar` + Citadel `2.7.1-1.21.1`: `Failed to instantiate constructor` / `VarHandler is null`. Upstream [#81](https://github.com/pietro-lopes/AllTheLeaks/issues/81) is adjacent (Forge 1.20.1, Citadel 2.6.3, AllTheLeaks 1.1.1). Maintainer says fix was not applied; reporter closed after minimal setup did not hang. Local boot and short heap samples do not clear long-session leaks.
 - Pin audit: 122 of 144 Modrinth pins current, 22 newer (including prereleases), four external/embedded. Iris filtering identified Complementary r5.10. `aeronautics-1.3.3-trial/` changed only Aeronautics 1.3.2 → [1.3.3](https://modrinth.com/mod/create-aeronautics/version/demX2roU) across both SHA-512 JAR sets. Dedicated boot, rendered UDP join, command body mass 4.25, save and exit 0; no swivel reload, rope or shader behavior tested.
 
