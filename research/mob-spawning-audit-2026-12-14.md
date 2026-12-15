@@ -474,3 +474,69 @@ Retry requirements (requested from coordinator, not self-authorized):
 `white-list=false` in the measurement copy; bot single-instance reconnect guard
 (30s backoff, timers cleared on `end`); orchestrator aborts scenes within 30s of
 server death; **Xmx8G requested** given 5554M/6144M idle-heap evidence above.
+
+## Appendix B — Boot run 2 (2026-12-14, Xmx8G retry): server stable, bot impossible
+
+Server at Xmx8G ran the full window stably (slot 17:56–18:48, `Done` 18:03:38,
+clean `stop`, holder removed, no leftover JVM). The bot still never joined.
+Whitelist fixes verified in the copy (`white-list=false`, `online-mode=false`),
+and the kick reason this time is definitive:
+
+> `neoforge.network.negotiation.failure.vanilla.client.not_supported` —
+> "You are trying to connect to a server that is running NeoForge, but you are
+> not. Please install NeoForge Version: 21.1.266" (bot-chat.log, 88 kicks at
+> 30s backoff; console.log ServerConfigurationPacketListenerImpl).
+
+NeoForge 21.1.266 jar strings confirm vanilla-client rejection paths
+(`CheckExtensibleEnums`: "This server does not support vanilla clients as it has
+extended enums…", `CheckFeatureFlags`: "…has custom FeatureFlags"), and no
+allow-vanilla config key exists in `neoforge-server.toml`. A vanilla-protocol
+bot (mineflayer) therefore **cannot** be the standing player against this pack.
+No fake-player mod jar exists in any local instance (checked client-test-029,
+server-test-ca mods; in-pack FakePlayer classes are Create deployer/Collective
+internals, not player-list ServerPlayers). A real client concurrent with the
+server breaches the RAM gate (server Xmx ≥6G + client ≈8G > 13G available).
+
+### Per-scene verdicts (run 2)
+
+| Scene | Verdict |
+|---|---|
+| S1 surface day | **NOT MEASURED** (no player). Server-only: ServerCore dynamic raised sim 6→10, view 8→10 by 18:13; mobcap 100% throughout idle |
+| S2 surface night | **NOT MEASURED** (`time set night` ran; no player ⇒ no spawn pressure). Only 1× `Can't keep up` in the whole run (6118ms behind at 18:04:14, startup) |
+| S3 cave y=-40 | **SKIPPED** by orchestrator (no bot position) |
+| S4 nether | **NOT MEASURED** (tp to nonexistent MobBot = no-op; `/mobcaps` console = "A player is required") |
+| S5 aether | **NOT MEASURED** (same) — Aether custom-category question (§4.4) remains open |
+| Blood-moon probe | **INCONCLUSIVE**: ~24 night/day cycles executed server-side, no lunar event logged without a player; Enhanced Celestials probabilities registered at startup (console.log 18:04:15). Cap-vs-rate question (§4.8) remains open |
+| Breeding pen | **SKIPPED** (no bot position). §6 verdict remains config-based; needs workstation playtest or a fake-player measurement copy |
+
+### Heap evidence (new finding beyond P1–P6)
+
+Xmx8G idle (no player) heap sawtooth sampled by `/servercore status`:
+7711M (18:04) → 5035M (18:13) → 7578M (18:21) → 6490M (18:28) → 5360M (18:35) →
+7592M (18:48) of 8192M. The shipped `user_jvm_args.txt` sets `-Xms6G -Xmx6G` while
+its own comment says "6 GB OOMs during datapack load (verified 2026-12-13)" —
+run 1 (SIGKILL at 5554M/6144M under login flood) is consistent with that warning.
+Flagged for the coordinator; changing shipped heap is outside this item.
+
+### P1–P6 evidence status after runs 1–2
+
+- **P1** (monster 70→50 if saturated): NOT MEASURED — no saturation data without a player.
+- **P2** (spawn-interval 1→2): NOT MEASURED.
+- **P3** (Born weight ×0.5 datapack): config-only model stands (§5.1 shares unchanged).
+- **P4** (Graveyard revenant group trim): config-only proposal stands.
+- **P5** (choose one limiter): **PARTIALLY ANSWERED by measurement** — APT spawn
+  limits activate ~20s post-start (run 1 log) and APT itself warns `spawn` remains
+  enabled overlapping ServerCore; both systems are demonstrably active at once.
+  Recommendation to pick one system of record stands, now on boot evidence.
+- **P6** (keep breeding 24/32): NOT MEASURED by pen test (bot impossible, above).
+
+### Remaining options (coordinator decision, no third boot self-authorized)
+
+- **Option B (recommended):** close Phase 1/2 on the config model + run-1/run-2
+  server evidence above; player-dependent verdicts (P1/P2/P6, blood-moon
+  cap-vs-rate, Aether categories) move to workstation playtest per AGENTS.md
+  (agent machine first, workstation playtest last).
+- **Option C:** approve a third slot for a measurement copy with a dedicated
+  fake-player mod added *to the copy only*, with a 5-minute sanity abort
+  (fake player must appear in the player list and answer `/mobcaps`, else stop).
+  Requires sourcing/vetting that jar first.
