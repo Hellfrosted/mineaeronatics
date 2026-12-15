@@ -171,3 +171,34 @@ Next candidates by the same table if a larger cut is ever needed: mcw-roofs (21,
 - top9removed6t boot not run (stopped on baseline winner per brief); its 50.6% share is static evidence only.
 - Fusion "connected-textures off" as a config flip does not exist (no config in instance or jar); tested as jar removal instead, at effective-4G only. ComboB at true 6G also removed Fusion, but baseline6t2 reaching atlas without that removal shows Fusion is not required to explain 6G behavior.
 - CME flake rate at 6G is n=1-in-3 boots; not characterized further.
+
+## Addendum 2026-12-15: Crash Assistant "AzureLib dependencies" dialog = false positive
+
+A workstation launch produced Crash Assistant's AzureLib analysis dialog
+(242 deps in azurelibarmor 3.1.3, 13 in epic-fight, 12 in Iceberg vs
+azurelib 3.2.11). Verified against the pinned JARs:
+
+- **azurelibarmor 3.1.3 is a standalone fork** (mods.toml declares no
+  azurelib dependency) shipping all 343 of its classes under
+  `mod/azure/azurelibarmor/…`, including the 242 listed. Crash Assistant
+  checks refs against the azurelib jar only — wrong jar, false positive.
+- **epic-fight's 13** are all azurelibarmor-namespace classes, present in
+  the azurelibarmor jar (spot-checked AzBakedModel/AzBone/AzProvider/
+  AzArmorRenderer/RenderUtils families). False positive.
+- **Iceberg's 12** are removed Geo*/rewrite classes referenced only from
+  compat mixin classes. Local client log (`baseline6t2-latest.log`): the
+  two `@Mixin target … GeoArmorRenderer was not found` WARNs at 21:57,
+  boot continued to texture atlas at 22:03; zero
+  `NoClassDefFoundError: mod/azure` in the log.
+- **Upstream disposition:** FTB #11441 (same dialog, Iceberg 1.3.2 vs
+  azurelib 3.1.3) — FTB staff: azurelib not to blame, pack starts fine,
+  logs ending abruptly points to OOM; closed completed "Fixed in Dev"
+  (pack-side). MellishCrashAssistant-style heuristic, not a crash cause.
+- **Separate unverified check:** azurelibarmor **3.1.4** (not our 3.1.3)
+  had an armor-render ClassCast crash (#26, fixed by downgrade to 3.1.2;
+  maintainer removed 3.1.4 and retired the standalone line, repo archived
+  2026-04-26). No 3.1.3 armor-render failure reproduced locally; needs an
+  in-world equip test if azurelib-armor armors are used. No pin change made.
+- The dialog itself is post-crash analysis; the actual fatal exception
+  lives in the client `latest.log` tail (OOM in bake at insufficient heap
+  is the established failure mode for this pack, per above).
