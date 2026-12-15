@@ -321,3 +321,18 @@ that instance was not booted here).
 ## Preference questions raised (not decided here)
 
 (pending results)
+
+## Addendum (2026-12-14, coordinator grill round 1-2)
+
+Decisions taken with the user: leave all three merging systems as-is
+(C4 mechanism unproven; revisit after a player-present rig); GA2
+chunk-loading section needs no action — it is not shipped at all
+(tracked GA2 files are compat.toml + gpu.toml only; chunk-loading.toml
+is generated with GA2's own defaults and its hooks stand down under
+C2ME by GA2's own design); Chunksmith shipped as full generated
+config.json with worldEnterPregen=false; MoreCulling ships
+moreculling.toml with leavesCullingMode=CHECK (json deleted — CHECK
+was proven lost in migration); FTBChecker toml stays in both-side
+overrides (inert on server installs); overrides.sha256 regenerated
+from repo tracked counterparts (only OVERRIDE-NOTICES.md had diverged;
+private copies re-mirrored from repo files).
