@@ -540,3 +540,87 @@ Flagged for the coordinator; changing shipped heap is outside this item.
   fake-player mod added *to the copy only*, with a 5-minute sanity abort
   (fake player must appear in the player list and answer `/mobcaps`, else stop).
   Requires sourcing/vetting that jar first.
+
+**User decision (2026-12-15, relayed by coordinator): Option B.** Phase 1/2
+closes on the config model + server-boot evidence above. No third boot, no
+fake-player copy. Player-present verdicts move to the workstation playtest
+checklist below. P1–P6 remain **proposals**; no tuning is implemented until
+playtest evidence + explicit user approval.
+
+## Appendix C — Final summary & workstation playtest checklist
+
+### Final summary
+
+- Config model (§3–§6): ServerCore category caps bound counts (MONSTER 70
+  dynamic 100→50→30%); composition at cap is dominated by Born in Chaos
+  (~50% of night-plains monster flow, no config knob exists) and Graveyard
+  (~18%, revenant packs); Cataclysm/Deep Aether natural pressure negligible;
+  Alex's Mobs/Alex's Caves mainly reshape passive/cave composition under the
+  same caps. Breeding caps verified shipped: villagers 24 / animals 32 per
+  same type within 64 blocks (`overrides/config/servercore/config.yml:99-110`).
+- Boot evidence (runs 1–2): APT spawn limiter activates ~20s post-start and
+  overlaps ServerCore (P5 partially answered by measurement); Xmx6G idle heap
+  reaches 5554M/6144M and was SIGKILLed under load in run 1, Xmx8G idle
+  sawtooth 5.0–7.7G/8G was stable in run 2 — shipped heap args flagged, not
+  changed by this item. Vanilla-protocol bots cannot join this NeoForge
+  server (`vanilla.client.not_supported`), so all player-present scenes are
+  deferred to the checklist below.
+- P1–P6 (§8) unchanged as proposals. Nothing in `overrides/` was modified by
+  this item.
+
+### Workstation playtest checklist (real client, shipped pack settings)
+
+Record per scene: date/time, `/mobcaps` output verbatim, `/servercore status`
+(mobcap %, sim/view distance), MSPT/TPS from F3 or TabTPS, biome + light level,
+and a screenshot of the surrounding area. Stay in one spot per scene; do not
+fly between sampling points.
+
+1. **Plains day (10 min, saturation baseline for P1/P6-context):**
+   stand in open plains in daylight. Every 2 min run `/mobcaps` and
+   `/servercore status`. Note CREATURE/AMBIENT counts vs caps (10 / 15) and
+   which species fill them (vanilla vs Alex's Mobs). Verdict needed:
+   does CREATURE pin at 10 within minutes of chunk load?
+2. **Plains night (15 min, P1 evidence):** `/time set night` (or wait), stand
+   in the dark in the open. `/mobcaps` every 2 min. Note MONSTER count vs the
+   70 cap (and vs dynamic % if it drops), Born in Chaos vs vanilla vs
+   Graveyard share by eye, and spawn refill speed after you clear a patch.
+   Verdict needed: is MONSTER saturated >80% of sampled minutes (→ P1:
+   70→50) and/or is MSPT >35 sustained (→ consider P2 spawn-interval)?
+3. **Blood moon night (P-cap-vs-rate):** on a night the chat announces a
+   Blood Moon (sleep is blocked), repeat `/mobcaps` every 2 min for 15 min.
+   Decision rule: MONSTER count **above 70** (beyond dynamic %) ⇒ the 2.25×/
+   4.5× multiplier raises the cap — treat blood moons as the top spike risk
+   and re-open §8; count stays ≤70 but refill is visibly faster ⇒ attempt-rate
+   multiplier only, no cap change needed. Repeat once on a Super Blood Moon
+   if one occurs naturally.
+4. **Cave / underground (10 min):** go below y=-40 away from torches, stand
+   still in the dark. `/mobcaps` + note whether the pool is Alex's Caves taxa
+   (expected §4.3) and any pack-size bursts from the 1.75× count modifier.
+5. **Nether (5 min, sanity):** `/mobcaps` in the nether; confirm portal-piglin
+   and Born scoped entries behave (no counts wildly above cap+32).
+6. **Aether (10 min, §4.4 open question):** enter the Aether, stand on a skyroot
+   island in daylight then dark. Run `/mobcaps` and record the **exact category
+   names listed** — specifically whether aether custom categories
+   (`aether_surface_monster` etc.) appear with counts/caps, or are absent
+   (unmanaged). This decides whether a ServerCore category entry for Aether
+   belongs in the tuning proposal.
+7. **Breeding pens (P6 evidence, ~20 min):** 
+   - Villagers: pen with ≥6 beds + workstations, food (bread/potatoes/carrots)
+     available, carrot/bread-feed two farmer villagers repeatedly. Summon or
+     transport in **30 villagers** total. Record the resident count at which
+     new births stop within a 64-block radius (expect plateau at 24, §6) and
+     whether refusals happen earlier for other reasons (beds/gossip).
+   - Animals: separate pens, feed wheat to **40 cows** and (separately)
+     carrots to **40 pigs** until births stop. Record plateau per type
+     (expect 32 cows / 32 pigs, §6) and confirm the other species keeps
+     breeding after the first plateaus (per-type semantics).
+   - Verdict needed: confirm or refute 24/32 as shipped; only then revisit P6.
+8. **Structure spot-check (optional, 10 min):** enter any spawner-bearing
+   structure (dungeon, trial chamber). Note spawner burst rates vs the
+   ServerCore `monster-spawners cap+32` expectation; trial chambers are the
+   interesting case. Skip if time is short — this scene never had a headless
+   equivalent either.
+
+Feed results back per scene (scene number + `/mobcaps` numbers are enough).
+P1/P2 decisions need scenes 1–2 (+3); P6 needs scene 7; the Aether category
+entry decision needs scene 6 only.
