@@ -364,6 +364,74 @@ forceloads trip the watchdog (measurement copy used
 at Xmx6G. All measurement-server tweaks were in the disposable copy;
 shipped configs are untouched by them.
 
+## Addendum: sessions 4–7 and cut-losses acceptance (2026-12-15)
+
+Coordinator reaped the session-7 shell/JVM to free the lock (verified
+2026-12-15 02:21 −08:00: no density031 shells or JVMs of mine remain;
+only the coordinator's `multi031-restart` java runs). World/artifacts
+preserved on disk. Per user decision (cut losses, no more boots):
+
+- **Accepted origin figure: 8 starts / 48×48** (2,304 chunks,
+  complete) — under the 24-target. Alex's Caves origin verdict stands
+  (cabin 1 of 8, no dominance).
+- **Accepted far figure: ~19 / 2304 scaled from tiles 1–3 partial**
+  (864 chunks, 7 starts → 7 × 2304/864 ≈ 18.7) — under 24-target.
+- **Discrepancy on record:** session 7 (Xmx7G) subsequently completed
+  tiles 4–7 before the cut-losses reap, bringing the saved far data
+  to 1,884 chunks / 29 start chunks / 28 distinct (≈35 scaled to
+  2304, max single structure astralsorcery focal_point = 3, Alex's
+  Caves cabin = 2, all other Alex sets = 0). The fuller saved data
+  therefore scales higher than the tiles 1–3 partial the user
+  accepted. Both numbers are preserved above/in the world files;
+  integration can adjudicate. Neither changes the origin verdict.
+
+Session history (all in disposable copy `server-density-031`):
+
+- **Session 4:** RCON socket timeout (120 s) during far generation
+  burst — commands queue on the saturated main thread. Reaped.
+- **Session 5:** staggered one-tile-at-a-time delivery works:
+  tiles 1–3 generated+saved (864 chunks, 7 starts). Tile 4
+  (chunks x 953–968, z −24…−9) reproducibly hangs: RCON/spark
+  starved >10 min (two attempts, 600 s client deadline each).
+- **Session 6:** first new tile times out; log shows
+  `java.lang.OutOfMemoryError` in `c2me-worker-*`/`Worker-Main-*`
+  threads at Xmx6G — **heap exhaustion during generation bursts is
+  the root cause class** behind the timeouts/stalls (GC death spiral
+  → worker OOM), not a single-tile deadlock. Shell then SIGTERM'd.
+- **Session 7:** Xmx7G (disposable copy only): tiles 4–7 complete
+  (→1,884 chunks / 29 starts); both remaining z = −384-row tiles
+  (x 953–968 and 969–984, z −24…−9) hang again; session shell
+  received SIGTERM during the retry (cause not determined — no OOM
+  lines in that attempt's log; coordinator reaped per cut-losses).
+
+Findings carried forward:
+
+- **Tile stall + prod watchdog relevance:** chunk columns
+  x 953–984, z −24…−9 stall generation main-thread-wide every
+  attempt (crash dump: server thread in synchronous chunk loads;
+  spark "Timed out waiting for world statistics" each minute). The
+  shipped template's `max-tick-time=180000` would convert such a
+  stall into a watchdog server crash if a player generates a
+  similar area. Root cause unisolated (candidates: SGI shaping,
+  C2ME sync loads, structure/feature sync `getChunk` calls);
+  needs a single-chunk repro with spark profiling. Separate bug,
+  not a density-config issue.
+- **C2ME-worker OOM at 6G:** mass-generation bursts OOM generation
+  workers at the pack's Xmx6G server setting; Xmx7G got further but
+  still stalled on the z-row tiles. Relevant to the pack's heap
+  floor discussions independently of structures.
+- **RCON lessons:** piped stdin is ignored by the dedicated-server
+  console (use RCON); the template's empty `rcon.password=` silently
+  disables the RCON listener (force-set a password in measurement
+  copies); vanilla caps `forceload add` at 256 chunks (tile 3×3);
+  RCON socket timeouts must exceed main-thread saturation windows
+  (120 s socket / 600 s deadline used; stagger tiles with
+  save-all between).
+
+No further boots for this item. Shipped state stands as in
+`dcc1459` + the Phase 2 section above; integration is the
+coordinator's.
+
 ## Appendix: all jars carrying structure sets (client-test-029)
 
 Nominal OW = pre-biome candidates per 48×48 at datapack values, before
