@@ -202,3 +202,27 @@ azurelib 3.2.11). Verified against the pinned JARs:
 - The dialog itself is post-crash analysis; the actual fatal exception
   lives in the client `latest.log` tail (OOM in bake at insufficient heap
   is the established failure mode for this pack, per above).
+
+### Same scanner, Create target (2026-12-15)
+
+A second Crash Assistant dialog ("Analysis of Create Dependencies",
+create 6.0.10) flagged create_vibrant_vaults 0.3.2 (3 classes) and OBE
+1.2.16 (6 vanillin classes):
+
+- **vibrant_vaults:** the 3 refs (`ProcessingRecipeBuilder$ProcessingRecipeFactory`,
+  `ProcessingRecipeSerializer`, `CreateRecipeProvider$GeneratedRecipe`)
+  are genuinely absent from Create 6.0.10 (renamed to
+  `ProcessingRecipe$Factory` / `StandardProcessingRecipe$Serializer`),
+  but the only referencing classes are its `data/…RecipeProvider`
+  **datagen** classes; the mod main class does not reference them, and
+  datagen never loads during gameplay (shipped recipe JSONs are used).
+  Real API drift, dev-time only. Zero `NoClassDefFoundError` for them in
+  local client/server logs.
+- **OBE/vanillin:** `dev/engine_room/vanillin/*` belongs to the separate
+  Vanillin mod (not the Create jar — wrong-jar check again), which is not
+  in the pack. OBE's compat mixin produces one `Error loading class …
+  ClassNotFoundException` WARN at startup (`baseline6t2-latest.log`
+  21:57:11) and boot continues to atlas. Absent-optional-mod compat, benign.
+- No upstream report found for this specific dialog (web search
+  2026-12-15); Crash Assistant's deps analysis is a static Jdeps scan —
+  it flags datagen-only and absent-mod refs by construction.
