@@ -779,18 +779,6 @@
         "sha512": "5afefda3cc910f02b099b32360bc742f12ef3816c14e264671c8077bf67159c5239f66b0aadf2c9e53b916390a9b8baf791aa76668ce416513257f50a9a43479"
       },
       "side": "BOTH"
-    },
-    {
-      "path": "mods/ftbchecker-neoforge-1.21.1-1.3.0.jar",
-      "downloads": [
-        "https://cdn.modrinth.com/data/ocEZ7tc1/versions/LGU6sxeX/ftbchecker-neoforge-1.21.1-1.3.0.jar"
-      ],
-      "fileSize": 1136629,
-      "hashes": {
-        "sha1": "43b449e956947113ed3a142468546f33a9b1a3e4",
-        "sha512": "93010b3d8e8d666a2dafe4ec1063f4fff06790136b2ffa4104e5fd40e922718c9ddb885609212383ab94dce4574c1a93078c3cb520be4086f5784554daf9980f"
-      },
-      "side": "CLIENT"
     }
   ],
   "embedded": {
