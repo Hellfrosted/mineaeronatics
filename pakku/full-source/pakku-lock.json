@@ -19567,46 +19567,6 @@
       ]
     },
     {
-      "pakku_id": "98zeDezmb06pHa7R",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "inventory-interactions"
-      },
-      "name": {
-        "modrinth": "Inventory Interactions"
-      },
-      "id": {
-        "modrinth": "FCzmUKBr"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "InventoryInteractions-2.4.0+1.21.1+neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/FCzmUKBr/versions/St0pST3C/InventoryInteractions-2.4.0+1.21.1+neoforge.jar",
-          "id": "bPQlGPob",
-          "parent_id": "FCzmUKBr",
-          "hashes": {
-            "sha1": "53b15f3bffedf03af4b153636664a570e732ccd3",
-            "sha512": "6536e5327e9e61df17d69d0edac9ac7f52dfa20965597f80a579d3e95bc384e664ce08da5e6c262cd1108fbc01199744055259fe6cb5880436e7c6e57d8d447d"
-          },
-          "required_dependencies": [
-            "ffLDUGbm",
-            "XYnKrsxH"
-          ],
-          "size": 449395,
-          "date_published": "2026-12-13T12:19:48.046343Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "VvRETJQmLGodyCwu",
       "type": "MOD",
       "side": "BOTH",
@@ -19640,45 +19600,6 @@
           "required_dependencies": [],
           "size": 229267,
           "date_published": "2026-12-13T10:47:56.507007Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "alBnsW75bj9NLQ7U",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "inventory-particles"
-      },
-      "name": {
-        "modrinth": "Inventory Particles"
-      },
-      "id": {
-        "modrinth": "XYnKrsxH"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "InventoryParticles-5.0.0+1.21.1+neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/XYnKrsxH/versions/FZyDgoBT/InventoryParticles-5.0.0+1.21.1+neoforge.jar",
-          "id": "iCdamr6Q",
-          "parent_id": "XYnKrsxH",
-          "hashes": {
-            "sha512": "d04a06cb7cfbdc1cfd8d0f99a3adaaa9809a95d4019dc5a78b8571876fb325d93ea60ae86e86482b78089c254bb7415cc2ec9854666652c8f5ce094ecd15b6c9",
-            "sha1": "24820a9c99ed9f23ebdb7fa34c40436149a05396"
-          },
-          "required_dependencies": [
-            "ffLDUGbm"
-          ],
-          "size": 2424309,
-          "date_published": "2026-12-13T11:25:58.221609Z"
         }
       ]
     },

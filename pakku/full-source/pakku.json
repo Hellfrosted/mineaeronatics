@@ -1955,15 +1955,7 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "inventory-interactions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "mossylib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "inventory-particles": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
