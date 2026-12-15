@@ -19,10 +19,6 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "betterf3": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "bettergrassify": {
       "side": "CLIENT",
       "update_strategy": "NONE"
