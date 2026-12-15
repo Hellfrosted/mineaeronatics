@@ -10707,45 +10707,6 @@
       ]
     },
     {
-      "pakku_id": "7srykAfcBUEIqkbL",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "alexs-caves-unofficial-port"
-      },
-      "name": {
-        "modrinth": "Alex's Caves (Unofficial Port)"
-      },
-      "id": {
-        "modrinth": "kSsLSjEt"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "alexscaves-2.0.10.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/kSsLSjEt/versions/pC1MYhqR/alexscaves-2.0.10.jar",
-          "id": "pC1MYhqR",
-          "parent_id": "kSsLSjEt",
-          "hashes": {
-            "sha512": "5d933f9276ecc721ea67585e56149cbc9450c0036fc6f8a6fbed041d48ebfb8c286cd762477ef63efc2c0a186d0c5598a853002c9524c229d7f55ddee5d21651",
-            "sha1": "366ddaac40f14cd0102f026b4d999753fc1db2a4"
-          },
-          "required_dependencies": [
-            "XjY0RcQj"
-          ],
-          "size": 74900204,
-          "date_published": "2026-04-25T11:42:17.770659Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "DjlkcMPH9UAkPD0B",
       "type": "MOD",
       "side": "BOTH",
