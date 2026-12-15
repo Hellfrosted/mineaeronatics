@@ -439,3 +439,38 @@ datapack/config extraction, and playtest judgement on P1–P7 (needs the §9 boo
 and the user's taste). Risk: rolls-semantics (§3) and APT activation (§4.9) are
 inferred from config comments/preset notes, not bytecode — both are listed as
 boot observables rather than asserted.*
+
+## Appendix A — Boot run 1 (2026-12-14, coordinator-approved slot, Xmx6G): FAILED, partial evidence
+
+Run: flock held, fresh copy at `/var/opencode-tmp/mob-spawn-boot/`, `./run.sh nogui`,
+mineflayer bot `MobBot`. Server reached `Done (43.715s)` at 17:10:25 with no
+datapack OOM. The run then failed for harness reasons, not pack reasons:
+
+1. **Bot never joined**: copied `server.properties` has `white-list=true`, so every
+   login was kicked (`You are not white-listed on this server!`,
+   `console.log` 17:10:40+). My bot's reconnect handler then multiplied login
+   attempts (new timers per `start()`), flooding the server log (~100k lines in
+   ~3 min) and driving APT load NORMAL→VERY_HIGH (avg 326.2ms, 17:11:11).
+2. **JVM killed**: log ends `Killed` (SIGKILL, no `OutOfMemoryError`) at ~17:13:58.
+   At 17:11:09 with **zero players** ServerCore status reported
+   `RAM: 5554M/6144M` — 90% heap idle. Xmx6G is therefore not "proven" headroom for
+   this instance under any additional load; a retry needs Xmx8G (13G was available;
+   8+3 ≤ 13) or explicit acceptance of OOM-kill risk at 6G.
+3. **Orchestrator flaw**: scene loops kept "running" against a dead stdin for ~35 min
+   instead of aborting on `proc.poll()`. Slot was released cleanly (holder removed,
+   no java/node leftovers verified).
+
+Salvaged measured evidence (answers two §10 unknowns):
+
+- **APT spawn feature activates unconditionally ~20s after start**
+  (`Spawn manager: server started, waiting 20s before applying limits.` 17:11:02 →
+  `Spawn limits are now active.` 17:11:29), despite `enabled=auto`. APT also warns
+  its `spawn`/`items`/view/sim features remain enabled despite ServerCore overlap.
+- **ServerCore dynamic raises distances when idle**: sim 6→10, view 8→9,
+  chunk-tick 10, mobcap 100% by 17:13:41 (`/servercore status` in log).
+- **`/mobcaps` requires a player** (`A player is required to run this command here`).
+
+Retry requirements (requested from coordinator, not self-authorized):
+`white-list=false` in the measurement copy; bot single-instance reconnect guard
+(30s backoff, timers cleared on `end`); orchestrator aborts scenes within 30s of
+server death; **Xmx8G requested** given 5554M/6144M idle-heap evidence above.
