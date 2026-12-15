@@ -239,3 +239,26 @@ server reaches `Done (11.803s)`. No patch, no vendoring, no fork.
 
 The TMRV build keeps its OSL-3.0 obligations (`research/tmrv-094-distribution-rights.md`).
 Nothing here distributes a modified TMRV, because nothing here modifies one.
+
+## Diagnostics: Spark profiling
+
+Source: side-chat grilling concluded 2026-12-15 (user-confirmed spec).
+
+- Shipped `config/spark/config.json` (both packs):
+  `backgroundProfiler: false`, `backgroundProfilerEngine: "java"`,
+  `disableResponseBroadcast: true`, `useOsTmpDir: true`.
+  Interval (10ms) and lucko.me endpoints stay at spark defaults.
+- **Manual profiles must always add `--force-java-sampler`**
+  (client: `/sparkc profiler start --force-java-sampler`;
+  server: `/spark profiler start --force-java-sampler`).
+  The async engine silently captures zero samples on VMs/containers
+  without perf counters; the Java sampler works everywhere.
+- Background profiling is shipped off: there is no instant lag
+  capture. Reproduce the lag with a manual profiler running.
+- JVM-flag-only settings (not in config.json): `-Dspark.maxStackDepth`
+  (default 300), `-Dspark.continuousProfilingHistorySize` (default 60).
+- ModernFix `spark_profile_launch` / `spark_profile_world_join` stay
+  shipped off in `modernfix-mixins.properties`. Enable temporarily
+  per boot-time investigation only, with
+  `-Dmodernfix.allowSparkProfiling=true` on the launch command
+  (ModernFix gates uploads behind this flag by design).
