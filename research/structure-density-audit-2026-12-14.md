@@ -276,7 +276,8 @@ Steps, following the Alternate Current pattern exactly:
 2. Vendor the jar: `vendor/mineaero-core/mineaero_core-0.1.0.jar`
    (cf. `vendor/alternate-current/…jar`, tracked).
 3. `pakku/full-source/export-pins.json`: add embedded pin
-   `"mods/mineaero_core-0.1.0.jar": "<sha256>"`.
+   `"mods/mineaero_core-0.1.0.jar": "<sha512>"` (embedded pins are
+   SHA-512 per `tools/validate-pack.py`; `overrides.sha256` stays SHA-256).
 4. `pakku/full-source/overrides.sha256`: add
    `<sha256>  .pakku/overrides/mods/mineaero_core-0.1.0.jar` and mirror the
    jar privately under `.pakku/overrides/mods/` (verified by

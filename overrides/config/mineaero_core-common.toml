@@ -1,0 +1,42 @@
+# mineaero-core structure distance gradient (shipped 2026-12-14, option 1).
+# Enabled at scaffold defaults for the first boot measurement; tune
+# surface_floor / global_density_scale / sparsestructures spreadFactor
+# from measured starts per 48x48 vs the 24-target (see
+# research/structure-density-audit-2026-12-14.md).
+
+enabled = true
+surface_floor = 0.25
+ramp_start_blocks = 1000.0
+ramp_end_blocks = 15000.0
+global_density_scale = 1.0
+underground_multiplier = 0.7
+
+# Sets treated as underground (extra 0.7x): vanilla + the dense
+# underground set families identified in the 2026-12-14 audit.
+underground_structure_sets = [
+    "minecraft:mineshafts",
+    "minecraft:ancient_cities",
+    "minecraft:trial_chambers",
+    "alexscaves:abyssal_ruins",
+    "alexscaves:acid_pit",
+    "alexscaves:cake_cave",
+    "alexscaves:dino_bowl",
+    "alexscaves:donut_arch",
+    "alexscaves:ferrocave",
+    "alexscaves:forlorn_bridge",
+    "alexscaves:forlorn_canyon",
+    "alexscaves:gingerbread_town",
+    "alexscaves:licowitch_tower",
+    "alexscaves:ocean_trench",
+    "alexscaves:soda_bottle",
+    "alexscaves:underground_cabin",
+    "alexscaves:volcano",
+    "terralith:underground",
+    "terralith:underground_dungeon",
+    "bettermineshafts:mineshafts",
+    "repurposed_structures:mineshafts_overworld",
+    "repurposed_structures:mineshafts_nether",
+    "repurposed_structures:mineshafts_end",
+    "repurposed_structures:mineshafts_ocean",
+    "spelunkery:cinnabar_wires",
+]

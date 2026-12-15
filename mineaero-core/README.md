@@ -38,12 +38,11 @@ the gate is active near origin and terrain is untouched.
 ## Status
 
 Scaffold v0.1.0: gradient gate implemented and verified near-origin.
-**Not shipped:** this jar is in no pack list the canonical build reads
-(not the Pakku lock/manifest, not `export-pins.json`, not
-`overrides.sha256`), so packs build without it until it is wired into
-the embedded pins like the patched Alternate Current jar. CI compiles
-it on every push so a compile break is visible, but nothing depends
-on the jar yet.
+**Shipping (2026-12-14):** wired into the embedded pins like the patched
+Alternate Current jar — `export-pins.json` embedded sha512,
+`overrides.sha256` line, jar vendored at `vendor/mineaero-core/`, pack
+config shipped at `overrides/config/mineaero_core-common.toml` with the
+expanded underground set list. Unit tests cover `DistanceGradient`.
 Pending: distance-bucket density measurements at 5k/15k+ (needs a
-far-field generation run), per-mod underground set classification
-defaults, pack-side config tuning, then the pin wiring above.
+far-field generation run) and pack-side tuning against the 24-starts
+target — see `research/structure-density-audit-2026-12-14.md`.
