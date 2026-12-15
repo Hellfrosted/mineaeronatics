@@ -25,7 +25,6 @@
 !/server-baseline/install.py
 !/server-baseline/mods.lock.json
 !/side-overrides/README.md
-!/research/w9-tailcraft-port.md
 *.log
 .env*
 *secret*

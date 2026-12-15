@@ -101,7 +101,7 @@ INSPECTED_SHA512 = {
     620: "981f21dc574e123085dc6bfbed3a0050899789cf113b9acc1160a3fd1ea24fdc35db3e1f77af2ba1925548be0d7afbd858c0b1b7e6d9e0fba21fbf8b78fdd825",
 }
 # Only these exact primary archives passed the frozen-pair gameplay checks.
-# See receipts.md for the scenario, dependencies, and limits.
+# See candidate-trials.md for the scenario, dependencies, and limits.
 RUNTIME_PASS_SHA512 = {
     20: "e6b9850bdda20f447b32030f378e46a2dcb04fa708fa1960b376c63a85e32a5cb9663838af6fcb3eed991792e00f5cc148b51d7c9d19e547c580ba704c9e77bd",
     24: "2f252c0a22e613aff2246cb01f67c25927099afcdc721183540cba6eab75afc3cf8b601ab9c95991df85b28188aef41c33219a3a9cdc284c39381483659a899d",
@@ -405,7 +405,7 @@ def render(cache):
                 else "Pinned NeoForge manifest mandates mod ID `chunky` >=1.4.10 on both sides. "
                 "Chunksmith is not a substitute for that dependency."
             )
-            note = reason + " Historical replacement-only [receipt](candidate-trials/receipts.md)."
+            note = reason + " Historical replacement-only [receipt](candidate-trials.md)."
         else:
             assert pin_id and url.startswith("https://"), (n, url)
             disposition, gate = "ADD", "pin pass; behavior open"
@@ -431,7 +431,7 @@ def render(cache):
             )
             if sha and RUNTIME_PASS_SHA512.get(n) == sha and dependency_matches:
                 runtime = "verified-isolated-0.1.2"
-                note = "Frozen [0.1.2 receipt](candidate-trials/receipts.md). " + note
+                note = "Frozen [0.1.2 receipt](candidate-trials.md). " + note
             overlays[n] = dict(
                 row=n,
                 name=r["candidate"],
@@ -556,7 +556,7 @@ def refresh_intake(root):
     states = "**Original ADD readiness:** " + ", ".join(f"{key}: {readiness[key]}" for key in sorted(readiness)) + "."
     current = (f"**Current 0.1.2 isolated index:** {len(index)} validated additions across {len(history)} native attempts "
                f"({sum(failed.values())} failures; {sum(entry.get('timing', {}).get('runSeconds', 0) for entry in history) / 60:.1f} min machine time). "
-               "See [current intake receipts](candidate-trials/receipts.md#current-intake-index).")
+               "See [current intake receipts](candidate-trials.md#current-intake-index).")
     for i, line in enumerate(lines):
         if line.startswith("**Audit"):
             lines[i] = audit
@@ -578,10 +578,10 @@ def refresh_intake(root):
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(old.values())
-    receipts = Path(__file__).with_name("receipts.md")
-    title = "\n## Current intake index\n"
+    receipts = RESEARCH / "candidate-trials.md"
+    title = "\n### Current intake index\n"
     historical, _, tail = receipts.read_text().partition(title)
-    _, boundary, checkpoints = tail.partition("\n## Current checkpoint evidence\n")
+    _, boundary, checkpoints = tail.partition("\n### Current checkpoint evidence\n")
     rows = ["", current.split(" See [", 1)[0], "",
             "| Row | Pin | Native attempts | Current receipt under `run/candidate-intake/` |",
             "| --- | --- | --- | --- |"]
@@ -622,9 +622,9 @@ def main():
         "",
         "**Evidence:** B = exact-archive static finding, unmeasured; U = no exact hot-path verdict yet, including unreviewed candidates; — = no new performance decision. The [trial queue](candidate-trials/queue.jsonl) records the inspected archive hashes. No Tier A performance exclusions.",
         "",
-        f"**Frozen 0.1.2:** {passed} isolated runtime passes in the [trial receipts](candidate-trials/receipts.md). Historical checks do not count.",
+        f"**Frozen 0.1.2:** {passed} isolated runtime passes in the [trial receipts](candidate-trials.md). Historical checks do not count.",
         "",
-        "See the [overlay queue and protocol](candidate-trials/README.md), [historical intake evidence](candidate-reconsideration-ledger-2026-11-22.csv) and [historical in-game receipts](candidate-ingame-trials-20261123.md).",
+        "See the [overlay queue and protocol](candidate-trials.md), [historical intake evidence](candidate-reconsideration-ledger-2026-11-22.csv) and [historical in-game receipts](candidate-ingame-trials-20261123.md).",
         "",
         "| " + " | ".join(headings) + " |",
         "| " + " | ".join(["---"] * len(headings)) + " |",

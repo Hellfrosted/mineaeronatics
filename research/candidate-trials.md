@@ -1,4 +1,111 @@
-# Frozen 0.1.2 isolated trial receipts
+# Candidate trials and intake (consolidated 2026-12-15)
+
+Consolidated dated evidence; each section preserves its original source path and heading anchors. Applies only to the inputs and conditions named in that section.
+
+
+<!-- consolidated from research/candidate-trials/README.md -->
+
+<a id="isolated-1211-neoforge-trials"></a>
+## Isolated 1.21.1 NeoForge trials
+
+The [candidate ledger](../candidate-decisions.md) and `queue.jsonl` are an intake queue, not an install-all manifest. Each entry names one exact primary artifact. Required dependencies must be resolved to their own exact pins, compared with the frozen control, and put on the sides required by the JAR before its overlay can run. The publisher's side label is a lead, not proof; check dedicated and local single-player parity. A historical dependency string is not an install instruction.
+
+<a id="first-runs"></a>
+### First runs
+
+The control is the private 0.1.2 client/server artifact pair, Minecraft 1.21.1 and NeoForge 21.1.266, on the agent machine. From the repository root, run `./.auto/measure.sh --row ROW` for a configured single-row diagnostic or `./.auto/measure.sh --validate-receipt ROW DIRECTORY` to check an eligible existing receipt. Neither command emits a metric. Score one ready row with Pi's native `experiment` tool and `./.auto/measure.sh --score-row ROW` (`asi.mode=isolated-intake`). Plain `./.auto/measure.sh` refuses to run without an explicit row or replay authorization. For an authorized baseline-change or release replay, use `./.auto/measure.sh --full-replay` through the native runner after verifying the frozen inputs. It uses `.auto/selection.json` as the replay inventory, not as evidence of a pass. See the [intake policy](candidate-trials.md) and [frozen-pair receipts](candidate-trials.md).
+
+| Row | First probe | Layout and checks |
+| --- | --- | --- |
+| 133 | Place the orange vertical and horizontal shipping containers; assert block state and real block-entity NBT before and after a dedicated restart. | Separate both-side overlay, exact existing local JAR. Server-command placement smoke only; normal survival craft, player placement and multiblock transfer still need separate checks. |
+| 76 | Place Sticky Copycats via server command, assemble with stone, and confirm mass 3.0 before and after a restart. | Both sides; compare against the historical 0.1.0 receipt. Friction and gameplay disassembly remain separate probes. |
+| 20 | Assemble one full Copycat block in Sable and compare mass with the unchanged control. | Server-only. Verify 1.0 in the control and 0.01 before and after overlay reload. Other shapes and ship balance are separate. |
+| 84 / 254 | Place a cover / spawn and interact with one Born in Chaos mob. | Separate overlays. Test exact JEI dependency ranges and sides. Do not add a duplicate viewer UI. |
+| 260 | Pregenerate nine Overworld chunks outside the spawn area and verify their saved status before any visit and after restart. | Isolated replacement for Chunksmith on both sides. Compare larger workloads separately before preferring either tool. |
+| 514 | Cross the ChunkyBorder boundary on ground and in flight. | Requires exact row 260 in a separate replacement overlay; no Chunksmith. |
+| 4 / 372 | Ships under repeated chunk tracking / named and spawner-managed mobs at known despawn distances. | Separate overlays. Pair Spark or JFR control/candidate captures at matched counts, seed and player route. Record p95/p99 MSPT and weak-client frame times where relevant. Static findings alone never block. |
+| 80 / 242 / 244 / 296 | Generate fresh world regions; check flight routes, landing/base sites, spacing and first-visit loot. | Separate fresh worlds; preserve intentional author-warned dimensions such as Sky Lands' Y=527. Patch unintended spacing or loot conflicts and re-test. |
+
+Every launch copies the frozen artifacts into a new scratch world. Keep the full server and client logs, the exact JAR hashes, the render witness, and what the probe did or did not establish. Loader startup is not a client join; a join is not gameplay; a server command is not proof that the survival recipe is gated correctly. Use separate paired workloads for performance. Record exact methods and hashes for Tier B observations. Unknown and unreviewed cases remain queued, not excluded.
+
+<a id="storage-and-lanes"></a>
+### Storage and lanes
+
+A lane refuses to stage at 48 GiB allocated in `run/candidate-intake/` or below 32 GiB filesystem free space; these are staging limits, not a peak-usage guarantee. Lane 1 is the default and `MINEA_INTAKE_LANE=2` is only for an explicit throughput comparison. A lane journals its one staged pair and removes restageable copies on exit, including failures, while preserving worlds, configs, logs, screenshots, `pin.json` and probe outputs. Active JVMs are watched every 15 seconds; abort below 24 GiB free or above 2 GiB of trial logs and crash dumps. After an unjournalled interruption, confirm no trial process is live and then run `python3 .auto/receipt_cleanup.py run/candidate-intake --closed` from the main checkout; the sweep refuses to run while a managed lane is active and must not touch unrelated `run/` data. The launcher environment for `measure.sh` and `checks.sh` is `run/w5-20261117/venv-uv`.
+
+Schema 3 `completed.json` includes exact candidate/dependency hashes and sides, frozen artifact and launcher identities, effective settings, selected probe/shared harness fingerprint and phase witnesses. `--audit-index` rebuilds the ignored index from validated intake receipts under a lock; replay and diagnostic receipts are never counted there. Older schemas are historical only unless their actual tested inputs can be reconstructed. The selection list and ledger do not score trials.
+
+<a id="regenerate-and-check"></a>
+### Regenerate and check
+
+In the original Pi session worktree, run `python3 research/candidate-trials/build_ledger.py --refresh-intake /path/to/run/candidate-intake` after native runs. This audits receipts and updates reporting only. The old publisher-metadata rendering mode replaces the decision and queue files; don't run it over the current audit. Inspect the queue for `performance: "B"` and `static_review_sha512` to find paired benchmark TODOs and exact inspected hashes.
+
+Run `./.auto/checks.sh` for storage, dispatch and receipt tests. At each threshold of ten new additions run `./.auto/checks.sh --groups`; record any failing combinations separately from isolated passes.
+
+<a id="fix-and-keep"></a>
+### Fix and keep
+
+Put candidate-only default fixes in `defaultconfigs/` or `overrides/config/` within the overlay; use a small recipe/tag/loot patch where config is insufficient. Record the before/after and rerun the same probe. Keep EMI/TMRV as the viewer stack, shaders installed and off, ordinary keybinds intact, and the published lock untouched. New pins introduced to correct a mistaken project or missing old file ID are recorded in the ledger; frozen, correctly identified pins are not updated. Publication rights are checked separately at release. No testing on the user's workstation.
+
+
+<!-- consolidated from research/candidate-intake-prompt.md -->
+
+/autoresearch Grow the Create + Aeronautics pack by curating the supplied candidate list for NeoForge 1.21.1. **Your job is to add mods.** Prefer a larger, richer pack. **ADD means queue for an isolated trial, not verified, adopted, or approved for release.** Keep promising candidates moving even when runtime verification or native scoring is blocked. Do not edit the Pakku lock, canonical overrides, or release pins.
+
+<a id="intake-decisions"></a>
+### Intake decisions
+
+Default to **ADD** when an exact pin is available. Unknown behavior, overlap, maintenance, install size, network cost, and suspected performance cost are follow-ups, not vetoes. Complement overlapping mods with configuration. Mark an exact repeat as `DUPLICATE` and link to the original; do not use duplication to exclude mods with distinct content or use cases. Reserve `BASELINE` for already-installed projects or matching artifacts. Favor additions that extend Create or Aeronautics, reward exploration, or make a mobile base more useful. Costed repeatable farming after first acquisition is fine if it doesn't undercut Create automation.
+
+Only three hard gates can stop an ADD:
+
+1. **Pin missing.** Record the exact NeoForge 1.21.1 hosted file ID, download/source URL and artifact hash. For a Git-built JAR, record the repository, exact commit (resolve tags to commits), and resulting JAR hash. A bare repo link or a different loader or Minecraft version is not a pin. Record what you checked and revisit if a valid file appears.
+2. **Severe runtime regression.** Require a reproducible stall/failure, controlled benchmark or profile, or a maintainer-confirmed severe bug that matches the exact version and relevant dedicated-server or weak-client setup. Rule out broken staging, test timing, and missing dependencies first. A failed probe by itself is not a regression.
+3. **First-acquisition progression bypass.** Show the actual recipe, loot, quest, trade, drop, or other path that gives endgame gear/resources at the start or bypasses a core flight, gasbag, logistics, or ore-tier gate. Creative placement, commands, and powered test fixtures do not prove survival acquisition.
+
+**Fix before rejecting.** Keep the candidate queued while testing a fix. Use trial-only `defaultconfigs/`, `overrides/config/`, datapacks, KubeJS with the appropriate addon, or [Reliable Recipes / Remover / Replacer](https://github.com/evanbones/Reliable-Recipes). Record the change and rerun the affected behavior. Preserve intentional or author-warned defaults; don't override them just to silence a warning or pass a probe. If a permitted hard gate still fails, record the exact evidence, attempted fix or reason none applies, and what would reopen the decision.
+
+Keep EMI/TMRV; disable duplicate viewer features and resolve HUD/GUI/keybind collisions without breaking conventional bindings. Leave shaders installed but optional and off except in an explicit render test. Respect legitimate client-only or server-only mods; content needed in single-player must be available on both sides where required. For worldgen changes, check Sparse Structures spacing, Tectonic interaction, flight routes, and usable base sites in fresh terrain. Record source URLs and license notices at intake; check publication permissions separately for each platform at release. Prefer stable files for new pins and upgrades. Test upgrades separately and diff config keys, recipes, tags, loot, and datapack behavior against the prior pin. No silent updates during a freeze.
+
+<a id="research-and-performance"></a>
+### Research and performance
+
+Search official docs, source, and issue trackers using the exact mod, versions, and error text. Read the full relevant discussions and maintainer disposition. Apply a fix or harmless-warning finding only when the pack version and setup match. Keep upstream facts, local results, and open questions separate.
+
+For candidates that can affect ticks, worldgen, entities, block entities, rendering, networking, Create kinetics/contraptions, or Aeronautics physics—and any candidate with a prior performance complaint—budget a few minutes to inspect the source tied to the exact pin or decompile the exact JAR. Record the commit or hash. Look for workload scaling, repeated lookups or allocations in hot loops, hot mixins, unthrottled sync or NBT churn, repeated worldgen checks, leaked level references, and per-frame or shader work.
+
+- **Tier A:** exact-version severe regression demonstrated against a relevant workload. Valid HOLD or REJECT evidence. Include workload, baseline, settings, measurements, and logs or matching upstream evidence.
+- **Tier B:** concrete but unmeasured finding with a class/method reference. ADD and queue a focused paired Spark/JFR or client frame-time benchmark. Run performance comparisons alone, not alongside other trial lanes.
+- **Tier C / unreviewed:** unlocalized concern or no exact finding yet. ADD and note the gap. Startup, a fast host, and a single successful gameplay probe do not establish weak-client or loaded-server performance.
+
+<a id="verify-one-candidate-at-a-time"></a>
+### Verify one candidate at a time
+
+Use `research/candidate-trials/queue.jsonl` and `research/candidate-decisions.md` to choose new or invalidated rows, and [`research/candidate-trials.md`](candidate-trials.md) for the storage, lane and receipt rules of the current session. Keep Chunksmith in the current 0.1.2 baseline; Chunky (260) and ChunkyBorder (514) were replacement-only trials, outside the current isolated score.
+
+Preflight on the **agent machine**: check for active trials and finished receipts before restaging. Verify the frozen client/server archives, installer/runtime and launcher inputs, exact mod/dependency hashes and effective configs. Recover missing material from hash-matching sources or reproducible builds; never silently swap in a different baseline. Missing inputs block the affected runtime or receipt reuse, not the ADD decision. Do not use the user's workstation until final human playtesting.
+
+Stage a fresh world with the exact candidate and required dependencies on the correct sides. Boot the dedicated server and join it with a rendered client over loopback (Sable UDP for this baseline). Assert one meaningful candidate-specific behavior, save, and cleanly shut down. If persistence is part of the claim, restart, rejoin, and assert both retained state and fresh behavior where meaningful. Wait for exact observed results with bounded timeouts instead of assuming fixed sleeps mean crafting, placement, or rendering finished. Preserve client and server logs, probe results, and screenshots. A screenshot is not a substitute for a gameplay assertion; a boot is not proof of gameplay, terrain, physics, progression, or performance. State which of those remain untested.
+
+Record each finished receipt immediately in [`research/candidate-trials.md`](candidate-trials.md#frozen-012-isolated-trial-receipts) and update exact-hash runtime evidence in `research/candidate-trials/build_ledger.py`; regenerate the ledger and queue. Keep partial and failed attempts for diagnosis without counting them. Keep one shared read-only cache and disjoint writable worlds/configs. Protect pinned artifacts, launcher inputs and evidence before cleanup; reclaim only closed trial staging that can be rebuilt. Use two isolated lanes only if a measured comparison beats serial verified passes per machine hour without more flaky failures. Give lanes distinct ports/displays and merge receipts through one writer.
+
+<a id="score-and-checkpoint"></a>
+### Score and checkpoint
+
+`verified_trial_adds` counts distinct isolated ADD rows with valid receipts for the current inputs. No credit for queue or selection entries, startup-only tests, partial runs, or grouped results. Reuse a receipt only after validating the frozen baseline, candidate and dependency hashes and sides, effective configs and overrides, and the relevant harness/probe fingerprint. Reconstruct missing fingerprints only from the tested revision and archived inputs; otherwise rerun the affected row. A single probe change does not invalidate unrelated receipts. Never make native scores match the ledger by copying a count.
+
+Use the existing native autoresearch session and its experiment tool for scored attempts; don't reinitialize it or run a shell-only scoring loop. If routine native scoring is still blocked on validated receipt reuse, keep recording isolated diagnostics and report their verified ledger count separately from the last native score. Run relevant fresh-world compatibility groups after every 10 new isolated passes. Group results neither earn isolated credit nor erase valid isolated receipts; investigate interactions separately. Replay the full eligible suite on a changed frozen baseline and before release; cached isolated passes do not satisfy that gate.
+
+<a id="audit"></a>
+### Audit
+
+Keep one ledger row per original candidate with disposition, exact pin and provenance, gate status, performance tier, evidence, and next check. Report ADDs out of the original total, inherited/duplicate/non-candidate rows separately, verified isolated passes versus queued ADDs, the last native score if different, and each HOLD/REJECT with its hard gate. If fewer than roughly half of eligible new candidates are ADDs, audit the holds and rejects for unsupported vetoes. A low verification count is a throughput or evidence gap, not a reason to shrink the queue.
+
+
+<!-- consolidated from research/candidate-trials/receipts.md -->
+
+<a id="frozen-012-isolated-trial-receipts"></a>
+## Frozen 0.1.2 isolated trial receipts
 
 All runs used Minecraft 1.21.1, NeoForge 21.1.266, and the private client/server pair on the agent machine. Each candidate used a separate world and an exact, hash-checked JAR. Rows 24, 37, 48, 65, 67, 69, 73, 74, 76, 78, 86, 96, 108, 120, 131, 133, 135, 165, 254, 260 and 514 were staged on both sides; rows 20, 79 and 372 were staged only on the server. Row 65 also staged exact Deployer 1.1.0; row 78 staged exact Linear Bearings Fix 1.0.3; row 165 staged exact Config Lib 1.1.8 and Core Lib 1.1.26b; row 372 staged exact Almanac 1.26.11.1 with bundled Dungeon Config. Rows 260 and 514 each removed frozen Chunksmith from both scratch instances. Row 514 also staged the exact Chunky dependency from row 260. Every counted phase had a rendered loopback client, Sable UDP authentication, `save-all flush`, and a dedicated exit of 0. These narrow tests do not establish a full survival progression path, general compatibility, or performance.
 
@@ -54,11 +161,13 @@ Raw logs, screenshots, and `pin.json` files are under the agent's ignored `run/c
 | 45 | Replay | Three controls and 23 separate overlays listed in the run log | All 23 previously kept overlays passed again in separate worlds. |
 | 50 | 90 — Big Tires 1.0.0-beta3 (`K2JKOkgi`) | `candidate-90-5ogxubpo` | Powered crafters made two wooden wheels from stripped oak logs and two iron wheels. Both exact item IDs stayed in their output chests and on their Offroad mounts after a dedicated restart. A fresh craft with stripped birch logs produced two more wooden wheels. All 24 previously kept overlays passed again in separate worlds. |
 
-## Combined Offroad trial (no isolated credit)
+<a id="combined-offroad-trial-no-isolated-credit"></a>
+### Combined Offroad trial (no isolated credit)
 
 Run 51 replayed all 25 isolated overlays unchanged, then ran a separate check with Sticky Wheels 0.0.3 (`deDogNwF`), Narrow Roads 0.4 (`oArFA0XU`), and Big Tires 1.0.0-beta3 (`K2JKOkgi`) installed together on both sides. Powered crafters made compact and lateral mounts, a sticky tire, and two wooden wheels from stripped spruce. Commands copied the two wheel outputs into separate lateral mounts. Each perpendicular shaft went from 0 to −16 RPM when its motor was attached. After dedicated restart both mounts retained their wheels, and both saved and newly fitted shafts ran at −16 RPM. Both phases had rendered joins, Sable UDP, saves and clean dedicated exits. Evidence: `batch-offroad-7m4uz6gr/batch-pins.json`, phased logs and screenshots in the same directory. This verifies the stationary mixed setup, not manual installation, moving contact or grip, shaders, performance, or compatibility with other overlays.
 
-## Aeronautics Covers (row 84): historical failures and current retry
+<a id="aeronautics-covers-row-84-historical-failures-and-current-retry"></a>
+### Aeronautics Covers (row 84): historical failures and current retry
 
 Runs 7–10 staged [Covers 1.0.1](https://modrinth.com/mod/create-aeronautics-covers/version/R35biaZf) and [Cable Facades 2.1.4](https://modrinth.com/mod/cable-facades/version/XWCAtdzJ) on both sides. Veil came from the frozen Sable JAR. The client used its existing EMI/TMRV stack; no JEI JAR was added.
 
@@ -68,7 +177,8 @@ Runs 7–10 staged [Covers 1.0.1](https://modrinth.com/mod/create-aeronautics-co
 - Still pending: shaft-bracket rotation ([open #2](https://github.com/Leclowndu93150/Aeronautics-Covers/issues/2)), unpaused flight and performance. [Open #1](https://github.com/Leclowndu93150/Aeronautics-Covers/issues/1) reports a crash with an Extra Copycats grid block not present in the frozen pair. The Covers JAR declares MIT while Modrinth lists All Rights Reserved; Cable Facades declares ARR. No publication permission was established.
 - Tier B: `CoverContraptionRenderer#renderCovers` iterates cover entries on the Create contraption render path, allocates a translucent `AlphaWrapper` per applicable render type within that loop, and submits baked quads. Compare matched visible Create contraptions at increasing cover density, measuring frame times and allocations on the weak client. The paused Sable screenshot test does not exercise this Create renderer path or quantify its cost.
 
-## Slice & Dice: basin cutting, tool durability, and restart persistence
+<a id="slice-dice-basin-cutting-tool-durability-and-restart-persistence"></a>
+### Slice & Dice: basin cutting, tool durability, and restart persistence
 
 [Slice & Dice 4.3.4](https://modrinth.com/mod/slice-and-dice/version/D6mQaFRW) (row 146) passed an isolated run in `candidate-146-6itar1d_`. The exact Modrinth JAR `sliceanddice-4.3.4-neoforge.jar` was staged on both sides with no extra dependency overlay: it bundles Atmosphere 1.0.18 and the frozen Kotlin for Forge 5.13.0 and Create 6.0.10 satisfy its declared requirements. SHA-512: `18fc9c70d2958ad6a0e7106ca2a5659d664fe9d5001a02afbd0c7d6980749764fcd90203abb2b9c6d7b1c8e564e421be04dfca1aeb25974371d7deeabf4b96a3`. Both phases had rendered loopback joins, Sable UDP authentication, `save-all flush`, and dedicated exit 0. An identical earlier pass is retained at `candidate-146-5rsh_yh4`; both used harness `.auto/trial.py` SHA-256 `85fb7408b052b2329ae8bc35de5df40bacc7596a12915e423935af2d489bc1d8`.
 
@@ -78,7 +188,8 @@ The fixture proves basin cutting works. The converted Farmer's Delight cabbage r
 
 The earlier failed attempts are retained for diagnosis and earn no credit. `candidate-146-uevki_85` drove -16 RPM, below the scratch `create-server.toml` MEDIUM threshold of 30 that `SlicerBlock.getMinimumRequiredSpeedLevel` requires. `candidate-146-fv2_loun` reached a connected -32 RPM drive but timed out waiting for cabbage output; the cause in that fixture was not established. The exact implementation accepts `speed < 0` unless `ignore_rotation` is enabled. `candidate-146-k_s3l4rj` was a harness regex bug on `0.0f`. `candidate-146-fgws8l29`, `candidate-146-h5shbq0v`, and `candidate-146-zzm54bpd` established that the slicer's held item, `Speed`, and `NeedsUpdate` were all correct while `Running` stayed `0`, which pointed at recipe matching rather than scheduling. `candidate-146-8i7hstzt` failed only because the fixture JSON carried `processing_time`, which `ProcessingRecipe.validate` rejects for a recipe whose `canSpecifyDuration()` is false. No trial-only config override was applied; the exact-pin defaults `consume_tool_durability=true` and `ignore_rotation=false` were preserved.
 
-## Aether: Basic Ores (row 10): historical failures and current retry
+<a id="aether-basic-ores-row-10-historical-failures-and-current-retry"></a>
+### Aether: Basic Ores (row 10): historical failures and current retry
 
 - Run 46 staged [Aether: Basic Ores 1.0.0](https://modrinth.com/mod/aether-basic-ores/version/KhqgoxtV) on both sides with Aether 1.5.10 and Deep Aether 1.1.5.1. The rendered client joined and entered the Aether. The server successfully marked 81 chunks for force-loading, but the harness expected `for force loading` instead of the actual `to be force loaded`. The trial stopped before loot, smelting, or restart. The saved full Aether chunk contained natural `aether_ores:holystone_iron_ore` at `(-52, 41, -61)`, decoded from the section palette and packed block states before any fixture was placed. Raw: `candidate-10-m874z_z5`, `/tmp/pi-experiment-c851355ef443db90.log`.
 - All eight candidate `aether_ores:crushing/holystone_*_ore` recipes failed to parse against frozen Create 6.0.10. Their exact output objects use `item` where the codec expects `id`; the log reports `No key id` for those objects. Create [#9220](https://github.com/Creators-of-Create/Create/issues/9220) and duplicate [#10002](https://github.com/Creators-of-Create/Create/issues/10002) describe the same schema mismatch for a different mod, not a fix for this archive. No matching Aether: Basic Ores report was located. The standalone smelting recipe has an `id` result but remains unverified at runtime.
@@ -89,7 +200,8 @@ The earlier failed attempts are retained for diagnosis and earn no credit. `cand
 
 - Native #32 passed in 4m07s (`candidate-10-w88svsd5`) with the same pins and scratch schema port. At the ore position decoded from a saved full Aether chunk, direct loot evaluation reproduced one raw iron for a normal pick and one Holystone Iron Ore for Silk Touch. Hoppers fed the actual Silk Touch drop and coal into a vanilla furnace, producing one ingot. The first ingot and natural ore persisted after a clean dedicated restart; a second hopper-fed furnace smelted a fresh drop. Both phases rendered over Sable UDP and saved cleanly. The result does not establish why the direct-slot fixture stalled, prove physical mining or crushing wheel output, or assess the first acquisition of diamond or other ores. The scratch datapack is not a baseline change.
 
-## Compact Controls (row 75): historical failure and current retry
+<a id="compact-controls-row-75-historical-failure-and-current-retry"></a>
+### Compact Controls (row 75): historical failure and current retry
 
 Run 49 staged [Compact Controls 1.0-pre-release](https://modrinth.com/mod/create-aeronautics-compact-controls/version/o6WSuJTg) on both sides. The exact MIT JAR reports `1.0-beta` internally and loaded with NeoForge 21.1.266, Create 6.0.10, Sable 2.0.6 and the Aeronautics/Simulated 1.3.3 bundle. The rendered client joined and authenticated over Sable UDP. The small engine item registered, but the server rejected its bundled recipe `aerocompact:small_airplane_engine`: ingredient `F` is `aeronautics:portable_engine`, which the frozen registry does not recognize. The powered-crafter fixture stopped on `Unknown item 'aeronautics:portable_engine'` before ignition or restart. The frozen Simulated JAR instead contains color-specific engines in the `simulated` namespace (for example, its recipe yields `simulated:red_portable_engine`). No matching report or publisher issue tracker was found. No recipe override or ingredient substitution was applied in run 49. Raw: `candidate-75-h79qoqzp`, `/tmp/pi-experiment-27ea671d76731145.log`.
 
@@ -97,7 +209,8 @@ Current native run #29 passed (`candidate-75-tusd9qfr`, 3m49s). Both sides used 
 
 Tier B: in this exact JAR, `EngineBlockEntity#serverTick` calls `ReceivingLink#readNetwork` for linked engines. Each receiver scans its same-frequency peers until it finds signal 15 or runs out. Compare matched engine counts with unique and shared frequencies at idle and partial signal, on the dedicated server, and report tick time and allocation profiles before drawing a severity conclusion.
 
-## Combined Weightworks / Lift Patch trial (no isolated credit)
+<a id="combined-weightworks-lift-patch-trial-no-isolated-credit"></a>
+### Combined Weightworks / Lift Patch trial (no isolated credit)
 
 Run 53 replayed 23 isolated overlays with Chunksmith retained and passed both combined checks. In `batch-sable-sail-eesfv099`, four fresh worlds used the same up-facing white sail above one full Copycat block. Each sampled exactly 20 game ticks from rest, then repeated with a fresh assembly after dedicated restart. The samples were identical across the two phases.
 
@@ -110,19 +223,22 @@ Run 53 replayed 23 isolated overlays with Chunksmith retained and passed both co
 
 Weightworks changed mass in both comparisons. Lift Patch slowed descent at the original mass and sped it up with Weightworks in this fixture. The test establishes coexistence and a direction change for this loadout, not general flight behavior or performance. Exact staged pins, phase logs and `samples.json` are in the batch receipt. The prior attempt stopped before a baseline result and earned no credit.
 
-## More Girder: brass recipes and encased shaft
+<a id="more-girder-brass-recipes-and-encased-shaft"></a>
+### More Girder: brass recipes and encased shaft
 
 Run 54 tested row 151 (More Girder 2.3.0 `24zvpwoC` and mandatory Strut Your Stuff 1.3.1 `BOTN7zzN`, exact hashes and both sides in `candidate-151-jnp0twqo/pin.json`). Powered crafters made eight brass beams, then six struts using the beam output. The brass beam encased shaft drove the output shaft at −16 RPM from rest; the saved fixture, a replacement shaft and a fresh beam craft passed after dedicated restart. This did not test walk-on strut collision, schematics or moving assemblies. Upstream [#16](https://github.com/Agent772/Create-More-Girder/issues/16) and [#17](https://github.com/Agent772/Create-More-Girder/issues/17) were closed with maintainer-reported fixes in 2.2.0; those paths were not exercised here.
 
 Run 54 stopped during the separate Dyeable Components replay (`candidate-86-7h0jwt5d`). The one-shot chest query found no red tire, but the saved Anvil chunk held one exact red tire in that chest and recorded the intended recipe on the empty crafter. Run 55 polled for the same exact recipe outputs and kept the original restart checks. It passed 24 isolated overlays and both no-credit batches. The fresh receipts are `candidate-151-4yqrosw3` and `candidate-86-80hk0quj`; raw logs: `/tmp/pi-experiment-1d6fe43ca1763b4c.log` (54) and `/tmp/pi-experiment-415900ed89debaed.log` (55).
 
-## Design n’ Decor: paired stationary millstones
+<a id="design-n-decor-paired-stationary-millstones"></a>
+### Design n’ Decor: paired stationary millstones
 
 [Design n’ Decor 2.2b](https://modrinth.com/mod/create-design-n-decor/version/uQsIRky8) (row 125) passed an isolated 5m22s run in `candidate-125-8kpum2yk`. The exact JAR was staged on both sides with no additional dependencies or mod-config overrides. Base and veridium millstones each processed one cobblestone into one gravel at 64 RPM. Each retained that gravel on dedicated restart and processed a fresh cobblestone, reaching two gravel. Both phases rendered, authenticated Sable UDP, saved and stopped cleanly. Moving assemblies, other variants and performance were not tested. Raw output: `/tmp/pi-experiment-1757aa10306101b6.log`.
 
 The run used all three byte-identical [frozen 0.1.2 archives](../promotions.md#private-artifacts); the missing 23 client references were restored and checked against the frozen manifest. SHA-256 inputs for reuse review: `.auto/trial.py` `496299d9da00441b8c06f30e0b522c3f4ba228f3399870c3a1909a54a2126111`, `.auto/measure.sh` `f46efa053e3c4633274459c1d830800b6aadd9ae948400e57e9f675a07971767`, `.auto/receipt_cleanup.py` `c1ac2adf53dffacf2e93bed2b801180cb3cce886c8be69e0818fe7f501bd850b`, baseline `options.txt` `1661b70c68eeed8944675aa0087af2e800acac92af6e7079b8225a7a29d502d8`. The pin and staged sides are in the receipt. This is a local isolated pass, not a native cumulative keep: single-row mode emits no metric. The last native keep remains #55 at 24.
 
-## Create: Wings Plus: angled-sail recipe and Sable persistence
+<a id="create-wings-plus-angled-sail-recipe-and-sable-persistence"></a>
+### Create: Wings Plus: angled-sail recipe and Sable persistence
 
 [Create: Wings Plus 1.4.5](https://modrinth.com/mod/create-wings-plus/version/NmJER9Ru) (row 92) passed an isolated diagnostic run in `candidate-92-ymlokehr`. The exact Modrinth JAR `createwingsplus-1.4.5.jar` was staged on both sides with no extra dependencies or config overrides; frozen Create 6.0.10, Aeronautics/Simulated 1.3.3 and Sable 2.0.6 satisfy the embedded manifest. SHA-512: `140e4ac40a4411fce82111ad51c98443764a8ded2f14a8857b3f9e5a733a5b6afebb39983def0b87f72bf5f6bf7c835eed7542d31e68c59d39fc654efab3e7e2`. Both phases had rendered loopback joins, Sable UDP authentication, `save-all flush`, and dedicated exit 0. Tested `.auto/trial.py` SHA-256: `536dc9812e18fa85e48c65ced774c9bf4a84a653272dfa8617769ddb78243dbe`. Raw output: `/tmp/candidate-92-run5.log`.
 
@@ -132,13 +248,15 @@ The `0.25` mass is not the candidate's intended value: its `half_sail.json` repe
 
 Earlier uncounted attempts were harness corrections only: `candidate-92-u0nljvfn` expected the intended `0.125` before inspecting the duplicate selectors; `candidate-92-jid1cb50` looked for the block at its original world position after Sable moved it into a sub-level; `candidate-92-ejt0z6em` tried to replace an already-identical chest; and `candidate-92-qozj_nw6` tried to re-place an already-powered redstone block. Each reached a rendered client and saved evidence; none was a candidate crash or a counted failure.
 
-## Chunksmith stays in the pack
+<a id="chunksmith-stays-in-the-pack"></a>
+### Chunksmith stays in the pack
 
 Rows 260 and 514 are historical comparisons, not active candidates. Both trials removed Chunksmith. The exact ChunkyBorder 1.2.18 NeoForge manifest declares `chunky` mandatory (`[1.4.10,)`, `side="BOTH"`); the [publisher](https://github.com/pop4959/ChunkyBorder) describes it as a Chunky add-on. The results do not establish compatibility with Chunksmith alone. Neither row counts toward the active isolated passes; the pre-scope-change best of 25 included both. No pack pins changed.
 
 Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin manifests. Staged mod and runtime copies are removed after trials, so an old receipt directory is evidence rather than a launchable instance.
 
-## Limits and follow-ups
+<a id="limits-and-follow-ups"></a>
+### Limits and follow-ups
 
 - **90 — tested setup and scope:** The exact MIT beta3 JAR was staged on both sides with frozen Create 6.0.10 and Offroad 1.3.3. [Upstream #2](https://github.com/Ughdhdh/Big-Tires/issues/2) was closed after the maintainer reported a crafting fix. The exact recipe uses `c:stripped_logs` and `create:shaft`; the local recipes passed with both oak and birch. Commands copied the real outputs into the mounts, so manual fitting, moving contact, shader emissivity ([open #3](https://github.com/Ughdhdh/Big-Tires/issues/3)), and performance remain untested. Raw run: `/tmp/pi-experiment-53226ed742531585.log`.
 
@@ -194,80 +312,94 @@ Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin ma
 - **76:** Friction, disassembly and survival crafting were not tested. The exact JAR declares All Rights Reserved while the Modrinth project lists GPL-3.0-or-later; resolve that discrepancy before publication.
 - **Harness:** Run 2 (`candidate-133-mb2spdnc`) placed both blocks but lost the test client with `Flying is not enabled on this server`. The harness had omitted `allow-flight=true` from the frozen ZIP's defaults. Runs 3 and 4 restored that setting and built the probe floor before teleporting. Run 2 is not a candidate failure or a counted pass.
 
-## Aeroworks (row 36): servo output and restart
+<a id="aeroworks-row-36-servo-output-and-restart"></a>
+### Aeroworks (row 36): servo output and restart
 
 - **Native attempt 37 passed in 3m50s** with the same [Aeroworks 1.5.0 `6kk7ruR3`](https://modrinth.com/mod/create-aeroworks/version/6kk7ruR3) pins and staged sides as attempts 35–36 below. Chunksmith and the rest of frozen 0.1.2 stayed installed. The scratch datapack `intake_servo_probe` logged 48 consecutive normal server ticks per trigger. It did not set kinetic state or alter tick rate, recipes or mod config.
 - With no motor, redstone set the target to 90° without motion or shaft output. Placing the motor drove the shaft at −16 RPM for 18 sampled moving ticks before settling at 90° and 0 RPM. That angle survived the restart. Removing redstone drove the shaft at +16 RPM for 18 sampled moving ticks and settled at 0°; restoring redstone drove it at −16 RPM for 18 sampled moving ticks and settled at 90°. Both rendered dedicated phases exercised Sable UDP, saved and exited cleanly. Evidence: `run/candidate-intake/candidate-36-sh9axr1u/`.
 - The failure from attempt 35 did not recur with normal-tick sampling; this does not establish why that attempt missed the repeat sweep. Only the stationary servo with a short shaft at 16 RPM was tested. Flight, controls, crafting and Tier B graph-rebuild cost remain open.
 
-## Create: Food (row 148): pin update and milling
+<a id="create-food-row-148-pin-update-and-milling"></a>
+### Create: Food (row 148): pin update and milling
 
 - Updated the unfrozen intake candidate from [3.1.0 `ceXg6dlq`](https://modrinth.com/mod/create-food/version/ceXg6dlq) to [3.2.0 `EiBkEYIv`](https://modrinth.com/mod/create-food/version/EiBkEYIv). The newer release notes fix non-food block transformations ([#65](https://github.com/AverageAnime/create-food-multiloader/issues/65)) and bowl/bottle placement ([#69](https://github.com/AverageAnime/create-food-multiloader/issues/69)), both confirmed by the maintainer for 3.1.0. The loader dependency ranges, config schema/default/values/registration classes, and the two tested milling recipes are byte-identical across the pins. The 3.2.0 archive adds the empty opt-in block tag `createfood:display_interaction_blocks`. Packaged recipe JSON diff: 157 added, 4 removed, 104 changed; tag JSON diff: 105 added, none removed, 4 changed. This compares packaged inputs, not every recipe condition with the frozen pack.
 - **Native attempt 38 passed in 4m12s.** Exact [GPL-3.0-only JAR](https://cdn.modrinth.com/data/4HnO3el1/versions/EiBkEYIv/createfood-neoforge-1.21.1-3.2.0.jar), 12,645,700 bytes; SHA-512 `bd9696ec5c00d76567134b4bcce09052571223d68a0a86a280a8a5dfb49a88b6c1073e3ea671301b170e2a3db2cb0b2e1d50ec28a745c977f6c38ae6f17bbb24`. Installed on both sides over frozen private 0.1.2 with Chunksmith, no added dependencies or overlays. The 64 RPM millstone took one dropped beef and one dropped porkchop in separate runs and produced two of each corresponding ground meat. Both stacks survived restart; another beef raised only the beef stack to four. Both phases exercised a rendered loopback Sable UDP join, saved, and exited cleanly. This directly tests two recipes related to the older missing-duration report ([#62](https://github.com/AverageAnime/create-food-multiloader/issues/62)). Evidence: `run/candidate-intake/candidate-148-ftc4b0v_/`.
 - Tier B: exact `RecipePrepareAdaptMixin#aalib$adaptRecipes` calls `RecipeAdapter#adapt`, which scans the recipe map and deep-copies eligible entries when adaptation rules apply. Both boots reported zero adapted recipes; compare preparation time and allocations against frozen 0.1.2 with matched datapacks. Missing `createfood.refmap.json` warnings did not prevent the tested recipe path. Non-food block placement, container interactions, other production chains, progression, and performance remain untested. Revisit placement and shared recipes in a food integration checkpoint.
 
-## Aero Cables (row 63): stationary link and disconnect
+<a id="aero-cables-row-63-stationary-link-and-disconnect"></a>
+### Aero Cables (row 63): stationary link and disconnect
 
 - **Native attempt 42 passed in 4m05s** with the same [Aero Cables 0.4.0 `Wn81ihHo`](https://modrinth.com/mod/create-aero-cables/version/Wn81ihHo) pin and both staged sides as attempts 39–41 below. Frozen 0.1.2 and Chunksmith were unchanged. No config or recipe overlay. The probe verified X11 focus and waited for the server to acknowledge each first endpoint. All four physical clicks worked without retries: the rope coupling selected `[-2, 203, 0]`, the spool selected `[-2, 203, 1]` via `integrateddynamics:selected_connector`, and each item was consumed on the second click.
 - The FE connectors at `(-2, 203, 1)` and `(2, 203, 1)` pointed to each other and each held a relative rope anchor of `(0, 0, -1)`. Both links survived a clean save and dedicated restart. Breaking the anchor at `(2, 203, 0)` reverted both ends to plain connectors. Both rendered phases exercised Sable UDP, saved and exited cleanly. Evidence: `run/candidate-intake/candidate-63-6l3tdn5v/`.
 - This verifies stationary link creation, persistence and removal, not FE energy transfer, moving sublevels, optional AE2/Refined Storage integrations, or the Tier B render-cost question. The earlier missed input did not recur; its cause remains unconfirmed.
 
-## Create Odometer (row 56): ship mileage and restart
+<a id="create-odometer-row-56-ship-mileage-and-restart"></a>
+### Create Odometer (row 56): ship mileage and restart
 
 - **Native attempt 43 passed in 4m03s.** [Create Odometer 1.2.0, CF 9140856](https://www.curseforge.com/minecraft/mc-mods/create-odometer/files/9140856), [121,952-byte JAR](https://edge.forgecdn.net/files/9140/856/create-odometer-neoforge-1.21.1-1.2.0.jar), SHA-512 `5df36464abd0da54c9d0ad87354a50cd6bda50f8b539348ad024f24b082789237a4d68ec996d8a2df6aa38e7a79ba8e51af628143c3a718afc23b04a9220f863`. Both sides used the same JAR over unchanged private 0.1.2 with Chunksmith, Create 6.0.10, Aeronautics and bundled Simulated, Sable 2.0.6, and optional CC:Tweaked 1.122.0; no new dependency or overlay. The JAR declares MIT, while the publisher page lists All Rights Reserved. Resolve that discrepancy before redistribution.
 - The parked Sable body showed zero mileage. A gravity-driven drop of 10.003 blocks increased overall mileage to 10.702 m and vertical mileage to 10.701 m. Resetting Trip A left the lifetime and Trip B counters unchanged. The same ship UUID and all counters survived a clean save and dedicated restart. A second 9-block drop increased overall lifetime, Trip A and Trip B to 20.289, 9.587 and 20.289 m, respectively. Both phases exercised rendered loopback Sable UDP, saved and exited cleanly. Evidence: `run/candidate-intake/candidate-56-xketc6w1/`, including `odometer-samples.json`.
 - Tier B: `MileageTracker#beforeStep` iterates active sublevels per physics step and allocates an `IdentityHashMap`, `Sample` and JOML vectors; `#afterStep` visits those samples. Profile matched physics workloads at increasing moving and parked sublevel counts. Horizontal travel, the gauge GUI, CC:Tweaked integration and performance remain untested.
 
-## Create Propeller (row 103): stationary airflow and restart
+<a id="create-propeller-row-103-stationary-airflow-and-restart"></a>
+### Create Propeller (row 103): stationary airflow and restart
 
 - **Native attempt 44 passed in 4m02s.** [Create Propeller 0.4.0, CF 9312964](https://www.curseforge.com/minecraft/mc-mods/create-propeller/files/9312964), [620,382-byte MIT JAR](https://edge.forgecdn.net/files/9312/964/createpropellers-0.4.0.jar), SHA-512 `c4960c5101cd80681f7e8095309a2f7e58075dbe9f61a57a71d37dc44ac676348e03faaf897210a889ee0a66805de3a3243916112de44c1b95f6426430408a8c`. The [project catalog](https://api.cfwidget.com/1729364) lists two NeoForge 1.21.1 builds, both beta; 0.4.0 is the newer pin. The publisher issue page returned HTTP 403 from this machine; no matching Modrinth project was found. The exact JAR was staged on both sides with frozen NeoForge 21.1.266, Create 6.0.10, Sable 2.0.6, Aeronautics and bundled Simulated 1.3.3, with Chunksmith unchanged. No added dependencies or overlays. The startup log confirms optional Drive-By-Wire channels were off.
 - The stationary copper propeller drove the east item entity along its axis at 256 RPM, with no movement on the west side. East displacement was 24.65 blocks before restart and 22.90 blocks after restart in separate two-second observations. Both items stayed still when unpowered, before the first run and after motor removal in the reloaded world. The probe seeded tagged, gravity-free cobblestone items at rest; it did not change their velocity after spawning. The wall-clock observations establish movement and direction, not precise airflow speed. Both dedicated phases exercised rendered loopback Sable UDP, saved and exited cleanly. Evidence: `run/candidate-intake/candidate-103-o4nucl_f/`, including `propeller-airflow.json`.
 - Tier B: `CPPropellerBlockEntity#sable$physicsTick` allocates a new `Vec3` on each active physics callback before applying thrust. The exact JAR also calls frozen Aeronautics' `PropellerActorBehaviour#pushEntities`, which queries an AABB and processes matching entities. Profile matched propeller counts and nearby entity densities against frozen small propellers. Moving-body thrust, other propellers, first acquisition, Drive-By-Wire and performance remain untested.
 
-## Sable Trees (row 104): sapling felling and restart
+<a id="sable-trees-row-104-sapling-felling-and-restart"></a>
+### Sable Trees (row 104): sapling felling and restart
 
 - **Native attempt 46 passed in 4m19s** using the same unmodified [Sable Trees 1.3.0, CF 10027901](https://www.curseforge.com/minecraft/mc-mods/sable-trees-aeronautics-falling-trees/files/10027901) on both sides, with Chunksmith and no overlay. Explicit yaw/pitch corrected the fixture. The server confirmed consumption of three bonemeal on the first sapling and two on the second, then reported both as recorded saplings eligible to fell. Physical axe input cleared the base and immediately overlying log of the first tree; cutting the base of an artificial trunk left its upper log in place.
 - After clean dedicated restart, the artificial upper log remained, the first sapling’s upper log stayed absent, and the uncut second sapling retained its inspection result (10 wood and 170 foliage above the cut). A fresh axe cut cleared its base and overlying log. Both phases included a rendered loopback Sable UDP join, a verified save and a clean exit. Evidence: `run/candidate-intake/candidate-104-2xysn0dj/`, including phase assertions and target screenshots. This tests sapling provenance and felling behavior, not full fall trajectory, shatter/drop counts, naturally generated trees, Create saw integration, or performance. The exact JAR pin and Tier B profiling follow-up are recorded below.
 
-## Climbable Ropes (row 85): ascent and dismount
+<a id="climbable-ropes-row-85-ascent-and-dismount"></a>
+### Climbable Ropes (row 85): ascent and dismount
 
 - **Native attempt 50 passed in 8m18s** with unchanged [Climbable Ropes 2.2.3 `MQNJGin9`](https://modrinth.com/mod/create-aeronautics-climbable-rope/version/MQNJGin9) on both sides. Both arms used the default right-click binding and the same two-anchor geometry. Real clicks selected the lower anchor and completed the rope on both the frozen pair and candidate pair. The server confirmed matching attachment IDs at the two endpoints within each world and those IDs persisted across dedicated restart.
 - On frozen 0.1.2, Use + Forward left the player at Y=202.0 before and after restart. With the candidate, Forward alone also left Y=202.0, but empty-hand Use + Forward raised the player to Y=206.32 before restart and Y=206.50 after it. Left Shift dismounted the player, who settled at Y=203.375 in both candidate phases. All four phases had rendered Sable UDP joins, verified saves, and clean exits; Chunksmith was retained. Evidence: `run/candidate-intake/candidate-85-_923mq55/` and paired `run/candidate-intake/control-85-zja15fpr/`, including `rope-motion.json` in each. This verifies a stationary single-strand climb and dismount, not moving sublevels, rope networks, or performance. The successful retry does not establish the cause of each earlier missed input.
 
-## Modular Propellers (row 105): blade installation and restart
+<a id="modular-propellers-row-105-blade-installation-and-restart"></a>
+### Modular Propellers (row 105): blade installation and restart
 
 - **Native attempt 52 passed in 4m09s** on the same [0.3.2.beta pin, CF 10041922](https://www.curseforge.com/minecraft/mc-mods/create-modular-propellers/files/10041922) on both sides, with no overlay and Chunksmith retained. Actual survival use reduced the wooden blade stack 4→3→2 while the server confirmed the matching hub count 0→1→2. Two earlier use pulses left both counts unchanged; the trial does not establish why attempt 51 observed a two-item change.
 - Copper use left all four copper blades in hand and both wooden blades installed; `copper-on-wooden-hub-2.png` shows the candidate's explicit mixed-material rejection. After dedicated restart the server still saw two wooden blades; another physical use reduced a fresh stack 4→3 and brought the hub to three. Both phases completed a rendered Sable UDP join, a verified save, and a clean exit. Evidence: `run/candidate-intake/candidate-105-1sv7zvpt/`, including `native-attempt.log` and screenshots. Thrust, flight progression, GUI customization, and performance were not tested.
 
-## Autonavigation (row 94): peripheral and lamp reversal
+<a id="autonavigation-row-94-peripheral-and-lamp-reversal"></a>
+### Autonavigation (row 94): peripheral and lamp reversal
 
 - **Native attempt 54 passed in 3m43s** using the unchanged [Create: Autonavigation 0.2.1 `oEMey2JJ`](https://modrinth.com/mod/create-autonavigation/version/oEMey2JJ) on both sides, with frozen CC:Tweaked 1.122.0 and Chunksmith. The scratch computer called the candidate's peripheral API to set target `(32, 203, 0)`. It read signed east/west outputs `−14/+15`; the west lamp was off and the east lamp was on. The server independently confirmed `TargetX: 32` and both lamp states.
 - A clean dedicated restart preserved the target, signed values, and lamp states. A fresh redstone trigger asked the computer to set `(-32, 203, 0)`; outputs swapped to `+15/−14`, the west lamp lit, and the east lamp turned off. Both phases completed rendered Sable UDP joins, verified saves, and clean exits. Evidence: `run/candidate-intake/candidate-94-0arcrky0/`, including the three `navigation-*.txt` samples, screenshots, and `native-attempt.log`. This tests a stationary table and its Lua peripheral, not piloting, moving sublevels, Radar, or performance. The prior parser failure remains documented below.
 
-## Mecanum Wheels (row 119): mirroring and mount recovery
+<a id="mecanum-wheels-row-119-mirroring-and-mount-recovery"></a>
+### Mecanum Wheels (row 119): mirroring and mount recovery
 
 - **Native attempt 55 passed in 3m42s** with [Mecanum Wheels 1.0.1, CF 9098957](https://www.curseforge.com/minecraft/mc-mods/aeronautics-mecanumwheels/files/9098957) on both sides, SHA-512 `9135c080c4735db2269d464f8067b2909343f4d03f7c0c8dcc90ffd7f3eb560198d75e28fbe16478d098d1f8c42f50abe0d3926793636f3aca56516ac64723ad`, 3,195,468 bytes, MIT per JAR. This is the newest stable NeoForge 1.21.1 release; CF 9373137 is a newer beta. No matching Modrinth project or public source was found, and the CurseForge issue route returned 403. Frozen NeoForge 21.1.266 and Aeronautics 1.3.3 satisfy the JAR; its Offroad module is already frozen. Chunksmith was retained; no added dependency or overlay.
 - A powered crafter made one clockwise wheel from four Create shafts and an Offroad tire; a second powered crafter mirrored that actual output. The probe placed the mirrored result into a frozen Offroad wheel mount as a fixture. The mount held one mirrored wheel after a clean dedicated restart and dropped one on destruction. Both phases completed a rendered Sable UDP join, verified save, and clean exit. Evidence: `run/candidate-intake/candidate-119-2og5_t0a/`, including `native-attempt.log`. This verifies recipe execution and the wheel stack's persistence and recovery, not player insertion, omni-directional drive, or performance. Tier B: `WheelMountBlockEntityMixin#MecanumWheels$addForces` allocates vectors on grounded Mecanum physics updates; compare matched driven rigs as wheel count grows.
 
-## Aeronautical Explorations (row 106): natural Lost Cargo
+<a id="aeronautical-explorations-row-106-natural-lost-cargo"></a>
+### Aeronautical Explorations (row 106): natural Lost Cargo
 
 - **Native attempt 56 passed in 4m29s.** [Aeronautical Explorations 1.0.3, CF 8251276](https://www.curseforge.com/minecraft/mc-mods/aeronautical-explorations/files/8251276), 53,421 bytes, SHA-512 `130e4337c72216a78be9808fcf9e0aba05cf640cc10560475fa13b19edf49ff83c3ab2127f9790ca665720c2503a976b07866dbaf1d5d44385c7369839906156`, server only, unchanged frozen client and no overlay. Publisher release 1.0.3 advertises server side; the loader reports internal version 1.0.0. Frozen NeoForge 21.1.266 meets the JAR minimum 21.1.190; templates refer to existing Create, Aeronautics, Simulated, and Offroad content. No new dependency. Latest of four official matching releases, no linked source or matching Modrinth project found; CurseForge issues page returned 403. Publisher ARR, manifest license `Not specified`; no release clearance.
 - With frozen Chunksmith, Tectonic and Sparse Structures, the server naturally generated a Lost Cargo start in full Anvil chunk `(36, 57)`, origin `(576, 213, 912)`, rotation `COUNTERCLOCKWISE_90`. The rendered client visited the site; live checks found the rotated item vault, iron handle, white nameplate and sticker. After a clean restart the same saved start and markers matched byte for byte in the derived evidence. Both phases completed rendered loopback Sable UDP joins, verified saves and clean exits. Evidence: `run/candidate-intake/candidate-106-pls4qp0t/`, including both `*-structure.json` files and `native-attempt.log`.
 - The pin adds five worldgen sets and six templates. Static inspection found empty vault inventories in the Lost Cargo template, but other templates contain preplaced parts, including a physics assembler and propeller bearing. First acquisition and dismantling of those sites, terrain fit across seeds, viable flight routes and paired generation cost remain untested. Tier C on generation performance: no demonstrated regression.
 
-## Cooking for Blockheads (row 145): oven cooking and restart
+<a id="cooking-for-blockheads-row-145-oven-cooking-and-restart"></a>
+### Cooking for Blockheads (row 145): oven cooking and restart
 
 - **Native attempt 58 passed in 4m19s** with unchanged [Cooking for Blockheads 21.1.26 `kwme0Brg`](https://modrinth.com/mod/cooking-for-blockheads/version/kwme0Brg) on both sides, frozen Balm 21.0.67 and Chunksmith. No mod or config overlay was used. The fixture used redstone blocks to lock the lower hoppers. Top hoppers loaded two raw beef and two porkchops into separate ovens. The server verified cold inventories, zero burn time and empty output chests. Side-fed coal cooked both beef; the oven held exactly two cooked beef before unlocking released them into the lower chest.
 - After a clean dedicated restart, both cooked beef remained in the chest and both raw porkchops remained in the unfueled oven. A fresh side-fed coal input cooked the porkchops; unlocking released exactly two cooked porkchops into the second chest. Both phases completed rendered loopback Sable UDP joins, verified saves and clean exits. Evidence: `run/candidate-intake/candidate-145-dcmqr7na/`, including `native-attempt.log`. This verifies staged hopper automation, not safe extraction with the hopper always open, the cause of attempt 57's raw transfer, kitchen integration, or performance.
 
-## Farmer's Delight Extended (row 150): powered milling and restart
+<a id="farmers-delight-extended-row-150-powered-milling-and-restart"></a>
+### Farmer's Delight Extended (row 150): powered milling and restart
 
 - **Native attempt 61 passed in 3m49s** with unchanged [Farmer's Delight: Extended 1.21.1-0.2.2 `3zUEyjxn`](https://modrinth.com/mod/farmers-delight-extended/version/3zUEyjxn) on both sides, 142,253 bytes, SHA-512 `6cfe7093c1e1ee9ee798087658e5f43005dff7e3c8fd91f86f56ba2010c309ee923ff6cd1842737a6f882ef97881ef8260f396f36cf3b222d2e67bee5d84803c`, MIT. Frozen Create 6.0.10 (range `[6.0.6,7.0.0)`), Farmer's Delight 1.3.4 (range `1.21-1.2.8`) and NeoForge 21.1.266 (minimum 21.1.173) satisfy the manifest, so no extra dependency or overlay was staged. The JAR declares no mixins; only a cosmetic starter `Config` and item/property classes plus recipes are present. Modrinth exposes no issue tracker and the repository is GitHub-only; its six issues and one PR cover tooltips, a legacy crash fix, and the Sturdy Track advancement, none matching this workload.
   - A 64 RPM Create millstone received a real Farmer's Delight rice item and produced 2 `farmersdelight_extended:rice_flour`. A vanilla potato produced 3 `farmersdelight_extended:shredded_potatoes`: the recipe's two guaranteed units plus its 25% bonus roll. Both dropped inputs were consumed, so the millstone did not return them.
   - After a clean dedicated restart the saved 2 flour and 3 shredded potatoes were intact. A second rice batch raised flour from 2 to 4 and left the potato output at 3, so the earlier batch was not re-rolled. Both phases completed rendered loopback Sable UDP joins, verified saves, and clean exits; Chunksmith was retained. Evidence: `run/candidate-intake/candidate-150-palud3n1/`, including `milling-batches.json`, `native-attempt.log`, screenshots and `pin.json`.
   - This verifies two milling recipes, their exact guaranteed-plus-chance yields, and restart persistence. It does not cover cooking-pot, cutting, filling or mixing recipes, first-acquisition progression cost, or performance. Tier C note: the release ships only data recipes and item classes, so no hot-path finding applies; no benchmark TODO is needed for this candidate.
 
-## Create: Fantasizing Again (row 153): paired crates and restart
+<a id="create-fantasizing-again-row-153-paired-crates-and-restart"></a>
+### Create: Fantasizing Again (row 153): paired crates and restart
 
 - Pin upgraded from 1.2.1 `K7O1CgV2` to [1.2.1-hotfix-1.21.1 `lJEqLIYS`](https://modrinth.com/mod/create-fantasizing-again/version/lJEqLIYS), the newest stable NeoForge 1.21.1 release. The hotfix resolves the Create: More Girder conflict and a Sturdy Track advancement mis-trigger; the three added classes are `SturdyGirderPavement`, `PlacementInfoAccessor` and `TrackPlacementMixin`, eight classes changed and none were removed. Loader ranges (NeoForge `[21.1.0,)`, MC `[1.21.1,1.22)`, Create `[6.0,)`) and every crate class are identical between the two pins, so the earlier combined-overlay `cfa$acceptSturdyGirder` redirect failure is neither reproduced nor cleared by this evidence.
 - **Native attempt 74 passed in 4m57s** with the exact [691,248-byte MIT JAR](https://cdn.modrinth.com/data/UvrmqS41/versions/lJEqLIYS/create_fantasizing-1.21.1-1.2.1-hotfix.jar), SHA-512 `f6bc7570c9995048477fdc7e014fbb63d61666a6e04f9c8780fa26f443def263c73507209a132fb80a1cf98cdb410954c1e14e6f728e2d4e8122df6ef174f4b5`, staged on both sides over frozen private 0.1.2 with Chunksmith. No added dependency, config change or overlay.
@@ -277,7 +409,8 @@ Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin ma
   - Twelve earlier attempts on this row were fixture defects, not candidate failures: a full 3x3 plank grid cannot craft a chest, `data modify … Items[0]` carried `Slot: 0b` and overwrote crafter slot 0, `tp … facing` left the rendered camera at the horizon so every use click hit sky, `SelectedItem.count` replies are entity data, `crate_type`/`facing` are blockstate properties that `data get block` cannot report, and an emptied hopper keeps `Items: []`. Their evidence stays in `run/candidate-intake/candidate-153-*/`.
   - Not covered: single-crate `AllowedAmount` capacity limits, brass/iron/sturdy crate tiers, piped insertion versus the combined handler, crates on moving Sable contraptions, other machinery in the JAR (engines, barrels, casings), and performance. No hot-path finding: the crate classes are ordinary `AbstractContainerBlockEntity` subclasses whose only extra work is the pairing update.
 
-## Current trial failures
+<a id="current-trial-failures"></a>
+### Current trial failures
 
 - **Row 124, native attempt 59 failed in 2m05s:** [Create: Parallel Tracks 1.0 `AKVCHOkH`](https://modrinth.com/mod/create-parallel-tracks/version/AKVCHOkH), 42,778 bytes, SHA-512 `27b5f95dff071c2dfa06b1ce7edb80e76f5877727a7f856cc0365ce67281d7e7887800be6437b2f4801d420fb8d2480b3f667d42b49c9a5ad64558d5fe09027c`, both sides. This is the verified NeoForge 1.21.1 release; frozen Create 6.0.10 meets `[6.0.10,6.1)`. The publisher lists ARR and no source or issue tracker. The scratch client opted into the feature with two tracks, right-side placement and three-block spacing; the package defaults to client opt-out and two-block spacing. Chunksmith stayed installed.
   - The server reached `Done (9.399s)`, the rendered client joined over Sable UDP, and the first click selected `(0,202,-5)`. The second endpoint screenshot showed both previews. After the second click, repeated live checks found no straight center block. The post-failure screenshot and retained Anvil chunk show all eleven straight tracks at X=−3, only the two seeded endpoints at X=0, and no tracks at X=+3. The offset lane worked in this fixture, but the main connection did not. There was no qualifying save or reload. Evidence: `run/candidate-intake/candidate-124-ib4d6ls7/`, including `native-attempt.log` and `failure-track-blocks.json`.
@@ -325,7 +458,8 @@ Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin ma
 
 - **Native attempt 49 — row 85, frozen control:** Failed in 2m30s before staging `MQNJGin9`. The unmodified frozen pair retained Chunksmith, reached `Done (9.843s)`, and completed a rendered loopback Sable UDP join. The server returned `Found no elements matching SelectedItem.components` after the first focused F8 use at the lower connector, then the probe timed out waiting for `[I; 0, 203, 0]`. The control never exercised the second connector, so it does not establish whether attempt 48’s second-anchor failure reproduces without the candidate. No climb, save/reload, credit, or hard gate. Evidence: `run/candidate-intake/control-85-fq4dr8h8/`, including `native-attempt.log`, target frame and Java logs. Next: use a bounded, server-acknowledged first click as in the Aero Cables probe, with identical inputs in both arms; then require both rope endpoint tags and the same rope ID after reload before comparing climbing.
 
-## Current intake index
+<a id="current-intake-index"></a>
+### Current intake index
 
 **Current 0.1.2 isolated index:** 473 validated additions across 728 native attempts (272 failures; 2974.6 min machine time).
 
@@ -805,9 +939,11 @@ Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin ma
 | 668 | `4wFzeVeV` | 1 | `candidate-668-4cjt9l7a` |
 | 669 | `CF 10244063` | 0 | `candidate-669-kj95_zf1` |
 
-## Current checkpoint evidence
+<a id="current-checkpoint-evidence"></a>
+### Current checkpoint evidence
 
-### 10 verified additions — Offroad and Sable sail
+<a id="10-verified-additions-offroad-and-sable-sail"></a>
+#### 10 verified additions — Offroad and Sable sail
 
 `./.auto/checks.sh --groups` passed in 19m 12s. Both groups used fresh worlds on frozen private `0.1.2` with Chunksmith retained. Each case had a dedicated-server start, a rendered loopback client join over Sable UDP, a clean save and stop, and a second join and save after reload. Evidence paths below are relative to `run/candidate-intake/`; the combined transcript is `checkpoint-10-KIi7P302.log`.
 
@@ -836,7 +972,8 @@ Scratch cleanup retains worlds, logs, screenshots, saved sample files and pin ma
 
 Lift Patch slowed descent relative to the frozen control, but increased descent speed relative to Weightworks alone. This fixture does not establish improved lift in general, vehicle handling or performance. Neither group found a promotion blocker in the tested interactions. The checkpoint adds zero isolated credit and is not a full-pack replay.
 
-### 20 verified additions — Offroad with Dyeable Components and Sable sail
+<a id="20-verified-additions-offroad-with-dyeable-components-and-sable-sail"></a>
+#### 20 verified additions — Offroad with Dyeable Components and Sable sail
 
 `MINEA_INTAKE_LANE=1 MINEA_GROUP_OFFROAD_DYEABLE=1 ./.auto/checks.sh --groups` passed in 19m 00s (exit 0). The five fresh worlds on frozen private `0.1.2` retained Chunksmith; each ran a dedicated server with rendered Sable UDP joins and clean saves and stops on both placement and reload. Transcript: `run/candidate-intake/checkpoint-20-yoBMsQFK.log`.
 
@@ -846,7 +983,8 @@ Lift Patch slowed descent relative to the frozen control, but increased descent 
 
 No blocker emerged in these tested combinations. No isolated credit was awarded, and neither the other new candidates nor full-pack compatibility were tested here.
 
-### 30 verified additions — Offroad with Dyeable Components and Sable sail
+<a id="30-verified-additions-offroad-with-dyeable-components-and-sable-sail"></a>
+#### 30 verified additions — Offroad with Dyeable Components and Sable sail
 
 `MINEA_INTAKE_LANE=1 MINEA_GROUP_OFFROAD_DYEABLE=1 ./.auto/checks.sh --groups` passed in 19m 02s (exit 0). Each of the five fresh worlds used frozen private `0.1.2` with Chunksmith, and completed dedicated startup, rendered loopback Sable UDP join, clean save and stop, and the same sequence on reload. Transcript: `run/candidate-intake/checkpoint-30-gkPJT8AX.log`.
 
@@ -856,7 +994,8 @@ No blocker emerged in these tested combinations. No isolated credit was awarded,
 
 No blocker was found in these interactions. The checkpoint covers only these groups, not other new additions or full-pack compatibility. It adds no isolated credit; the index remains at 30.
 
-### 40 verified additions — Offroad with Mecanum Wheels and Sable sail
+<a id="40-verified-additions-offroad-with-mecanum-wheels-and-sable-sail"></a>
+#### 40 verified additions — Offroad with Mecanum Wheels and Sable sail
 
 `MINEA_INTAKE_LANE=1 MINEA_GROUP_OFFROAD_DYEABLE=1 MINEA_GROUP_OFFROAD_MECANUM=1 ./.auto/checks.sh --groups` passed in 19m 28s (exit 0). All five fresh worlds ran on frozen private `0.1.2` with Chunksmith. Each completed dedicated startup, a rendered loopback Sable UDP join, a verified save and a clean stop, then repeated that sequence after restart. Transcript: `run/candidate-intake/checkpoint-40-3tdwle3G.log`.
 
@@ -869,7 +1008,8 @@ No blocker was found in these interactions. The checkpoint covers only these gro
 
 No blocker was found in these combinations. The checkpoint adds no isolated credit and does not establish full-pack compatibility; the verified index remains at 40.
 
-## Compatibility checkpoint at 50 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-50-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 50 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90: sticky wheels, step-up, big tires, with the
@@ -877,242 +1017,282 @@ lateral wheel mount and the dyeable tire) and the Sable/sail batch (Weightworks 
 Lift Patch descent coexisting on one ship). This is a group pass only: it earns no isolated
 credit and does not establish full-pack compatibility.
 
-## Compatibility checkpoint at 60 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-60-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 60 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting, evidence under batch-sable-sail-*). Group pass only: no isolated
 credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 70 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-70-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 70 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 80 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-80-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 80 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 90 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-90-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 90 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 100 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-100-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 100 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 110 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-110-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 110 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 120 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-120-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 120 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 130 verified additions (2026-12-06)
+<a id="compatibility-checkpoint-at-130-verified-additions-2026-12-06"></a>
+### Compatibility checkpoint at 130 verified additions (2026-12-06)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 140 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-140-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 140 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 150 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-150-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 150 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 160 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-160-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 160 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 170 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-170-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 170 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 180 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-180-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 180 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 190 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-190-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 190 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 200 verified additions (2026-12-07)
+<a id="compatibility-checkpoint-at-200-verified-additions-2026-12-07"></a>
+### Compatibility checkpoint at 200 verified additions (2026-12-07)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 210 verified additions (2026-12-09)
+<a id="compatibility-checkpoint-at-210-verified-additions-2026-12-09"></a>
+### Compatibility checkpoint at 210 verified additions (2026-12-09)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 220 verified additions (2026-12-09)
+<a id="compatibility-checkpoint-at-220-verified-additions-2026-12-09"></a>
+### Compatibility checkpoint at 220 verified additions (2026-12-09)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 230 verified additions (2026-12-09)
+<a id="compatibility-checkpoint-at-230-verified-additions-2026-12-09"></a>
+### Compatibility checkpoint at 230 verified additions (2026-12-09)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 240 verified additions (2026-12-09)
+<a id="compatibility-checkpoint-at-240-verified-additions-2026-12-09"></a>
+### Compatibility checkpoint at 240 verified additions (2026-12-09)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 250 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-250-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 250 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 260 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-260-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 260 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 270 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-270-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 270 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 280 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-280-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 280 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 290 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-290-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 290 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 300 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-300-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 300 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 310 verified additions (2026-12-10)
+<a id="compatibility-checkpoint-at-310-verified-additions-2026-12-10"></a>
+### Compatibility checkpoint at 310 verified additions (2026-12-10)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 320 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-320-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 320 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 330 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-330-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 330 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 340 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-340-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 340 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 350 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-350-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 350 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 380 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-380-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 380 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 390 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-390-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 390 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 400 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-400-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 400 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 410 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-410-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 410 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 420 verified additions (2026-12-11)
+<a id="compatibility-checkpoint-at-420-verified-additions-2026-12-11"></a>
+### Compatibility checkpoint at 420 verified additions (2026-12-11)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 430 verified additions (2026-12-12)
+<a id="compatibility-checkpoint-at-430-verified-additions-2026-12-12"></a>
+### Compatibility checkpoint at 430 verified additions (2026-12-12)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 440 verified additions (2026-12-12)
+<a id="compatibility-checkpoint-at-440-verified-additions-2026-12-12"></a>
+### Compatibility checkpoint at 440 verified additions (2026-12-12)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 450 verified additions (2026-12-12)
+<a id="compatibility-checkpoint-at-450-verified-additions-2026-12-12"></a>
+### Compatibility checkpoint at 450 verified additions (2026-12-12)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 460 verified additions (2026-12-12)
+<a id="compatibility-checkpoint-at-460-verified-additions-2026-12-12"></a>
+### Compatibility checkpoint at 460 verified additions (2026-12-12)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and
 Lift Patch descent coexisting). Group pass only: no isolated credit, and not full-pack compatibility.
 
-## Compatibility checkpoint at 473 verified additions (2026-12-12)
+<a id="compatibility-checkpoint-at-473-verified-additions-2026-12-12"></a>
+### Compatibility checkpoint at 473 verified additions (2026-12-12)
 
 `./.auto/checks.sh --groups` passed both batches in fresh worlds on the frozen 0.1.2 pair:
 the combined Offroad world (rows 69, 73, 90) and the Sable/sail batch (Weightworks mass and

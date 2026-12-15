@@ -18,7 +18,7 @@ Notice-bearing archive SHA-256 `dc085d56655da0986087315582b1994816fa4ce0e51035e2
 
 _Source: `research/flight.md` (pre-consolidation path)._
 
-Historical listing/source review, not current pins or runtime evidence. Aeronautics bundles Simulated assembly, flight and Offroad; test those before adding overlapping systems. [Later dispositions](candidate-decisions.md) · [Deep Seas and Tilting Controls artifact audit](promotions.md#deep-seas-and-flight-controls-screen-2026-11-16)
+Historical listing/source review, not current pins or runtime evidence. Aeronautics bundles Simulated assembly, flight and Offroad; test those before adding overlapping systems. [Later dispositions](../candidate-decisions.md) · [Deep Seas and Tilting Controls artifact audit](../promotions.md#deep-seas-and-flight-controls-screen-2026-11-16)
 
 - Deep Seas 3.4.8 beta adds hulls, pressure and oxygen. [Reviewed BoatManager](https://github.com/Maxenonyme/Create-Deep-Seas/blob/44d3e780e23ac415a741277f267dacc173d9ee09/src/main/java/com/maxenonyme/highseas/BoatManager.java) schedules hull surveys across sublevels; actual cost was not measured.
 - Tilting Controls 0.9.0 was first control trial (joystick, bidirectional throttle, gimbal, documented swivel-bearing limitation). Compact Controls has eight joystick signals and pedals, but its invisible flap and small engine compress design tradeoffs. Tweaked Controllers' gamepad support addresses a distinct accessibility need. Avionics/CC peripherals are optional depth, not the beginner path.
@@ -35,9 +35,9 @@ _Source: `research/joy-verification.md` (pre-consolidation path)._
 
 [Release `Z7bLLekT`](https://modrinth.com/mod/aeronautics-joy-of-creation/version/Z7bLLekT), SHA-512 `c001fa514007988b3f986f33436da7193798a8691be0b8f34b054c1b91d33bb8e4c78b77f568495083dd23ae53cec56fe4e6eb25af0bbacd4ebac20c690b7eee`. NeoForge 21.1.266, Java 21, disposable dedicated world with a private trial datapack.
 
-- [Registrations and recipe](../server-baseline/evidence/joc-gameplay-proof.log): 36 registered blocks placed (16 balloons, 16 cross sails, four machines/seats), nine items verified in a chest. The asset names `player_direction` and `symmetric_cross_sail` were not registered blocks. A powered crafter consumed gray seat + gyroscopic mechanism and produced one gyroscopic seat without a player. 3,723 recipes and 3,179 advancements loaded.
-- [Disabled feature control](../server-baseline/evidence/joc-feature-disabled-clean.log): `gyroscopicSeat = false` removed one recipe and one advancement. Identical pulse left both inputs and produced nothing. Recipe-book criteria are not a hard crafting progression gate.
-- [Idle machines](../server-baseline/evidence/joc-machine-ticks.log): seeker, seeker table, shatter assembler and gyroscopic seat retained their block entities after ten seconds. No active machine operation.
+- [Registrations and recipe](../../server-baseline/evidence/joc-gameplay-proof.log): 36 registered blocks placed (16 balloons, 16 cross sails, four machines/seats), nine items verified in a chest. The asset names `player_direction` and `symmetric_cross_sail` were not registered blocks. A powered crafter consumed gray seat + gyroscopic mechanism and produced one gyroscopic seat without a player. 3,723 recipes and 3,179 advancements loaded.
+- [Disabled feature control](../../server-baseline/evidence/joc-feature-disabled-clean.log): `gyroscopicSeat = false` removed one recipe and one advancement. Identical pulse left both inputs and produced nothing. Recipe-book criteria are not a hard crafting progression gate.
+- [Idle machines](../../server-baseline/evidence/joc-machine-ticks.log): seeker, seeker table, shatter assembler and gyroscopic seat retained their block entities after ten seconds. No active machine operation.
 - Create: Thrusters compatibility plugin selects mixins only if `createthrusters` loads; absent in this test. Main rope/shears mixins are required at priority 2000. Neither path was behavior-tested.
 
 [Separate offline join](#first-offline-client-join-2026-11-16) rendered two Joy assets and unlocked `joc:root` after an operator-given seeker. Neither test proves earned progression, flight, shaders or multiplayer load.
@@ -49,7 +49,7 @@ _Source: `research/multiplayer-smoke.md` (pre-consolidation path)._
 
 Agent loopback, Java 21, NeoForge 21.1.266, 27 server references, fresh world. The [previously installed client](#client-archive-install-and-menu-2026-11-16) also used hash-verified OpenLoader/Prickle, an offline profile and Xvfb/llvmpipe (~1–4 fps, not a hardware benchmark).
 
-Terrain and HUD rendered; operator commands placed `joc:black_balloon` and held `joc:logic_core`. Giving a seeker unlocked `joc:root`. [Assets in world](evidence/client-joc-balloon-and-core.png) · [HUD](evidence/client-multiplayer-ingame.png). TMRV reported EMI already owned `joc:balloon_blowing`; eight Connected catalyst models lacked textures. Iris initialized and Flywheel compiled 77 shader sources; shaders were off.
+Terrain and HUD rendered; operator commands placed `joc:black_balloon` and held `joc:logic_core`. Giving a seeker unlocked `joc:root`. [Assets in world](../evidence/client-joc-balloon-and-core.png) · [HUD](../evidence/client-multiplayer-ingame.png). TMRV reported EMI already owned `joc:balloon_blowing`; eight Connected catalyst models lacked textures. Iris initialized and Flywheel compiled 77 shader sources; shaders were off.
 
 First session disconnected during the five-minute autosave at `Saving sub-levels ...`; port closed, server process stayed alive and needed SIGKILL. Server log was overwritten. Two later six/seven-minute sessions did not reproduce it, one spanning two autosaves. No stability clearance, real flight, hardware GPU, authenticated multiplayer or load proof.
 
@@ -67,22 +67,22 @@ Minecraft 1.21.1 / NeoForge 21.1.266. Historical Packwiz snapshot with corrected
 | Client MRPACK (113 refs, 28 overrides) | `b833884f7f9ee8faaf2878d419587afe4edb5202a4cced4bd4e5ca56622b58a7` |
 | Server MRPACK (91 refs, 28 overrides) | `cbca918a2e526cbee04dafc7f7b7b8f9e5b4c61f4ed1ef513c22296e296661c8` |
 
-Fresh `mrpack-install` installed all 91 refs and 28 overrides, including both ServerCore YAML files. Java 21, loopback, one player maximum, view/simulation distance 3. `Done (11.567s)`, `minea-connected` enabled, no Connected catalyst parse errors, save and clean stop. No loot, terrain, flight or capacity check. [Full log](../server-baseline/evidence/current-servercore-path-boot.log), SHA-256 `1074819274128f538786d0a31ed96220cd4138e7d48373c95cb062b8dab190de`. [Tectonic and C2ME warnings](#tectonic-overlay-and-dedicated-startup-warnings-2026-11-1617)
+Fresh `mrpack-install` installed all 91 refs and 28 overrides, including both ServerCore YAML files. Java 21, loopback, one player maximum, view/simulation distance 3. `Done (11.567s)`, `minea-connected` enabled, no Connected catalyst parse errors, save and clean stop. No loot, terrain, flight or capacity check. [Full log](../../server-baseline/evidence/current-servercore-path-boot.log), SHA-256 `1074819274128f538786d0a31ed96220cd4138e7d48373c95cb062b8dab190de`. [Tectonic and C2ME warnings](#tectonic-overlay-and-dedicated-startup-warnings-2026-11-1617)
 
-The subsequent TMRV 0.9.4 client export left this server archive byte-identical. [Client install](distribution.md#tmrv-fork-private-development-archive-install) · [recipe-viewer findings](#emi-and-tmrv-compatibility-2026-11-17)
+The subsequent TMRV 0.9.4 client export left this server archive byte-identical. [Client install](../distribution.md#tmrv-fork-private-development-archive-install) · [recipe-viewer findings](#emi-and-tmrv-compatibility-2026-11-17)
 
 
 ## OpenLoader datapack evidence — 2026-11-16
 
 _Source: `research/datapack-delivery.md` (pre-consolidation path)._
 
-- **Shipped Connected-only folder:** [`minea-connected`](../overrides/config/openloader/packs/minea-connected/) puts 16 adapted catalyst tables above `mod_data`; game-root `data/` did not load. [Fresh dedicated log](../server-baseline/evidence/connected-folder-datapack-boot.log): `Done (17.960s)`, clean stop and no catalyst errors with Dye Depot absent. True branch and actual drops untested. The old test's eight Aether: Basic Ores recipe errors are separate; that mod was removed.
-- **Historical operator-only ZIP:** [`tools/compat-generate.py`](../tools/compat-generate.py) verifies exact Aether: Basic Ores 1.0.0 and Connected 1.3.3 JAR hashes, corrects crushing results and adds item-exists guards. It produces a deterministic new ZIP without fetching assets or overwriting the destination. Never include or reference this ZIP in MRPACKs; it includes adapted ARR material.
+- **Shipped Connected-only folder:** [`minea-connected`](../../overrides/config/openloader/packs/minea-connected) puts 16 adapted catalyst tables above `mod_data`; game-root `data/` did not load. [Fresh dedicated log](../../server-baseline/evidence/connected-folder-datapack-boot.log): `Done (17.960s)`, clean stop and no catalyst errors with Dye Depot absent. True branch and actual drops untested. The old test's eight Aether: Basic Ores recipe errors are separate; that mod was removed.
+- **Historical operator-only ZIP:** [`tools/compat-generate.py`](../../tools/compat-generate.py) verifies exact Aether: Basic Ores 1.0.0 and Connected 1.3.3 JAR hashes, corrects crushing results and adds item-exists guards. It produces a deterministic new ZIP without fetching assets or overwriting the destination. Never include or reference this ZIP in MRPACKs; it includes adapted ARR material.
 - **Loader:** [OpenLoader 21.1.5](https://modrinth.com/mod/open-loader/version/Szobbnyh) needs [Prickle 21.1.11](https://modrinth.com/mod/prickle/version/EE1FHDyD), not Bookshelf. [Inspected source](https://github.com/Darkhax-Minecraft/Open-Loader/blob/c058704abb5c3a211705af301f728a3b311691ab/common/src/main/java/net/darkhax/openloader/common/impl/packs/OpenLoaderRepositorySource.java): global required packs use absolute path IDs; source-to-JAR equivalence unverified.
 
 With the historical ZIP under `config/openloader/packs/`, the same world went from 3,715 recipes / 24 data errors to 3,723 / no ERROR lines. Fresh and same-machine relocated copies also loaded 3,723 and saved cleanly; relocation warned about the old pack ID, then enabled the new one. Local logs: `/tmp/minea-compat-existing-{before,after}.log`, `/tmp/minea-compat-new.log`, `/tmp/minea-compat-relocated.log`. These prove data loading, not outputs, singleplayer, cross-machine migration or pack coexistence.
 
-[Notices](../licenses/OVERRIDE-NOTICES.md) · [Distribution gate](../../AGENTS.md)
+[Notices](../../licenses/OVERRIDE-NOTICES.md) · [Distribution gate](../../AGENTS.md)
 
 
 ## Tectonic overlay and dedicated startup warnings — 2026-11-16–17
@@ -93,10 +93,10 @@ Tectonic 3.0.28 (JAR SHA-256 `cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aa
 
 | Dedicated comparison | Observed result |
 | --- | --- |
-| [Original](../server-baseline/evidence/current-full-pack-boot.log) | `Couldn't load fabric:overlays metadata`, unknown `tectonic:config`. |
-| [Remove both](../server-baseline/evidence/no-fabric-server-comparison.log) | `Done (18.537s)`, warning absent; not a single-variable test. |
-| [Remove only Fabric API](../server-baseline/evidence/tectonic-barrel-no-fabric.log) | Mandatory `fabric_api` missing, no `Done` despite exit 0. |
-| [Remove only Barrel Roll](../server-baseline/evidence/tectonic-fabric-no-barrel.log) | `Done (13.293s)`, warning persists. |
+| [Original](../../server-baseline/evidence/current-full-pack-boot.log) | `Couldn't load fabric:overlays metadata`, unknown `tectonic:config`. |
+| [Remove both](../../server-baseline/evidence/no-fabric-server-comparison.log) | `Done (18.537s)`, warning absent; not a single-variable test. |
+| [Remove only Fabric API](../../server-baseline/evidence/tectonic-barrel-no-fabric.log) | Mandatory `fabric_api` missing, no `Done` despite exit 0. |
+| [Remove only Barrel Roll](../../server-baseline/evidence/tectonic-fabric-no-barrel.log) | `Done (13.293s)`, warning persists. |
 
 [Tectonic #377](https://github.com/Apollounknowndev/tectonic/issues/377) calls the matching warning harmless on a different version/loader; [#482](https://github.com/Apollounknowndev/tectonic/issues/482) reports it with Forgified API on NeoForge. Treat the log as informational, not proof of terrain behavior. [Barrel Roll](https://modrinth.com/mod/do-a-barrel-roll) says omitting its server half loses other players' roll visuals; no side change tested in multiplayer. [Later A/B terrain results](w2-performance-benchmark-20261117.md#terrain-comparison)
 
@@ -128,7 +128,7 @@ No signed-in account, hardware GPU, shaders, flight, terrain equivalence or load
 
 _Source: `research/generator-accelerator-2.md` (pre-consolidation path)._
 
-Owner-requested alpha trial, 2026-11-17. NeoForge 1.21.1 build `2.0.21.259` from [tag v2.0.21.1](https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/tag/v2.0.21.1), not the moving dev branch. SHA-256 `b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638`; exact pin, size and SHA-512 in the [Pakku source](../pakku/full-source/). PolyForm Shield 1.0.0; private publisher reference, not mirror permission.
+Owner-requested alpha trial, 2026-11-17. NeoForge 1.21.1 build `2.0.21.259` from [tag v2.0.21.1](https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/tag/v2.0.21.1), not the moving dev branch. SHA-256 `b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638`; exact pin, size and SHA-512 in the [Pakku source](../../pakku/full-source). PolyForm Shield 1.0.0; private publisher reference, not mirror permission.
 
 ## Overlap and controls
 
@@ -151,8 +151,8 @@ _Source: `research/recipe-viewer-conflict.md` (pre-consolidation path)._
 
 Keep EMI and TMRV Updated; no standalone JEI. A 118-JAR top-level metadata scan found no remaining hard JEI dependency after removing JEI and standalone MezzConfig; nested mods were not fully audited. Original TMRV 0.9.0 advertised synthetic JEI 19.27.0.343, below optional dependency minima in Sophisticated Core (19.32.0.359) and Polymorph (19.52.0.421). [#84](https://github.com/Nolij/TooManyRecipeViewers/issues/84) and duplicate [#88](https://github.com/Nolij/TooManyRecipeViewers/issues/88) are about this mismatch, not recipe extraction. Don't spoof the stub or install both TMRV variants.
 
-- Fork 0.9.2 advertised JEI 19.57.0.450 and passed [menu startup](../server-baseline/evidence/tmrv-updated-client-menu.log); 0.9.4 advertises 19.70.0.469 and passed full-override [world and plugin startup](../server-baseline/evidence/tmrv-0.9.4-full-client-excerpt.log) without real JEI. These were offline, llvmpipe tests.
-- The private pack references official [CurseForge file 9600357](https://www.curseforge.com/minecraft/mc-mods/tmrv-updated/files/9600357) on the client only. The maintainer release matches its bytes; the [rights note](distribution.md#tmrv-updated-094-version-specific-distribution-evidence) records exact hashes, tag and the unresolved source/license and Modrinth host checks. The original manual replacement was a diagnostic, not the normal install path.
+- Fork 0.9.2 advertised JEI 19.57.0.450 and passed [menu startup](../../server-baseline/evidence/tmrv-updated-client-menu.log); 0.9.4 advertises 19.70.0.469 and passed full-override [world and plugin startup](../../server-baseline/evidence/tmrv-0.9.4-full-client-excerpt.log) without real JEI. These were offline, llvmpipe tests.
+- The private pack references official [CurseForge file 9600357](https://www.curseforge.com/minecraft/mc-mods/tmrv-updated/files/9600357) on the client only. The maintainer release matches its bytes; the [rights note](../distribution.md#tmrv-updated-094-version-specific-distribution-evidence) records exact hashes, tag and the unresolved source/license and Modrinth host checks. The original manual replacement was a diagnostic, not the normal install path.
 
 ## JEI-requiring candidates on a dedicated server (2026-12-12)
 
@@ -164,7 +164,7 @@ the runtime class is constructed on a server. So a dedicated server carrying thi
 satisfy a `side="BOTH"` jei dependency, and rows 363/364/617/665 need no patch or fork.
 Their earlier HOLDs came from the frozen pair being asymmetric: TMRV is in
 `pair/client.mrpack` and absent from `pair/server.mrpack`. Full matrix and logs:
-[tmrv-jei-server-side.md](distribution.md#tmrv-and-jei-requiring-candidates-the-hold-premise-was-wrong-2026-12-12).
+[tmrv-jei-server-side.md](../distribution.md#tmrv-and-jei-requiring-candidates-the-hold-premise-was-wrong-2026-12-12).
 
 ## Live EMI lookup on the isolated client
 
@@ -230,7 +230,7 @@ _Source: `research/w3-current-feature-probes.md` (pre-consolidation path)._
 
 [Server MRPACK](#corrected-servercore-paths-dedicated-boot-2026-11-17) SHA-256 `cbca918a2e526cbee04dafc7f7b7b8f9e5b4c61f4ed1ef513c22296e296661c8`; source `pack.toml` `ca7f950d5f42687a785f78abd179d9ca7b4b1fb7388948410a9ac790425d0753` and `index.toml` `7841590708571643c170afc8d82ba4b8491b8b7b810800822d0cef601d8e8f3f` (SHA-256). Minecraft 1.21.1 / NeoForge 21.1.266 / Java 21.
 
-Fresh world reached `Done (5.481s)`. RCON confirmed six placed blocks in the `create_aeronautics_automated_logistics` namespace: `airship_station`, `train_station`, `ship_transponder`, `logistics_terminal`, `drive_module`, `advanced_transponder`. `minea-connected` enabled; clean save and stop. [Log](../server-baseline/evidence/w3-current-automated-logistics-probe.log), SHA-256 `e20087679ee29fec5d8b32a4588f56dc2cbdf3e700b2d5dcb0b221ed957444c7`.
+Fresh world reached `Done (5.481s)`. RCON confirmed six placed blocks in the `create_aeronautics_automated_logistics` namespace: `airship_station`, `train_station`, `ship_transponder`, `logistics_terminal`, `drive_module`, `advanced_transponder`. `minea-connected` enabled; clean save and stop. [Log](../../server-baseline/evidence/w3-current-automated-logistics-probe.log), SHA-256 `e20087679ee29fec5d8b32a4588f56dc2cbdf3e700b2d5dcb0b221ed957444c7`.
 
 Registration only; no player placement, station UI, routes, docking, cargo, unattended travel or performance. [Separate Joy tests](#joy-of-creation-121-server-probes-2026-11-16)
 
@@ -255,8 +255,8 @@ No public Geology source/tracker or matching maintainer disposition verified (pr
 
 - Exact 6.0.1→6.0.2 JAR diff: metadata version and pickaxe tag only; all 719 recipe resources byte-identical. Isolated trial `run/followup-20261120.zxcUz3/geology-6.0.2-trial/`: pickaxe warning gone, amphibolite bricks matched `#minecraft:mineable/pickaxe`, rendered join, nine-nugget craft and clean stop. The same 43 recipe errors remained. Seed `6111903`: 289 FULL chunks, 22,276 `granitecassiteriteore`, 10,114 `granitegalenaore`, 5,035 `gneissrutileore`. Not a mining time or yield test.
 - `run/tfmg-geology.b0HmgG/`: combined pins and two datapack files, nothing else changed (140/110 client/server refs, 41/39 overrides). The datapack fixes `OFFsvackingot` → `svackingot`. Join, pickaxe membership, craft, Geology blocks in 289 FULL chunks and clean shutdown passed. Parse errors 43→28 (24 Create, four TFMG), all Geology-supplied.
-- `run/geology-recipe-fix.ACcoPG/`: [shipped OpenLoader pack](../overrides/openloader/minea-geology-fixes/) restores 23 exact Create 6.0.10 recipes with original conditions, filters `ochrum.json.json` and four bad TFMG overrides; TFMG CE's native vat and lead routes are untouched. Both MRPACKs include it. 7,671→7,684 recipes, zero parse errors, rendered join, nine-nugget craft, save and exit 0.
-- [November 24 control](current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation) found 75 ignored uppercase paths despite zero parse errors. The separate lowercase alias trial restores four representative actions, not missing tags or full progression.
+- `run/geology-recipe-fix.ACcoPG/`: [shipped OpenLoader pack](../../overrides/openloader/minea-geology-fixes) restores 23 exact Create 6.0.10 recipes with original conditions, filters `ochrum.json.json` and four bad TFMG overrides; TFMG CE's native vat and lead routes are untouched. Both MRPACKs include it. 7,671→7,684 recipes, zero parse errors, rendered join, nine-nugget craft, save and exit 0.
+- [November 24 control](nov-2026-receipts.md#recipe-defect-and-isolated-mitigation) found 75 ignored uppercase paths despite zero parse errors. The separate lowercase alias trial restores four representative actions, not missing tags or full progression.
 
 
 ## W4 — Four-candidate trial (2026-11-17)
@@ -327,7 +327,7 @@ Use the exact artifacts in `run/w5-20261117/build/`: import `client.mrpack` into
 
 _Source: `research/w9-accessories-control.md` (pre-consolidation path)._
 
-Two isolated clients had identical 112-JAR inputs except for the added [Tailcraft build](w9-tailcraft-port.md). Both crashed before menu in Aether 1.5.10 (`K5X5qMwG`)'s nested Accessories beta48. `EntityRenderersMixin` threw `InvalidInjectionException`: `accessories$attemptToSaveRoot1` could not find `lambda$createEntityRenderers$26`. The nested JAR SHA-256 was `a66d62a241c53478a1dfc68381f8476cfb8a6107c2c190b7710f0cdadd839405`. A/B crash hashes and logs are recorded in this file's Git history and `run/w9-accessories-control/`.
+Two isolated clients had identical 112-JAR inputs except for the added [Tailcraft build](nov-2026-receipts.md). Both crashed before menu in Aether 1.5.10 (`K5X5qMwG`)'s nested Accessories beta48. `EntityRenderersMixin` threw `InvalidInjectionException`: `accessories$attemptToSaveRoot1` could not find `lambda$createEntityRenderers$26`. The nested JAR SHA-256 was `a66d62a241c53478a1dfc68381f8476cfb8a6107c2c190b7710f0cdadd839405`. A/B crash hashes and logs are recorded in this file's Git history and `run/w9-accessories-control/`.
 
 Standalone beta49 (`JrcLx7sg`) and beta54 (`dy9BbDEy`) both add the renderer aliases `lambda$createEntityRenderers$2` and `lambda$createPlayerRenderers$3` missing in beta48's [matching source](https://github.com/wisp-forest/accessories/tree/97d63df25da3220de52769fdab4f819bcc20cddd). NeoForge selected standalone over nested beta48. No exact upstream renderer issue matched. [Accessories #387](https://github.com/wisp-forest/accessories/issues/387) is a separate beta53 common-side FabricLoader call; maintainer confirmation, changelog and bytecode establish that beta54 removed it.
 
@@ -351,4 +351,116 @@ Sable UDP authentication (`run/w3-geology-runtime.Apcr18/server.log:1673`) is no
 
 ## Current Pakku build: same agent-only gate passed
 
-The [W10 cutover runtime](../pakku/w10-pakku-cutover-20261119.md) independently joined the exact projected client to the runnable Pakku server ZIP on `127.0.0.1:25590`. It rendered terrain and HUD, listed the connected player after 94 seconds, saved, and exited 0. That run held the shared runtime lock through cleanup. The two retained Pakku builds and the active-main rebuild have identical digests, and the current snapshot `fabdb637516911591f33eff5b1986cd7a9812a85` has no build-input changes. `run/followup-20261120.zxcUz3/reconcile.log` records those hashes, the logged join/save, and the fresh under-lock check: no game JVM, Xvfb, or TCP/UDP listener on ports 25565, 25589, or 25590; lock released. No duplicate launch was needed. This does not validate authenticated joins, external hosting, sustained load, Windows transport, or voice. The historical watchdog was not reopened.
+The [W10 cutover runtime](../../pakku/w10-pakku-cutover-20261119.md) independently joined the exact projected client to the runnable Pakku server ZIP on `127.0.0.1:25590`. It rendered terrain and HUD, listed the connected player after 94 seconds, saved, and exited 0. That run held the shared runtime lock through cleanup. The two retained Pakku builds and the active-main rebuild have identical digests, and the current snapshot `fabdb637516911591f33eff5b1986cd7a9812a85` has no build-input changes. `run/followup-20261120.zxcUz3/reconcile.log` records those hashes, the logged join/save, and the fresh under-lock check: no game JVM, Xvfb, or TCP/UDP listener on ports 25565, 25589, or 25590; lock released. No duplicate launch was needed. This does not validate authenticated joins, external hosting, sustained load, Windows transport, or voice. The historical watchdog was not reopened.
+
+
+<!-- consolidated from research/w9-tailcraft-port.md -->
+
+<a id="w9-tailcraft-port-evidence"></a>
+## W9 Tailcraft port evidence
+
+The mod now lives in [Tailcraft for NeoForge](https://github.com/Hellfrosted/tailcraft), with its own downloads, CI, and [source provenance](https://github.com/Hellfrosted/tailcraft/blob/main/UPSTREAM.md). The NeoForge port targets Minecraft 1.21.1 / NeoForge 21.1.266, using the installed NeoForm `20240808.144430` client signatures for resolver and LAN hooks.
+
+<a id="isolated-port-tests"></a>
+### Isolated port tests
+
+Go helper tests, six native platform builds, packaged checksum checks and 13 Java tests passed (Go 1.27.4, Temurin 21.0.13+9, Gradle 9.2.1). The built `tailcraft-0.1.0-neoforge.1.21.1.jar` SHA-256 was `f33624e3557cbca6b934e2215f11a195439e28a66abb33a1c65f24e279be55b2`. Native hashes and mapping inspection are in this file's Git history; logs are under `run/w9-tailcraft/`.
+
+The dedicated helper became ready, preserved its address across restart and changed it on confirmed regeneration; the new address joined. Multiplayer list ping, join, disconnect/rejoin and ordinary direct localhost join passed with an offline development profile. Integrated LAN hosting started only when enabled and the helper exited on world close. No online-authentication, whitelist or direct-vs-DERP proof.
+
+The full-pack pre-menu crash reproduced without Tailcraft: see the [Accessories control](nov-2026-receipts.md#w9-accessories-renderer-ab-2026-11-17). With standalone beta49 and Tailcraft, the full client generated a world and started LAN hosting; no second full-pack client joined that LAN world.
+
+<a id="full-pack-localhost"></a>
+
+<a id="full-pack-localhost-smoke-2026-11-17"></a>
+### Full-pack localhost smoke — 2026-11-17
+
+`run/w9-fullpack-join/`: 113 client and 92 server JARs matched historical Packwiz pins, then the exact Tailcraft JAR above was added to each. Pack/index SHA-256s: `b015cd9cc196f174a5c5a46010c1ee5af6dcf47b4571ad6d4d002593e2b7701f` / `cd6bc5291e333a1cb6780740326993ad68d0db28b60cbfb1f1df5b9901c065b6`.
+
+Fresh dedicated server loaded 6,080 recipes; list ping and offline join passed. Roughly four minutes later an invalid WireGuard response preceded player timeout, then the watchdog stopped the server (reported 64,873,864-second tick; Accessories beta54 `AccessoriesCapabilityImpl.isEntitySlotsValid` / `getHolder` in an entity tick). Causality and sustained or repeat join remain unresolved. Nearby reports [Sable #1288](https://github.com/ryanhcode/sable/issues/1288), [#1603](https://github.com/ryanhcode/sable/issues/1603) and [Accessories #410](https://github.com/wisp-forest/accessories/issues/410) differ in setup, trigger or stack; none clears this failure. No pack adoption, remote/authenticated acceptance, gameplay or load proof.
+
+
+<!-- consolidated from research/current-pack-verification-20261124.md -->
+
+<a id="pre-upgrade-010-verification-2026-11-24"></a>
+## Pre-upgrade 0.1.0 verification — 2026-11-24
+
+Pakku inputs `dbb6327`, not W5. [Build commands](../../AGENTS.md); local witness overrides `run/w10-migration.B7Sy5V/witness/overrides`, Pakku JAR `run/tfmg-geology.b0HmgG/pakku.jar`. The guarded rebuild matched both MRPACKs and the ZIP hashes. Local logs, screenshots and drivers: `run/current-verification.aNStRR/`. Later upgrades: [0.1.1](../promotions.md#private-pack-mod-upgrade-2026-11-24) and [0.1.2](../promotions.md#private-pack-upgrade-to-012-2026-11-25).
+
+| Artifact | Contents | SHA-256 |
+| --- | --- | --- |
+| Client MRPACK | 147 refs, 65 overrides | `603b68f6a0668362ffd57347ab94825bbdb385f84da9b2b65ef445d85255fdf0` |
+| Server MRPACK | 112 refs, 63 overrides | `308d2dfbb96fa5ca7be9966e58ed78a8e7f62b1d339741488ec1983c3f506f84` |
+| Server ZIP | 113 verified JARs, including embedded patch | `d8b1200274b6e8f24379de07a364d5c2b146ede1d139595e9166f9b14b3d5363` |
+
+<a id="runtime-and-recovery"></a>
+### Runtime and recovery
+
+Java 21, Minecraft 1.21.1 / NeoForge 21.1.266, seed `20261124`, dedicated offline loopback TCP/UDP, 147-JAR client in Xvfb/llvmpipe. Multiplayer warning bypass was scratch-only; a duplicate `skipMultiplayerWarning` fixture entry was corrected.
+
+- `runtime/` reached login only. `extended/in-world.png` proves rendered rejoin and Sable UDP. Save and exit 0 passed; 225 FULL chunks, six biomes and 22 distinct Geology palette IDs show presence only.
+- `progression-multiplayer-complete/`: two rendered clients, distinct Sable UDP auth and four before/after screenshots. With aliases enabled, paused physics moved gold/wool body `a9de8c9a-26d2-4ec0-84da-a6aceaf06795` (mass 4.25) on command from `(3.559, 203.5, 5.5)` to `(3.5, 204.5, 8.5)`. Both views agreed; server saved and exited 0. No Copycats, human flight, seats, collisions, reconnect recovery or internet/authenticated connection tested.
+- `backup-check.log`: `/backup` made two CRC-clean ZIPs; `/backuplimit 1` pruned the first. The retained 81-entry ZIP (`a629832ac5e8125a417478bdcbc610b9b9b244fb4c50a340c5cecc6b245c002f`) restored marker 73 after live value 99. `backup-body/` restored Sable `sublevels/` and occupancy data from CRC-clean ZIP `bcf8a8003c4e0daf32c350cce73ce308cd7bc3f5ee65f655232588fa9730b249`: body `1f15a06d-3b4c-4443-be77-498b3ba0e699` returned from `(3.5, 210.5, 10.5)` to `(3.5588235296308994, 203.5, 5.5)`, mass 4.25. Both recovered worlds saved and stopped. No crash, live-machine, schedule or off-instance backup test. The exact 3.0.0 JAR registers both commands without a permission predicate and has no schedule. [Operator precautions](../../AGENTS.md#build-and-install-a-private-snapshot)
+
+<a id="recipe-defect-and-isolated-mitigation"></a>
+### Recipe defect and isolated mitigation
+
+Geology 6.0.2 (`fEowlQGd`) skips 75 uppercase paths even with zero recipe parse errors: `Invalid path in pack: create_geology:recipe/research/tier1/research_Sn.json, ignoring`. Stock rejected lowercase `create_geology:research/tier1/research_sn`, but recognized Create's `create:crushing/asurine`. No public exact-version fix was verified; 6.0.2 fixed a pickaxe tag and the project lists a private inquiry form. [Pin history and separate shipped fixes](nov-2026-receipts.md#w3-geology-and-tfmg-pin-history)
+
+```sh
+python3 tools/stage-geology-recipe-trial.py EXACT_GEOLOGY_JAR SCRATCH_INSTANCE/config/openloader/packs/minea-geology-paths
+```
+
+Creates 75 collision-free lowercase aliases with unchanged JSON (31 research, 26 filling, 17 draining, one mixing); stock 7,684 → 7,759 recipes in this control. Alternatively stage under the scratch world's `datapacks/minea-geology-paths` and toggle `/datapack disable "file/minea-geology-paths"` / `/datapack enable "file/minea-geology-paths"`. Use a new player or world copy for stock; disabling the pack does not undo research. Do not include these aliases in canonical exports. Local trial ZIP matched fresh staging byte-for-byte (`fe078b31192266b244f93c7b4cefd58b0edc2d08c4989501e82dede1135c6f19`).
+
+| Injected fixture | Stock → aliases |
+| --- | --- |
+| GUI research with tin ingot (`progression-multiplayer-complete/`) | `Sn: 0b` → `Sn: 1b`, saved |
+| Spout with bottle + 1,000 mB carbonated water (`spout-clear-gap.log`) | No change → `create_geology:carbonatedwaterbottle`, 750 mB left |
+| Ammonia canister in Item Drain (`drain-mix-retry.log`) | No change → empty canister + 250 mB `create_geology:ammonia` |
+| Heated mixer: sodium sulfate + coal + calcium carbonate (`drain-mix-retry.log`) | No change → `create_geology:sodiumcarbonate` + `create_geology:calciumsulfide` |
+
+Water bottle, water bucket and brass controls passed. Earlier spout test was invalid (basalt in gap); the repeat cleared it and saved, but exit was not captured. Drain/mixer saved and exited 0. Fixture success is not survival progression.
+
+The original uppercase warnings and missing tags remain. `create_geology:schist` and `create_geology:titaniumingot` resolve; `minecraft:schist`, `create_geology:titaniumongot`, the missing dark gneiss/deep granite/deep limestone/deep sandstone IDs and `heavymineralsdust` do not. Two nitrogen oxide blocks exist without their corresponding bucket IDs. No exact JSON consumers of the affected `iron_host`, `nitrogengases`, `metamorphic_rocks`, `alloy_temphighener` or `genericstone`/`genericstoneitem` tags in 113 server JARs; dynamic use and `building_blocks` impact remain untested. Do not remove members or substitute deposits just to quiet logs.
+
+<a id="isolated-trials-and-diagnostics"></a>
+### Isolated trials and diagnostics
+
+- `copycats/`: SHA-512-verified Simulated Copycats 1.3.2 (`6zbD44Qe`) alone added to both sides. Rendered Sable UDP join, grant of three Sticky Copycats, verified placement, save and exit 0. `assembly-copycats/`: stone + Sticky Copycat fell as a mass-3.0 body; UUID `a3cf3179-b3f8-460c-8332-1eb2aed9a677` survived restart. Both JVMs exited 0; shutdown log for `pool-13-thread-1` showed `ThreadPoolExecutor.getTask()`, not attribution to Copycats. Keep out of baseline: friction, gameplay assembly/disassembly and observer sync not tested. [Earlier W4](nov-2026-receipts.md#w4-simulated-copycats-132-2026-11-18)
+- AllTheLeaks `alltheleaks-1.1.16-1.21.1-neoforge.jar` + Citadel `2.7.1-1.21.1`: `Failed to instantiate constructor` / `VarHandler is null`. Upstream [#81](https://github.com/pietro-lopes/AllTheLeaks/issues/81) is adjacent (Forge 1.20.1, Citadel 2.6.3, AllTheLeaks 1.1.1). Maintainer says fix was not applied; reporter closed after minimal setup did not hang. Local boot and short heap samples do not clear long-session leaks.
+- Pin audit: 122 of 144 Modrinth pins current, 22 newer (including prereleases), four external/embedded. Iris filtering identified Complementary r5.10. `aeronautics-1.3.3-trial/` changed only Aeronautics 1.3.2 → [1.3.3](https://modrinth.com/mod/create-aeronautics/version/demX2roU) across both SHA-512 JAR sets. Dedicated boot, rendered UDP join, command body mass 4.25, save and exit 0; no swivel reload, rope or shader behavior tested.
+
+<a id="terrain-and-load"></a>
+### Terrain and load
+
+[Chunksmith 4.9.0](https://github.com/Kishku7/Chunksmith/blob/v4.9.0/_codegen/cog_sources/WorldGenRegionMixin.java) redirects vanilla's `ensureCanWrite` log; vanilla still refuses out-of-region writes (Geology iron/rutile, TFMG oil). The diagnostic is not the cause; usable distribution needs testing.
+
+Two Chunksmith-on runs and one off run, all with aliases, same seed and 63 force-loaded chunks (`[-9,3]`–`[-1,9]`); each saved 177 FULL chunks. Relative to the first on run, off vs repeat-on differed in block states 169 vs 170 of 177 (59 vs 58 of 63 targets), heightmaps 12 vs 11 and biomes zero. Target counts (on/on/off): `gneissrutileore` 700/700/698, `rutileblock` 57/57/58, `hematiteore` 1,834/1,850/2,022, `tfmg:oil_deposit` 6/6/6. On/off settled at 20 TPS after 35 s, p95 4.8 vs 4.1 ms. No causal difference or speed ranking; compare repeated resource distributions across seeds, not byte equality alone.
+
+<a id="stock-dedicated-chunk-workload"></a>
+#### Stock dedicated chunk workload
+
+`load-current-full/` vs `load-current-prepared/`: same 113-JAR ZIP, seed, Java 21 G1 1–4 GiB, six processors, no clients. Six 8×8 bursts far from spawn, fresh vs replay of saved world in a fresh JVM. Both exited 0, saved 384 FULL target chunks in 14 biomes.
+
+| Measure | Fresh | Prepared |
+| --- | --- | --- |
+| Active 10 s TPS | 11.24, 15.94, 14.93, 15.63, 16.67, 20.00 | 20 in all six |
+| Longest tick by burst (s) | 7.86, 2.63, 3.45, 2.86, 2.09, 2.03 | 0.645, 0.189, 0.309, 0.167, 0.108, 0.104 |
+| Settled fresh ticks | 20 TPS; p95 2.0–2.8 ms | — |
+
+Fresh post-full-GC heap 996/992/913/954 MiB (idle/rounds 2/4/6), peak RSS 3,179 MiB, largest GC pause 0.320 s (explicit). Replay confounds generation with saved-world/cache state; do not infer mod speedup, leak clearance or host capacity. Pregenerate the starting area and measure frontier stalls separately from TPS.
+
+In the fresh patches: 1,854 cassiterite blocks (61 chunks, two areas), 1,264 hematite (11, one), 4,622 gneiss rutile ore (87, six), 12 oil deposits (eight, two). One seed shows clustering, not deposit continuity, spawn accessibility or frequency across seeds.
+
+<a id="human-playtest-acceptance"></a>
+### Human playtest acceptance
+
+Use a fresh Prism instance and disposable world. Record hashes, overlay, seed, coordinates and first failure; preserve server and both client logs. Keep Copycats out of the control.
+
+1. **Flight:** Two authenticated players, Sable UDP verified, shaders off. Build and board a small unprogrammed craft; agree on takeoff, seat swap, docking, disassembly and reconnect. Save and restart while assembled; capture both views if they disagree.
+2. **Progression:** With aliases, use in-game clues to mine tin, discover Sn and finish a fluid or heated mixing route without grants. Record time to output and confusing steps. Stock is the known negative control.
+3. **Target client:** Same route and settings with Complementary off/on; measure frame pacing and check controls and visibility.
+4. **Target server:** 10–15 players split between explorers and builders. Record Spark TPS/MSPT and peak stalls in fresh terrain; check playability for stationary users.
+
+Only after the control passes, try Sticky Copycats on the same craft for traction, disassembly and observer visibility.

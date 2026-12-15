@@ -6,7 +6,7 @@ Outputs (sorted by category, then parent mod, then name):
   research/pack-mods.csv     the current pack only (in_pack = yes subset)
 
 Sources: candidate-decisions.md (646 rows), candidate-trials/queue.jsonl (pins),
-candidate-trials/receipts.md current index (473 trial passes), the Pakku lock and
+candidate-trials.md current intake index (473 trial passes), the Pakku lock and
 export pins, and Modrinth project metadata (categories/titles, cached next to this
 script's gm workspace). Run from the repo root; no downloads except Modrinth
 project metadata on cache miss.
@@ -209,7 +209,7 @@ def parse_decisions():
 
 
 def passed_rows():
-    txt = (RESEARCH / 'candidate-trials/receipts.md').read_text().split('## Current intake index')[1]
+    txt = (RESEARCH / 'candidate-trials.md').read_text().split('### Current intake index')[1]
     return {int(r) for r in re.findall(r'^\| (\d+) \| `[^`]+` \| \d+ \| `[^`]+` \|', txt, re.M)}
 
 
@@ -297,7 +297,7 @@ def main():
         r['name'] = q.get('name', d['slug'])
         st = d['state'].lower()
         if row in passed:
-            r['status'], r['detail'] = 'trial-passed', f"row {row}; receipt in candidate-trials/receipts.md"
+            r['status'], r['detail'] = 'trial-passed', f"row {row}; receipt in candidate-trials.md"
         elif 'trial failed' in st:
             r['status'], r['detail'] = 'trial-failed', f"row {row}"
         elif d['decision'] == 'ADD':

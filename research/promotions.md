@@ -47,7 +47,7 @@ Local evidence: `run/mod-upgrade.iwg8kV/`. Verified 147 client refs (size, SHA-1
 
 - `compatible-fresh`: Java 21, offline loopback, Xvfb/llvmpipe, scratch-only warning bypass. Rendered join with Sable UDP, gold/wool body mass 4.25, save and exit 0.
 - `compatible-replay-shaders-retry.log`: copied 0.1.0 body `1f15a06d-3b4c-4443-be77-498b3ba0e699` retained mass 4.25 and position within 0.001 blocks. Sable UDP, rendered Complementary r5.10 + Euphoria 1.11.2, save and exit 0. llvmpipe logged `GLSL 4.60 is not supported` and compiler warnings; no target-GPU claim.
-- [Geology](current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation) defects remained; no alias overlay. Do not reuse 0.1.0 recipe totals.
+- [Geology](archive/nov-2026-receipts.md#recipe-defect-and-isolated-mitigation) defects remained; no alias overlay. Do not reuse 0.1.0 recipe totals.
 
 ## Private artifacts
 
@@ -59,7 +59,7 @@ All three rebuilt byte-identically; 55 repository tests and `git diff --check` p
 | `pair/server.mrpack` | `f8d7df89930cdcd46ba32a26932b6e7c48903fcc56caa40b474495af5da2986f` |
 | `server.zip` | `7c0b7158456f8a7484ba8b86db1568549ece5e06da003e761ea17a11a4935325` |
 
-[Fresh install and rollback precautions](../AGENTS.md) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
+[Fresh install and rollback precautions](../AGENTS.md) · [Human playtest gates](archive/nov-2026-receipts.md#human-playtest-acceptance)
 
 
 ## Private pack upgrade to 0.1.2 — 2026-11-25
@@ -107,7 +107,7 @@ The canonical rebuild matched all three tested artifacts byte-for-byte.
 | `pair/server.mrpack` | `5cb7de9c30e478fb4d92bc910a539fbe1909ba0cceb0613a997e475dfca248b0` |
 | `server.zip` | `52d7b69e0688b3dcb639d3a1b63b1dfcdce010ab939caae7e497a515ffae12a8` |
 
-[Fresh install and rollback precautions](../AGENTS.md) · [Geology defects](current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
+[Fresh install and rollback precautions](../AGENTS.md) · [Geology defects](archive/nov-2026-receipts.md#recipe-defect-and-isolated-mitigation) · [Human playtest gates](archive/nov-2026-receipts.md#human-playtest-acceptance)
 
 
 ## Trial promotion — 2026-12-04
@@ -206,7 +206,7 @@ source as pack **0.1.4**: 600 Modrinth lock projects (176 → 600), 79 external 
 (5 → 79), 3 embedded JARs. Client export has 678 files, server export 644 index files
 plus 3 embedded JARs (647 server mods in the ZIP). Generation script (kept with the
 evidence, outside git): `run/gm/2026-12-13-promote-473/promote.py`, driven by the
-receipt index in [receipts.md](candidate-trials/receipts.md) — every row's
+receipt index in [receipts.md](candidate-trials.md) — every row's
 `run/candidate-intake/<receipt>/completed.json` JAR list (primary + staged
 dependencies, exact SHA-512s, staged sides), cross-checked against the index pins.
 The 27 rows + dependencies already promoted in 0.1.3 matched by SHA-512 and were not

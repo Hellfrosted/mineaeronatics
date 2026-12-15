@@ -10,7 +10,7 @@ Vanilla/modded structure placement uses a uniform random-spread grid:
 density is the same at spawn as 15,000 blocks out. With ~30 structure
 mods stacked, density sums to overwhelming levels (measured: 16
 structure starts in the frozen sample area vs 64 with all big structure
-mods staged — see `research/candidate-trials/worldgen-audit-2026-12-06.md`).
+mods staged — see `research/archive/audits-2026-12.md`).
 
 `StructurePlacementMixin` gates `StructurePlacement.isStructureChunk`:
 a start is accepted with probability given by a smoothstep ramp over
@@ -45,6 +45,6 @@ config shipped at `overrides/config/mineaero_core-common.toml` with the
 expanded underground set list. Unit tests cover `DistanceGradient`.
 Measured 2026-12-15 (seed 20261124): origin 48×48 = 8 starts
 (target ≤24 PASS), far ring ~15k ≈35 scaled — see
-`research/structure-density-audit-2026-12-14.md` Phase 2 section.
+`research/archive/audits-2026-12.md` Phase 2 section.
 Defaults stand as measured; `surface_floor`/`global_density_scale`
 are the tuning knobs if playtest wants a different curve.
