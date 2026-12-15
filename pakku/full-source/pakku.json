@@ -2423,10 +2423,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "better-block-entities": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "packet-fixer": {
       "side": "BOTH",
       "update_strategy": "NONE"

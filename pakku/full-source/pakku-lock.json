@@ -24140,46 +24140,6 @@
       ]
     },
     {
-      "pakku_id": "Vd7dAtandECai6JD",
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "better-block-entities"
-      },
-      "name": {
-        "modrinth": "Better Block Entities"
-      },
-      "id": {
-        "modrinth": "ONZm0H7Y"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "bbe-neoforge-1.3.4+mc1.21.1.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/JgYqDEaQ/bbe-neoforge-1.3.4+mc1.21.1.jar",
-          "id": "JgYqDEaQ",
-          "parent_id": "ONZm0H7Y",
-          "hashes": {
-            "sha512": "90ba1d14b7040342dce0d56f57ecfde92777837c31ac30124a05f80d8cba7442be823540e92dca49b16143bf6cd928dd53594f964155da9066dd46ed5c9710a1",
-            "sha1": "9841095912d06defa96584b4f0c708ce720b6853"
-          },
-          "required_dependencies": [
-            "AANobbMI"
-          ],
-          "size": 177265,
-          "date_published": "2026-09-15T18:52:26.073840Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "wktMb6YCf5zSBtbx",
       "type": "MOD",
       "side": "BOTH",
