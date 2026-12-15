@@ -327,30 +327,6 @@
       },
       {
         "namespace": "justenoughbreeding",
-        "path": "^recipe/breeding/alexsmobs/rattlesnake\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
-        "path": "^recipe/breeding/alexsmobs/tasmanian_devil\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
-        "path": "^recipe/breeding/alexsmobs/triops\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
-        "path": "^recipe/taming/alexsmobs/warped_toad\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
-        "path": "^recipe/transformation/alexsmobs/straddler\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
-        "path": "^recipe/transformation/alexsmobs/warped_mosco\\.json$"
-      },
-      {
-        "namespace": "justenoughbreeding",
         "path": "^recipe/transformation/netherexp/false_carcass\\.json$"
       },
       {

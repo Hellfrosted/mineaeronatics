@@ -10707,47 +10707,6 @@
       ]
     },
     {
-      "pakku_id": "uP5trvv32fhWAyms",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "alexs-mobs-1.21.1"
-      },
-      "name": {
-        "modrinth": "Alex's Mobs (Unofficial Port)"
-      },
-      "id": {
-        "modrinth": "EmNhnNnt"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "alexsmobs-1.22.17.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/EmNhnNnt/versions/KSgki4uc/alexsmobs-1.22.17.jar",
-          "id": "KSgki4uc",
-          "parent_id": "EmNhnNnt",
-          "hashes": {
-            "sha512": "9f57f20693bb187c54f6d68dc34592b87d0e55a5a4628ad097b0aa39afe165f4a834b83b6590d803e64bac0b1230a8f46369bfe45851a3cc964cf3d88f235277",
-            "sha1": "5070e8070f60650d773bfd9f1d031496f8f50259"
-          },
-          "required_dependencies": [
-            "XjY0RcQj",
-            "iY124w4e",
-            "6oyMM4yX"
-          ],
-          "size": 26620546,
-          "date_published": "2026-01-26T01:51:31.514034Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "7srykAfcBUEIqkbL",
       "type": "MOD",
       "side": "BOTH",
@@ -10783,48 +10742,6 @@
           ],
           "size": 74900204,
           "date_published": "2026-04-25T11:42:17.770659Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "A5FlZwUJ040c8TCH",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "alexs-mobs-continued-delight"
-      },
-      "name": {
-        "modrinth": "Alex's Mobs Continued Delight"
-      },
-      "id": {
-        "modrinth": "iY124w4e"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "amcdelight-1.0.1-neoforge+1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/iY124w4e/versions/1wR7GVQk/amcdelight-1.0.1-neoforge+1.21.1.jar",
-          "id": "1wR7GVQk",
-          "parent_id": "iY124w4e",
-          "hashes": {
-            "sha512": "875dd0dd5c703128063e593e87ad3fd3191c428176f70ca8ebf31450661c1a1695bcc8f927e21afc41aa0976dbfec423dd71b4c9f625c591996449554e145614",
-            "sha1": "9cbac8c99e4a7748ae81d7e0c8dbe7ffa83900fd"
-          },
-          "required_dependencies": [
-            "6oyMM4yX",
-            "kYIaHHfw",
-            "R2OftAxM",
-            "EmNhnNnt"
-          ],
-          "size": 132348,
-          "date_published": "2026-08-21T12:38:24.071764Z"
         }
       ]
     },

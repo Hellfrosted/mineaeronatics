@@ -397,18 +397,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/alex-mobs-tweaks-omni-1.3.7.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9350/198/alex-mobs-tweaks-omni-1.3.7.jar"
-      ],
-      "fileSize": 171401,
-      "hashes": {
-        "sha1": "c542509a0fcf007675fd4c7011c301dd348b061d",
-        "sha512": "64b0b0c4e311eb9f1c428b09b94164186a053bbefff78947beb9c54491a4d081ce6c1726b276090659dfbf9b9e9cb5b1036775efa9af7337f588ef2d4720a581"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/boids-1.21.1-NeoForge-1.0.5.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8495/512/boids-1.21.1-NeoForge-1.0.5.jar"
