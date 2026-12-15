@@ -68,3 +68,13 @@ Dedicated server, CA-only (no AllTheLeaks), ≥600-mod NeoForge 1.21.1 pack, Xmx
 `maxThreads` 0/1/2, wait for `Starting full build…`, then poll `complexity system status`
 every ~30 s. Cold: dies in machine-registry/farming probes (§2/§4). Warm cache (run once to
 3810+ recipes harvested): reaches READY @2 threads, then OOM (§3).
+
+## 7. Simulation percent semantics (post-hoc decode, 2026-12-14)
+
+Decoding `universal_loot.bin` after the runs: some `percent` attachments exceed 1000%
+(e.g. `netherexp:wraithing_flesh` 1266.6% in archeology tables vs 0.1075 expected count
+per activation computed analytically from the jar loot table). If percent means expected
+count×100 across multi-roll tables this is explainable, but archeology brush rolls make
+the gap ~100×. Clarifying the exact normalization (per activation? per simulation batch?
+per roll?) would help pack authors trust the numbers. Related: mob `avgYield` values
+above 10 for several bosses (e.g. 95.99) suggest the same normalization question.
