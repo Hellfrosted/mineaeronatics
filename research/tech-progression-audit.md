@@ -3,8 +3,7 @@
 When each power tier unlocks, measured against the era it is supposed to
 unlock in. Companion to the [power framework](power-generation.md) /
 [power-generation.csv](power-generation.csv) (which scores *how strong* a
-setup is per effort); this audit scores *when* it arrives. [Balance
-workflow](../workflows/balance-tuning.md) bands stay within-type; ordering
+setup is per effort); this audit scores *when* it arrives. Balance workflow bands stay within-type; ordering
 is cross-type and cross-mod, so it lives here.
 
 ## Settled design (grilled 2026-12-13)

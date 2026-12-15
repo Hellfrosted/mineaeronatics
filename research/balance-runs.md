@@ -1,6 +1,6 @@
 # Balance sweep runs
 
-Append-only log per [workflows/balance-tuning.md](../workflows/balance-tuning.md).
+Append-only log per the balance tuning loop in `AGENTS.md`.
 
 ## Sweep #1 — 2026-12-13 (proposal stage, awaiting approval)
 
@@ -101,7 +101,7 @@ start; exports never completed). Proposals derived from CA cache bins + a
 | P1 | Rocketnautics splashing crushed titanium: 5% netherite-scrap side-result → **1%** | **Applied**: override in `overrides/openloader/minea-recipe-fixes/data/rocketnautics/recipe/splashing/crushed_raw_titanium.json` (chance only; 9 nuggets unchanged) |
 | P2 | CA vs ATL permanent pack fate | **Keep ATL only**; CA stays test-instance-only (evidence: 5 watchdog/OOM deaths, exports never completed) |
 | P3 | Source audit (audit-first, no gating yet) | Delivered: `analysis/complexity-analyzer/source-audit.md` — 954 gated-but-sourced candidates, top-50 ranked with evidence; gating decisions deferred to a later grill round |
-| P4 | Heap floor guardrail | **Codified**: Xmx ≥ 8G for analysis-class workloads in `workflows/balance-tuning.md` Guardrails + `NOTES.md` pointer |
+| P4 | Heap floor guardrail | **Codified**: Xmx ≥ 8G for analysis-class workloads in the balance tuning loop guardrails (now consolidated in `AGENTS.md`) |
 
 Boot evidence (P1 proof, ATL set + override, shipped Xmx8G from server-027.zip,
 heavy-JVM lock held, MemAvailable ≥ 11 GiB gate): lock acquired 14:13:28 after
