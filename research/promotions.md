@@ -59,7 +59,7 @@ All three rebuilt byte-identically; 55 repository tests and `git diff --check` p
 | `pair/server.mrpack` | `f8d7df89930cdcd46ba32a26932b6e7c48903fcc56caa40b474495af5da2986f` |
 | `server.zip` | `7c0b7158456f8a7484ba8b86db1568549ece5e06da003e761ea17a11a4935325` |
 
-[Fresh install and rollback precautions](../docs/building.md) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
+[Fresh install and rollback precautions](../AGENTS.md) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
 
 
 ## Private pack upgrade to 0.1.2 — 2026-11-25
@@ -107,7 +107,7 @@ The canonical rebuild matched all three tested artifacts byte-for-byte.
 | `pair/server.mrpack` | `5cb7de9c30e478fb4d92bc910a539fbe1909ba0cceb0613a997e475dfca248b0` |
 | `server.zip` | `52d7b69e0688b3dcb639d3a1b63b1dfcdce010ab939caae7e497a515ffae12a8` |
 
-[Fresh install and rollback precautions](../docs/building.md) · [Geology defects](current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
+[Fresh install and rollback precautions](../AGENTS.md) · [Geology defects](current-pack-verification-20261124.md#recipe-defect-and-isolated-mitigation) · [Human playtest gates](current-pack-verification-20261124.md#human-playtest-acceptance)
 
 
 ## Trial promotion — 2026-12-04
@@ -210,7 +210,7 @@ receipt index in [receipts.md](candidate-trials/receipts.md) — every row's
 `run/candidate-intake/<receipt>/completed.json` JAR list (primary + staged
 dependencies, exact SHA-512s, staged sides), cross-checked against the index pins.
 The 27 rows + dependencies already promoted in 0.1.3 matched by SHA-512 and were not
-re-pinned. Publication remains blocked by [the release gate](distribution-release-gate.md);
+re-pinned. Publication remains blocked by [the release gate](../AGENTS.md#distribution-release-gate);
 this is a private pin change plus boot tests, not a gameplay verdict.
 
 ## What was added
@@ -321,7 +321,7 @@ either heap-OOMs at 4–6 GiB (model bake) or is kernel-killed at 8–10 GiB co-
 with the server. vbextras and the PonderJS/Flywheel resolution were the only client
 mod-loading faults found and are excluded above. A rendered join on a machine with
 ≥8 GiB client heap (separate from the server host) remains a required pre-play gate —
-see [playtest priorities](../docs/pack-catalog-and-work-orders.md).
+see [playtest priorities](../AGENTS.md).
 
 ## 0.1.5 copycat and lift-patch removal
 
@@ -423,4 +423,4 @@ All three exact Modrinth artifacts targeted NeoForge 1.21.1 on both sides. Deep 
 | [Tilting Controls 0.9.0](https://api.modrinth.com/v2/version/JA0tWO5a) | Create, Aeronautics and Sable required. Drive-by-wire excludes the swivel bearing; test that limit, redstone input and multiplayer controls. Also on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/create-tilting-controls/files/9103696). The [source](https://github.com/DArtifact/create-tilting-control-bearing) stopped at 0.8 and had a template rather than a license matching the listing's MIT label. |
 | [Compact Controls 1.0-pre-release](https://api.modrinth.com/v2/version/o6WSuJTg) | Deferred alternative: steering/joystick plus hidden control surface and small fuel engine. No declared dependency edges or public source/issues; exact-runtime fit and recipe/thrust balance untested. Listing credits borrowed Create/Simulated textures; the [Simulated license](https://github.com/Creators-of-Aeronautics/Simulated-Project/blob/main/LICENSE.md) separates MIT code from ARR assets. |
 
-Exact files and publisher hashes are linked above. See [flight trials](archive/nov-2026-receipts.md#flight-and-vehicle-screen-2026-11-16) and the [release gate](../docs/distribution-release-gate.md).
+Exact files and publisher hashes are linked above. See [flight trials](archive/nov-2026-receipts.md#flight-and-vehicle-screen-2026-11-16) and the [release gate](../AGENTS.md).

@@ -9,7 +9,6 @@ desktop.ini
 .eclipse/
 .stfolder/
 *.iml
-/AGENTS.md
 /AGENT.md
 /agent.md
 /.pi/

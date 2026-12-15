@@ -4,7 +4,7 @@ Inventory snapshot: 2026-11-16; pack/index.toml SHA-256 `9340416adf40b70437b73d4
 
 The snapshot contains 117 external references across 117 projects and 22 indexed non-metafile overrides. Modrinth version and project API records were fetched in batches, read-only. A match requires the exact project ID, version ID, filename, URL and SHA-512; `matched; listed` means the version was listed and the project approved or archived when queried. An API label is project-level current metadata, not proof of exact-binary historical terms, nested asset rights, or permission for another host or mechanism. The table links exact version pages and the project API licensing record. The final column preserves each exact download URL and SHA-512 even if the live pack changes.
 
-[Modrinth's permission guidance](https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions) addresses inclusion of hosted files in Modrinth modpacks; it does not alone establish permission to redistribute binaries through independent update servers. Every destination, embedded item, override and notice requires review; the [distribution release gate](../docs/distribution-release-gate.md) remains blocked.
+[Modrinth's permission guidance](https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions) addresses inclusion of hosted files in Modrinth modpacks; it does not alone establish permission to redistribute binaries through independent update servers. Every destination, embedded item, override and notice requires review; the [distribution release gate](../AGENTS.md) remains blocked.
 
 API comparison exceptions: 0. None in this captured set.
 

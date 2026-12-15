@@ -100,7 +100,7 @@ Performance/server mods checked against upstream guidance; shipped configs live 
   no shipped overrides. C2ME enhanced autosave default kept.
 - **Chunksmith**: LOD store auto-enabled on dedicated (intended: clients download it).
 - **FastAsyncBackups / FastAsyncWorldSave**: no config files generated; FAB per
-  [Learn](../docs/learn.md#worlds-and-rollback) does not schedule backups and exposes
+  [Learn](../AGENTS.md#worlds-and-rollback) does not schedule backups and exposes
   commands to non-ops — restrict permissions in any public deployment, or rely on
   off-instance backups as documented.
 - **AutoModpack is not in the pack** (intake row 1 trial-failed; not promoted).

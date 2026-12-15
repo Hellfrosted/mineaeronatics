@@ -1,6 +1,6 @@
 # W10 Pakku cutover — 2026-11-19–20
 
-Historical cutover: local `1cc59e5` and private `2b113ecfc712909ae5b4f376cc897615b0e6be49`. [Current build](../docs/building.md)
+Historical cutover: local `1cc59e5` and private `2b113ecfc712909ae5b4f376cc897615b0e6be49`. [Current build](../AGENTS.md)
 
 | Archive | Pakku SHA-256 |
 | --- | --- |

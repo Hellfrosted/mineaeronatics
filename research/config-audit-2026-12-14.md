@@ -40,7 +40,7 @@ land only in `client.mrpack` as `overrides/options.txt` and
 the disposable `pakku/prism-payload.py:15,18-23` helper would reject a
 root `options.txt` but has no non-test caller and is not the documented
 install path. Overwrite-on-update semantics are **not settled by repo
-evidence** (`docs/building.md:15`: in-place Prism updates unverified;
+evidence** (`AGENTS.md` build/install precautions: in-place Prism updates unverified;
 only fresh installs exercised) — flagged for the coordinator, not assumed.
 `tools/validate-pack.py` gates only sha256 syntax/prefix/duplicates for
 these lines; the full build's `pakku/stage-private-inputs.sh:9-14`

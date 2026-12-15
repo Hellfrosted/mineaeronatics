@@ -6,31 +6,31 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVING = (
-    'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
-    'docs/building.md', 'docs/learn.md', 'docs/pack-catalog-and-work-orders.md',
-    'docs/distribution-release-gate.md', 'docs/release-snapshot.md', 'docs/reference.md',
-    'research/README.md', 'defaultconfigs/README.md', 'side-overrides/README.md',
+    'AGENTS.md', 'README.md', 'CHANGELOG.md',
+    'docs/release-snapshot.md', 'research/README.md',
+    'defaultconfigs/README.md', 'side-overrides/README.md',
     'server-baseline/README.md', 'mineaero-core/README.md',
 )
 # The committed URL list: every heading anchor and explicit id in living docs.
 # A rename must add an <a id="old"> alias on the new heading, never just change this dict.
 PINNED = {
+    'AGENTS.md': ['audit-pakku.py', 'balance-tuning-loop', 'build-and-install-a-private-snapshot',
+                  'build-pakku.sh', 'build-server-zip.py', 'check.py', 'compare-pack-archives.py',
+                  'configuration', 'contributing', 'contributing-verification-and-evidence',
+                  'data-warnings-at-startup', 'distribution-gate', 'distribution-release-gate',
+                  'evidence-and-docs-map', 'java-runtimes', 'known-issues', 'learn-the-pack',
+                  'network-exposure', 'not-public-surface', 'openwiki', 'operating-a-private-server',
+                  'pack-catalog-and-work-orders', 'pack-direction', 'pack-direction-and-priorities',
+                  'pakku-pipeline', 'past-thread-mistake-rules', 'playtest-status', 'private-snapshot',
+                  'receipt.py', 'record-evidence', 'reference', 'run-the-fence',
+                  'runtime-and-server-safety', 'sides-and-overrides', 'snapshots-and-the-pipeline',
+                  'tool-reference', 'upstream-issue-research', 'validate-pack.py',
+                  'verification-and-evidence', 'work-order',
+                  'work-orders-known-issues-and-configuration', 'workstation-boundary',
+                  'worlds-and-rollback'],
     'README.md': ['mineaeronatics'],
-    'CONTRIBUTING.md': ['contributing', 'record-evidence', 'run-the-fence'],
     'CHANGELOG.md': ['changelog'],
-    'docs/building.md': ['build-and-install-a-private-snapshot'],
-    'docs/learn.md': ['distribution-gate', 'java-runtimes', 'learn-the-pack', 'network-exposure',
-                      'operating-a-private-server', 'pack-direction', 'pakku-pipeline', 'private-snapshot',
-                      'sides-and-overrides', 'verification-and-evidence', 'worlds-and-rollback'],
-    'docs/pack-catalog-and-work-orders.md': ['configuration', 'data-warnings-at-startup', 'known-issues',
-                                             'pack-catalog-and-work-orders', 'pack-direction', 'playtest-status',
-                                             'work-order'],
-    'docs/distribution-release-gate.md': ['distribution-release-gate'],
     'docs/release-snapshot.md': ['first-frozen-010', 'private-archive-receipts'],
-    'docs/reference.md': ['audit-pakku.py', 'audit-pakkupy', 'build-pakku.sh', 'build-pakkush',
-                          'build-server-zip.py', 'build-server-zippy', 'check.py', 'checkpy',
-                          'compare-pack-archives.py', 'compare-pack-archivespy', 'not-public-surface', 'receipt.py',
-                          'receiptpy', 'reference', 'validate-pack.py', 'validate-packpy'],
     'research/README.md': ['research-and-test-evidence'],
 }
 PUBLIC_TOOLS = frozenset({
@@ -90,20 +90,20 @@ class DocsTest(unittest.TestCase):
     def test_tool_coverage_both_ways(self):
         on_disk = {path.name for path in (ROOT / 'tools').iterdir() if path.is_file()}
         self.assertEqual(on_disk, PUBLIC_TOOLS | INTERNAL_TOOLS)
-        reference = text('docs/reference.md')
-        self.assertEqual(set(re.findall(r'<a id="([^"]+)"', reference)), PUBLIC_TOOLS)
+        reference = text('AGENTS.md')
+        self.assertTrue(PUBLIC_TOOLS <= set(re.findall(r'<a id="([^"]+)"', reference)))
         for name in INTERNAL_TOOLS:
             self.assertIn(name, reference)
 
     def test_every_reference_entry_links_to_learn(self):
-        sections = re.split(r'<a id="([^"]+)"></a>', text('docs/reference.md'))
+        sections = re.split(r'<a id="([^"]+)"></a>', text('AGENTS.md'))
         entries = {sections[i]: sections[i + 1] for i in range(1, len(sections), 2)}
         for name in PUBLIC_TOOLS:
-            self.assertIn('](learn.md#', entries[name], name)
+            self.assertRegex(entries[name], r'\]\(#(?:learn-the-pack|snapshots-and-the-pipeline|verification-and-evidence|sides-and-overrides|distribution-gate)\)', name)
 
     def test_tool_mentions_link_to_reference(self):
         for rel in LIVING:
-            if rel == 'docs/reference.md':
+            if rel == 'AGENTS.md':
                 continue
             cleaned = LINK_RE.sub('', FENCE_RE.sub('', text(rel)))
             for name in PUBLIC_TOOLS:
@@ -112,11 +112,11 @@ class DocsTest(unittest.TestCase):
     def test_examples_name_real_commands(self):
         blocks = [
             block.splitlines()
-            for block in re.findall(r'```sh\n(.*?)```', text('CONTRIBUTING.md'), re.DOTALL)
+            for block in re.findall(r'```sh\n(.*?)```', text('AGENTS.md'), re.DOTALL)
         ]
         self.assertIn(['python3 tools/check.py --self-test', 'python3 tools/check.py'], blocks)
         self.assertTrue(any(line.startswith('python3 tools/receipt.py --label') for b in blocks for line in b))
-        for rel in ('docs/building.md', 'docs/learn.md'):
+        for rel in ('AGENTS.md',):
             for tool in re.findall(r'tools/[\w.-]+', text(rel)):
                 self.assertTrue((ROOT / tool).exists(), f'{rel}: {tool} does not exist')
 

@@ -3,11 +3,8 @@
 **
 !/openwiki
 !/README.md
-!/docs/building.md
-!/docs/distribution-release-gate.md
-!/docs/pack-catalog-and-work-orders.md
+!/AGENTS.md
 !/docs/release-snapshot.md
-!/CONTRIBUTING.md
 !/research/README.md
 !/defaultconfigs/README.md
 !/tools/*.py

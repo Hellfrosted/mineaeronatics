@@ -82,7 +82,7 @@ _Source: `research/datapack-delivery.md` (pre-consolidation path)._
 
 With the historical ZIP under `config/openloader/packs/`, the same world went from 3,715 recipes / 24 data errors to 3,723 / no ERROR lines. Fresh and same-machine relocated copies also loaded 3,723 and saved cleanly; relocation warned about the old pack ID, then enabled the new one. Local logs: `/tmp/minea-compat-existing-{before,after}.log`, `/tmp/minea-compat-new.log`, `/tmp/minea-compat-relocated.log`. These prove data loading, not outputs, singleplayer, cross-machine migration or pack coexistence.
 
-[Notices](../licenses/OVERRIDE-NOTICES.md) · [Distribution gate](../docs/distribution-release-gate.md)
+[Notices](../licenses/OVERRIDE-NOTICES.md) · [Distribution gate](../../AGENTS.md)
 
 
 ## Tectonic overlay and dedicated startup warnings — 2026-11-16–17
@@ -320,7 +320,7 @@ This is not evidence of repeat-install idempotency, representative performance, 
 
 ## Private handoff
 
-Use the exact artifacts in `run/w5-20261117/build/`: import `client.mrpack` into a fresh client instance, and use `server.zip` for a fresh Java 21 dedicated-server extract (`server.mrpack` is the alternative installer input). Compare each artifact to the SHA-256 above before use. The server archive does not accept the EULA for the operator. See [build and launch instructions](../docs/building.md). `dskt-quang` was not used; launcher behavior there, gameplay and balance, authenticated joins, and multiplayer load are for the user playtest. The optional updater/Pakku migration is not part of this handoff.
+Use the exact artifacts in `run/w5-20261117/build/`: import `client.mrpack` into a fresh client instance, and use `server.zip` for a fresh Java 21 dedicated-server extract (`server.mrpack` is the alternative installer input). Compare each artifact to the SHA-256 above before use. The server archive does not accept the EULA for the operator. See [build and launch instructions](../../AGENTS.md). `dskt-quang` was not used; launcher behavior there, gameplay and balance, authenticated joins, and multiplayer load are for the user playtest. The optional updater/Pakku migration is not part of this handoff.
 
 
 ## W9 Accessories renderer A/B — 2026-11-17
