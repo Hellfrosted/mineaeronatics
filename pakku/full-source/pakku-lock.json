@@ -20011,43 +20011,6 @@
       ]
     },
     {
-      "pakku_id": "r0rkoTRM0Uiqga9p",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "journeymap"
-      },
-      "name": {
-        "modrinth": "JourneyMap"
-      },
-      "id": {
-        "modrinth": "lfHFW1mp"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "journeymap-neoforge-1.21.1-6.0.11.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/qolm27Hq/journeymap-neoforge-1.21.1-6.0.11.jar",
-          "id": "dCRtf11z",
-          "parent_id": "lfHFW1mp",
-          "hashes": {
-            "sha512": "0e8b530c9b3f9ef0bceb1b2fe2aff00c3d52b8bc1834e697f3bea926fc9d76463ed11f1ab15c6fc2ddcdb7e0010a3e9b7cb858bf56d811db768d318ff63ae7b5",
-            "sha1": "aadce29735396d33d7efdf8713d5d740f8aa48cf"
-          },
-          "required_dependencies": [],
-          "size": 4343288,
-          "date_published": "2026-12-08T17:22:39.628426Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "SdYBtPCV3797G3ja",
       "type": "MOD",
       "side": "BOTH",

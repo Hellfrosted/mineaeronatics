@@ -1999,10 +1999,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "journeymap": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "l_enders-cataclysm": {
       "side": "BOTH",
       "update_strategy": "NONE"
