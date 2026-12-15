@@ -54,3 +54,5 @@ in [workflows/](workflows/).
   bisect-on-boot-failure, whole-diff approval at the final brief.
 - Intake loop trigger: event (user request). Checkpoint: final brief only
   (push right — no mid-run questions). Spec it next when needed.
+- Analysis-class workloads require Xmx ≥ 8G — never 6G (CA finalization OOMed at 6G,
+  2026-12-14; see Guardrails in `workflows/balance-tuning.md`).

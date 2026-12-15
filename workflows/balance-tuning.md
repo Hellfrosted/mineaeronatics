@@ -65,6 +65,12 @@ inflated input_score. The median row itself is always judged vs the pre-cut medi
 - No method is removed by a balance run; removal is a separate user directive.
 - Every applied change must boot Done + clean stop before commit.
 - One sweep = one commit (plus bisect remainder as follow-up commit if needed).
+- **Analysis heap floor (2026-12-14):** analysis-class workloads (e.g. Complexity Analyzer
+  graph finalization) require **Xmx ≥ 8G**; never schedule them at 6G. Evidence: CA run at
+  Xmx6G reached READY then died `OutOfMemoryError: Java heap space` in solver finalization
+  (crash `crash-2026-12-14_13.19.03-server.txt`; full account in
+  `analysis/complexity-analyzer/SUMMARY.md`). Boots fine at 6G ≠ analysis survives at 6G.
+  Under the heavy-JVM lock this means MemAvailable ≥ 11 GiB before acquiring for such runs.
 
 ## Run log
 
