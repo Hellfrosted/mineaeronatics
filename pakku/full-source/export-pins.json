@@ -38,18 +38,6 @@
     },
     {
       "downloads": [
-        "https://github.com/DenisMasterHerobrine/GeneratorAccelerator/releases/download/v2.0.21.1/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar"
-      ],
-      "fileSize": 4020858,
-      "hashes": {
-        "sha1": "708208c1f5e7a74b60b74a792dd87c3a6dec333b",
-        "sha512": "4c120b0af5f2f3d138075166b0dbe180563b0ded00c8149f3400df9a91b10e4472673e5cfad01a40f6dcd60eed263b519b69af726d209bc3e849a27d051e6c10"
-      },
-      "path": "mods/generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar",
-      "side": "BOTH"
-    },
-    {
-      "downloads": [
         "https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar"
       ],
       "fileSize": 1843232,
