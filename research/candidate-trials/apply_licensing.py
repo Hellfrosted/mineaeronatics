@@ -119,6 +119,8 @@ MANUAL = {  # filename -> (status, license, project_url, notes)
     "CurseForge description: free to include in any modpack as long as pack downloads it directly from the page (CurseForge/Modrinth) and does not ship or re-host a copy (screenshot proof 2026-12-14); reference-only condition"),
   'visual_keybinder-1.21.1-0.1.13-neoforge.jar': ('permission_in_description_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/raws-visual-keybinder',
     'CurseForge description: "Use in modpack is allowed without asking" (screenshot proof 2026-12-14)'),
+  'Cca-2.3.jar': ('permission_granted_ready','All Rights Reserved','https://www.curseforge.com/minecraft/mc-mods/create-creative-assembly',
+    'CurseForge author Lucien_gaming granted permission by comment reply to pack author (2026-12-15, screenshot proof): "permission to include create: creative assembly in your Modrinth modpack as long as you credit me and link back to my CurseForge page"; scope is Modrinth distribution; credit + CurseForge linkback required; no CurseForge redistribution granted'),
   'cosmeticarmorreworked-1.21.1-v1-neoforge.jar': ('open_license_ready','Minecraft Mod Public License 1.0.1','https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/license',
     'MMPL section 6 allows redistribution included in a distribution; conditions: provide source means at no cost, remain under MMPL (license text supplied by user 2026-12-14)'),
   'thaumicbases-3.6.023.5-1.21.1.jar': ('open_license_ready','MIT','https://www.curseforge.com/minecraft/mc-mods/thaumic-bases-unofficial/license',
