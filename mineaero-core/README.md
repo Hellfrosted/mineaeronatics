@@ -43,6 +43,8 @@ Alternate Current jar — `export-pins.json` embedded sha512,
 `overrides.sha256` line, jar vendored at `vendor/mineaero-core/`, pack
 config shipped at `overrides/config/mineaero_core-common.toml` with the
 expanded underground set list. Unit tests cover `DistanceGradient`.
-Pending: distance-bucket density measurements at 5k/15k+ (needs a
-far-field generation run) and pack-side tuning against the 24-starts
-target — see `research/structure-density-audit-2026-12-14.md`.
+Measured 2026-12-15 (seed 20261124): origin 48×48 = 8 starts
+(target ≤24 PASS), far ring ~15k ≈35 scaled — see
+`research/structure-density-audit-2026-12-14.md` Phase 2 section.
+Defaults stand as measured; `surface_floor`/`global_density_scale`
+are the tuning knobs if playtest wants a different curve.

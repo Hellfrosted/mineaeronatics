@@ -300,6 +300,70 @@ Steps, following the Alternate Current pattern exactly:
 4. Slot for the Gradle build and the two boot measurements (origin +
    ≥15k far-field ring)?
 
+## Phase 2 measurement (2026-12-15, sessions 031)
+
+Shipped config as measured: SparseStructures `spreadFactor 2.0` +
+mineaero-core defaults (`surface_floor 0.25`, ramp 1000→15000,
+`global_density_scale 1.0`, `underground_multiplier 0.7`, expanded
+underground list). Method: dedicated server (disposable copy
+`server-density-031`, seed 20261124 = Dec 6 seed), forceloaded
+48×48-chunk areas at origin and at ~15,000 blocks (chunk x 937–984),
+RCON-driven, chunk starts counted from saved region files with
+`analyze_density.py` (same NBT `structures.starts` definition as
+`wg_analyze.py`). Server boot smoke: mod loads, `Done` ~91 s.
+
+| Area | Chunks | Start chunks | Distinct | Scaled to 2304 |
+|---|---:|---:|---:|---:|
+| Origin (≤~540 blocks from 0,0) | 2,304 | **8** | 8 | 8 |
+| Far ring (~15,000 blocks) | 1,884 of 2,304 | 29 | 28 | **≈35** |
+| Dec 6 frozen / B / C (for scale) | ~2,304 | 16 / 47 / 64 | 8 / 11 / 25 | — |
+
+- **Target ≤24 near origin: PASS with 3× margin (8).** Origin starts:
+  1 each of graveyard small_mountain_grave, notenoughtrials
+  trial_safehouse, alexscaves underground_cabin, mowziesmobs
+  wrought_chamber, minecraft ancient_city, terralith
+  underground/mining_outpost, astralsorcery dig_site, nova_structures
+  wild_ruin.
+- **Far/origin ratio ≈4.4×** (35.5 scaled vs 8) matches the gradient
+  design (acceptance 0.25 near origin → 1.0 at 15k). Far density
+  (≈35) sits below Dec 6 B/C (47/64) thanks to SparseStructures 2.0;
+  the gradient extends that thinning near spawn instead of flattening
+  the whole world. If a future decision wants far ≤24 as well, the
+  knob is `global_density_scale ≈0.65` in the shipped config — not
+  applied (target was near-origin; defaults stand as measured).
+  Conversely `surface_floor 0.5` would put origin ≈16 (frozen level)
+  if 8 feels too empty in playtest — also not applied.
+- **Alex's Caves verdict: NO per-set factors, NO disables.**
+  Across 4,188 measured chunks the densest Alex set is
+  `underground_cabin` with 3 starts total (1 origin + 2 far); the
+  spacing ≤6 sets (ocean_trench, dino_bowl, acid_pit, …) produced
+  **zero** starts (0 of 4188 chunks) — cave-biome district filtering,
+  same pattern as Dec 6. Far-ring max for any single structure is
+  astralsorcery focal_point (3); nothing dominates. Caveat: one
+  seed/one area pair — other cave districts could activate the dense
+  sets elsewhere; if playtest reports an Alex's Caves dump, the
+  §Phase 2.2 per-set factors remain the lever.
+- **Generation-stall finding (separate bug, flag for follow-up):**
+  far tiles at chunk columns x 953–968 and 969–984, z −24…−9
+  reproducibly stall the main thread during generation (RCON/spark
+  starved >10 min per attempt; at Xmx6G the stall ends in
+  `OutOfMemoryError` in C2ME/worker threads, at Xmx7G in a hung
+  server). A Dec 6-era watchdog crash dump shows the server thread in
+  synchronous chunk loads during mass generation. With the shipped
+  `max-tick-time=180000` a player generating such an area could trip
+  the watchdog and crash the server. Not isolated to a mod here;
+  needs a single-chunk repro with spark profiling. The far estimate
+  above excludes those two tiles (512 chunks) and scales the rest.
+
+Measurement path was failure-prone and is worth recording: piped
+stdin is ignored by the server console (RCON required, and the
+template's empty `rcon.password=` silently disables it); vanilla
+caps `forceload add` at 256 chunks/command (tile 3×3); mass
+forceloads trip the watchdog (measurement copy used
+`max-tick-time=-1`, disposable copy only) and OOM generation workers
+at Xmx6G. All measurement-server tweaks were in the disposable copy;
+shipped configs are untouched by them.
+
 ## Appendix: all jars carrying structure sets (client-test-029)
 
 Nominal OW = pre-biome candidates per 48×48 at datapack values, before
