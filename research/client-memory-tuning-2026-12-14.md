@@ -226,3 +226,35 @@ create 6.0.10) flagged create_vibrant_vaults 0.3.2 (3 classes) and OBE
 - No upstream report found for this specific dialog (web search
   2026-12-15); Crash Assistant's deps analysis is a static Jdeps scan —
   it flags datagen-only and absent-mod refs by construction.
+
+## Addendum 2026-12-15 (later): FPS/TPS spark session on build-032
+
+Workstation client032 (RTX 4070, 3440×1349, RD5/Fast/VSync) joined the
+VM dedicated server (Xmx8G) repeatedly; server spark via RCON
+(`--force-java-sampler` — async engine captures zero samples on this VM,
+no perf counters; shipped config now sets `backgroundProfilerEngine:
+"java"`, c18be07).
+
+- **Client FPS:** 39 fps stationary at spawn (fully visible), 45 fps
+  post-teleport underwater, death-screen captures volatile 20–81 fps.
+  Heap **98–100% pinned at 14336M cap in every in-world sample**,
+  allocation rate 243–395 MB/s, GPU utilization only 23–24% in normal
+  in-world play → client is GC/CPU-bound at the 14G ceiling, not
+  GPU-bound. BetterF3 was still present in build-032 (removed from repo
+  same day, 7055202 — its overlay overhead is inside these numbers).
+- **Server TPS:** idle/no-player healthy (20.00 TPS, MSPT med 6.46ms —
+  profile `B4Mg0h5rKm` metadata; its async tree is empty, superseded by
+  java-sampler test `lOLkrrRMKw`). With player stationary at spawn:
+  can't-keep-up every ~25s, ticks 661–724ms, derived avg tick ≈50ms
+  (avg = duration/(1+pct/100)) — saturated. Profile `OEV4p9YITR`.
+  Window 2 `zFBdX9p2x7` = blocked-W walk + zombie death, no generation.
+  Teleport-step generation (8 steps east): worst ticks **20.8s**,
+  server fell 129s behind; profile `Qj2rkE1INZ` (19MB, verified).
+  Tickmonitor (`--threshold-tick 100`) logs corroborate throughout.
+- **Server crash 06:09:15:** heap OutOfMemoryError ticking an
+  alexsmobs elephant at spawn with **2598 chunks loaded** (chunk
+  retention bloat at view-distance 8 / sim-distance 6) — shutdown then
+  hung in chunk unload with workers OOMing. Separate from TPS stalls;
+  needs its own investigation (ticket retention / SSRD range requests).
+- Disconnects: client timeouts at 05:39:04 (stall window), elephant
+  OOM crash 06:09:22, plus refused/whitelist attempts during restarts.
