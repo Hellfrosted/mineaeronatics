@@ -1111,23 +1111,7 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "bclib-neoforge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "wunderlib-neoforge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "worldweaver-neoforge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "better-archeology": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "betternether-neoforge": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

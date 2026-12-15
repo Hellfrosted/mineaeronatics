@@ -1,6 +1,5 @@
 e9ed0d2d78408f24de911d7c5bbfa9b891fe4dca25f02215df72b1bbdd995472  .pakku/client-overrides/config/immediatelyfast.json
 cd55cdde310e3577b0a537de64191ee3ad4c5ab77c462fc44b717810f00d2dc9  .pakku/client-overrides/config/moreculling.toml
-00231e58e4204246453583a1ab98250d2bd7dd49d09361493e6e775c998620b1  .pakku/client-overrides/config/wover/client.json
 21afc39675c7aa19a59547e7752e77c102a5f1307643376d1f4404e7ded1cdab  .pakku/client-overrides/options.txt
 5a854808a83e6dc9b93540cad68b924955c72ddfb2099a1b4894c00f5695f196  .pakku/overrides/config/chunksmith/config.json
 ded1fcdde5bf4966a5cb1671f6b7bf0507a423e25af0f98400b5d1b6ef736ad5  .pakku/overrides/config/create_connected-common.toml
