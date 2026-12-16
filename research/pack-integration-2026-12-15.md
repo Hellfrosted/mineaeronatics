@@ -433,3 +433,7 @@ After the main menu (27m47s under workstation paging at 12 GB heap; not represen
 - No crash report, no OOM, no disconnect at last read (03:49:11Z). Non-fatal: one 42.5 s first-tick/modernfix watchdog warning around EMI recipe plugin reload, Simple Voice Chat reconnects, EMI `ModItems` ClassNotFoundException during repair-recipe registration, Tectonic fabric overlays metadata, Paxi duplicate-pack, LMFT broken tags, Epic Fight webserver ConnectException, missing Ars Nouveau `doc_data.json`.
 - Memory: ~3.06 GB available and ~49.9 GB committed of 31.9 GB physical RAM on the workstation; 14 GB heap not safe with user apps open.
 - Untested: F3 readout, server join, Sable UDP authentication, final client `.mrpack` import/playtest. No GUI automation was used during this world test; Prism and Minecraft were left running on the user's desktop.
+
+### Follow-up: world first tick stalled (preliminary client)
+
+At 03:58–04:03Z the same preliminary single-player world stalled on its first integrated-server tick (ModernFix watchdog: 708 s growing to 939 s by 04:02:32; "Back to Game" appeared to do nothing). Thread dump: `StreamsReflowing` waiting on structure planning near `(-22, 2658)`; Server thread in `Railways Untold VillageLayoutPredictor.computeLayout` → structure template read → `brewinandchewin` `BnCDataFixer.updateWithFixers`. EMI reload finished after 808 s; player connected, no crash report, log 7.85 MB. This preliminary client predates the final redundancy cleanup, so final-pack reproduction/retest is pending.
