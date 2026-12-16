@@ -35,6 +35,7 @@ PINNED = {
         "distribution-gate",
         "distribution-release-gate",
         "evidence-and-docs-map",
+        "heavy-jvm.py",
         "java-runtimes",
         "known-issues",
         "learn-the-pack",
@@ -79,6 +80,7 @@ PUBLIC_TOOLS = frozenset(
         "validate-pack.py",
         "receipt.py",
         "compare-pack-archives.py",
+        "heavy-jvm.py",
     }
 )
 INTERNAL_TOOLS = frozenset(
@@ -91,10 +93,11 @@ INTERNAL_TOOLS = frozenset(
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-OPENWIKI = tuple(
-    str(path.relative_to(ROOT))
-    for path in sorted((ROOT / "openwiki").rglob("*.md"))
-) if (ROOT / "openwiki").is_dir() else ()
+OPENWIKI = (
+    tuple(str(path.relative_to(ROOT)) for path in sorted((ROOT / "openwiki").rglob("*.md")))
+    if (ROOT / "openwiki").is_dir()
+    else ()
+)
 
 
 def text(rel):
@@ -160,7 +163,7 @@ class DocsTest(unittest.TestCase):
         for name in PUBLIC_TOOLS:
             self.assertRegex(
                 entries[name],
-                r"\]\(#(?:learn-the-pack|snapshots-and-the-pipeline|verification-and-evidence|sides-and-overrides|distribution-gate)\)",
+                r"\]\(#(?:learn-the-pack|snapshots-and-the-pipeline|verification-and-evidence|sides-and-overrides|distribution-gate|runtime-and-server-safety)\)",
                 name,
             )
 

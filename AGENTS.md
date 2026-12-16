@@ -74,7 +74,7 @@ python3 tools/receipt.py --label "claim" -- COMMAND
 ## Runtime and server safety
 
 * Java 25 runs Pakku; Java 21 runs Minecraft. For CVE-2026-114938 use a vendor build fixed for it, or set `-XX:-UseBASE64Intrinsics` for the client and HotSpot server `user_jvm_args.txt`; verify with `java @user_jvm_args.txt -XX:+PrintFlagsFinal -version` after restart.
-* **One heavy JVM at a time:** before any manual boot on this host, `mkdir -p run/candidate-intake` and hold an exclusive `flock` on `run/candidate-intake/.runtime.lock` (autoresearch lanes share this gate; `.auto/measure.sh` already holds it per lane). If held, wait or report blocked—do not boot anyway. Analysis-class workloads need `Xmx >= 8G`, never 6G; require `MemAvailable >= 11 GiB` before acquiring the heavy lock.
+* **One heavy JVM at a time:** run every heavy JVM through `python3 tools/heavy-jvm.py -- COMMAND...`; it takes the exclusive `flock` on `run/candidate-intake/.runtime.lock`, requires `MemAvailable >= 11 GiB`, and records the holder before running the command (autoresearch lanes share this gate; `.auto/measure.sh` already holds it per lane). If it refuses, wait or report blocked—do not boot anyway. Analysis-class workloads need `Xmx >= 8G`, never 6G.
 * **Remote playtest:** accept the EULA yourself in a fresh server directory; enable online mode and an allowlist. Sable uses UDP on the Minecraft TCP port; verify a separate `UDP authentication complete` per client. Chunksmith's optional LOD downloads use TCP on game port + 1; restrict it to intended clients. Record network conditions. Local workstation tests use the LAN address; a host firewall that allows only TCP leaves Sable timing out.
 * **Worlds:** back up the complete world off-instance after a clean stop; test a restore in a fresh same-build instance; keep the old server and its untouched save together for rollback. Fast Async Backups does not schedule backups and exposes backup/retention commands to non-ops—restrict or replace before admitting untrusted players.
 
@@ -122,6 +122,9 @@ One entry per public tool in `tools/` (trial apparatus listed at the end).
 
 <a id="check.py"></a>
 `check.py` — `python3 tools/check.py [--self-test]`: verification fence (Ruff, export pins/checksums, Pakku metadata, unit tests), same locally and in CI, stops at first failure; `--self-test` proves failing checks are refused. Learn: [Verification and evidence](#verification-and-evidence).
+
+<a id="heavy-jvm.py"></a>
+`heavy-jvm.py` — `python3 tools/heavy-jvm.py [--lock-file PATH] [--meminfo PATH] -- COMMAND...`: runs one heavy JVM under the shared runtime lock and 11 GiB memory gate; refuses with exit 75 when the lock is held or memory is short, records the holder, and releases the lock when the command exits. Tests pass temporary lock/meminfo paths; production uses `run/candidate-intake/.runtime.lock` and `/proc/meminfo`. Learn: [Runtime and server safety](#runtime-and-server-safety).
 
 <a id="audit-pakku.py"></a>
 `audit-pakku.py` — `python3 tools/audit-pakku.py [--source SOURCE] [--inventory]`: reports read-only drift from the reviewed Pakku lock and external-pin policy; `--inventory` lists all pins offline. Learn: [Snapshots and the pipeline](#snapshots-and-the-pipeline).
@@ -176,7 +179,7 @@ From the 2026-12-14 review of all 88 past top-level threads + 76 subagents in th
 | --- | --- | --- |
 | CSV/ledger corruption (shifted/dropped rows, dropped columns) | Never hand-write CSV rows or add columns in an ad-hoc script; update `tools/validate-csvs.py` with any schema change | `tools/check.py` → `csv schemas` (pinned headers, local + CI), `017b9c1` |
 | Stale generated-doc links | Keep tracked OpenWiki and living-doc links resolving when docs move; preserve old anchors with an id alias | `tools/check.py` → unit tests (`tests/test_docs.py` checks living docs plus `openwiki/*.md`) |
-| RAM contention (concurrent JVMs) | One heavy JVM on this host; manual boots flock the shared gate | `.auto/receipt_cleanup.runtime_lane` (autoresearch lanes); `AGENTS.md` Runtime and server safety, `5d8feee` |
+| RAM contention (concurrent JVMs) | One heavy JVM on this host; launch through the shared gate wrapper | `tools/heavy-jvm.py` refuses held lock or <11 GiB (`tests/test_heavy_jvm.py`); `.auto/receipt_cleanup.runtime_lane` (autoresearch lanes) |
 | Duplicate parallel launches of one ask | Search/list threads for the same ask first; reuse or link, never launch a twin | Judgment (T3 thread lifecycle) |
 | Stop-at-checkpoint / résumé churn | A long loop's work order carries its own next action + state file; ending a turn is not a checkpoint | Judgment; autoresearch `.auto/` state |
 | False blocker / premature reject | Search upstream disposition before escalating (see above) | Judgment (Upstream issue research section) |
