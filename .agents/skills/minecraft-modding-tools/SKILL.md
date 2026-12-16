@@ -19,12 +19,12 @@ Both tools are supplementary diagnostics for this pack (NeoForge 1.21.1). They d
 
 ### ModPackToolKit
 
-- Source: `https://github.com/Hellfrosted/ModPackToolKit` at `/home/debian/dev/modpack-toolkit`, commit `3be114c7d98e26dc0ca1b92cb5a4373955db1143` (no release tags upstream; version `0.1.0`, GPL-3.0).
+- Source: `https://github.com/Hellfrosted/ModPackToolKit` at `/home/debian/dev/modpack-toolkit` (no release tags upstream; version `0.1.0`, GPL-3.0). Fetch and use the latest upstream commit: `git -C /home/debian/dev/modpack-toolkit fetch origin && git -C /home/debian/dev/modpack-toolkit pull --ff-only`.
 - Build the CLI-only static binary from source (no CGO/GUI/X11):
   `cd /home/debian/dev/modpack-toolkit && CGO_ENABLED=0 go build -tags cli_only -o build/modpacktoolkit .`
   `go.mod` pins Go 1.27.5; with an older installed Go, let `GOTOOLCHAIN=auto` fetch the toolchain.
 - Expected binary: `build/modpacktoolkit`, 13 MB, SHA-256 `eb9a8008728474ecde2f859b81d2a743494a5e5898705ce055e285027f93e4ad`.
-- Before use, verify `git -C /home/debian/dev/modpack-toolkit rev-parse HEAD` equals the pin and the binary checksum matches. If missing or mismatched, rebuild from source.
+- Before use, fetch the latest upstream commit and rebuild if the source changed or the binary is missing. Record any new binary checksum.
 - **Local modifications are allowed for this tool:** modify the ModPackToolKit source as you see fit to fit the situation better — add checks the pack needs, fix false positives, adjust report fields or output — then rebuild the CLI binary and record what changed, why, and the new checksum. Keep the modified source checkout outside the pack repo; do not commit GPL source or binaries into the pack repository.
 
 ## Choosing and running the tool
@@ -45,10 +45,18 @@ Both tools are supplementary diagnostics for this pack (NeoForge 1.21.1). They d
 - Limits: jar-in-jar inspection is one level deep; logs are a static snapshot (no live tailing); online deps from Modrinth are not merged into resolution; no mixin/config editing or auto-fix; no execution of the game — combine with fresh boot/client tests for gameplay proof.
 - `MODPACKTOOLKIT_PROFILE=1` starts pprof on `localhost:6060`; leave it unset unless profiling the tool.
 
+## Profiling and crash triage
+
+- Normal Spark background profiling starts after the server is up and misses mod-loading time. For boot profiling, enable ModernFix's launch profiler in the test instance only: set `mixin.feature.spark_profile_launch=true` in `config/modernfix-mixins.properties` and start Java with `-Dmodernfix.profileSaveToFile=true`; wait for the log line confirming the profile was written (export can take longer than the server stop timeout) before stopping. Find the resulting `.sparkprofile` (typically `profile-launch.sparkprofile` in the run directory). Enable `backgroundProfiler` in `config/spark/config.json` only when a post-boot runtime profile is wanted.
+- When reading a `.sparkprofile`, separate launch/mod-loading phases from post-`Done` ticks and attribute self-time samples by thread and method. Strip hidden-class `$$Lambda/0x...` suffixes before matching class names to mod JARs. Vanilla/platform classloading and resource reload often dominate and hide mod-specific work nested under vanilla method names.
+- For a live hang or crash, the watchdog crash report's thread dump (`Server thread` state and full stack) is authoritative: read the transformed stack (`TRANSFORMER/<mod>@...`) and mixin chain rather than only the headline exception or first log line. Static log attribution can miss live thread dumps; an unexpected watchdog exit or a `Can't keep up!` tick stall means the test is not a clean pass.
+
 ## Rules for this repository
 
 - Capture evidence through `python3 tools/receipt.py --label "..." -- COMMAND`. Record what was tested and what remains untested.
 - Heavy JVM rule: one heavy JVM at a time under `run/candidate-intake/.runtime.lock` with `MemAvailable >= 11 GiB`; this applies to MMT game launches/profiling and client/server boots, not to a standalone ModPackToolKit scan. Use `/var/opencode-tmp/` or gitignored scratch for tool runs/copies; never commit test artifacts, reports, downloaded mod files, or third-party sources.
+- On the Debian agent, launch long-running boots, profilers, and file servers through `systemd-run --user --unit=<name> --collect -- ...` so a T3 restart does not kill the process group; record the unit name, wait for an explicit readiness marker in the log instead of fixed sleeps, and check/stop the unit before declaring the host idle.
 - Never modify pack inputs, configs, or lockfiles based only on a tool suggestion (MMT or ModPackToolKit). Apply changes only when the user asks (or a work order directs), then sync tracked overrides/private inputs, hashes, and verification per AGENTS.md.
 - A tool finding is a lead, not gameplay proof: verify against the pinned JARs/configs and a fresh boot or client test as the claim requires.
 - For client joins, use the LAN address and TCP+UDP on the game port (Sable), never Tailscale; leave workstation testing for the user unless asked.
+- When the user authorizes workstation testing, time-box it, verify LAN reachability and TCP+UDP firewall rules on the game port (plus TCP for any file server) before launch, keep watching the server process/timeline/exit marker during the session rather than only the join line, and stop servers/file servers and release the workstation immediately when testing ends or crashes.

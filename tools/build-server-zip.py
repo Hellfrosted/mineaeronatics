@@ -122,7 +122,9 @@ def safe(name):
 def fetch(url, path, algorithm, digest):
     h = hashlib.new(algorithm)
     # Some CDNs (e.g. maven.ftb.dev) refuse the default Python-urllib User-Agent.
-    request = urllib.request.Request(url, headers={'User-Agent': 'Mineaeronatics server-zip builder'})
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Mineaeronatics server-zip builder"}
+    )
     with urllib.request.urlopen(request, timeout=180) as response, path.open("wb") as out:
         while chunk := response.read(1024 * 1024):
             h.update(chunk)

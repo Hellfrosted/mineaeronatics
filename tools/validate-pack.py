@@ -1,4 +1,5 @@
 """Validate tracked export pins and override checksums before a build or a test run."""
+
 import hashlib
 import json
 import re
@@ -7,21 +8,21 @@ from pathlib import Path
 from typing import TypeGuard
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'pakku/full-source'
+SOURCE = ROOT / "pakku/full-source"
 
-SIDES = {'CLIENT', 'SERVER', 'BOTH'}
-SHA256 = re.compile(r'^[0-9a-f]{64}$')
-SHA1 = re.compile(r'^[0-9a-f]{40}$')
-SHA512 = re.compile(r'^[0-9a-f]{128}$')
-ARTIFACT_URL = re.compile(r'https://[^/\s]+/\S+')
+SIDES = {"CLIENT", "SERVER", "BOTH"}
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+SHA1 = re.compile(r"^[0-9a-f]{40}$")
+SHA512 = re.compile(r"^[0-9a-f]{128}$")
+ARTIFACT_URL = re.compile(r"https://[^/\s]+/\S+")
 
 
 def safe_path(path: object, prefix: str) -> TypeGuard[str]:
     return (
         isinstance(path, str)
         and path.startswith(prefix)
-        and not any(part in ('', '.', '..') for part in path.split('/'))
-        and not any(char in path for char in '\\:\x00')
+        and not any(part in ("", ".", "..") for part in path.split("/"))
+        and not any(char in path for char in "\\:\x00")
     )
 
 
@@ -30,42 +31,48 @@ def matches(pattern, value):
 
 
 def pin_errors(policy):
-    if (not isinstance(policy, dict) or not isinstance(policy.get('external_refs'), list)
-            or not isinstance(policy.get('embedded'), dict)):
-        return ['export-pins.json requires an external_refs list and an embedded object']
+    if (
+        not isinstance(policy, dict)
+        or not isinstance(policy.get("external_refs"), list)
+        or not isinstance(policy.get("embedded"), dict)
+    ):
+        return ["export-pins.json requires an external_refs list and an embedded object"]
 
     errors = []
     paths = set()
-    for pin in policy['external_refs']:
+    for pin in policy["external_refs"]:
         if not isinstance(pin, dict):
-            errors.append(f'external pin must be an object: {pin!r}')
+            errors.append(f"external pin must be an object: {pin!r}")
             continue
-        path = pin.get('path')
-        if not safe_path(path, 'mods/') or path.casefold() in paths:
-            errors.append(f'bad or duplicate external pin path: {path!r}')
+        path = pin.get("path")
+        if not safe_path(path, "mods/") or path.casefold() in paths:
+            errors.append(f"bad or duplicate external pin path: {path!r}")
         else:
             paths.add(path.casefold())
-        side = pin.get('side')
+        side = pin.get("side")
         if not isinstance(side, str) or side not in SIDES:
-            errors.append(f'bad side on {path}: {side!r}')
-        hashes = pin.get('hashes')
-        for name, pattern in (('sha1', SHA1), ('sha512', SHA512)):
+            errors.append(f"bad side on {path}: {side!r}")
+        hashes = pin.get("hashes")
+        for name, pattern in (("sha1", SHA1), ("sha512", SHA512)):
             if not isinstance(hashes, dict) or not matches(pattern, hashes.get(name)):
-                errors.append(f'bad {name} on {path}')
-        size = pin.get('fileSize')
+                errors.append(f"bad {name} on {path}")
+        size = pin.get("fileSize")
         if type(size) is not int or size <= 0:
-            errors.append(f'bad fileSize on {path}')
-        downloads = pin.get('downloads')
-        if (not isinstance(downloads, list) or len(downloads) != 1
-                or not matches(ARTIFACT_URL, downloads[0])):
-            errors.append(f'bad downloads on {path}: expected one HTTPS artifact URL')
-    for path, digest in policy['embedded'].items():
-        if not safe_path(path, 'mods/') or path.casefold() in paths:
-            errors.append(f'bad or duplicate embedded pin path: {path!r}')
+            errors.append(f"bad fileSize on {path}")
+        downloads = pin.get("downloads")
+        if (
+            not isinstance(downloads, list)
+            or len(downloads) != 1
+            or not matches(ARTIFACT_URL, downloads[0])
+        ):
+            errors.append(f"bad downloads on {path}: expected one HTTPS artifact URL")
+    for path, digest in policy["embedded"].items():
+        if not safe_path(path, "mods/") or path.casefold() in paths:
+            errors.append(f"bad or duplicate embedded pin path: {path!r}")
         else:
             paths.add(path.casefold())
         if not matches(SHA512, digest):
-            errors.append(f'bad sha512 on {path}')
+            errors.append(f"bad sha512 on {path}")
 
     return errors
 
@@ -73,29 +80,32 @@ def pin_errors(policy):
 def tracked_override_target(path):
     """Map a tracked reference path to its private checksum destination."""
     for prefix, target in (
-        ('overrides/openloader/minea-recipe-fixes/',
-         '.pakku/overrides/config/openloader/packs/minea-recipe-fixes/'),
-        ('overrides/openloader/minea-geology-fixes/',
-         '.pakku/overrides/config/openloader/packs/minea-geology-fixes/'),
+        (
+            "overrides/openloader/minea-recipe-fixes/",
+            ".pakku/overrides/config/openloader/packs/minea-recipe-fixes/",
+        ),
+        (
+            "overrides/openloader/minea-geology-fixes/",
+            ".pakku/overrides/config/openloader/packs/minea-geology-fixes/",
+        ),
     ):
         if path.startswith(prefix):
-            return target + path[len(prefix):]
-    if path.startswith('overrides/'):
-        return '.pakku/overrides/' + path[len('overrides/'):]
-    if path.startswith('side-overrides/client/'):
-        return '.pakku/client-overrides/' + path[len('side-overrides/client/'):]
-    if path.startswith('side-overrides/server/'):
-        return '.pakku/server-overrides/' + path[len('side-overrides/server/'):]
-    if path.startswith('defaultconfigs/'):
-        return '.pakku/overrides/defaultconfigs/' + path[len('defaultconfigs/'):]
+            return target + path[len(prefix) :]
+    if path.startswith("overrides/"):
+        return ".pakku/overrides/" + path[len("overrides/") :]
+    if path.startswith("side-overrides/client/"):
+        return ".pakku/client-overrides/" + path[len("side-overrides/client/") :]
+    if path.startswith("side-overrides/server/"):
+        return ".pakku/server-overrides/" + path[len("side-overrides/server/") :]
+    if path.startswith("defaultconfigs/"):
+        return ".pakku/overrides/defaultconfigs/" + path[len("defaultconfigs/") :]
     return None
 
 
 def _tracked_files(base):
     if not base.is_dir():
         return []
-    return sorted(path.relative_to(base).as_posix() for path in base.rglob('*')
-                  if path.is_file())
+    return sorted(path.relative_to(base).as_posix() for path in base.rglob("*") if path.is_file())
 
 
 def _matches_reviewed_digest(path, digest):
@@ -103,82 +113,89 @@ def _matches_reviewed_digest(path, digest):
     # The checkout may retain CRLF even though Git stores the reference as LF;
     # only try the normalized form when the exact byte hash differs (binary
     # files can legitimately contain CRLF bytes).
-    return (hashlib.sha256(data).hexdigest() == digest
-            or hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest() == digest)
+    return (
+        hashlib.sha256(data).hexdigest() == digest
+        or hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
+    )
 
 
 def checksum_errors(checksum_text, defaults_dir, overrides_dir=None, side_dir=None):
     if overrides_dir is None:
-        overrides_dir = ROOT / 'overrides'
+        overrides_dir = ROOT / "overrides"
     if side_dir is None:
-        side_dir = ROOT / 'side-overrides'
+        side_dir = ROOT / "side-overrides"
     errors = []
     checksums = {}
     for line in checksum_text.splitlines():
         if not line:
             continue
-        digest, sep, path = line.partition('  ')
+        digest, sep, path = line.partition("  ")
         if not sep or not SHA256.fullmatch(digest):
-            errors.append(f'bad checksum line: {line[:80]!r}')
+            errors.append(f"bad checksum line: {line[:80]!r}")
             continue
-        if (not safe_path(path, '.pakku/') or '..' in path
-                or path.casefold() in checksums):
-            errors.append(f'bad or duplicate checksum path: {path!r}')
+        if not safe_path(path, ".pakku/") or ".." in path or path.casefold() in checksums:
+            errors.append(f"bad or duplicate checksum path: {path!r}")
             continue
         checksums[path.casefold()] = (path, digest)
 
     if not defaults_dir.is_dir():
-        errors.append(f'tracked defaultconfigs directory missing: {defaults_dir}')
+        errors.append(f"tracked defaultconfigs directory missing: {defaults_dir}")
     else:
         for default in sorted(defaults_dir.iterdir()):
-            if not default.is_file() or default.name == 'README.md':
+            if not default.is_file() or default.name == "README.md":
                 continue
-            path = f'.pakku/overrides/defaultconfigs/{default.name}'
+            path = f".pakku/overrides/defaultconfigs/{default.name}"
             recorded = checksums.get(path.casefold())
             if not recorded or recorded[0] != path:
-                errors.append(f'shared defaultconfig missing from overrides.sha256: {path}')
+                errors.append(f"shared defaultconfig missing from overrides.sha256: {path}")
                 continue
             if not _matches_reviewed_digest(default, recorded[1]):
-                errors.append(f'tracked defaultconfig differs from reviewed hash: {default.name}')
+                errors.append(f"tracked defaultconfig differs from reviewed hash: {default.name}")
 
-    defaults_prefix = '.pakku/overrides/defaultconfigs/'
+    defaults_prefix = ".pakku/overrides/defaultconfigs/"
     for key, (path, _digest) in checksums.items():
         if not key.startswith(defaults_prefix):
             continue
-        relative = path[len(defaults_prefix):]
-        if not (defaults_dir / relative).is_file() or relative == 'README.md':
-            errors.append(f'checksum defaultconfig missing tracked reference: {relative}')
+        relative = path[len(defaults_prefix) :]
+        if not (defaults_dir / relative).is_file() or relative == "README.md":
+            errors.append(f"checksum defaultconfig missing tracked reference: {relative}")
 
     tracked = []
     for relative in _tracked_files(overrides_dir):
-        tracked.append((f'overrides/{relative}', overrides_dir / relative))
-    for side in ('client', 'server'):
+        tracked.append((f"overrides/{relative}", overrides_dir / relative))
+    for side in ("client", "server"):
         side_base = side_dir / side
         for relative in _tracked_files(side_base):
-            tracked.append((f'side-overrides/{side}/{relative}', side_base / relative))
+            tracked.append((f"side-overrides/{side}/{relative}", side_base / relative))
     for label, file_path in tracked:
         mapped = tracked_override_target(label)
         if mapped is None:
-            errors.append(f'tracked override has no private destination: {label}')
+            errors.append(f"tracked override has no private destination: {label}")
             continue
         recorded = checksums.get(mapped.casefold())
         if not recorded or recorded[0] != mapped:
-            errors.append(f'tracked override missing from overrides.sha256: {label}')
+            errors.append(f"tracked override missing from overrides.sha256: {label}")
             continue
         if not _matches_reviewed_digest(file_path, recorded[1]):
-            errors.append(f'tracked override differs from reviewed hash: {label}')
+            errors.append(f"tracked override differs from reviewed hash: {label}")
     return errors
 
 
-def validate(source=SOURCE, defaults_dir=ROOT / 'defaultconfigs',
-             overrides_dir=ROOT / 'overrides', side_dir=ROOT / 'side-overrides'):
+def validate(
+    source=SOURCE,
+    defaults_dir=ROOT / "defaultconfigs",
+    overrides_dir=ROOT / "overrides",
+    side_dir=ROOT / "side-overrides",
+):
     """Return errors in the export policy and reviewed override inventory."""
     try:
-        policy = json.loads((source / 'export-pins.json').read_text())
-        checksum_text = (source / 'overrides.sha256').read_text()
-        return pin_errors(policy) + checksum_errors(checksum_text, defaults_dir, overrides_dir, side_dir)
+        policy = json.loads((source / "export-pins.json").read_text())
+        checksum_text = (source / "overrides.sha256").read_text()
+        return pin_errors(policy) + checksum_errors(
+            checksum_text, defaults_dir, overrides_dir, side_dir
+        )
     except (OSError, ValueError) as exc:
-        return [f'unreadable validation input for {source}: {exc}']
+        return [f"unreadable validation input for {source}: {exc}"]
 
 
 def main():
@@ -186,11 +203,11 @@ def main():
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
-        print(f'{len(errors)} configuration error(s)', file=sys.stderr)
+        print(f"{len(errors)} configuration error(s)", file=sys.stderr)
         return 1
-    print('export pins and override checksums valid')
+    print("export pins and override checksums valid")
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())
