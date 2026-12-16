@@ -107,6 +107,8 @@ PARENT_OVERRIDE = {  # filename -> parent display name
     "kubejstweaks-1.0.7.jar": "KubeJS",
     "mineaero-shipregistry-shim-1.0.0.jar": "Create Aeronautics",
     "create-easy-schematics-1.0.0.jar": "",
+    "exposure_polaroid-neoforge-1.21.1-1.1.6.jar": "Exposure",
+    "chalk-chars-1.0.1.jar": "Chalk",
 }
 # Files removed from the pack after promotion (filename -> reason). Status 'removed'.
 REMOVED = {
@@ -238,6 +240,13 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "create_engines-2.9.0-1.21.1.jar": "direct add 2026-12-13 (GitHub-only)",
     "firstperson-neoforge-2.8.0-mc1.21.1.jar": "direct add 2026-12-13 (CLIENT-only)",
     "bathymetry-1.0.5+1.21.1+neoforge.jar": "direct add 2026-12-13 (CLIENT-only)",
+    "exposure_polaroid-neoforge-1.21.1-1.1.6.jar": "direct add 2026-12-16 (user request)",
+    "scholar-neoforge-1.21.1-1.2.11.jar": "direct add 2026-12-16 (user request)",
+    "horseman-neoforge-1.21.1-1.5.15.jar": "direct add 2026-12-16 (user request)",
+    "chalk-neoforge-1.21.1-2.0.6.jar": "direct add 2026-12-16 (user request)",
+    "chalk-chars-1.0.1.jar": "direct add 2026-12-16 (user request)",
+    "sootychimneys-neoforge-1.3.5.jar": "direct add 2026-12-16 (user request)",
+    "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
 }
 EMBEDDED = {
     "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar",

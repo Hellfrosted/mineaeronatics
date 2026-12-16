@@ -23626,6 +23626,270 @@
           "date_published": "2026-12-13T09:31:26.172235Z"
         }
       ]
+    },
+    {
+      "pakku_id": "z5IiLx6Mtae1ySFU",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "exposure-polaroid"
+      },
+      "name": {
+        "modrinth": "Exposure: Polaroid"
+      },
+      "id": {
+        "modrinth": "WEWiqYkW"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "exposure_polaroid-neoforge-1.21.1-1.1.6.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/WEWiqYkW/versions/WfVyzdJL/exposure_polaroid-neoforge-1.21.1-1.1.6.jar",
+          "id": "WfVyzdJL",
+          "parent_id": "WEWiqYkW",
+          "hashes": {
+            "sha512": "3bd93c62297a725194eee35c511570debc52729d126c7e2e4e819ade73d9fbc91e4ea80088b24126532dd06288a8c537baa2787db6cb2e4a234438ff7b992d56",
+            "sha1": "141ea133aff47e1655bd4a4937688bede22ebe58"
+          },
+          "required_dependencies": [
+            "hB899VmG"
+          ],
+          "size": 361404,
+          "date_published": "2026-07-29T12:55:01.331082Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "WBrwAtQ3tKvya1iL",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "scholar"
+      },
+      "name": {
+        "modrinth": "Scholar"
+      },
+      "id": {
+        "modrinth": "fX4dIQCo"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "scholar-neoforge-1.21.1-1.2.11.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/fX4dIQCo/versions/HyAU2rtB/scholar-neoforge-1.21.1-1.2.11.jar",
+          "id": "HyAU2rtB",
+          "parent_id": "fX4dIQCo",
+          "hashes": {
+            "sha512": "96eb2145b2ed2da57530b9cf9bb657461b619947c426694706a8ca0ac1f040395f471fcbe93224f95de38b42fd9060300d0e61c3ab93f6aba4769cb7d66f2c64",
+            "sha1": "1626f5fca6bc5a45d315b97eda1420d5397a306f"
+          },
+          "required_dependencies": [],
+          "size": 927710,
+          "date_published": "2026-11-22T03:39:34.461738Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "pZwohSKoL2cs09hG",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "horseman"
+      },
+      "name": {
+        "modrinth": "Horseman"
+      },
+      "id": {
+        "modrinth": "qIv5FhAA"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "horseman-neoforge-1.21.1-1.5.15.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/qIv5FhAA/versions/DIRZhymX/horseman-neoforge-1.21.1-1.5.15.jar",
+          "id": "DIRZhymX",
+          "parent_id": "qIv5FhAA",
+          "hashes": {
+            "sha512": "e41956a2b0f0e6f1ccd6078502799c11fab694546fea3ace4a2a8dfa1303e3ca89f70031ccfbc99bd6055389a37ce4ff9f597c46c3e79413b4be7213decfc43a",
+            "sha1": "0555c81a7c648a6352c54a7628db58e1f712b536"
+          },
+          "required_dependencies": [],
+          "size": 455534,
+          "date_published": "2026-12-08T01:26:34.004463Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "Msob8WbyfPd7hfps",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "chalk-mod"
+      },
+      "name": {
+        "modrinth": "Chalk"
+      },
+      "id": {
+        "modrinth": "YWGP4Y1d"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "chalk-neoforge-1.21.1-2.0.6.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/YWGP4Y1d/versions/PQDWhBtq/chalk-neoforge-1.21.1-2.0.6.jar",
+          "id": "PQDWhBtq",
+          "parent_id": "YWGP4Y1d",
+          "hashes": {
+            "sha512": "56af2efd65a2f42239785792dc08a111685f352fc07f04dda799745b707cb917ceace570cb86470db0d65589d725016172517fbce6b018762bf0af4dfae5b00f",
+            "sha1": "b7bb537eae7ea48d59da98972534dd9157b2e11d"
+          },
+          "required_dependencies": [],
+          "size": 798801,
+          "date_published": "2026-12-14T04:41:28.831507Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "7CBM4qm8Mx6RpDh8",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "chalk-chars"
+      },
+      "name": {
+        "modrinth": "Chalk: Chars"
+      },
+      "id": {
+        "modrinth": "YnpOJT0H"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "chalk-chars-1.0.1.jar",
+          "mc_versions": [
+            "26.3",
+            "1.21.1",
+            "26.4"
+          ],
+          "loaders": [
+            "fabric",
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/YnpOJT0H/versions/xDozkIFm/chalk-chars-1.0.1.jar",
+          "id": "xDozkIFm",
+          "parent_id": "YnpOJT0H",
+          "hashes": {
+            "sha512": "2526786dc40924077b50235cf65fe061f7f1c13341933654da035709a70e8517cccffc3c94daa319ce2df09dade84e747a6a9f65a49b35284a100c4a11f1f9c6",
+            "sha1": "0fddad57523e96dc417793c4c5130220193b51c9"
+          },
+          "required_dependencies": [],
+          "size": 102095,
+          "date_published": "2026-11-09T14:46:57.561830Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "y0LuwA75NPJH4Ak2",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "sooty-chimneys"
+      },
+      "name": {
+        "modrinth": "Sooty Chimneys"
+      },
+      "id": {
+        "modrinth": "b3w1XM9H"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "sootychimneys-neoforge-1.3.5.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/b3w1XM9H/versions/prx2oU0O/sootychimneys-neoforge-1.3.5.jar",
+          "id": "prx2oU0O",
+          "parent_id": "b3w1XM9H",
+          "hashes": {
+            "sha512": "137d5342af92bb00dc5ec6c8b15cfa48dfb5c09cab52dc7a8d932c40e90afc7fbd72850de04992c789642169809a20a9d163fbd06b3c41fc067f704d175e5b82",
+            "sha1": "be15102bd2468a224fb02e4d243b54bfca2c9c49"
+          },
+          "required_dependencies": [],
+          "size": 175697,
+          "date_published": "2026-05-12T11:39:20.364173Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "WfhQrvEVUTrYq2Ji",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "thief"
+      },
+      "name": {
+        "modrinth": "Thief"
+      },
+      "id": {
+        "modrinth": "dGtSkt4t"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "thief-neoforge-1.21.1-1.2.7.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/dGtSkt4t/versions/ktolTeGZ/thief-neoforge-1.21.1-1.2.7.jar",
+          "id": "ktolTeGZ",
+          "parent_id": "dGtSkt4t",
+          "hashes": {
+            "sha512": "7a78d8cef08cd4f62cadbb2d4cb3b843c9a30197197086817d18ce72709f691257e251f5a10c875d28c25e97aaa3c3e1b043e4f519d4fba3e92e418008e81d31",
+            "sha1": "40ec93b269bbc2cde969264f73b63317dde075b1"
+          },
+          "required_dependencies": [],
+          "size": 342942,
+          "date_published": "2026-09-22T14:07:29.597241Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2

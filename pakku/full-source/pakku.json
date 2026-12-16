@@ -2354,6 +2354,34 @@
     "diorama-map": {
       "side": "BOTH",
       "update_strategy": "NONE"
+    },
+    "chalk-chars": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "chalk-mod": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "exposure-polaroid": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "horseman": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "scholar": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sooty-chimneys": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "thief": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
     }
   }
 }
