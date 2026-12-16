@@ -2,7 +2,7 @@
 
 # Mineaeronatics
 
-Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration and logistics.
+Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration and logistics. Intended Minecraft runtimes: Java 21 and Java 25 ([runtime notes](AGENTS.md#java-runtimes)).
 
 Quick starts, by mode:
 
