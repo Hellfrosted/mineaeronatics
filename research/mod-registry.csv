@@ -366,7 +366,7 @@ Content,,let-it-walk,let-it-walk,1780503,curseforge,CF 9540966,BOTH,no,removed,r
 Content,,Linear Bearings Fix,linear-bearings-fix,xLxyRluH,modrinth,MQ6XuOMQ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row),on_modrinth_auto_ready,Apache-2.0,https://modrinth.com/mod/linear-bearings-fix,
 Content,,Lithium,lithium,,,DDUrRVCA,BOTH,yes,in-pack,row 374,on_modrinth_auto_ready,LGPL-3.0-only,https://modrinth.com/mod/lithium,
 Content,,Lithostitched,lithostitched,,,cZu4cHY3,SERVER,yes,in-pack,row 375,on_modrinth_auto_ready,MIT,https://modrinth.com/mod/lithostitched,
-Content,,Map Atlases [Forge],map-atlases-forge,4hwXMFif,modrinth,ecuMnNO4,BOTH,yes,in-pack,row 586; receipt in candidate-trials.md,on_modrinth_auto_ready,GPL-3.0-only,https://modrinth.com/mod/map-atlases-forge,
+Content,,Map Atlases [Forge],map-atlases-forge,4hwXMFif,modrinth,ecuMnNO4,BOTH,no,removed,removed 2026-12-15 (user request); hard dependency Moonlight Lib retained (used by 8 other mods),on_modrinth_auto_ready,GPL-3.0-only,https://modrinth.com/mod/map-atlases-forge,
 Content,,Mod-specific optimizations,mod-specific optimizations,,,—,,no,pending,row 207,unknown,,,not in current pack
 Content,,ModernFix,modernfix,,,ZDZENbHH,BOTH,yes,in-pack,row 383,on_modrinth_auto_ready,LGPL-3.0-only,https://modrinth.com/mod/modernfix,
 Content,,Moonlight Lib,moonlight,,,FhoIf5nd,BOTH,yes,in-pack,row 384,on_modrinth_auto_ready,LicenseRef-LGPL-with-additional-dependency-clause,https://modrinth.com/mod/moonlight,

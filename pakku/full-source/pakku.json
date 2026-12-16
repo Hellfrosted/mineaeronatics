@@ -2003,10 +2003,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "map-atlases-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "modonomicon": {
       "side": "BOTH",
       "update_strategy": "NONE"

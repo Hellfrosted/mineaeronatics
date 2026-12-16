@@ -2,9 +2,14 @@
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **Private snapshot (2026-12-15, map cleanup):** Removed Map Atlases 1.21-7.0.1 (user request).
+  Its only hard dependency, Moonlight Lib, is retained because eight other mods require it; no
+  other library was exclusive to Map Atlases. Fresh dedicated server boot verified clean after
+  removal. [Receipt](research/map-atlases-removal-2026-12-15.md)
+
 - **Private snapshot (2026-12-15):** Replaced the Xaero map stack (Xaero's Minimap,
   Xaero's World Map, Create - Xaero's map, Xaero Train Map) with Diorama 0.14.0 on both
-  sides (MIT). Map Atlases and 3D Maps remain. Fresh and restarted dedicated server boots
+  sides (MIT). 3D Maps remains. Fresh and restarted dedicated server boots
   reached `Done`, saved, and stopped cleanly; client join, gameplay, frame pacing, and
   publication gates remain untested. [Receipt](research/diorama-map-2026-12-15.md)
 
