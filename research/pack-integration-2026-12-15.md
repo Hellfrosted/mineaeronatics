@@ -423,3 +423,13 @@ Output:
 - Runtime profiles from the earlier pre-APT build showed VMP entity tracking, C2ME chunk-system wait, Sable physics, Better Caves worldgen, Railways Untold, and Chunksmith LOD as the largest mod-associated costs during saturated player-present ticks; APT view-distance flapping was disabled in `1208ad6`.
 - Not run: client join/gameplay after Tailcraft integration; full end-to-end Tailcraft client tests; publication gates.
 
+
+## Workstation single-player smoke (2026-12-16, preliminary client only)
+
+After the main menu (27m47s under workstation paging at 12 GB heap; not representative), the user clicked Create New World and the world reached gameplay on the preliminary `client-with-aero.mrpack` (48,532,047 bytes; predates the final redundancy cleanup and is not the final `client.mrpack`):
+
+- `saves/New World/` created (3 MB); Sable physics pipelines started for all dimensions; player `Crunchmybeloved` joined at `(138.5, 78.0, -87.5)`.
+- ModernFix: "Time from main menu to in-game was 317.042 seconds" and "Total time to load game and open world was 1978.52 seconds" (includes ~4.7 min Create World screen datapack load).
+- No crash report, no OOM, no disconnect at last read (03:49:11Z). Non-fatal: one 42.5 s first-tick/modernfix watchdog warning around EMI recipe plugin reload, Simple Voice Chat reconnects, EMI `ModItems` ClassNotFoundException during repair-recipe registration, Tectonic fabric overlays metadata, Paxi duplicate-pack, LMFT broken tags, Epic Fight webserver ConnectException, missing Ars Nouveau `doc_data.json`.
+- Memory: ~3.06 GB available and ~49.9 GB committed of 31.9 GB physical RAM on the workstation; 14 GB heap not safe with user apps open.
+- Untested: F3 readout, server join, Sable UDP authentication, final client `.mrpack` import/playtest. No GUI automation was used during this world test; Prism and Minecraft were left running on the user's desktop.
