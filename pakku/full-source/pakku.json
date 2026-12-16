@@ -2047,10 +2047,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "railways-untold": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "random-optimization": {
       "side": "BOTH",
       "update_strategy": "NONE"

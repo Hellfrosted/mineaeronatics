@@ -2,6 +2,14 @@
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **Private snapshot (2026-12-16, Cablecars + Railways Untold removal):** Removed
+  Create Cablecars 1.1.2 and Railways Untold 1.2.2 per user directive (Cablecars
+  purged; Railways Untold removed until out of beta and open source). Also removed
+  the Cablecars server config and external pin; no retained dependents found.
+  Built on top of the seven-mod addition snapshot; fresh and restart dedicated boots
+  passed with client join over LAN, but the live session hit a server watchdog crash
+  in Sable/LocoNautics/HostileSkies entity collision (gameplay not clean). [Receipt](research/cablecars-railways-removal-2026-12-16.md)
+
 - **Private snapshot (2026-12-16, mod additions):** Added Exposure: Polaroid 1.1.6, Scholar 1.2.11, Horseman 1.5.15, Chalk 2.0.6, Chalk: Chars 1.0.1, Sooty Chimneys 1.3.5, and Thief 1.2.7 (Modrinth, both sides). Excluded Exposure Catalog and Monobank per user request; Envelope remains deferred. Fresh dedicated boot reached `Done`, saved, and exited cleanly; client join/GUI untested. [Receipt](research/mod-additions-2026-12-16.md)
 
 - **Private snapshot (2026-12-16, combined removal candidate):** Final combined pair

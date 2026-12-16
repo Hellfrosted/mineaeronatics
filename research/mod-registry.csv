@@ -390,7 +390,7 @@ Content,,Polymorph,polymorph,,,9yWvrF5o,BOTH,yes,in-pack,row 403
 Content,,PrickleMC,prickle,,,EE1FHDyD,BOTH,yes,in-pack,row 405
 Content,,Prism,prism-lib,,,kMcz2lDj,CLIENT,yes,in-pack,row 406
 Content,,Puzzles Lib,puzzles-lib,,,kmN5PWk9,BOTH,yes,in-pack,row 409
-Content,,Railways Untold,railways-untold,R7r9n6Wu,modrinth,guWxFvi4,BOTH,yes,in-pack,row 604; receipt in candidate-trials.md
+Content,,Railways Untold,railways-untold,R7r9n6Wu,modrinth,guWxFvi4,BOTH,no,removed,user directive 2026-12-16: remove until out of beta and open source (first-entry worldgen tick stall)
 Content,,raws-visual-keybinder,raws-visual-keybinder,1020759,curseforge,CF 8055151,BOTH,yes,in-pack,row 156; receipt in candidate-trials.md
 Content,,recipeessentials mod,recipeessentials mod,907856,curseforge,CF 8463998,BOTH,no,trial-passed,row 468; receipt in candidate-trials.md
 Content,,Reckless Trial Spawners,reckless-trial-spawners,wt6P3nZ7,modrinth,51wxrRzf,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -472,7 +472,7 @@ Content,Create,Create Slice & Dice,slice-and-dice,GmjmRQ0A,modrinth,D6mQaFRW,BOT
 Content,Create,Create Train Parts,create-train-parts,h0bu4oDk,modrinth,hIS9Wkk7,BOTH,yes,in-pack,row 534; receipt in candidate-trials.md
 Content,Create,create-aerofreight,create-aerofreight,1763177,curseforge,CF 9634238,BOTH,no,removed,user directive 2026-12-13
 Content,Create,create-aerowarptics,create-aerowarptics,1659672,curseforge,CF 8787426,BOTH,yes,in-pack,row 49; receipt in candidate-trials.md
-Content,Create,create-cablecars,create-cablecars,1691619,curseforge,CF 9741195,BOTH,yes,in-pack,row 117; receipt in candidate-trials.md
+Content,Create,create-cablecars,create-cablecars,1691619,curseforge,CF 9741195,BOTH,no,removed,user directive 2026-12-16: purge Create Cablecars (re-entry heap/tick stall on preliminary workstation pack)
 Content,Create,create-connected,create-connected,,,yCJtp2K0,BOTH,yes,in-pack,row 98
 Content,Create,create-copycats-plus-additions,create-copycats-plus-additions,1642117,curseforge,CF 9511957,BOTH,no,removed,0.1.5 user directive: copycat-only
 Content,Create,create-creative-assembly,create-creative-assembly,1531478,curseforge,CF 9023407,BOTH,yes,in-pack,row 66; receipt in candidate-trials.md

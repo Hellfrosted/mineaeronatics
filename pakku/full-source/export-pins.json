@@ -265,18 +265,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/cablecars-1.1.2.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9849/211/cablecars-1.1.2.jar"
-      ],
-      "fileSize": 2120554,
-      "hashes": {
-        "sha1": "ccc90e055f457b93a8ca9213169a3c799d07e0a7",
-        "sha512": "3b91005381f8e769d3c34d13379514a5aaa32a2b80f6a101e068b7ece6cc8698c8b65082ced3416f089fc073fd3acad0ebad4e224f1f4732f8ba9224936893f8"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/MecanumWheels-1.21.1-1.0.2.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/9373/137/MecanumWheels-1.21.1-1.0.2.jar"
