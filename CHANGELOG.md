@@ -2,6 +2,8 @@
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **Private snapshot (2026-12-15, APT distance fix):** Disabled Adaptive Performance Tweaks' dynamic view and simulation distance features; ServerCore remains the single dynamic owner. Server-only boot showed view-distance flapping eliminated (200 → 2 post-Done changes) and the simulation-distance overlap warning gone. Fresh dedicated server boot verified clean. [Receipt](research/apt-distance-config-2026-12-15.md)
+
 - **Private snapshot (2026-12-15, map cleanup):** Removed Map Atlases 1.21-7.0.1 (user request).
   Its only hard dependency, Moonlight Lib, is retained because eight other mods require it; no
   other library was exclusive to Map Atlases. Fresh dedicated server boot verified clean after
