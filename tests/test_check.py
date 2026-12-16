@@ -26,6 +26,12 @@ class FenceTest(unittest.TestCase):
             self.assertEqual(check.run(checks, root=Path(cwd)), 0)
             self.assertEqual({path.name for path in Path(cwd).iterdir()}, {'first', 'second'})
 
+    def test_self_test_proves_failing_check_is_refused(self):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(check.self_test(), 0)
+        self.assertIn('SELF-TEST passed', out.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

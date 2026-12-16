@@ -21,6 +21,9 @@ class ReceiptTest(unittest.TestCase):
         self.assertIn('### Receipt - probe', result.stdout)
         self.assertIn('- Exit: 3', result.stdout)
         self.assertIn('42', result.stdout)
+        self.assertIn('- Recorded:', result.stdout)
+        self.assertIn('- Python:', result.stdout)
+        self.assertIn('- Git:', result.stdout)
 
     def test_appends_without_overwriting_existing_notes(self):
         with tempfile.TemporaryDirectory() as temp:

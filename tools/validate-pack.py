@@ -70,7 +70,48 @@ def pin_errors(policy):
     return errors
 
 
-def checksum_errors(checksum_text, defaults_dir):
+def tracked_override_target(path):
+    """Map a tracked reference path to its private checksum destination."""
+    for prefix, target in (
+        ('overrides/openloader/minea-recipe-fixes/',
+         '.pakku/overrides/config/openloader/packs/minea-recipe-fixes/'),
+        ('overrides/openloader/minea-geology-fixes/',
+         '.pakku/overrides/config/openloader/packs/minea-geology-fixes/'),
+    ):
+        if path.startswith(prefix):
+            return target + path[len(prefix):]
+    if path.startswith('overrides/'):
+        return '.pakku/overrides/' + path[len('overrides/'):]
+    if path.startswith('side-overrides/client/'):
+        return '.pakku/client-overrides/' + path[len('side-overrides/client/'):]
+    if path.startswith('side-overrides/server/'):
+        return '.pakku/server-overrides/' + path[len('side-overrides/server/'):]
+    if path.startswith('defaultconfigs/'):
+        return '.pakku/overrides/defaultconfigs/' + path[len('defaultconfigs/'):]
+    return None
+
+
+def _tracked_files(base):
+    if not base.is_dir():
+        return []
+    return sorted(path.relative_to(base).as_posix() for path in base.rglob('*')
+                  if path.is_file())
+
+
+def _matches_reviewed_digest(path, digest):
+    data = path.read_bytes()
+    # The checkout may retain CRLF even though Git stores the reference as LF;
+    # only try the normalized form when the exact byte hash differs (binary
+    # files can legitimately contain CRLF bytes).
+    return (hashlib.sha256(data).hexdigest() == digest
+            or hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest() == digest)
+
+
+def checksum_errors(checksum_text, defaults_dir, overrides_dir=None, side_dir=None):
+    if overrides_dir is None:
+        overrides_dir = ROOT / 'overrides'
+    if side_dir is None:
+        side_dir = ROOT / 'side-overrides'
     errors = []
     checksums = {}
     for line in checksum_text.splitlines():
@@ -86,25 +127,56 @@ def checksum_errors(checksum_text, defaults_dir):
             continue
         checksums[path.casefold()] = (path, digest)
 
-    for default in sorted(defaults_dir.glob('*-server.toml')):
-        path = f'.pakku/overrides/defaultconfigs/{default.name}'
-        recorded = checksums.get(path.casefold())
-        if not recorded or recorded[0] != path:
-            errors.append(f'shared defaultconfig missing from overrides.sha256: {path}')
+    if not defaults_dir.is_dir():
+        errors.append(f'tracked defaultconfigs directory missing: {defaults_dir}')
+    else:
+        for default in sorted(defaults_dir.iterdir()):
+            if not default.is_file() or default.name == 'README.md':
+                continue
+            path = f'.pakku/overrides/defaultconfigs/{default.name}'
+            recorded = checksums.get(path.casefold())
+            if not recorded or recorded[0] != path:
+                errors.append(f'shared defaultconfig missing from overrides.sha256: {path}')
+                continue
+            if not _matches_reviewed_digest(default, recorded[1]):
+                errors.append(f'tracked defaultconfig differs from reviewed hash: {default.name}')
+
+    defaults_prefix = '.pakku/overrides/defaultconfigs/'
+    for key, (path, _digest) in checksums.items():
+        if not key.startswith(defaults_prefix):
             continue
-        # The checkout may retain CRLF even though Git stores the reference as LF.
-        digest = hashlib.sha256(default.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
-        if recorded[1] != digest:
-            errors.append(f'tracked defaultconfig differs from reviewed hash: {default.name}')
+        relative = path[len(defaults_prefix):]
+        if not (defaults_dir / relative).is_file() or relative == 'README.md':
+            errors.append(f'checksum defaultconfig missing tracked reference: {relative}')
+
+    tracked = []
+    for relative in _tracked_files(overrides_dir):
+        tracked.append((f'overrides/{relative}', overrides_dir / relative))
+    for side in ('client', 'server'):
+        side_base = side_dir / side
+        for relative in _tracked_files(side_base):
+            tracked.append((f'side-overrides/{side}/{relative}', side_base / relative))
+    for label, file_path in tracked:
+        mapped = tracked_override_target(label)
+        if mapped is None:
+            errors.append(f'tracked override has no private destination: {label}')
+            continue
+        recorded = checksums.get(mapped.casefold())
+        if not recorded or recorded[0] != mapped:
+            errors.append(f'tracked override missing from overrides.sha256: {label}')
+            continue
+        if not _matches_reviewed_digest(file_path, recorded[1]):
+            errors.append(f'tracked override differs from reviewed hash: {label}')
     return errors
 
 
-def validate(source=SOURCE, defaults_dir=ROOT / 'defaultconfigs'):
+def validate(source=SOURCE, defaults_dir=ROOT / 'defaultconfigs',
+             overrides_dir=ROOT / 'overrides', side_dir=ROOT / 'side-overrides'):
     """Return errors in the export policy and reviewed override inventory."""
     try:
         policy = json.loads((source / 'export-pins.json').read_text())
         checksum_text = (source / 'overrides.sha256').read_text()
-        return pin_errors(policy) + checksum_errors(checksum_text, defaults_dir)
+        return pin_errors(policy) + checksum_errors(checksum_text, defaults_dir, overrides_dir, side_dir)
     except (OSError, ValueError) as exc:
         return [f'unreadable validation input for {source}: {exc}']
 

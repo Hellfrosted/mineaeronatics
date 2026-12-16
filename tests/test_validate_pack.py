@@ -1,4 +1,5 @@
 """Tests for early validation of the tracked pack inputs."""
+import hashlib
 import importlib.util
 import json
 import tempfile
@@ -56,6 +57,54 @@ class ValidatePackTest(unittest.TestCase):
         for field in ('external pin path', 'downloads', 'fileSize', 'sha1', 'sha512'):
             with self.subTest(field=field):
                 self.assertTrue(any(field in error for error in errors), errors)
+
+    def test_requires_tracked_override_in_checksums(self):
+        source = self.fixture()
+        (source / 'overrides/config').mkdir(parents=True)
+        (source / 'overrides/config/extra.toml').write_text('new\n')
+        errors = pack.validate(source, overrides_dir=source / 'overrides',
+                               side_dir=source / 'side-overrides')
+        self.assertIn('tracked override missing from overrides.sha256: overrides/config/extra.toml',
+                      errors)
+
+    def test_detects_tracked_override_content_drift(self):
+        source = self.fixture()
+        target = source / 'overrides/config/extra.toml'
+        target.parent.mkdir(parents=True)
+        target.write_text('new\n')
+        checksum = source / 'overrides.sha256'
+        checksum.write_text(checksum.read_text()
+            + f'{hashlib.sha256(b"old").hexdigest()}  .pakku/overrides/config/extra.toml\n')
+        errors = pack.validate(source, overrides_dir=source / 'overrides',
+                               side_dir=source / 'side-overrides')
+        self.assertIn('tracked override differs from reviewed hash: overrides/config/extra.toml',
+                      errors)
+
+    def test_maps_geology_reference_to_openloader_pack_path(self):
+        source = self.fixture()
+        target = source / 'overrides/openloader/minea-geology-fixes/data/a.json'
+        target.parent.mkdir(parents=True)
+        target.write_text('{}\n')
+        checksum = source / 'overrides.sha256'
+        digest = hashlib.sha256(b'{}\n').hexdigest()
+        checksum.write_text(checksum.read_text()
+            + f'{digest}  .pakku/overrides/config/openloader/packs/minea-geology-fixes/data/a.json\n')
+        errors = pack.validate(source, overrides_dir=source / 'overrides',
+                               side_dir=source / 'side-overrides')
+        self.assertEqual([], errors)
+
+    def test_rejects_checksummed_defaultconfig_without_tracked_file(self):
+        source = self.fixture()
+        defaults = source / 'defaultconfigs'
+        defaults.mkdir()
+        errors = pack.validate(source, defaults_dir=defaults)
+        self.assertIn('checksum defaultconfig missing tracked reference: create-server.toml',
+                      errors)
+
+    def test_rejects_missing_defaultconfigs_directory(self):
+        source = self.fixture()
+        errors = pack.validate(source, defaults_dir=source / 'missing-defaultconfigs')
+        self.assertTrue(any('tracked defaultconfigs directory missing' in e for e in errors), errors)
 
 
 if __name__ == '__main__':

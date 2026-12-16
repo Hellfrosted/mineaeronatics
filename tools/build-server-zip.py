@@ -34,6 +34,13 @@ INSTALLER_SHA256 = "4f312ec39ff935c661f4053ef398056a8f946057b04be1c1eebf0518a18b
 # state. `libraries/` is deliberately kept so the archive boots without a second network step;
 # it holds the patched server jar and the loader's classpath.
 EXCLUDED_PREFIXES = ("cache/", "logs/", "crash-reports/", "world/", "backups/")
+GENERATED_FILES = (
+    "server.properties",
+    "user_jvm_args.txt",
+    "start.sh",
+    "start.bat",
+)
+GENERATED_FILES_FOLDED = {name.casefold() for name in GENERATED_FILES}
 EXCLUDED_FILES = {
     "eula.txt",
     "banned-ips.json",
@@ -154,6 +161,8 @@ def write_overrides(staged, overrides):
     """Write pack overrides, refusing to clobber installer or downloaded files."""
     for name, data in overrides.items():
         safe(name)
+        if name.casefold() in GENERATED_FILES_FOLDED:
+            fail(f"override would overwrite generated file: {name}")
         target = staged / name
         if target.exists():
             fail(f"override would overwrite existing file: {name}")

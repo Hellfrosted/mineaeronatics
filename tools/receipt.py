@@ -1,17 +1,52 @@
 """Turn a command into a pasteable, number-bearing research receipt."""
 import argparse
+import os
+import platform
 import re
 import shlex
 import subprocess
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 
-def format_receipt(label, command, exit_code, output):
+def _git_state():
+    try:
+        rev = subprocess.run(
+            ['git', 'rev-parse', 'HEAD'], cwd=Path.cwd(), capture_output=True, text=True,
+            check=False, timeout=5,
+        )
+        if rev.returncode:
+            return 'unavailable'
+        status = subprocess.run(
+            ['git', 'status', '--porcelain'], cwd=Path.cwd(), capture_output=True, text=True,
+            check=False, timeout=5,
+        )
+        state = 'dirty' if status.stdout.strip() else 'clean'
+        return f'{rev.stdout.strip()} ({state})'
+    except (OSError, subprocess.SubprocessError):
+        return 'unavailable'
+
+
+def environment_lines():
+    recorded = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return [
+        f'- Recorded: {recorded}',
+        f'- Working directory: {os.getcwd()}',
+        f'- Platform: {platform.platform()}',
+        f'- Python: {platform.python_version()}',
+        f'- Git: {_git_state()}',
+    ]
+
+
+def format_receipt(label, command, exit_code, output, environment=None):
     body = output.rstrip('\n') or '(no output)'
     fence = '`' * max(3, 1 + max(map(len, re.findall(r'`+', command + '\n' + body)), default=0))
+    env = '\n'.join(environment or environment_lines())
     return (
         f'### Receipt - {label}\n\n'
-        f'- Exit: {exit_code}\n\n'
+        f'- Exit: {exit_code}\n'
+        f'{env}\n\n'
         f'Command:\n\n{fence}sh\n{command}\n{fence}\n\n'
         f'Output:\n\n{fence}text\n{body}\n{fence}\n\n'
     )

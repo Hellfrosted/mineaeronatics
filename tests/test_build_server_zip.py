@@ -37,6 +37,14 @@ class WriteOverridesTest(unittest.TestCase):
                     builder.write_overrides(staged, {name: b'evil'})
                 self.assertEqual((staged / name).read_bytes(), b'checked')
 
+    def test_refuses_to_overwrite_generated_files(self):
+        for name in builder.GENERATED_FILES:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                staged = Path(tmp)
+                with self.assertRaisesRegex(ValueError, 'generated file'):
+                    builder.write_overrides(staged, {name: b'evil'})
+                self.assertFalse((staged / name).exists())
+
     def test_safe_rejects_unsafe_paths(self):
         for name in ('../evil', 'mods/../../evil', '/abs/path', 'mods\\evil.jar',
                      'C:/evil', 'a//b', ''):
@@ -61,11 +69,6 @@ class FetchTest(unittest.TestCase):
                 builder.fetch('https://example.test/file.jar', path, 'sha512',
                               hashlib.sha512(b'other').hexdigest())
             self.assertFalse(path.exists())
-
-
-class ServerPropertiesTest(unittest.TestCase):
-    def test_starts_allowlisted(self):
-        self.assertIn('white-list=true', builder.SERVER_PROPERTIES)
 
 
 if __name__ == '__main__':

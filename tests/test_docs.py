@@ -184,9 +184,8 @@ class DocsTest(unittest.TestCase):
         self.assertTrue(
             any(line.startswith("python3 tools/receipt.py --label") for b in blocks for line in b)
         )
-        for rel in ("AGENTS.md",):
-            for tool in re.findall(r"tools/[\w.-]+", text(rel)):
-                self.assertTrue((ROOT / tool).exists(), f"{rel}: {tool} does not exist")
+        for tool in re.findall(r"tools/[\w.-]+", text("AGENTS.md")):
+            self.assertTrue((ROOT / tool).exists(), f"AGENTS.md: {tool} does not exist")
 
 
 if __name__ == "__main__":

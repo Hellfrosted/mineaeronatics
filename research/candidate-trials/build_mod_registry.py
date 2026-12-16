@@ -672,15 +672,7 @@ def main():
         "status",
         "detail",
     ]
-    with open(RESEARCH / "mod-registry.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fields)
-        w.writeheader()
-        w.writerows(out)
     pack = [r for r in out if r["in_pack"] == "yes"]
-    with open(RESEARCH / "pack-mods.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fields)
-        w.writeheader()
-        w.writerows(pack)
     pack_files = {p["files"][0]["file_name"].lower() for p in lock["projects"]}
     pack_files |= {Path(r["path"]).name.lower() for r in exp["external_refs"]}
     pack_files |= {Path(p).name.lower() for p in exp["embedded"]}
@@ -694,6 +686,14 @@ def main():
     print("pack categories:", Counter(r["category"] for r in pack))
     print("statuses:", Counter(r["status"] for r in out))
     assert len(pack) == expected, f"pack count mismatch {len(pack)} != {expected}"
+    with open(RESEARCH / "mod-registry.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fields)
+        w.writeheader()
+        w.writerows(out)
+    with open(RESEARCH / "pack-mods.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fields)
+        w.writeheader()
+        w.writerows(pack)
 
 
 if __name__ == "__main__":

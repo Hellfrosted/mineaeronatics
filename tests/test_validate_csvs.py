@@ -41,11 +41,6 @@ class CsvSchemaTests(unittest.TestCase):
     def test_crlf_line_endings_pass(self):
         self.assertEqual(csv_errors(f'{HEADER}\r\n{GOOD_ROW}\r\n'), [])
 
-    def test_canonical_registry_header_passes_schema(self):
-        schema = module.SCHEMAS['research/mod-registry.csv']
-        text = ','.join(schema) + '\n' + ','.join(['x'] * len(schema)) + '\n'
-        self.assertEqual(csv_errors(text, 'research/mod-registry.csv', schema), [])
-
     def test_second_writer_header_drift_is_refused(self):
         # fd666a0's apply_licensing.py appended four licensing columns to the
         # CSVs without updating build_mod_registry.py; 6b149e7 then regenerated

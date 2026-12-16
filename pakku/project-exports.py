@@ -17,34 +17,70 @@ def add(entries, name, value):
     entries[name.casefold()] = (name, value)
 
 
+def validate_pins(pins):
+    if (not isinstance(pins, dict) or not isinstance(pins.get('external_refs'), list)
+            or not isinstance(pins.get('embedded'), dict)):
+        raise ValueError('export-pins.json must contain external_refs and embedded objects')
+    for pin in pins['external_refs']:
+        if not isinstance(pin, dict) or pin.get('side') not in ('CLIENT', 'SERVER', 'BOTH'):
+            raise ValueError(f'invalid external pin: {pin!r}')
+        path = pin.get('path')
+        downloads = pin.get('downloads')
+        hashes = pin.get('hashes')
+        file_size = pin.get('fileSize')
+        if (not isinstance(path, str) or not path.startswith('mods/')
+                or not isinstance(file_size, int) or isinstance(file_size, bool) or file_size <= 0
+                or not isinstance(downloads, list) or len(downloads) != 1
+                or not isinstance(downloads[0], str) or not downloads[0].startswith('https://')
+                or not isinstance(hashes, dict)
+                or not isinstance(hashes.get('sha512'), str)
+                or not re.fullmatch('[0-9a-f]{128}', hashes['sha512'])
+                or not isinstance(hashes.get('sha1'), str)
+                or not re.fullmatch('[0-9a-f]{40}', hashes['sha1'])):
+            raise ValueError(f'invalid external pin: {pin!r}')
+
+
+def native_refs(index):
+    if not isinstance(index, dict):
+        raise ValueError('native Modrinth index must be a JSON object')
+    files = index.get('files')
+    if not isinstance(files, list):
+        raise ValueError('native Modrinth index files must be a list')
+    refs = []
+    for ref in files:
+        if not isinstance(ref, dict) or not isinstance(ref.get('path'), str):
+            raise ValueError(f'invalid native ref: {ref!r}')
+        env = ref.get('env')
+        if (not isinstance(env, dict) or set(env) != set(SIDES)
+                or set(env.values()) - {'required', 'unsupported'}):
+            raise ValueError(f'unsupported native env: {ref!r}')
+        refs.append((ref, tuple(side for side in SIDES if env[side] == 'required')))
+    return refs
+
+
 def project(source, native, output):
     try:
         pins = json.loads((source / 'export-pins.json').read_text())
     except (OSError, ValueError) as exc:
         raise ValueError(f'invalid export-pins.json in {source}') from exc
-    with zipfile.ZipFile(native) as archive:
-        names = [name for name in archive.namelist() if not name.endswith('/')]
-        if len(set(names)) != len(names):
-            raise ValueError('duplicate native ZIP entries')
-        try:
-            index = json.loads(archive.read('modrinth.index.json'))
-        except (ValueError, KeyError) as exc:
-            raise ValueError(f'invalid Modrinth index in {native}') from exc
-        overlays = [(name, archive.read(name)) for name in names if name != 'modrinth.index.json']
-    refs = [(ref, tuple(side for side in SIDES if ref['env'][side] == 'required'))
-            for ref in index['files']]
-    for ref in index['files']:
-        if set(ref['env'].values()) - {'required', 'unsupported'}:
-            raise ValueError(f'unsupported native env: {ref}')
+    validate_pins(pins)
+    try:
+        with zipfile.ZipFile(native) as archive:
+            names = [name for name in archive.namelist() if not name.endswith('/')]
+            if len(set(names)) != len(names):
+                raise ValueError('duplicate native ZIP entries')
+            try:
+                index = json.loads(archive.read('modrinth.index.json'))
+            except (ValueError, KeyError, zipfile.BadZipFile) as exc:
+                raise ValueError(f'invalid Modrinth index in {native}') from exc
+            overlays = [(name, archive.read(name)) for name in names if name != 'modrinth.index.json']
+    except zipfile.BadZipFile as exc:
+        raise ValueError(f'invalid native archive in {native}') from exc
+    refs = native_refs(index)
     for pin in pins['external_refs']:
         ref = dict(pin)
         side = ref.pop('side')
         membership = {'CLIENT': ('client',), 'SERVER': ('server',), 'BOTH': SIDES}[side]
-        if (not ref['path'].startswith('mods/') or ref['fileSize'] <= 0
-                or len(ref['downloads']) != 1 or not ref['downloads'][0].startswith('https://')
-                or not re.fullmatch('[0-9a-f]{128}', ref['hashes']['sha512'])
-                or not re.fullmatch('[0-9a-f]{40}', ref['hashes']['sha1'])):
-            raise ValueError(f'invalid external pin: {ref}')
         refs.append((ref, membership))
     results = {}
     for side in SIDES:

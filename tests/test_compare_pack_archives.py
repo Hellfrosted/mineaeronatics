@@ -92,6 +92,29 @@ class ArchiveComparatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate reference path'):
             COMPARATOR.load_archive(archive_path)
 
+    def test_rejects_unexpected_archive_member(self):
+        self.make_pair(self.reference)
+        archive_path = self.reference / 'client.mrpack'
+        with zipfile.ZipFile(archive_path, 'a') as archive:
+            archive.writestr('stray.txt', b'extra')
+        with self.assertRaisesRegex(ValueError, 'unexpected archive entry'):
+            COMPARATOR.load_archive(archive_path)
+
+    def test_rejects_malformed_index_with_value_error(self):
+        self.make_pair(self.reference)
+        archive_path = self.reference / 'client.mrpack'
+        with zipfile.ZipFile(archive_path) as archive:
+            entries = {name: archive.read(name) for name in archive.namelist()}
+        for index in ([], {'files': 'not-a-list'}, {'files': [{}]},
+                      {'files': [{'path': 'x', 'hashes': []}]}):
+            with self.subTest(index=index):
+                entries['modrinth.index.json'] = json.dumps(index).encode()
+                with zipfile.ZipFile(archive_path, 'w') as archive:
+                    for name, payload in entries.items():
+                        archive.writestr(name, payload)
+                with self.assertRaises(ValueError):
+                    COMPARATOR.load_archive(archive_path)
+
 
 if __name__ == '__main__':
     unittest.main()

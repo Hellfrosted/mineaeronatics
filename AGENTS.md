@@ -65,7 +65,7 @@ python3 tools/check.py
 python3 tools/receipt.py --label "claim" -- COMMAND
 ```
 
-* A receipt captures command, exit code, output, versions, artifact hashes and environment; keep it in a dated [research record](research/README.md). Dated records apply only to their named inputs/conditions; superseded builds and retired Packwiz commands stay readable as history; current claims link to current receipts. Keep facts where they are maintained; link instead of copying them.
+* A receipt captures command, exit code, output and environment (time, working directory, platform, Python, Git revision/dirty state); print artifact versions and hashes in the command when they matter. Keep it in a dated [research record](research/README.md). Dated records apply only to their named inputs/conditions; superseded builds and retired Packwiz commands stay readable as history; current claims link to current receipts. Keep facts where they are maintained; link instead of copying them.
 
 <a id="operating-a-private-server"></a>
 <a id="java-runtimes"></a>
@@ -133,7 +133,7 @@ One entry per public tool in `tools/` (trial apparatus listed at the end).
 `validate-pack.py` — `python3 tools/validate-pack.py`: validates tracked export pins and override checksums before a build/test run; no arguments. Learn: [Sides and overrides](#sides-and-overrides). Internal `validate-csvs.py` applies the same before-build refusal to tracked research CSVs (pinned header schemas, no blank rows, contiguous `row` ids).
 
 <a id="receipt.py"></a>
-`receipt.py` — `python3 tools/receipt.py --label LABEL [--out FILE] -- COMMAND...`: turns a command into a receipt (command, exit code, output, versions, hashes, environment). Learn: [Verification and evidence](#verification-and-evidence).
+`receipt.py` — `python3 tools/receipt.py --label LABEL [--out FILE] -- COMMAND...`: turns a command into a receipt (command, exit code, output, environment). Learn: [Verification and evidence](#verification-and-evidence).
 
 <a id="compare-pack-archives.py"></a>
 `compare-pack-archives.py` — `python3 tools/compare-pack-archives.py REFERENCE_DIR CANDIDATE_DIR [--reference-path PATH]`: read-only semantic comparison of client/server MRPACK archive pairs; `--reference-path` limits the reference side, candidate extras still fail. Learn: [Verification and evidence](#verification-and-evidence), [Snapshots and the pipeline](#snapshots-and-the-pipeline).

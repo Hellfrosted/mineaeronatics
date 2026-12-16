@@ -80,6 +80,30 @@ class ProjectExportsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'embedded JAR'):
                 TOOL['project'](source, native, root / 'out')
 
+    def test_rejects_malformed_native_indices(self):
+        malformed = (
+            [],
+            {'files': 'not-a-list'},
+            {'files': [{'path': 'mods/a.jar', 'env': {'client': 'required'}}]},
+            {'files': [{'env': {'client': 'required', 'server': 'required'}}]},
+            {'files': [{'path': 'mods/a.jar', 'env': {'client': 'optional', 'server': 'required'}}]},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'source'
+            source.mkdir()
+            external = dict(ref('mods/external.jar', 'required', 'unsupported'), side='CLIENT')
+            (source / 'export-pins.json').write_text(json.dumps({
+                'external_refs': [external],
+                'embedded': {},
+            }))
+            native = root / 'native.mrpack'
+            for index in malformed:
+                with self.subTest(index=index), zipfile.ZipFile(native, 'w') as archive:
+                    archive.writestr('modrinth.index.json', json.dumps(index))
+                with self.assertRaisesRegex(ValueError, 'Modrinth index|native ref|native env'):
+                    TOOL['project'](source, native, root / f'out-{malformed.index(index)}')
+
 
 if __name__ == '__main__':
     unittest.main()

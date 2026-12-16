@@ -29,29 +29,46 @@ def load_archive(path):
             index = json.loads(archive.read('modrinth.index.json'))
         except (KeyError, json.JSONDecodeError) as exc:
             raise ValueError(f'invalid modrinth.index.json in {path}: {exc}') from exc
+        if not isinstance(index, dict):
+            fail(f'invalid modrinth.index.json in {path}: expected a JSON object')
+        entries = index.get('files', [])
+        if not isinstance(entries, list):
+            fail(f'invalid modrinth.index.json in {path}: files must be a list')
         refs = {}
-        for entry in index.get('files', []):
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get('path'), str):
+                fail(f'invalid reference entry in {path}: {entry!r}')
             name = entry['path']
             folded = name.casefold()
             if folded in (key.casefold() for key in refs):
                 fail(f'duplicate reference path in {path}: {name}')
+            hashes = entry.get('hashes', {})
+            downloads = entry.get('downloads', [])
+            env = entry.get('env', {})
+            if (not isinstance(hashes, dict) or not isinstance(downloads, list)
+                    or not isinstance(env, dict)):
+                fail(f'invalid reference entry in {path}: {entry!r}')
             refs[name] = {
-                'sha512': entry.get('hashes', {}).get('sha512'),
-                'sha1': entry.get('hashes', {}).get('sha1'),
+                'sha512': hashes.get('sha512'),
+                'sha1': hashes.get('sha1'),
                 'fileSize': entry.get('fileSize'),
-                'downloads': entry.get('downloads', []),
-                'env': entry.get('env', {}),
+                'downloads': downloads,
+                'env': env,
             }
         overrides = {}
         for name in names:
-            if name.startswith('overrides/') and not name.endswith('/'):
-                relative = name[len('overrides/'):]
-                folded = relative.casefold()
-                if folded in (key.casefold() for key in overrides):
-                    fail(f'duplicate override path in {path}: {relative}')
-                overrides[relative] = digest(archive.read(name))
+            if name == 'modrinth.index.json':
+                continue
+            if not name.startswith('overrides/'):
+                fail(f'unexpected archive entry in {path}: {name}')
+            if name.endswith('/'):
+                continue
+            relative = name[len('overrides/'):]
+            folded = relative.casefold()
+            if folded in (key.casefold() for key in overrides):
+                fail(f'duplicate override path in {path}: {relative}')
+            overrides[relative] = digest(archive.read(name))
         return {'index': index, 'refs': refs, 'overrides': overrides}
-
 
 def compare(reference, candidate, reference_paths=None):
     differences = []
