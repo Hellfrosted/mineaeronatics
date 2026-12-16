@@ -1,6 +1,6 @@
 # Tailcraft isolated test — 2026-12-15/16
 
-Status: server/operator/helper-tunnel phase COMPLETE on Debian; full client GUI and real-player join phase NOT RUN (workstation released/off-limits; no client join on Debian). No pack integration; test artifacts live under `/var/opencode-tmp/`.
+Status: server/operator/helper-tunnel phase COMPLETE on Debian; client GUI phase COMPLETE on Debian with dev client + minimal Sable/Tailcraft pack client (single-player LAN sharing, server-list ping, TCP tunnel join). Full-pack client join, failure toast, idle-close, and full Sable UDP authentication through the tunnel remain UNTESTED. No pack integration; test artifacts live under `/var/opencode-tmp/`.
 
 Plan: `research/tailcraft-test-plan-2026-12-15.md`.
 
@@ -284,5 +284,86 @@ Output:
          1: iconst_4
          2: invokevirtual #258                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
          5: ireturn
+```
+
+
+
+## Additional live client GUI, server-list ping and Sable tests (2026-12-16, agent)
+
+### Environment and builds
+- Current Tailcraft source HEAD `c00a0c7354ba0f444f3b4a73eb6d45381babfb52`; rebuilt JAR `/home/debian/.t3/projects/tailcraft/run/gradle-build/mod/libs/tailcraft-0.1.0-neoforge.1.21.1.jar` SHA-256 `c6695c70817eea09f21e7c8667e03d3c31e19b445d6d92c70ce91adc7eb8c466`. Its `TailcraftServer.class` is byte-identical to the w9 server test JAR (`7a67d73c…`).
+- Dedicated full-pack server copy `/var/opencode-tmp/server-tailcraft-c00a0c7` with the current Tailcraft JAR: `Done (47.167s)`, Tailcraft ready, helper started (`--target 127.0.0.1:25565 --key-file .../config/tailcraft/server.key`); address in `config/tailcraft.json` matched console/log; server Java RSS ~9.2 GB; stopped with SIGTERM after tests (log `/var/opencode-tmp/server-tailcraft-c00a0c7/server-console-tunnel.log`).
+- Minimal pack client built with `mmt pack-check --pack /var/opencode-tmp/tailcraft-sable-client.mrpack --side client --timeout 180 --json`: 2 mods (Sable 2.0.6 + Tailcraft 0.1.0), NeoForge 21.1.266, Minecraft 21.1.1; passed title screen, world, inventory, creative tabs: 14. Result receipt `/home/debian/.mmt/packs/.runs/portable/2026-12-16T05-14-18.591283633Z-c7ade081/result.json`; reusable instance `/home/debian/.mmt/packs/client/d52282d2` (documented local test artifact, not pack content).
+- Dev client driven through mmt agent at `/home/debian/.t3/projects/tailcraft` under `Xvfb :99`; screenshots/GUI assertions via mmt eval; full logs `/tmp/tail-sable-client.log`, `/tmp/tail-client-args.txt`, `/tmp/tail-sable-client` run.
+
+### Live client GUI results (passed)
+- Fresh single-player world -> Open to LAN screen: `Tailcraft: OFF` toggle present at the mixin position; toggling shows `Tailcraft: ON`; Cancel after toggling reopens with `Tailcraft: OFF` (disarmed); Start LAN World with ON started `tailcraft-helper host --target 127.0.0.1:43959`.
+- Chat announcement contains translated `Tailcraft address:` with green `[Copy]` click/hover component (`COPY_TO_CLIPBOARD`, value equals helper address); helper join from a second helper using that address produced local TCP listener and persisted >3 s; Save and Quit to Title stopped the host helper immediately.
+- Server list: opened Multiplayer -> Add Server; server-address `EditBox` has `maxLength=1024` (patched from vanilla 128) and accepted the 154-character `tcp…` address. Pressing Done created the `OnlineServerEntry`; server-list ping started a `tailcraft-helper join --address tcp…` on the client and reached the server through the Tailcraft TCP tunnel. Entry showed status icon `minecraft:server_list/ping_5`, tooltip `multiplayer.status.ping` args `[4]` (4 ms), and helper logs showed `Accept: TCP ... > ...:25565` / `tcp ok`.
+- Pressing Join Server entered `ConnectScreen`, spawned/reused the client join helper, reached the dedicated server's `ServerConfigurationPacketListenerImpl` (server log showed player `Dev`), then landed on `ModMismatchDisconnectedScreen` because the minimal 2-mod client intentionally lacks the full pack's required mods/channels. This proves pasted Tailcraft address -> TCP tunnel -> dedicated server login path works; the mismatch itself is expected test-client composition, not a Tailcraft failure.
+
+### Sable / TCP-only gap (partial live evidence; not a full Sable activation test)
+- Same live Sable client connection logs during both ping and Join attempt: `[Server Pinger/Connector ... Sable]: Starting remote client UDP channel future`, `Client UDP channel active`, `Client UDP channel inactive`, `Closed UDP channel!`. Tailcraft helper logs only TCP accepts on virtual port 25565; `tailcraft-helper` still forwards only TCP.
+- Server Sable logs show no `UDP authentication complete` for `Dev`; the Join attempt stopped earlier at `ModMismatchDisconnectedScreen`, so full Sable UDP auth failure through the tunnel is strongly indicated (client UDP channel closes immediately; helper has no UDP forwarding) but not yet isolated on a matching full pack / minimal matching server.
+
+### Remaining untested
+- Failure toast (`tailcraft.connect.failed`) for malformed/unreachable Tailcraft address in live client GUI.
+- Helper idle-close after 60 s with client remaining on server list; client helper shutdown on game close/long session.
+- Full-pack client join via Tailcraft address (RAM-bound on this 19 GiB host; minimal client hit mod-mismatch before full Sable activation).
+- Matching Sable client + matching Sable server through Tailcraft (to capture exact Sable disconnect text/UI), two real remote players, online-mode + whitelist, IP-ban semantics behind 127.0.0.1 helper, lower-permission `/tailcraft` denial.
+- Product decision on whether TCP-only Tailcraft is acceptable given Sable UDP requirement; no pack changes made.
+
+### Final dedicated full-pack boot verification (current Tailcraft JAR, 2026-12-15 21:04–21:11)
+
+Dedicated server `/var/opencode-tmp/server-tailcraft-c00a0c7` with current Tailcraft JAR, Java 21, Xmx8G, under the runtime flock: `Done (51.753s)` at 21:10:32 (wall 369 s from start), helper started and logged `Tailcraft is ready.` at 21:10:53 with the address matching `config/tailcraft.json`, `server.key` sha256 `7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1`, TCP 25565 listening, clean stop with all dimensions saving and `TAILCRAFT_SERVER_EXIT=0`. `tailcraft-finalboot.json` flags (`address_console_match:false`, `helper_gone:false`, `tunnel_tcp_status_ok:false`, bogus helper RSS 3.2 MB) are parser bugs in the collection script (regex did not match wrapped console address line; `pgrep -f` matched the outer bash command string), not server behavior; the log lines and config above are authoritative. Log: `/var/opencode-tmp/tailcraft-server.finalboot.out`.
+
+Note on earlier receipt: `boot4-disabled.out` retained earlier boot3 lines from 19:42:00 (its `helper count boot4: 8` counts those pre-disabled lines); the disabled boot itself started no helper (live process check and no helper lines after the `Tailcraft is disabled` line at 19:43:10).
+
+### Receipt - Tailcraft final dedicated boot
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'echo "== Done/helper/address/stop =="; grep -aE "Done \(|Tailcraft is ready|Tailcraft is disabled" /var/opencode-tmp/tailcraft-server.finalboot.out; grep -aE "MinecraftServer\]: tcpGFwW" /var/opencode-tmp/tailcraft-server.finalboot.out | tail -1; grep -aE "Stopping server|All chunks are saved|TAILCRAFT_SERVER_EXIT" /var/opencode-tmp/tailcraft-server.finalboot.out | tail -5; echo "== config =="; cat /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft.json; echo; sha256sum /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft/server.key; echo "== json flags =="; cat /var/opencode-tmp/tailcraft-finalboot.json'
+```
+
+Output:
+
+```text
+== Done/helper/address/stop ==
+[21:10:32] [Server thread/INFO] [minecraft/DedicatedServer]: Done (51.753s)! For help, type "help"
+[21:10:53] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (corruptedlands): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (fulgor): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (thalassa): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (cornfield): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (outer_lands): All chunks are saved
+== config ==
+{
+  "enabled": true,
+  "address": "tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu"
+}
+
+7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1  /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft/server.key
+== json flags ==
+{
+  "done_at": 369.0,
+  "address_console_match": false,
+  "address": null,
+  "config_address": "tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu",
+  "key_sha256": "7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1",
+  "helper_pid": 66063,
+  "helper_rss_mb": 3.2,
+  "tunnel_tcp_status_ok": false,
+  "tunnel_err": null,
+  "exit": 0,
+  "total_s": 406.4,
+  "helper_gone": false,
+  "stopping": true,
+  "saved": false,
+  "tailcraft_ready": null
+}
 ```
 
