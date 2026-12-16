@@ -37,3 +37,37 @@ consolidation or the current performance-cut work.
 
 Verification for any fix should use a fresh client run and a receipt-backed record; this
 file is only the queue entry.
+
+## Train-candidate smoke run — 2026-12-16 (exact client `a3d01608…e6b4`)
+
+Source: workstation `mineaeronatics-train-smoke` creative world run; full log retained on
+the workstation (`train-smoke\latest-smoke-world.log`), not in Git. Client exited cleanly
+at 13:03:36; no crash/FATAL/OOM. New observations, still uninvestigated:
+
+- **Tick stalls / YAMO**: ModernFix watchdog ERRORs for 42.3s and 40.0s single server
+  ticks; multiple "Can't keep up!" spans (612s/12247 ticks behind, 147s, 35s, 158s, 30s).
+  YAMO started synchronous background structure scan of 15,305 structures; progress was
+  151 (0% updated) at 12:56:41 and 452 (72 updated, 2%) at 13:00:18 — linear projection
+  ~4.8h. Decide whether to keep/reduce YAMO structure scanning.
+- **EMI**: in-world reload 582,807ms (~9m43s), recipe bake 63,304ms; 18 NullPointerException
+  search errors while `EmiSearch.names` unready; `extra_mod_integrations_rechiseled`
+  plugin load failure and vanillabackport `ModItems` NoClassDefFoundError repair-recipe
+  errors.
+- **Memory**: AllTheLeaks 90% heap warning ~2.5 min after world visible; 14,336 MB heap
+  was 87% at splash and hit 90% quickly. `BlockTestLevel` (supplementaries) leak entry.
+- **Cosmonautics/Sable**: first-join prompt recommends limiting world size because Sable
+  is unstable at large coordinates; answer/click target not tested and default left as-is.
+- **Worldgen**: Chunksmith overreach WARNs (create_geology rutile/wolframite veins,
+  tfmg:oil_deposit; up to 48 chunks/60,131 blocks refused in one run); StreamsReflowing
+  5 chunks fell back after 180s preload wait (`generating on`).
+- **Config corrections**: FML rewrote 7 configs as "not correct" on the instance:
+  quark-common.toml, mineaero_core-common.toml, create_connected-common.toml,
+  thaumaturge-common.toml, electroenergetics-server.toml, aeronautics-server.toml,
+  create_fantasizing-server.toml.
+- **Other**: fabric:overlays metadata errors x2; MC3-Zouzs-Edition missing metadata WARN
+  x35; C2ME static binding violation (c2me-opts-worldgen-vanilla `getBuryContribution`
+  PRIVATE @Overwrite); EMI/Sodium `StackBatcher$UnlitFacade$Consumer` unsupported vertex
+  path WARN; LMFT "some tags are a bit cooked"; Epic Fight web-server ConnectException;
+  Simple Voice Chat timeout during 42s watchdog stall; Diorama tile bake averages
+  22.7s/tile at first (later 2.5s/1.5s); 4 advancements failed; EMI/Sable/Vista warnings
+  as above.

@@ -1,8 +1,9 @@
 # Train consolidation — 2026-12-16
 
 Status: private candidate inputs updated and verified with fresh and restart dedicated
-server boots. Client smoke test/workstation verification is tracked separately below.
-No publication approval; distribution gate remains blocked.
+server boots, plus a workstation client smoke test (title screen, creative world creation,
+clean close). Gameplay/precise train-feature checks remain open. No publication approval;
+distribution gate remains blocked.
 
 ## What changed
 
@@ -88,6 +89,28 @@ using the pinned Pakku 1.5.0 JAR; local artifacts are under
   TCP+UDP 25565 listening. Tailcraft server key hash stable
   (`495c9e90c17969d14139ca50be65b1cf134ad9cd4aaae813ccc67ed3fb424a4b` before and after).
   World and Tailcraft config persisted; no removed-mod references or boot exceptions.
+
+### Workstation client smoke test (exact client archive)
+
+- Exact client MRPACK `a3d01608…e6b4` (SHA-256 prefix/suffix) was imported into a fresh
+  Prism instance (`mineaeronatics-train-smoke`) at 14 GB heap. JVM start 12:19:57
+  (Azul Zulu 21.0.13.1); title screen first visually confirmed 12:33:53 (~13m56s after
+  JVM start; 771 mods in footer). Single-player Creative world created, player joined,
+  first world render 12:48:11, clean window-close/save/exit 13:03:36. No crash, FATAL,
+  OOM, or mixin apply failure.
+- Mod presence confirmed in instance: Train Parts 0.7.0, Blocks & Bogies 1.0.8,
+  Loconautics 0.1.4BETA, Rail Grinding 1.2.2, Steam 'n' Rails 0.3.0-beta.2, Train Lights
+  1.2.0. Removed mods absent: Threaded Trains, Track API, Immersive Signals, Modern Train
+  Parts, Train Utilities, Dual Gauge Track, Parallel Tracks. `Create Train Parts` tab
+  registration is confirmed from the jar and items appeared in EMI search; a clean
+  screenshot of the dedicated creative tab was not captured (open gap).
+- New severe-world flags observed during the smoke: YAMO synchronous structure scan of
+  15,305 structures (2% after ~6 min, projected ~4.8 h) coincided with tick stalls and
+  two ~40s ModernFix server watchdog errors; EMI in-world reload took ~9m43s (search NPE
+  while index unready); heap hit 90% warning at 14 GB; Cosmonautics/Sable world-size
+  prompt appeared unanswered; Chunksmith/StreamsReflowing worldgen warnings. Log details
+  are queued in `research/client-log-followups-2026-12-16.md`. No pack inputs changed for
+  these flags.
 
 ### Fence
 
