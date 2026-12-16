@@ -7,15 +7,15 @@ description: Use when the user invokes /skill:minecraft-modding-tools or asks fo
 
 Both tools are supplementary diagnostics for this pack (NeoForge 1.21.1). They do not replace `tools/check.py`, `tools/receipt.py`, or the pack's boot/client gates. Use source-built binaries only; never fetch a release asset.
 
-## Pinned sources and binaries
+## Upstream sources and binaries
 
 ### Minecraft Modding Tools (MMT)
 
-- Source: `https://github.com/Noisemaker111/minecraft-modding-tools` at `/home/debian/dev/minecraft-modding-tools`, commit `168770352795b6fd7a08e3a4dd4f43537b5961e0`.
+- Source: `https://github.com/Noisemaker111/minecraft-modding-tools` at `/home/debian/dev/minecraft-modding-tools`. Fetch and use the latest upstream commit: `git -C /home/debian/dev/minecraft-modding-tools fetch origin && git -C /home/debian/dev/minecraft-modding-tools pull --ff-only`.
 - Build from source with Java 25: `cd /home/debian/dev/minecraft-modding-tools && ./mmt package` (runs `java tools/cli/Bootstrap.java . package --json`).
-- Expected JAR: `build/distributions/mmt.jar`, 5,774,444 bytes, SHA-256 `783ae2705ec544d3d1b9ccbb6cb467a454b9d9f6981ffc9590ba898195a94a35`.
-- Before use, verify `git -C /home/debian/dev/minecraft-modding-tools rev-parse HEAD` equals the pin and the JAR checksum matches. If missing or mismatched, rebuild from source.
-- MMT is treated as a pinned upstream tool: do not edit its source to work around a result; apply pack-side fixes only when the user asks or a work order directs.
+- Current built JAR: `build/distributions/mmt.jar`, 5,774,444 bytes, SHA-256 `783ae2705ec544d3d1b9ccbb6cb467a454b9d9f6981ffc9590ba898195a94a35`.
+- Before use, fetch the latest upstream commit and rebuild if the source changed or the JAR is missing. Record any new JAR size and checksum.
+- MMT is treated as a read-only upstream tool: do not edit its source to work around a result; apply pack-side fixes only when the user asks or a work order directs.
 
 ### ModPackToolKit
 
