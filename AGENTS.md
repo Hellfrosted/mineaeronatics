@@ -8,7 +8,8 @@
 
 ## Workstation boundary
 
-* Run all iteration and testing on the agent machine. Reserve the user's workstation strictly for final human playtesting after agent testing completes.
+* Run all iteration and testing on the agent machine (the Debian host). Reserve the user's workstation strictly for final human playtesting after agent testing completes, and release it as soon as client-side testing ends.
+* A local test client connects over the machine's LAN address, never Tailscale. Expose the test server on the LAN deliberately: allow TCP and UDP on the game port and TCP on any file server port in the host firewall, and verify reachability from the workstation before launching a client.
 
 <a id="pack-direction"></a>
 ## Pack direction and priorities
@@ -73,7 +74,7 @@ python3 tools/receipt.py --label "claim" -- COMMAND
 
 * Java 25 runs Pakku; Java 21 runs Minecraft. For CVE-2026-114938 use a vendor build fixed for it, or set `-XX:-UseBASE64Intrinsics` for the client and HotSpot server `user_jvm_args.txt`; verify with `java @user_jvm_args.txt -XX:+PrintFlagsFinal -version` after restart.
 * **One heavy JVM at a time:** before any manual boot on this host, `mkdir -p run/candidate-intake` and hold an exclusive `flock` on `run/candidate-intake/.runtime.lock` (autoresearch lanes share this gate; `.auto/measure.sh` already holds it per lane). If held, wait or report blocked—do not boot anyway. Analysis-class workloads need `Xmx >= 8G`, never 6G; require `MemAvailable >= 11 GiB` before acquiring the heavy lock.
-* **Remote playtest:** accept the EULA yourself in a fresh server directory; enable online mode and an allowlist. Sable uses UDP on the Minecraft TCP port; verify a separate `UDP authentication complete` per client. Chunksmith's optional LOD downloads use TCP on game port + 1; restrict it to intended clients. Record network conditions.
+* **Remote playtest:** accept the EULA yourself in a fresh server directory; enable online mode and an allowlist. Sable uses UDP on the Minecraft TCP port; verify a separate `UDP authentication complete` per client. Chunksmith's optional LOD downloads use TCP on game port + 1; restrict it to intended clients. Record network conditions. Local workstation tests use the LAN address; a host firewall that allows only TCP leaves Sable timing out.
 * **Worlds:** back up the complete world off-instance after a clean stop; test a restore in a fresh same-build instance; keep the old server and its untouched save together for rollback. Fast Async Backups does not schedule backups and exposes backup/retention commands to non-ops—restrict or replace before admitting untrusted players.
 
 <a id="distribution-gate"></a>
@@ -104,7 +105,7 @@ To clear: build via [Build and install](#build-and-install-a-private-snapshot) t
 4. Freeze candidates during the controls. Defer Windows transport, voice and publication. (Create Deco shipped in 0.1.3; Simulated Copycats was removed again in 0.1.5 — [0.1.4/0.1.5 receipt](research/promotions.md#trial-promotion-2026-12-13-014).) [Candidate decisions](research/candidate-decisions.md) · [mod registry](research/mod-registry.csv) · [current pack mods](research/pack-mods.csv).
 
 * **Known issues:** Tectonic #377 treats the matching overlay warning as informational, not an explanation for same-seed terrain variation; exact dispositions are still missing for the C2ME client-module warning on dedicated and Lithium/ModernFix `getTemperature` overlap. OpenLoader guards suppress 16 Connected catalyst errors without Dye Depot; the present-item drop branch remains untested. Aether: Basic Ores was removed.
-* **Configuration:** tracked files live in [config references](overrides/config/) — Connected restrictions, Sparse Structures spacing, Tectonic height changes, generated ServerCore defaults — and [server defaults](defaultconfigs/README.md), which spell out separate Create and physics limits. GA2 stays CPU-first with takeover disabled; its experimental settings live in `config/` on both sides.
+* **Configuration:** tracked files live in [config references](overrides/config/) — Connected restrictions, Sparse Structures spacing, Tectonic height changes, generated ServerCore defaults — and [server defaults](defaultconfigs/README.md), which spell out separate Create and physics limits. GA2 stays CPU-first with takeover disabled; its experimental settings live in `config/` on both sides. Every tracked config file format and key must be checked against the pinned mod JAR (or its exact upstream docs/source) before shipping; remove guessed filenames, dead keys and keys for removed mods.
 
 <a id="reference"></a>
 <a id="not-public-surface"></a>
@@ -168,7 +169,7 @@ Use the repository's documented maintenance process to refresh generated pages a
 
 ## Past-thread mistake rules
 
-From the 2026-12-14 review of all 88 past top-level threads + 76 subagents in this repo (wiki: agent-workspace `wiki/mineaeronatics-mistake-classes-2026-12-14.md`). A class counts at ≥2 occurrences; judgment rows have no repo enforcement by design — that is stated, not hidden.
+From the 2026-12-14 review of all 88 past top-level threads + 76 subagents in this repo (wiki: agent-workspace `wiki/mineaeronatics-mistake-classes-2026-12-14.md`), plus the 2026-12-15 coordinator follow-up corrections. A class counts at ≥2 occurrences; judgment rows have no repo enforcement by design — that is stated, not hidden.
 
 | Mistake class | Rule | Enforced by |
 | --- | --- | --- |
@@ -182,3 +183,7 @@ From the 2026-12-14 review of all 88 past top-level threads + 76 subagents in th
 | Handoff message loss (`thread_not_found`) | Save work to its file before messaging any coordinator; the message is a notification, not the record | Judgment |
 | Slash command sent as chat text | `/goal-*`, `/autoresearch` only act as commands; if posted as text, verify activation before assuming state | Judgment |
 | Claim before verify | Receipts before claims; a boot is not gameplay proof (see above) | `tools/check.py --self-test`; `tools/receipt.py` |
+| Plain-text questions / approval rounds | Obvious next step: just do it. Genuinely the user's call: ask through the T3 question tool with options, never plain text | Judgment (T3 interaction surface) |
+| Silent long-running work | Post a short state update at every phase boundary and delegate return; long loops keep their next action and state in a file | Judgment; autoresearch `.auto/` state |
+| Unverified config schema / guessed keys | Check file format and key names against the pinned mod JAR or exact upstream docs/source before shipping; remove guessed or dead config entries | Judgment; `AGENTS.md` Configuration section |
+| Local test server over Tailscale / half-open firewall | Local client joins use the LAN address; open TCP+UDP on the game port and TCP on the file port, and verify reachability first | Judgment; `AGENTS.md` Runtime and server safety section |
