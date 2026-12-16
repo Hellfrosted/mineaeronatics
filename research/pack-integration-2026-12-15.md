@@ -437,3 +437,7 @@ After the main menu (27m47s under workstation paging at 12 GB heap; not represen
 ### Follow-up: world first tick stalled (preliminary client)
 
 At 03:58–04:03Z the same preliminary single-player world stalled on its first integrated-server tick (ModernFix watchdog: 708 s growing to 939 s by 04:02:32; "Back to Game" appeared to do nothing). Thread dump: `StreamsReflowing` waiting on structure planning near `(-22, 2658)`; Server thread in `Railways Untold VillageLayoutPredictor.computeLayout` → structure template read → `brewinandchewin` `BnCDataFixer.updateWithFixers`. EMI reload finished after 808 s; player connected, no crash report, log 7.85 MB. This preliminary client predates the final redundancy cleanup, so final-pack reproduction/retest is pending.
+
+### Follow-up: re-entry heap exhaustion (preliminary client)
+
+After quitting to the menu (04:03:59–04:04:16) and re-entering (~04:14:10), the preliminary client spent 04:15:30–04:16:56 creating Sable physics pipelines, joined 04:18:07, and ModernFix reported 340 s menu→in-game / 2001.5 s total. `jcmd` showed ZGC heap 12288M/12288M used; Metaspace 1.08 GB; AllTheLeaks at 04:20:58 warned 90% memory with IntegratedServer, LocalPlayer, ServerPlayer, 23 ServerLevels, LevelChunk retained. Watchdog 40 s tick (04:20:16); "Can't keep up! Running 201941ms or 4038 ticks behind" (04:22:42); server thread in Cable Cars `GondolaConstraintManager.schedule/restoreGondolas`. No crash report; workstation had 3.17 GB RAM free / 52.3 GB commit. Full second-load behavior on final pack remains untested.
