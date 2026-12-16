@@ -23112,43 +23112,6 @@
       ]
     },
     {
-      "pakku_id": "1lLIZ8QR37iheKeL",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "diorama-map"
-      },
-      "name": {
-        "modrinth": "Diorama"
-      },
-      "id": {
-        "modrinth": "kwpTgbCk"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "diorama-0.14.0+neoforge-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/kwpTgbCk/versions/Yy4C9tjR/diorama-0.14.0+neoforge-1.21.1.jar",
-          "id": "Yy4C9tjR",
-          "parent_id": "kwpTgbCk",
-          "hashes": {
-            "sha512": "c9467e855560f3c2ceb3630fb254b4fc9828b7c866fb9c4ecf0e9f5fb4e3b230029812edb20ab630b56dcdd0028f54dc26da9f1c076ab2e3836a878339e55f83",
-            "sha1": "c73ec559bb110c7cb0b7123b63f9d12d1c300ff7"
-          },
-          "required_dependencies": [],
-          "size": 2034910,
-          "date_published": "2026-12-13T09:31:26.172235Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "z5IiLx6Mtae1ySFU",
       "type": "MOD",
       "side": "BOTH",

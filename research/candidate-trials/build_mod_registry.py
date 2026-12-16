@@ -112,6 +112,7 @@ PARENT_OVERRIDE = {  # filename -> parent display name
 }
 # Files removed from the pack after promotion (filename -> reason). Status 'removed'.
 REMOVED = {
+    "diorama-0.14.0+neoforge-1.21.1.jar": "2026-12-16 client A/B: Diorama GPU tile baking causes repeated 20-87s freezes",
     "copycats-3.0.11+mc.1.21.1-neoforge.jar": "0.1.5 user directive: copycat-only",
     "copycats-plus-additions-1.5.1-neo.jar": "0.1.5 user directive: copycat-only",
     "sim_copycats-1.3.2.jar": "0.1.5 user directive: copycat-only",

@@ -2303,10 +2303,6 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "diorama-map": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "chalk-chars": {
       "side": "BOTH",
       "update_strategy": "NONE"

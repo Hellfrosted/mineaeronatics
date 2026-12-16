@@ -146,19 +146,133 @@ with Pakku 1.5.0 JAR; artifacts outside Git under
   listening. Tailcraft key hash stable (`7543f601...`), address prefix stable.
   No YAMO structure scan; no removed jar scanned.
 
-### Workstation client smoke retest
+### Workstation client smoke retest (failed on Diorama freezes + 14 GB heap)
 
-- New client archive served at `http://192.168.0.71:8765/client.mrpack`; sent to
-  the workstation agent with checklist: fresh instance, menu time, new
-  singleplayer world, YAMO scan/tick-stall absence, EMI reload/plugin and repair
-  recipes, Cosmonautics prompt, expected harmless noise, screenshots/logs.
-- Result: pending.
+- New client archive served at `http://192.168.0.71:8765/client.mrpack`
+  (48,546,056 B, SHA-256 `5f948aea...`); imported into a fresh Prism instance at
+  14:06:34, 647 top-level jars, Zulu 21.0.13, `-Xmx14336m`. Title screen
+  14:17:45 (10m38s, previously ~28 min); singleplayer New World joined 14:25:25.
+- Fixed: YAMO structure scan absent (grep 0 after join); ExMI Rechiseled plugin
+  failure gone (0 errors); Backported Spellbooks/ModItems repair errors gone (0);
+  EMI in-world reload completed (`Baked 208,964 recipes in 30,809ms`).
+- Blocker 1 (Diorama 0.14.0): 29 "Can't keep up!" warnings; six >20s stalls
+  (23.7s, 24.0s, 41.8s, 64.4s, 87.4s, 31.0s) and baseline 2–4s stalls aligning
+  with Diorama "GPU baked N tiles" batches (25→600 tiles, each 25-tile batch
+  19–30s; mesh 0.73–2.43s/tile, submit-to-pixels 487–2,816ms, Render/GPU
+  kernels ~1–1.5ms; baker thread 3.4–4.7s/tile). F3 0 fps at 14:34:46.
+  Old instance's log had the same correlation (612s/146s/157s/35s stalls with
+  Diorama bakes 25→100 tiles).
+- Blocker 2 (heap): F3 93% 13,446/14,336 MB at 14:32; 99.7% at 14:34 with
+  allocation rate 3,695 MB/s; jcmd ZHeap 14,238/14,336 MB (99.3%), Metaspace
+  ~1.04 GB, OS-used 40 GB, no OOM/crash (ZGC thrashing). AllTheLeaks startup
+  WARN on `CitadelServerData.dataMap` VarHandle/constructor failure.
+- Unverified manually: EMI browser categories (TMRV/JEI category errors logged
+  during in-world reload), Cosmonautics border prompt.
+- Follow-up: A/B using the same instance/world with ONLY
+  `diorama-0.14.0+neoforge-1.21.1.jar` removed plus live `jcmd GC.class_histogram`
+  at 3–5 min. Upstream review: issue #451 "Severe stutters / RAM fully used since
+  installing Diorama" was fixed in 0.12.0/0.13.0 (packed unloaded chunks + bake
+  memory improvements), so 0.14.0 freezing in this large pack is a fresh
+  finding; compare selected fixes after v0.14.0 (PRs #547/#548/#555) — 0.14.0 is
+  the latest Modrinth release. Server/HTTP stopped after the failed join; no LAN
+  test was performed.
+
+## Diorama removal (2026-12-16)
+
+### Why
+
+- Upstream: the GitHub repository redirects to `SunkenInTime/diorama`; latest
+  Modrinth release is v0.14.0 (2026-12-13); master is ~31 commits ahead with
+  post-release fixes (PR #547 saved-chunk shutdown, #548 GPU Vulkan/sky corner
+  optimization, #555 CaveSight tick cap). Issue #451 ("Severe stutters / RAM fully
+  used since installing Diorama") was closed fixed in 0.12.0/0.13.0, so the
+  v0.14.0 freezes in this pack are a fresh finding. No retained jar's metadata
+  declares a dependency on `diorama` (client/server JAR scan; 0 dependents).
+- Client A/B with only `diorama-0.14.0+neoforge-1.21.1.jar` removed (same
+  `mineaeronatics-retest-1400` instance/world, 646 jars, 14 GB heap): menu 8m24s,
+  joined 15:07:25, observed 9m24s. "Can't keep up" dropped 29 -> 6; no Diorama
+  GPU bake logs; recurring Diorama-correlated 16-20s baseline stalls stopped
+  after 15:10:22 (zero thereafter except the jcmd-induced 6.36s stall at 15:12:00).
+  One 102.282s/2045-tick stall at 15:09:45 remained during EMI/TMRV indexing
+  while the heap was at 100% (no thread dump; likely heap-pressure/ZGC allocation
+  and/or EMI/TMRV sync). Heap after reload: 83% (12,025/14,336 MB) at ~3m30,
+  alloc 214 MB/s, 34 fps, server 17.6/50ms; 81% (11,696/14,336 MB) at ~6m36,
+  alloc 498 MB/s, 58 fps, server 14.8/50ms. `jcmd GC.heap_info`: ZHeap
+  11,740/14,336 MB (81.9%), Metaspace 1,051,228K. `GC.class_histogram`
+  (15:11:46-15:12:03, saved `retest2/class-histogram-nodiorama.txt`, 24.9 MB)
+  shows 7,636,381,584 shallow live bytes (~7.28 GiB after induced GC); top
+  classes: Object[] 1,045.6 MB, BlockState 762.1 MB (3.996M instances), byte[]
+  449.2 MB, int[] 419.2 MB, String 246.0 MB, VoxelShape[] 225.8 MB; module
+  grouping: java.base 3,482 MB, minecraft 2,222.8 MB, fastutil 336.9 MB, ASM
+  209.4 MB, EMI 114.6 MB, FerriteCore 94.1 MB. No new error classes; the
+  pre-existing TMRV/JEI category/plugin errors and Epic Fight offline
+  ConnectException remained. Conclusion: removing Diorama fixes the recurring
+  GPU-bake freezes, but 14 GB still hits a major EMI/TMRV/heap stall; user
+  directed a 16 GB trial next.
+- User directive: get the pack working first (try 16 GB heap), optimize later.
+  Removed Diorama from the pack while the 16 GB workstation trial runs.
+
+### Pack and artifact changes
+
+- Removed `"diorama-map"` from `pakku/full-source/pakku.json`, removed lock entry
+  `pakku_id 1lLIZ8QR37iheKeL` (Modrinth `kwpTgbCk`, version `Yy4C9tjR`, jar
+  `diorama-0.14.0+neoforge-1.21.1.jar`, side BOTH) from
+  `pakku/full-source/pakku-lock.json`; not in `export-pins.json` or overrides.
+- Added the jar to `REMOVED` in `research/candidate-trials/build_mod_registry.py`
+  and regenerated `research/mod-registry.csv` (791 rows) and
+  `research/pack-mods.csv` (650 rows; expected 650). `validate-pack.py` valid.
+- Built pair with `tools/build-pakku.sh` (receipt `build.receipt`):
+  `/var/opencode-tmp/diorama-removal-20261216/pair/client.mrpack`
+  48,545,608 B SHA-256 `fb08eaa948c97376491a12a0826b7a14f8f0ad49f4c39e0b049def032771cb2e`;
+  `server.mrpack` 48,522,046 B SHA-256
+  `f8f2a970e29c70f970c1b0a7bfc83f85075677ed12cb5e8f9e6e4d02a30b4ad2`.
+  `compare-pack-archives.py` vs the prior `log-fixes2` pair reports only the
+  expected removal of `mods/diorama-0.14.0+neoforge-1.21.1.jar` on both sides
+  (`pair-check.receipt`). Pair inventories: 646 client files, 598 server files.
+- Server ZIP: `/var/opencode-tmp/diorama-removal-20261216/server.zip`
+  1,734,982,652 B SHA-256
+  `455c49e6f245439ab4bd259da7516fbb65b2548c0848273bd6fdf3bc70159030`
+  (602 server mods, 1011 entries; no diorama jar). Build log `server-zip.log`;
+  `build-server-zip.py` exit 0.
+
+### Dedicated server verification
+
+- Fresh boot receipts/logs: `fresh-boot.receipt`, `build.receipt`,
+  `server-zip.log`, `timeline.txt`, `server.out`, `state.txt`, `exit`.
+  Launch 2026-12-16T23:30:33Z (log clock 15:30:33) under
+  `tools/heavy-jvm.py` with gate MemAvailable 12,021,540 kB; `Done (64.456s)` at
+  15:34:56 (23:34:56Z); Tailcraft ready 15:35:07 (23:35:07Z), creating
+  `config/tailcraft.json` (enabled true, 154-char address) and
+  `config/tailcraft/server.key` (421 B, mode 600); save/stop exit 0 at 15:35:15
+  (23:35:15Z). Runtime: Java RSS 9,971,452 kB; Tailcraft helper RSS 27,600 kB;
+  TCP+UDP 25565 listening. No YAMO structure scan; no diorama mod lines and no
+  jar from the removed list scanned; all 8 modified tracked configs byte-identical
+  after boot. The only config correction warnings are the same expected partial
+  defaultconfigs/generated files (`create-server.toml`,
+  `create_submarine-server.toml`, `netherexp-common.toml`,
+  `ntgl-server.toml`, `create_enchantment_industry-server.toml`); error loggers
+  match earlier boots (`minecraft:root / minecraft:item` 1064, `MixinHelper` 795,
+  `RuntimeDistCleaner` 122, `KubeJS` 48, etc.), no watchdog/OOM/Tailcraft error.
+  Fresh boot used default `online-mode=true` and `white-list=true`.
+- Restart boot receipts/logs: `restart-boot.receipt`, `timeline-restart.txt`,
+  `server-restart.out`, `restart-state.txt`. Test copy then set
+  `online-mode=false` and `white-list=false` for the offline Windows LAN test.
+  Launch 2026-12-16T23:35:56Z with gate MemAvailable 12,308,076 kB;
+  `Done (34.053s)` at 15:39:24 (23:39:25Z); Tailcraft ready 15:39:34
+  (23:39:34Z), key SHA-256 `3415bb79...` and address prefix `tcpGFwWCCyTW5zuIxK95`
+  stable; Java RSS 10,151,000 kB; helper RSS 26,856 kB; TCP+UDP 25565 listening.
+  Server left running on `192.168.0.71:25565` for LAN join verification.
+- Built pair served at `http://192.168.0.71:8765/client.mrpack`
+  (48,545,608 B, SHA-256 `fb08eaa9...`) via `diorama-http` and join server via
+  `diorama-join`.
 
 ## Known limits
 
-- Client side of this exact pair remains unverified until the workstation smoke
-  report lands; earlier smoke findings are from the pre-fix train-consolidation
-  client.
+- Diorama removed from this candidate to clear recurring GPU-bake freezes; the
+  14 GB no-Diorama A/B still hit a 102s EMI/TMRV/heap-pressure stall during
+  loading. A 16 GB workstation trial is in progress per user directive (get the
+  pack working first, optimize later); the LAN join test on this candidate is
+  pending the 16 GB result.
 - Other client log follow-ups in `research/client-log-followups-2026-12-16.md`
   (Chunksmith/StreamsReflowing worldgen warnings, EMI initial reload slowness,
   AllTheLeaks 90% heap warning, Diorama tile bake timings) were not changed by
