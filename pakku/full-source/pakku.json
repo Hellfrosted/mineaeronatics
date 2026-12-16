@@ -891,10 +891,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-parallel-tracks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create-big-cannons-advanced-technologies": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -952,10 +948,6 @@
       "update_strategy": "NONE"
     },
     "create-fantasizing-again": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "modern-train-parts": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1723,10 +1715,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-immersive-signals": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create-let-the-adventure-begin": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1739,15 +1727,7 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-threaded-trains": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create-train-parts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-trainutilities": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -2168,10 +2148,6 @@
       "update_strategy": "NONE"
     },
     "almostunified": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "track-api": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

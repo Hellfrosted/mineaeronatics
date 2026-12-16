@@ -1,5 +1,12 @@
 # Changelog
 
+- **Private snapshot (2026-12-16, train consolidation):** Updated Create Train Parts
+  0.6.1 -> 0.7.0 and removed seven overlapping/dependency-heavy train addons
+  (Threaded Trains, Track API, Immersive Signals, Modern Train Parts, Train Utilities,
+  Dual Gauge Track, Parallel Tracks) per user directive. No retained dependents; fresh
+  and restart dedicated boots reached Done, Tailcraft ready, saved, and exited cleanly
+  with zero removed-mod references. Client smoke test pending. [Receipt](research/train-consolidation-2026-12-16.md)
+
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
 - **Private snapshot (2026-12-16, Cablecars + Railways Untold removal):** Removed

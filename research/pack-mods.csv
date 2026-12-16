@@ -94,7 +94,6 @@ Performance,,TooManyRecipeViewers,toomanyrecipeviewers,yFypjcfd,modrinth,pEhG9g9
 Performance,,Veil Bonk,veil-bonk,uS8gMGuE,modrinth,WLqv0cLZ,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,CC: Tweaked,CC: Tweaked Unicode Support,cc-tweaked-unicode-support,rs5qthkA,modrinth,uhTiPJvG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (1.0.4 substituted: 1.0.2 pins CC 1.120.2 exactly)
 Performance,Create,Create: The Air War,create-the-air-war,GMrNnOis,modrinth,moqz93W3,BOTH,yes,in-pack,row 61; receipt in candidate-trials.md
-Performance,Create,Create: Threaded Trains,create-threaded-trains,RYJzdkDr,modrinth,ry1hvo4l,BOTH,yes,in-pack,row 533; receipt in candidate-trials.md
 Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,ENpbCFK1,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md
 World Generation,, Integrated Dungeons and Structures,idas,Z8OZShAU,modrinth,tGToFAx2,BOTH,yes,in-pack,row 348; receipt in candidate-trials.md
 World Generation,,Aether: Basic Ores,aether-basic-ores,XrpsNJah,modrinth,KhqgoxtV,BOTH,yes,in-pack,row 10; receipt in candidate-trials.md
@@ -365,7 +364,6 @@ Content,,The Ancient Trinkets Index [More Magic Series],the-ancient-trinkets-ind
 Content,,Theurgy,theurgy,uOVMgoil,modrinth,8ugUVtxp,BOTH,yes,in-pack,row 639; receipt in candidate-trials.md
 Content,,Thief,thief,dGtSkt4t,modrinth,ktolTeGZ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request)
 Content,,titanium,titanium,,,cIAqzs0n,BOTH,yes,in-pack,row 129
-Content,,Track API,track-api,JMOE5Khs,modrinth,HUL3JKm5,BOTH,yes,in-pack,row 641; receipt in candidate-trials.md
 Content,,TrashSlot,trashslot,,,HY8Ybozd,BOTH,yes,in-pack,row 446
 Content,,treephysics-neoforge-1.21.1-2.4.jar,treephysics-neoforge,nRQrvQIW,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,tryitout-neoforge-0.3.0-beta.jar,tryitout-neoforge,184,curseforge,,BOTH,yes,in-pack,external pin (export-pins.json)
@@ -389,13 +387,12 @@ Content,Create,Create Big Cannons: Going Ballistic,create-big-cannons-going-ball
 Content,Create,Create Nuclear,createnuclear,z611fdf7,modrinth,uTHdAs6t,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (Planetary dep)
 Content,Create,Create Offroad: Narrow Roads,create-offroad-narrow-roads,SFV6RPwE,modrinth,emWZVXrx,BOTH,yes,in-pack,row 73; receipt in candidate-trials.md
 Content,Create,Create Slice & Dice,slice-and-dice,GmjmRQ0A,modrinth,D6mQaFRW,BOTH,yes,in-pack,row 146; receipt in candidate-trials.md
-Content,Create,Create Train Parts,create-train-parts,h0bu4oDk,modrinth,hIS9Wkk7,BOTH,yes,in-pack,row 534; receipt in candidate-trials.md
+Content,Create,Create Train Parts,create-train-parts,h0bu4oDk,modrinth,KSmAPzBl,BOTH,yes,in-pack,row 534; receipt in candidate-trials.md
 Content,Create,create-aerowarptics,create-aerowarptics,1659672,curseforge,CF 8787426,BOTH,yes,in-pack,row 49; receipt in candidate-trials.md
 Content,Create,create-connected,create-connected,,,yCJtp2K0,BOTH,yes,in-pack,row 98
 Content,Create,create-creative-assembly,create-creative-assembly,1531478,curseforge,CF 9023407,BOTH,yes,in-pack,row 66; receipt in candidate-trials.md
 Content,Create,create-cyber-goggles,create-cyber-goggles,,,cZZalEZz,CLIENT,yes,in-pack,row 70
 Content,Create,create-dragons-plus,create-dragons-plus,,,b0u9vk8C,BOTH,yes,in-pack,row 54
-Content,Create,create-dual-gauge-tracks,create-dual-gauge-tracks,1667999,curseforge,CF 9516609,BOTH,yes,in-pack,row 123; receipt in candidate-trials.md
 Content,Create,create-enchantment-industry,create-enchantment-industry,,,L6VSDdC4,BOTH,yes,in-pack,row 55
 Content,Create,create-gunsmithing-aeronautics-combat,create-gunsmithing-aeronautics-combat,1780533,curseforge,CF 9410969,BOTH,yes,in-pack,row 58; receipt in candidate-trials.md
 Content,Create,create-kinetic-grip,create-kinetic-grip,1523676,curseforge,CF 8265245,BOTH,yes,in-pack,row 40; receipt in candidate-trials.md
@@ -418,11 +415,9 @@ Content,Create,Create: FastSchematicCannon,create-fast-schematic-cannon,DebMSCVn
 Content,Create,Create: Food,create-food,4HnO3el1,modrinth,EiBkEYIv,BOTH,yes,in-pack,row 148; receipt in candidate-trials.md
 Content,Create,Create: Garnished,create-garnished,6e2SlzR4,modrinth,EKUHxs6i,BOTH,yes,in-pack,row 527; receipt in candidate-trials.md
 Content,Create,Create: Gunsmithing,cgs,7KCNsGPM,modrinth,AmBZCjMo,BOTH,yes,in-pack,row 57; receipt in candidate-trials.md
-Content,Create,Create: Immersive Signals,create-immersive-signals,OTTtjmrr,modrinth,cxiA1g35,BOTH,yes,in-pack,row 528; receipt in candidate-trials.md
 Content,Create,"Create: Manned Cannons, An Ambush Addon",create-manned-cannons-an-ambush-addon,tBZpk3uU,modrinth,gJpN7C6L,BOTH,yes,in-pack,row 101; receipt in candidate-trials.md
 Content,Create,Create: Metalwork,create-metalwork,q5i9RTSJ,modrinth,d5XvnvRF,BOTH,yes,in-pack,row 651; receipt in candidate-trials.md
 Content,Create,Create: More Girder,create-more-girder,sPg2LVAd,modrinth,24zvpwoC,BOTH,yes,in-pack,row 151; receipt in candidate-trials.md
-Content,Create,Create: Parallel Tracks,create-parallel-tracks,axIhyBdH,modrinth,AKVCHOkH,BOTH,yes,in-pack,row 124; receipt in candidate-trials.md
 Content,Create,Create: Radars,create-radars,BLu2Yqfq,modrinth,ayKJWhGv,BOTH,yes,in-pack,row 99; receipt in candidate-trials.md
 Content,Create,EMI: Create Schematics,emi-create-schematics,5bgqgixq,modrinth,U262CfSF,BOTH,yes,in-pack,row 88; receipt in candidate-trials.md
 Content,Create,Farmer's Delight: Extended,farmers-delight-extended,CxjQ2P6f,modrinth,3zUEyjxn,BOTH,yes,in-pack,row 150; receipt in candidate-trials.md
@@ -509,7 +504,6 @@ Cosmetics & Visuals,,TrafficCraft,trafficcraft,Y1PXWvWn,modrinth,ddJimXLT,BOTH,y
 Cosmetics & Visuals,,Trash Cans,trash-cans,4QrnfueM,modrinth,TbzPls06,BOTH,yes,in-pack,row 165; receipt in candidate-trials.md
 Cosmetics & Visuals,,Traveler's Titles,travelers-titles,JtifUr64,modrinth,2y01mBUy,BOTH,yes,in-pack,row 474; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create Deco,create-deco,sMvUb4Rb,modrinth,qrcMVoBD,BOTH,yes,in-pack,row 120; receipt in candidate-trials.md
-Cosmetics & Visuals,Create,Create Train Utilities (Create Train Doors),create-trainutilities,kVIxLqso,modrinth,MeF3ulWd,BOTH,yes,in-pack,row 537; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Bits 'n' Bobs,create-bits-n-bobs,T8bvmqVZ,modrinth,g9Lmjjc5,BOTH,yes,in-pack,row 12; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Blocks & Bogies,blocks-bogies,j4ARnQwY,modrinth,nC19ZMKK,BOTH,yes,in-pack,row 506; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Design n' Decor,create-design-n-decor,x49wilh8,modrinth,uQsIRky8,BOTH,yes,in-pack,row 125; receipt in candidate-trials.md
@@ -520,7 +514,6 @@ Cosmetics & Visuals,Create,Create: Mixed Casing,create-mixed-casing,wMgXLrSd,mod
 Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wires,VzdCnMqW,modrinth,CbRqaEft,BOTH,yes,in-pack,row 137; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: TFMG Community Edition,tfmg-community-edition,hC1xYvnS,modrinth,o8aSx7yp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Vibrant Vaults,create-vibrant-vaults,hddN8ksR,modrinth,t17qYXjn,BOTH,yes,in-pack,row 133; receipt in candidate-trials.md
-Cosmetics & Visuals,Create,Modern Train Parts,modern-train-parts,YlOA6mdQ,modrinth,l2cuppxH,BOTH,yes,in-pack,row 154; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Rechiseled: Create,rechiseled-create,E6867niZ,modrinth,VnOezhJR,BOTH,yes,in-pack,row 138; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Steam 'n' Rails Neoforge,create-steam-n-rails-1.21.1,L3Jv0QZI,modrinth,czVeSmZo,BOTH,yes,in-pack,row 182; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Propeller Blur,aeronautics-propeller-blur,uKFK3MBp,modrinth,27nROiTP,BOTH,yes,in-pack,row 64; receipt in candidate-trials.md

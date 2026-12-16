@@ -8937,55 +8937,6 @@
       ]
     },
     {
-      "pakku_id": "OfjB8ZLsPnHaVqju",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-parallel-tracks"
-      },
-      "name": {
-        "modrinth": "Create: Parallel Tracks"
-      },
-      "id": {
-        "modrinth": "axIhyBdH"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "create_parallel_tracks-1.0-SNAPSHOT.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21.10",
-            "1.21.11",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
-            "1.21.8",
-            "1.21.9"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/axIhyBdH/versions/AKVCHOkH/create_parallel_tracks-1.0-SNAPSHOT.jar",
-          "id": "AKVCHOkH",
-          "parent_id": "axIhyBdH",
-          "hashes": {
-            "sha512": "27b5f95dff071c2dfa06b1ce7edb80e76f5877727a7f856cc0365ce67281d7e7887800be6437b2f4801d420fb8d2480b3f667d42b49c9a5ad64558d5fe09027c",
-            "sha1": "4e52ffa8c7ff9fde6bbee19f4c6d891a4cc560c2"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 42778,
-          "date_published": "2026-08-25T18:06:16.053940Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "XA6t6c6cfKlf7qJU",
       "type": "MOD",
       "side": "BOTH",
@@ -9583,45 +9534,6 @@
           ],
           "size": 691248,
           "date_published": "2026-12-02T01:06:40.787681Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "BoiWID9Jyt8pbV8s",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "modern-train-parts"
-      },
-      "name": {
-        "modrinth": "Modern Train Parts"
-      },
-      "id": {
-        "modrinth": "YlOA6mdQ"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "moderntrainparts-0.2.5-neoforge-mc1.21.1-cr6.0.10.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "alpha",
-          "url": "https://cdn.modrinth.com/data/YlOA6mdQ/versions/l2cuppxH/moderntrainparts-0.2.5-neoforge-mc1.21.1-cr6.0.10.jar",
-          "id": "l2cuppxH",
-          "parent_id": "YlOA6mdQ",
-          "hashes": {
-            "sha512": "24714dd2ef837333bab65abe264f8fcd6d9341d7e61aea90cf2c430117e50fe85e749024af7f12016f326fa779fa16606c33cd588dc1cd060c374dc39230fc01",
-            "sha1": "c9ef5ef4ea311bbffbb4939d9a23c10455dfe8cd"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 1017530,
-          "date_published": "2026-08-27T17:42:32.992812Z"
         }
       ]
     },
@@ -17274,43 +17186,6 @@
       ]
     },
     {
-      "pakku_id": "RhY6iLprgVC1ViVO",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-immersive-signals"
-      },
-      "name": {
-        "modrinth": "Create: Immersive Signals"
-      },
-      "id": {
-        "modrinth": "OTTtjmrr"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "extended-signals-common-1.9.35-beta-git-70c423f-t2026-10-24T12-12-05.127942200Z-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/OTTtjmrr/versions/cxiA1g35/extended-signals-common-1.9.35-beta-git-70c423f-t2026-10-24T12-12-05.127942200Z-1.21.1.jar",
-          "id": "cxiA1g35",
-          "parent_id": "OTTtjmrr",
-          "hashes": {
-            "sha512": "f9c3557e454dfb178d3effcc1b6b1835484ab179376cd90b43ed5f7f9427167bdf94c98e21862cd9a4bf4009660411a916b373aeeb5753512fdc2d3e39d4d337",
-            "sha1": "2778592302ec91bf89e988dc494dbcbfc87d1d0a"
-          },
-          "required_dependencies": [],
-          "size": 615184,
-          "date_published": "2026-10-24T12:24:15.444715Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "iL4XdnPz30uDBD02",
       "type": "MOD",
       "side": "BOTH",
@@ -17426,45 +17301,6 @@
       ]
     },
     {
-      "pakku_id": "bJUVaCfH9ZXrfhl5",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-threaded-trains"
-      },
-      "name": {
-        "modrinth": "Create: Threaded Trains"
-      },
-      "id": {
-        "modrinth": "RYJzdkDr"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "createthreadedtrains-neoforge-1.21.1-1.0.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/RYJzdkDr/versions/ry1hvo4l/createthreadedtrains-neoforge-1.21.1-1.0.0.jar",
-          "id": "ry1hvo4l",
-          "parent_id": "RYJzdkDr",
-          "hashes": {
-            "sha512": "93511d32e8c7484fdcfd90646d48f297ba3188788e0ea6412900be38ae6b82e69bc131bbb011519b52ac0728a7dfd531c0ac356a7935335c06f691ad20e38c69",
-            "sha1": "1dec765e324bf968a1685a173aff5a13c11d0856"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 77249,
-          "date_published": "2025-11-10T23:30:57.777607Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "Ea9EesPdPtqMbndS",
       "type": "MOD",
       "side": "BOTH",
@@ -17480,7 +17316,7 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "create_train_parts-0.6.1-1.21.1-6.0.10-281.jar",
+          "file_name": "create_train_parts-0.7.0-1.21.1-6.0.10-281.jar",
           "mc_versions": [
             "1.21.1"
           ],
@@ -17488,59 +17324,18 @@
             "neoforge"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/h0bu4oDk/versions/2QHL2t0N/create_train_parts-0.6.1-1.21.1-6.0.10-281.jar",
-          "id": "hIS9Wkk7",
+          "url": "https://cdn.modrinth.com/data/h0bu4oDk/versions/KSmAPzBl/create_train_parts-0.7.0-1.21.1-6.0.10-281.jar",
+          "id": "KSmAPzBl",
           "parent_id": "h0bu4oDk",
           "hashes": {
-            "sha512": "954c8610927c6d8e442a7f021fc4d224f3ced19702515d8ad33eb214e8fab3ddf35290af0084e5a3721a462e369d134f146b5510a1368e51481bff4d55a24ad8",
-            "sha1": "dcda1ecbe4b0dd59bd5b6df152a65b537bc61f4d"
+            "sha512": "9284b4fbd94af348e390a20cc1723b218535961980440889be91c25986048761a425038e5d6979921152c655e585f77044c9a5d58c32847c0bb2d140420e146d",
+            "sha1": "369292fd77f4078ebc15c0a8f1d2e4a5eac9326b"
           },
           "required_dependencies": [
             "LNytGWDc"
           ],
-          "size": 1301674,
-          "date_published": "2026-11-23T17:08:42.002694Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "cXn5IwjUQs69vTLT",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-trainutilities"
-      },
-      "name": {
-        "modrinth": "Create Train Utilities (Create Train Doors)"
-      },
-      "id": {
-        "modrinth": "kVIxLqso"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "trainutilities-neoforge-3.1.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/kVIxLqso/versions/MeF3ulWd/trainutilities-neoforge-3.1.0.jar",
-          "id": "MeF3ulWd",
-          "parent_id": "kVIxLqso",
-          "hashes": {
-            "sha512": "a892b0b06947830c01639ac1ecc026b6d974a73911589061c560216a8f3e82de9a8e7794c88d594a37fc39aed77f1e94500bf29b953be1dd7bd51880adf1ae79",
-            "sha1": "6a95dd0e71052cc040538d3ee8a4668fbb01ae4f"
-          },
-          "required_dependencies": [
-            "lhGA9TYQ",
-            "sbIsGaOV",
-            "LNytGWDc"
-          ],
-          "size": 5053928,
-          "date_published": "2026-08-16T20:46:07.268644Z"
+          "size": 1630977,
+          "date_published": "2026-12-16T16:56:25.744851Z"
         }
       ]
     },
@@ -21634,43 +21429,6 @@
           ],
           "size": 295093,
           "date_published": "2026-05-22T13:21:55.264117Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "WrdxoNsRvRB7nknJ",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "track-api"
-      },
-      "name": {
-        "modrinth": "Track API"
-      },
-      "id": {
-        "modrinth": "JMOE5Khs"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "TrackAPI-1.21.1-neoforge-1.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/JMOE5Khs/versions/HUL3JKm5/TrackAPI-1.21.1-neoforge-1.3.jar",
-          "id": "HUL3JKm5",
-          "parent_id": "JMOE5Khs",
-          "hashes": {
-            "sha512": "b79e5962e0fd9beffd158022278f31ea504c798b10ba652c8136217bc65c841ddd1a14cadd0da8398d9eb85603cb1ffe947180d6b5ca8c68eb4522e390a5289c",
-            "sha1": "7519b5b6b0d428d8aea73ded287085d372ec279c"
-          },
-          "required_dependencies": [],
-          "size": 8850,
-          "date_published": "2026-06-14T08:23:55.036812Z"
         }
       ]
     },

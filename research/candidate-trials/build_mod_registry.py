@@ -167,6 +167,13 @@ REMOVED = {
     "!!!Graphene-2.1.1-1.21-1.21.1-NeoForge.jar": "user directive 2026-12-16: remove Graphene (redundant particle/entity optimizations)",
     "particle_core-0.3.3+1.21+neoforge.jar": "user directive 2026-12-16: remove Particle Core (keep AsyncParticles)",
     "noseenotick-2.0.0.jar": "user directive 2026-12-16: remove No See, No Tick (ServerCore covers activation range)",
+    "createthreadedtrains-neoforge-1.21.1-1.0.0.jar": "user directive 2026-12-16: train consolidation (thread-safety freeze risk)",
+    "TrackAPI-1.21.1-neoforge-1.3.jar": "user directive 2026-12-16: train consolidation (unused library)",
+    "extended-signals-common-1.9.35-beta-git-70c423f-t2026-10-24T12-12-05.127942200Z-1.21.1.jar": "user directive 2026-12-16: train consolidation (no content pack installed)",
+    "moderntrainparts-0.2.5-neoforge-mc1.21.1-cr6.0.10.jar": "user directive 2026-12-16: train consolidation (pantograph role now in Create Train Parts 0.7.0)",
+    "trainutilities-neoforge-3.1.0.jar": "user directive 2026-12-16: train consolidation (overlapping passenger-stock addon)",
+    "create_dual_guage_track-2.0.1-neoforge-1.21.1.jar": "user directive 2026-12-16: train consolidation (narrow-gauge niche; ARR notice)",
+    "create_parallel_tracks-1.0-SNAPSHOT.jar": "user directive 2026-12-16: train consolidation (snapshot jar, provenance-thin)",
 }
 
 REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible after removal
@@ -278,6 +285,8 @@ SLUG_ALIAS = {
 REMOVED_SLUG = {
     "copycats": REMOVED["copycats-3.0.11+mc.1.21.1-neoforge.jar"],
     "create-railways-navigator": "user directive 2026-12-16: remove Create Railways Navigator",
+    "create-cablecars": "user directive 2026-12-16: purge Create Cablecars (re-entry heap/tick stall on preliminary workstation pack)",
+    "railways-untold": "user directive 2026-12-16: remove until out of beta and open source (first-entry worldgen tick stall)",
 }
 
 
@@ -422,7 +431,8 @@ def main():
     for row, d in decisions.items():
         q = queue.get(row, {})
         r = rec()
-        r["slug"] = SLUG_ALIAS.get(d["slug"].lower(), d["slug"].lower())
+        slug = str(d.get("slug") or "").lower()
+        r["slug"] = SLUG_ALIAS.get(slug, slug)
         r["project_id"] = q.get("project_id", "")
         r["source"] = (
             "curseforge"

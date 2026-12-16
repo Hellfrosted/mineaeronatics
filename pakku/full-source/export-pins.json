@@ -277,18 +277,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/create_dual_guage_track-2.0.1-neoforge-1.21.1.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/9516/609/create_dual_guage_track-2.0.1-neoforge-1.21.1.jar"
-      ],
-      "fileSize": 1003824,
-      "hashes": {
-        "sha1": "c663b8c9d434dcbbfcdf804c5fc9efc03d573508",
-        "sha512": "17411065d3b4a8555986eb3cf03a5e588b3c4c50d35eff8c385684ab9b40bce6e1d1a5b0628d4a7ae1378715a2721a482377f27aa09811f5e50ead3e98673675"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/ballastmod-0.1.1.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8870/309/ballastmod-0.1.1.jar"
