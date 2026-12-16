@@ -2,6 +2,39 @@
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **Private snapshot (2026-12-16, combined removal candidate):** Final combined pair
+  removes Very Many Players, Sable VMP Compatibility, Create Railways Navigator, Chipped,
+  Athena, Graphene, Particle Core, and No See, No Tick; keeps AsyncParticles/OBE; disables
+  Adaptive Performance Tweaks' remaining automatic features; fixes Aeronautical Explorations
+  into the client export; and integrates Tailcraft 0.1.0 (TCP-only helper caveat). Fresh and
+  restart dedicated boots reached `Done`, Tailcraft ready, saved, and exited cleanly with
+  zero view-distance flapping. Client join/GUI untested. [Receipt](research/redundancy-removal-2026-12-16.md)
+
+- **Private snapshot (2026-12-16, redundant performance cleanup):** Removed Graphene,
+  Particle Core, and No See, No Tick (user request; kept AsyncParticles and OBE), cleaned
+  the stale Better Block Entities list rows, and disabled Adaptive Performance Tweaks'
+  automatic items, spawn, experience-orbs, and gamerule features so ServerCore remains
+  the single dynamic owner. Dependency scan found no retained dependents; intended for
+  the combined pair build and boot verification. [Receipt](research/redundancy-removal-2026-12-16.md)
+
+- **Private snapshot (2026-12-16, Chipped purge + EveryCompat blacklist):** Removed
+  Chipped 4.0.2 and its Chipped-only library Athena 4.0.6 (user request). Added
+  EveryCompat's module blacklist for Rechiseled (Chipped is removed from the pack). No
+  retained mod requires Chipped or Athena. Fresh dedicated server boot verified clean and
+  EveryCompat logged no Chipped/Rechiseled modules. [Receipt](research/chipped-removal-2026-12-16.md)
+
+- **Private snapshot (2026-12-16, VMP/Railways removal):** Removed Very Many Players
+  (NeoForge), Sable VMP Compatibility, and Create Railways Navigator (user request).
+  Dependency scan over the remaining server JARs found no retained dependents.
+  [Receipt](research/vmp-railways-removal-2026-12-16.md)
+
+- **Private snapshot (2026-12-15, Tailcraft integration + holds):** Integrated Tailcraft
+  0.1.0 from the pinned source build (client/server; config auto-creates per server).
+  Known limit: the helper forwards TCP only, so Sable's UDP authentication does not work
+  through the Tailcraft address. Manned Cannons 2.0.1 failed boot and was rolled back to
+  0.1.5; Photon Editor held at 2.1.4. Server launch profile collected and analyzed.
+  [Receipt](research/pack-integration-2026-12-15.md)
+
 - **Private snapshot (2026-12-15, APT distance fix):** Disabled Adaptive Performance Tweaks' dynamic view and simulation distance features; ServerCore remains the single dynamic owner. Server-only boot showed view-distance flapping eliminated (200 → 2 post-Done changes) and the simulation-distance overlap warning gone. Fresh dedicated server boot verified clean. [Receipt](research/apt-distance-config-2026-12-15.md)
 
 - **Private snapshot (2026-12-15, map cleanup):** Removed Map Atlases 1.21-7.0.1 (user request).

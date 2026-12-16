@@ -24,7 +24,8 @@ geology_fixes="$candidate/../overrides/openloader/minea-geology-fixes"
 openloader_packs="$scratch/source/.pakku/overrides/config/openloader/packs"
 mkdir -p -- "$openloader_packs"
 cp -R -T -- "$geology_fixes" "$openloader_packs/minea-geology-fixes"
-(cd "$scratch/source" && java -jar "$jar" export)
+# The native serverpack download is unused: build-server-zip.py uses the projected server.mrpack.
+(cd "$scratch/source" && java -jar "$jar" export --no-server)
 shopt -s nullglob
 native=("$scratch/source/build/modrinth/"*.mrpack)
 if [[ ${#native[@]} != 1 ]]; then

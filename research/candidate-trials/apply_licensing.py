@@ -270,6 +270,9 @@ def enrich_row(row):
         return SPECIAL[slug_l]
     if row.get('name') == 'mineaero-shipregistry-shim-1.0.0.jar':
         return ('unknown','','','own local embedded shim JAR (not third-party)')
+    if row.get('name') == 'Tailcraft':
+        return ('local_source_build', 'BSD-3-Clause', 'https://github.com/Hellfrosted/tailcraft',
+                'private source build at c00a0c7; JAR embeds license and dependency notices; distribution gate blocked')
     if row.get('in_pack') == 'yes' and row.get('version_pin') in lock_by_version:
         lic, url = lock_by_version[row['version_pin']]
         notes = 'OSL-3.0 but pinned file is Modrinth-hosted, so on-Modrinth status governs' if lic == 'OSL-3.0' else ''
@@ -347,7 +350,7 @@ def process(path, append_missing):
         if slug not in have_slugs:
             rows.append(dict(arow))
             have_slugs.add(slug)
-    if append_missing and 'complexity-analyzer' not in have_slugs:
+    if append_missing and 'complexity-analyzer' in lock_info and 'complexity-analyzer' not in have_slugs:
         lic, url, pid = lock_info['complexity-analyzer']
         rows.append(dict(category='Content', parent_mod='', name='Complexity Analyzer',
                          slug='complexity-analyzer', project_id=pid, source='modrinth',

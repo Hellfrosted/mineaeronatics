@@ -5385,89 +5385,6 @@
       ]
     },
     {
-      "pakku_id": "A8YMqGKAqE8O2bmu",
-      "type": "MOD",
-      "side": "SERVER",
-      "slug": {
-        "modrinth": "very-many-players-neoforge"
-      },
-      "name": {
-        "modrinth": "Very Many Players (NeoForge)"
-      },
-      "id": {
-        "modrinth": "Qm8qDPDy"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "vmp-neoforge-mc1.21.1-0.2.0+beta.7-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "alpha",
-          "url": "https://cdn.modrinth.com/data/Qm8qDPDy/versions/21419Ub4/vmp-neoforge-mc1.21.1-0.2.0+beta.7-neoforge.jar",
-          "id": "21419Ub4",
-          "parent_id": "Qm8qDPDy",
-          "hashes": {
-            "sha512": "bb088956bdf65a859302a0baf282b9f6fc51109829a34f07cc52da8c04fddac325003ab3a05b4eca4199669275c8487f1b54a362a0e256a6503087cf8e467d42",
-            "sha1": "a053a04b6bdd1c73e2d8fc6c4cf99419b1be0492"
-          },
-          "required_dependencies": [],
-          "size": 467555,
-          "date_published": "2026-08-30T18:38:58.486802Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "kRhJNAlj4e7XbaxT",
-      "pakku_links": [
-        "xWGGvzJmB1o47CHZ",
-        "NmDYKBX3De1y7k6q"
-      ],
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "sable-vmp-compatibility"
-      },
-      "name": {
-        "modrinth": "Sable VMP Compatibility"
-      },
-      "id": {
-        "modrinth": "RuZTms4v"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "vmp_sable_compat-1.0.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/RuZTms4v/versions/UD1oU2dl/vmp_sable_compat-1.0.0.jar",
-          "id": "UD1oU2dl",
-          "parent_id": "RuZTms4v",
-          "hashes": {
-            "sha512": "e6e5c829e05929a26ff9861c6fcaada5f429e22769069540646b40b49c95a600b277360629eda00b86c96ebacf067282c8c44135956abdcd8d323f0164520c71",
-            "sha1": "3de075b6199c9dc2143ba51884f7db54e1c5253d"
-          },
-          "required_dependencies": [
-            "wnEe9KBa",
-            "T9PomCSv",
-            "Aqlf1Shp",
-            "u58R1TMW"
-          ],
-          "size": 8359,
-          "date_published": "2026-07-24T18:21:37.145399Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "3O8zuI1PJUGUfdpJ",
       "type": "MOD",
       "side": "SERVER",
@@ -8940,43 +8857,6 @@
           ],
           "size": 215248,
           "date_published": "2026-12-14T05:23:10.109606Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "w2mshuJFeV8SMQNq",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-railways-navigator"
-      },
-      "name": {
-        "modrinth": "Create Railways Navigator"
-      },
-      "id": {
-        "modrinth": "Dq3STxps"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/Dq3STxps/versions/yutkbx5l/createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar",
-          "id": "RE5hZMo7",
-          "parent_id": "Dq3STxps",
-          "hashes": {
-            "sha1": "aa3e6b60b89a29aefd0a9bb9781195f71affdbb5",
-            "sha512": "a8382196254eb9ec60c2eaacdd7519c715e925222c4f938db0ebad18644a1e7e798b02605c81a19d3daff2ec5c63c0f0d018362002cd948f90f47c07e7a46ee5"
-          },
-          "required_dependencies": [],
-          "size": 4677603,
-          "date_published": "2026-11-28T14:20:32.340040Z"
         }
       ]
     },
@@ -12812,8 +12692,7 @@
             "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472"
           },
           "required_dependencies": [
-            "ordsPcFz",
-            "RSeLon5O"
+            "ordsPcFz"
           ],
           "size": 2392720,
           "date_published": "2026-10-26T00:35:58.371552Z"
@@ -14147,47 +14026,6 @@
           "required_dependencies": [],
           "size": 2051671,
           "date_published": "2026-11-30T08:08:46.958197Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "rWR7VA5LsBp6Au5O",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "particle-core"
-      },
-      "name": {
-        "modrinth": "Particle Core"
-      },
-      "id": {
-        "modrinth": "RSeLon5O"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "particle_core-0.3.3+1.21+neoforge.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/RSeLon5O/versions/2QF4NhZD/particle_core-0.3.3+1.21+neoforge.jar",
-          "id": "2QF4NhZD",
-          "parent_id": "RSeLon5O",
-          "hashes": {
-            "sha512": "bf14200f4f279c2c5f5a50e09ef561f34463848fde507cb5930e4f4dbfed107697387ce030593be37a14da73cc459b0901928466fb44b2c2a387c584f38ec489",
-            "sha1": "f859d68818e522fb00056d3ed1603ca4300eb681"
-          },
-          "required_dependencies": [
-            "ordsPcFz",
-            "hYykXjDp"
-          ],
-          "size": 138375,
-          "date_published": "2026-02-05T19:48:24.325701Z"
         }
       ]
     },
@@ -16882,83 +16720,6 @@
       ]
     },
     {
-      "pakku_id": "i1wxB1XJcCfOR833",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "chipped"
-      },
-      "name": {
-        "modrinth": "Chipped"
-      },
-      "id": {
-        "modrinth": "BAscRYKm"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "chipped-neoforge-1.21.1-4.0.2.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar",
-          "id": "eqVowbGc",
-          "parent_id": "BAscRYKm",
-          "hashes": {
-            "sha512": "f3083b01267e7c674c4b42f45a317c93ee7723443cba2051fe5bc593638b533b0fe90699e2101661c934dff458eab693cce4e188533bfe977778c249563a2fa5",
-            "sha1": "6f5395f58139802edfde7cb9170279f92f291971"
-          },
-          "required_dependencies": [
-            "b1ZV3DIJ",
-            "G1hIVOrD"
-          ],
-          "size": 15020578,
-          "date_published": "2024-10-15T00:52:59.640076Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "UcUqUnQAsUMHsLa8",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "athena-ctm"
-      },
-      "name": {
-        "modrinth": "Athena"
-      },
-      "id": {
-        "modrinth": "b1ZV3DIJ"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "athena-neoforge-1.21.1-4.0.6.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/dJgL278E/athena-neoforge-1.21.1-4.0.6.jar",
-          "id": "dJgL278E",
-          "parent_id": "b1ZV3DIJ",
-          "hashes": {
-            "sha512": "ab40a306a26ce834daae921a1e87768cd2538a4bfe27a4480f97af854084cc334e7416b1bd0b7583834a32a86951283f29fd4b1df7b98a967a6b26a3ec05e2cf",
-            "sha1": "4bcbdf388bd5e387beca7c627224aac33584b55b"
-          },
-          "required_dependencies": [],
-          "size": 99944,
-          "date_published": "2026-05-09T08:07:38.102112Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "Rcw60CtN363kvbs5",
       "type": "MOD",
       "side": "BOTH",
@@ -19017,47 +18778,6 @@
       ]
     },
     {
-      "pakku_id": "qMqhWcpWkdZlYL89",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "graphene"
-      },
-      "name": {
-        "modrinth": "Graphene"
-      },
-      "id": {
-        "modrinth": "rmZ2S4Yi"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "!!!Graphene-2.1.1-1.21-1.21.1-NeoForge.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/rmZ2S4Yi/versions/tJWeR9F1/!!!Graphene-2.1.1-1.21-1.21.1-NeoForge.jar",
-          "id": "tJWeR9F1",
-          "parent_id": "rmZ2S4Yi",
-          "hashes": {
-            "sha512": "b95d94e861ed79479eb880a096a6cc59a616aed57718f924b3cf631257097f1b4047ec2261d52402f50549bf0ca56121c68b05872f7f1c6b4d828d19c00479a5",
-            "sha1": "792d6b3848d242088f6271e5d07571a23dd85cfe"
-          },
-          "required_dependencies": [
-            "9s6osm5g",
-            "ohNO6lps"
-          ],
-          "size": 1456934,
-          "date_published": "2025-10-28T12:36:47.772863Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "vX0IG0hwLevbn128",
       "type": "MOD",
       "side": "BOTH",
@@ -20557,44 +20277,6 @@
           "required_dependencies": [],
           "size": 81559,
           "date_published": "2025-05-02T14:15:22.567258Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "S4bN2jSi66FpVSxD",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "no-see-no-tick"
-      },
-      "name": {
-        "modrinth": "No See, No Tick"
-      },
-      "id": {
-        "modrinth": "G3Ib70DM"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "noseenotick-2.0.0.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/G3Ib70DM/versions/jfiXrYaK/noseenotick-2.0.0.jar",
-          "id": "jfiXrYaK",
-          "parent_id": "G3Ib70DM",
-          "hashes": {
-            "sha512": "a180f7b7dceedbbe965226f7a9803a44801d45c67ac4cdd6f6ae82342c79914cbfe772813bd2c15603d8e16eec31b4ce3ea5fbfafcc8edb165b74af9b123a017",
-            "sha1": "ad89cbdbd0c7d2a2932a8da336323aba27d0771f"
-          },
-          "required_dependencies": [],
-          "size": 145823,
-          "date_published": "2024-08-22T05:13:57.582425Z"
         }
       ]
     },

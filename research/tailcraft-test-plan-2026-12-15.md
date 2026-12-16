@@ -1,16 +1,16 @@
 # Tailcraft test plan — SUPERSEDED / COMPLETED (2026-12-15)
 
-Status: **completed as far as the Debian-only environment allows**; results and
-receipts are in `research/tailcraft-test-2026-12-15.md` and the live tests in
-commit `2831814`. Remaining untested items are listed there (full client GUI
-join, lower-permission live denial, client-without-JAR, LAN-open temporary
-address). **Do not integrate Tailcraft into the pack unless the user approves
-after reviewing results.**
-Tailcraft is not currently in the pack (0 lock/pakku/export-pin refs);
-candidate artifact is the separate workspace build
-`/home/debian/.t3/projects/tailcraft/run/tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar`
-(record its SHA-256, UPSTREAM.md source ref/commit, and helper binaries at
-execution time).
+Status: **superseded by results and integration.** The test matrix below ran as
+far as the Debian-only environment allowed; results and receipts are in
+`research/tailcraft-test-2026-12-15.md`, live tests in commit `2831814`, and
+the user approved integration after review. Tailcraft is now embedded in the
+pack candidate (both sides) from source build
+`/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar`
+(sha256 `c6695c70…c466`, source HEAD `c00a0c7`, upstream RefinedChicken commit
+`31328bf1…`); see the integration record. Remaining untested items are listed
+in the test record (full client GUI join, lower-permission live denial,
+client-without-JAR, LAN-open temporary address; Sable UDP auth is known not to
+traverse Tailcraft's TCP-only tunnel).
 
 ## Setup
 - Fresh isolated pair: new dedicated-server directory (from current

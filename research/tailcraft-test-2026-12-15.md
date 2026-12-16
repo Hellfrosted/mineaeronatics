@@ -1,6 +1,6 @@
 # Tailcraft isolated test — 2026-12-15/16
 
-Status: server/operator/helper-tunnel phase COMPLETE on Debian; client GUI phase COMPLETE on Debian with dev client + minimal Sable/Tailcraft pack client (single-player LAN sharing, server-list ping, TCP tunnel join). Full-pack client join, failure toast, idle-close, and full Sable UDP authentication through the tunnel remain UNTESTED. No pack integration; test artifacts live under `/var/opencode-tmp/`.
+Status: server/operator/helper-tunnel phase COMPLETE on Debian; client GUI phase COMPLETE on Debian with dev client + minimal Sable/Tailcraft pack client (single-player LAN sharing, server-list ping, TCP tunnel join). Full-pack client join, failure toast, idle-close, and full Sable UDP authentication through the tunnel remain UNTESTED. No pack integration at test time; the user approved integration after reviewing these results (integration record: `research/pack-integration-2026-12-15.md`). Test artifacts live under `/var/opencode-tmp/`.
 
 Plan: `research/tailcraft-test-plan-2026-12-15.md`.
 
