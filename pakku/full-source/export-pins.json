@@ -61,14 +61,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/cbcaeronauticsmissiles-0.2.0.jar",
+      "path": "mods/cbcaeronauticsmissiles-0.2.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8746/555/cbcaeronauticsmissiles-0.2.0.jar"
+        "https://edge.forgecdn.net/files/10098/316/cbcaeronauticsmissiles-0.2.1.jar"
       ],
-      "fileSize": 1112814,
+      "fileSize": 1112855,
       "hashes": {
-        "sha1": "0c6c2322d038bb97a1abfb99d1cba6134fc783f5",
-        "sha512": "ab6e7762b987ad1e90ec5dc53f01931a95cd7a34eef17f73a50fc623209922047c0602e4c9d8792c93f773335c2614d4326310cb893a553b1a7fc4179cb03903"
+        "sha1": "cb4864f457b8b03a3e5ba25f845b130738571893",
+        "sha512": "9c1794c29475f54417252cabbf9181b76c5d9ee7a3319a17d45137743836c9a8be4a02d171dbb9e93c841a5934c883e6bd66ed04e9d34f14c10ac82806835fc0"
       },
       "side": "BOTH"
     },
@@ -85,14 +85,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/aerowarptics-1.3.0.jar",
+      "path": "mods/aerowarptics-1.4.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8787/426/aerowarptics-1.3.0.jar"
+        "https://edge.forgecdn.net/files/9953/657/aerowarptics-1.4.0.jar"
       ],
-      "fileSize": 940554,
+      "fileSize": 3941786,
       "hashes": {
-        "sha1": "1f09a04ce7d09145090ba1f6f2063568f34031b4",
-        "sha512": "dc9a733b1026830a6932f3aa930b3fb2e02b70b77514a7a3ea0772f2c4f4fbe356129feaef8158fe350e2f289c29eabc1a1ce48cf6eff1477e2a9635e33ad7c6"
+        "sha1": "1a154624d2e0ae73d1ad33c6a3b1b8ce4b2570b6",
+        "sha512": "cb21c517c5fc5adcc8ac64a0d9e1407a6232bc0f51187aebc29550eb6a968e0db998564ffb0757a8f41ef18b1b57d053ea807572ee6dafb6c104f599bd99db3d"
       },
       "side": "BOTH"
     },
@@ -145,26 +145,26 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.5.1.jar",
+      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9736/687/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.5.1.jar"
+        "https://edge.forgecdn.net/files/10218/974/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar"
       ],
-      "fileSize": 25567733,
+      "fileSize": 25872399,
       "hashes": {
-        "sha1": "5d5a5402499b784195daf2f5eb4eeaeb32de9061",
-        "sha512": "18d2223e43deb606678c13261114a2ba3637a81bcfe16a29e23166fefbb6d1157e0f8a0281b62f5d198aaa67f85ba6913c004e08ffbd7933484ed54a9169b22c"
+        "sha1": "c33398469b217acb36cd140045078c533526833a",
+        "sha512": "fb241753cc222abb1575b000af387e0436784a9ec4b0c12d9f17216bb1ce756e5010f888b4b0a3a7590956e58bd10e1d9c5825bfeb24b5b6b4a16899bf1dc72f"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/create-roboleg-1.21.1-0.2.171.jar",
+      "path": "mods/Create_Step_Up-1.21.1-0.3.4.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9567/494/create-roboleg-1.21.1-0.2.171.jar"
+        "https://edge.forgecdn.net/files/10115/132/Create_Step_Up-1.21.1-0.3.4.jar"
       ],
-      "fileSize": 989747,
+      "fileSize": 1756393,
       "hashes": {
-        "sha1": "c632523ac2f6cadbda687d3cb07e9cf655c9da3b",
-        "sha512": "4c2313873410b31fab3b0f2c4bfc926f907e0b2605c84bc949aa4b0d7a5815d6350bc88e03d5b5e038c7d141b5b0f9d20a2306d21ed13e4f8408262e834681e7"
+        "sha1": "40348ab387dd3dceb83466f7ff7fdb72a04f6695",
+        "sha512": "d1c5eb5c5619db58ef2d35128209d7c3ed25b4a4c7d279909e76f47398ad2360b7b5f54dab3b207b014fe31ccedc9d87aff3acac0efca9ba586c8e7cedd2e832"
       },
       "side": "BOTH"
     },
@@ -193,50 +193,50 @@
       "side": "SERVER"
     },
     {
-      "path": "mods/thaumic_aeronautics-1.21.1-1.0.3.jar",
+      "path": "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9655/614/thaumic_aeronautics-1.21.1-1.0.3.jar"
+        "https://edge.forgecdn.net/files/10156/669/thaumic_aeronautics-1.21.1-1.1.0.jar"
       ],
-      "fileSize": 730694,
+      "fileSize": 743516,
       "hashes": {
-        "sha1": "a4e53813110519e82d9eac9f92f37fe842e28e6c",
-        "sha512": "48ff4eed6da3ef018a6578fdb42232a5584efd44387f8fdc7d7274e2b335323c20262e85fec9826f5172a5859ed7130fec51b272d3a1c933e3a26c53a73df9d6"
+        "sha1": "fb0ee11553fc915fa3fecb8347bdcfc4126096a5",
+        "sha512": "e6b253863a5a34102828a8f2355e280a81c1f5e2b7d11cc0532891243d9891f5428bba792f751c684cef7f9ea3395723588ef272b61a13fa9b3935e4e6a78e19"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/thaumaturge-1.21.1-NeoForge-1.1.0.jar",
+      "path": "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9452/543/thaumaturge-1.21.1-NeoForge-1.1.0.jar"
+        "https://edge.forgecdn.net/files/9815/157/thaumaturge-1.21.1-NeoForge-1.1.1.jar"
       ],
-      "fileSize": 33840402,
+      "fileSize": 34016795,
       "hashes": {
-        "sha1": "89c6320f8dc0b50b72ee1e6d38314e7573beb316",
-        "sha512": "2366e5c089dce26aae4344eb6d36afc8c59a76209a2e9428d20d678d0ec0aeb7354cfc79a8770db80e7a94219b542aeb2663e8aa51fdd6dc488c69a70bbcd128"
+        "sha1": "4709549ec4f0dc3b185095a8f4f7d30bd8108675",
+        "sha512": "182f280b0efc2ec3b97dab0923e6e8b6cfc62db5c502becaec9983701affee78c4aade417c36db14b5117ea8e3f70733899a61ffa080a557c0d1ba66a11b072e"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/casters_gauntlet-1.21.1-1.2.1.jar",
+      "path": "mods/casters_gauntlet-1.21.1-1.3.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9617/906/casters_gauntlet-1.21.1-1.2.1.jar"
+        "https://edge.forgecdn.net/files/9817/629/casters_gauntlet-1.21.1-1.3.0.jar"
       ],
-      "fileSize": 130713,
+      "fileSize": 140803,
       "hashes": {
-        "sha1": "677de47c4111505dd2150feb02afd15a004e455a",
-        "sha512": "593ed37f2d7b0ff74a182a7ab159a458c23a38f4ee2628fc5bc6fefdfa9a4357aab32c31921182430258205883bfc6223786c87af873b9dda6313919f4d64573"
+        "sha1": "e4f8df8c50adfa93c1ba9e5102b9de0ccd43b087",
+        "sha512": "7928c8a810c056b534ba9426958db86a86762f1a419d9b9d63b6d959eea1c7c86a18757c1ca5fab21368da1c7c7b630871e6a9d4fdf889fb7b393fce41a89b46"
       },
       "side": "BOTH"
     },
     {
       "path": "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9664/354/thaumaturge_tinkerer-1.21.1-0.5.jar"
+        "https://edge.forgecdn.net/files/9905/587/thaumaturge_tinkerer-1.21.1-0.5.jar"
       ],
-      "fileSize": 2575854,
+      "fileSize": 2575853,
       "hashes": {
-        "sha1": "16a4780d20e6458fc8f573618f9fc19d094f7954",
-        "sha512": "bca66436d3497177f2747876c365b930a237cf02b8dd21c8a423f434822a42d4fa2088bca26ee18e514380c570270c2b27ea3e9c319bd626dd54aef241edf5d5"
+        "sha1": "9d7058c4ef6d6974d8b6f5e677d451b1a25ff29c",
+        "sha512": "eded689d80b19c543c21e98306f6aaa03ca02fde6eeccf18b359c531efe7b69cedebc041f6290cdaa44f04b5a861c1769708691a531c44779f0fbabe2748e3bd"
       },
       "side": "BOTH"
     },
@@ -253,26 +253,26 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.4.0.jar",
+      "path": "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9682/633/ThaumaturgeOptimization-1.21.1-NeoForge-1.4.0.jar"
+        "https://edge.forgecdn.net/files/10342/544/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar"
       ],
-      "fileSize": 480986,
+      "fileSize": 527044,
       "hashes": {
-        "sha1": "240df6822e23894827545c4c780c1308f40b6ab4",
-        "sha512": "db01e23c8d4497ffe0c951e59a8ca6a49edde09096e03e0f67efe7a9ba6bf30cca137ff52db4e1b035ed1675b8b6f770b29b2ff9d7b95bac9228e7b22f624d96"
+        "sha1": "df412d7b435b34631840e804204f1b249a2df238",
+        "sha512": "da21cc4fca85b7fc9625cb91bd685673edd6486249cedaf6a05b6f93e23ef74f9aa52e39b20c8fd0d2468b603ffe26432d4ff9791fe8c363fd940fbfacbd62d9"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/cablecars-1.1.1.jar",
+      "path": "mods/cablecars-1.1.2.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9741/195/cablecars-1.1.1.jar"
+        "https://edge.forgecdn.net/files/9849/211/cablecars-1.1.2.jar"
       ],
-      "fileSize": 1891235,
+      "fileSize": 2120554,
       "hashes": {
-        "sha1": "6f53c8b1c857a96fee8639f32e47004f7566ac22",
-        "sha512": "4509440799a9b18fce61f834d5fd5b3a6b1f60e8ced688f445d08462f70ce9a50ef70390dbbf355dbd084372cafee379a816be11734dae2767c76b20e7cc8f7e"
+        "sha1": "ccc90e055f457b93a8ca9213169a3c799d07e0a7",
+        "sha512": "3b91005381f8e769d3c34d13379514a5aaa32a2b80f6a101e068b7ece6cc8698c8b65082ced3416f089fc073fd3acad0ebad4e224f1f4732f8ba9224936893f8"
       },
       "side": "BOTH"
     },
@@ -349,14 +349,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/VanillaBackportXNET-1.21-v1.0.jar",
+      "path": "mods/VanillaBackportXNET-1.21-v2.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8142/579/VanillaBackportXNET-1.21-v1.0.jar"
+        "https://edge.forgecdn.net/files/9930/873/VanillaBackportXNET-1.21-v2.0.jar"
       ],
-      "fileSize": 108708,
+      "fileSize": 203605,
       "hashes": {
-        "sha1": "ef7ff527fbc7c864092b99442c9027491d34635f",
-        "sha512": "f40f123bd01258be04c04562c6140ff5b8818ebee3c4b0c50fb22f1deec6b4886b6cf7fc9b08b3355dac24fd7d1eace8dcdd035451ce4257390df16cb3b0531f"
+        "sha1": "5623e1d2895e0a1c2c6c457de3a7f5d34e652ad1",
+        "sha512": "a81ea9681b2a13c41ad9291e9bdfbe08a39b36e44d08dc89dd9332e1d785e34cc5fed37e70792a8d2da6f4351c0aea6b9bdac823c154eb8513859348c904d17b"
       },
       "side": "BOTH"
     },
@@ -373,38 +373,38 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/ExtremeSoundMuffler-3.57_NeoForge-1.21.jar",
+      "path": "mods/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9039/351/ExtremeSoundMuffler-3.57_NeoForge-1.21.jar"
+        "https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar"
       ],
-      "fileSize": 270493,
+      "fileSize": 223299,
       "hashes": {
-        "sha1": "c9f51a7a057230ae06ca1e830cad2752dcbfd08b",
-        "sha512": "b4fea77c1218b248b20a1a75a5e626f963e48bafc56f3c2f5e833ab2592f8ee745844f9e67a75c786f27b632601e9b543583d65c8dd43696401fd2164fc438d3"
+        "sha1": "0d2e6049fd1e4c3ae298754cd9cd63a35682e9f2",
+        "sha512": "3f88a8f19e52bfb5a2be4a05209836ec796443354b939d45c3b5ba2d6659a514a633923d9e678fea5b43aae37f9ff1e437caf4e331b56d21f0c88504887407cd"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/maps3d_1.2.4-1.21.1-neoforge.jar",
+      "path": "mods/maps3d_1.2.5-1.21.1-neoforge.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9058/757/maps3d_1.2.4-1.21.1-neoforge.jar"
+        "https://edge.forgecdn.net/files/10086/89/maps3d_1.2.5-1.21.1-neoforge.jar"
       ],
-      "fileSize": 941147,
+      "fileSize": 198869,
       "hashes": {
-        "sha1": "0a8cde4af52b9073d334543ccc388c657a30b557",
-        "sha512": "4f9f55761fda4bb46ed62caf73d1b2c29584328ef976af88065748d8a9991985c9619bd5a521b9419199540c20dda3d791295545e94685650d505e7afe83968a"
+        "sha1": "0ff75e23c279d3c8a8f453ca13260af01175c4d6",
+        "sha512": "e962ad246a918894da92e72ad5b0dbecdf6de070d325eeb5ec72e779b9cb58ecd638c73dea3319ab2ac765d73686d00375c8d30494474e424c2c658054de96ac"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/boids-1.21.1-NeoForge-1.0.5.jar",
+      "path": "mods/boids-1.21.1-NeoForge-2.0.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8495/512/boids-1.21.1-NeoForge-1.0.5.jar"
+        "https://edge.forgecdn.net/files/9966/272/boids-1.21.1-NeoForge-2.0.0.jar"
       ],
-      "fileSize": 39885,
+      "fileSize": 71060,
       "hashes": {
-        "sha1": "207067b06c0597a048764bbf3285c0e768133ce2",
-        "sha512": "5d5dc55eacea558aa99eb24b3ee7c553271cd58fd70145247570664182cc03dfcf6828b1dab91708e4d77facfadf870b705d8d16d4c384e598d4b98655d29ad9"
+        "sha1": "cb02dc9e77ac36a359218ae485f0e58a338fc6b8",
+        "sha512": "03d5ffad7d35d07e9379877aa5b3ea1e7b30767d1b00fa60367a55981708ca9540fb022d72a9eff1197c5ec136ebfe49d9277a38b9a78b9a27d315353de22ace"
       },
       "side": "BOTH"
     },
@@ -565,14 +565,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/sta-0.7.0.jar",
+      "path": "mods/sta-0.7.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/10244/063/sta-0.7.0.jar"
+        "https://edge.forgecdn.net/files/10309/927/sta-0.7.1.jar"
       ],
-      "fileSize": 11909803,
+      "fileSize": 12168667,
       "hashes": {
-        "sha1": "233ef3ef7d6077abb8865c19ab95419116eac25c",
-        "sha512": "45ebd3e4ace634effc9bea56990bc31aaf9c78e148056161d467ca81d90e2dc982e4ca45399f22643a7aedf468dbbafa804d4a6d14f9be0601a8b7dbe5b10ade"
+        "sha1": "06f9c298b34c38c1b6d8c2efe9427d4a77ca3b1b",
+        "sha512": "9deb0efcbe566fc73b561ba79c36ea02d7db236451945dba2122374260fadd023ab3daf32a89e00297417afe65c70851be26d61ee0142a5ceff36900e562d387"
       },
       "side": "BOTH"
     },
@@ -625,14 +625,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/thaumaturgeadditions-1.2.2-NeoForge-1.21.1.jar",
+      "path": "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
       "downloads": [
-        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.2.2-NeoForge-1.21.1/thaumaturgeadditions-1.2.2-NeoForge-1.21.1.jar"
+        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.2.5-NeoForge-1.21.1/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar"
       ],
-      "fileSize": 261636,
+      "fileSize": 270650,
       "hashes": {
-        "sha1": "441c7fc5e6f12269f47baaf5266f85005de79cc2",
-        "sha512": "177e2c204098c9eb1c15a443af147110d2fb7eb08d90dfd2edaf4db8dbe6103243a6395de0e57c339dc6603419d57bd232faa92eccfdbef31c9adccd58de3877"
+        "sha1": "3a8e5cc85f9fe7f69281304f3856634efeb6f5ff",
+        "sha512": "245add01708adb5869034a6c466bdc1031a138d85903b0ee92c589cd0bae1f5636cb23a5604f30945f220f8a96f8efa6a2cf967b805087bdfd5e9f497f7b2c44"
       },
       "side": "BOTH"
     },
@@ -709,14 +709,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/srtg-1.0.1+1.21.1-neoforge.jar",
+      "path": "mods/srtg-1.0.2+1.21.1-neoforge.jar",
       "downloads": [
-        "https://github.com/sprezmods/sprezs-realistic-terrain-generator/releases/download/srtg/1.0.1%2B1.21.1/srtg-1.0.1%2B1.21.1-neoforge.jar"
+        "https://github.com/sprezmods/sprezs-realistic-terrain-generator/releases/download/srtg%2F1.0.2%2B1.21.1/srtg-1.0.2%2B1.21.1-neoforge.jar"
       ],
-      "fileSize": 16651069,
+      "fileSize": 18210877,
       "hashes": {
-        "sha1": "25a2b8fc8c7dd37340fb1bdfcc287c3a39fe8db7",
-        "sha512": "4b2b12d75d3d696f8a8681c75d93bf75d2e2d269e5029f7657d3ae65204a9f0d8fd00578ae7dfe16a738e1d2cadc5e7193b8757e791ee59535f4455c69f71f7a"
+        "sha1": "16a08a10fef5dd10589aae22279792e64ee9ba41",
+        "sha512": "a838ba65f8fc0b69cb9e50af6f80fdc8cab28deb6b038c75932defa5019d9915ebf232c2498b8f52f13dbce207a6e4cc686c7479e31bfb252adafccbcc033142"
       },
       "side": "BOTH"
     },
@@ -733,26 +733,26 @@
       "side": "CLIENT"
     },
     {
-      "path": "mods/create_engines-2.9.0-1.21.1.jar",
+      "path": "mods/create_engines-2.9.1-1.21.1.jar",
       "downloads": [
-        "https://github.com/R-unic/create-engines/releases/download/v2.9.0/create_engines-2.9.0-1.21.1.jar"
+        "https://github.com/R-unic/create-engines/releases/download/v2.9.1/create_engines-2.9.1-1.21.1.jar"
       ],
-      "fileSize": 4857484,
+      "fileSize": 4887232,
       "hashes": {
-        "sha1": "510307b5158c5907c136142ade1a85cd8d6a9dbd",
-        "sha512": "d20fa7c662e96df84d264197c86aeb5ef01745b12e7ea951e2940a636488819996fc889354d970d6a83cff35e87d94ffe5f7602ebbcd73f0f36522869aee7220"
+        "sha1": "6b1ff52d79069e2111d9eb896692e7a855e9fb04",
+        "sha512": "8020b2c63143ecf0add42a1b70d4d7fa82a7e7030b5d0db0b4a676a498e031944dc2fc7984adab31996dd0f5e58461a6be9036ae094389a151a20bba2004d7cd"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/tryitout-neoforge-0.2.1-beta.jar",
+      "path": "mods/tryitout-neoforge-0.3.0-beta.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/10169/943/tryitout-neoforge-0.2.1-beta.jar"
+        "https://edge.forgecdn.net/files/10341/184/tryitout-neoforge-0.3.0-beta.jar"
       ],
-      "fileSize": 568750,
+      "fileSize": 583908,
       "hashes": {
-        "sha1": "0e2e03d801918556c3575acfa022f39caa5637eb",
-        "sha512": "ce58ee981b4fcf7b8725ec240de473789b1b785951927a2c364178c8c390c235ec7ea2d35015ac183d0e16155dc50dcd79aef6abb1f594c5a3dd62230ccf49be"
+        "sha1": "613d14415c285745ba5e50e836ed3bf46e789cc6",
+        "sha512": "94ebe7255789e32dd9b3b5512a6c09dfdb7e02806c1b9f4ef84dd16e14726de3b5b502dc6be7d3699a1a8bce1b35e860cb8897be776014947f5aea9c61afd044"
       },
       "side": "BOTH"
     },
