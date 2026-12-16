@@ -1,7 +1,11 @@
-# Tailcraft test plan — QUEUED (2026-12-15)
+# Tailcraft test plan — SUPERSEDED / COMPLETED (2026-12-15)
 
-Queued behind the build-035 delegate session. **Do not integrate Tailcraft
-into the pack unless the user approves after reviewing results.**
+Status: **completed as far as the Debian-only environment allows**; results and
+receipts are in `research/tailcraft-test-2026-12-15.md` and the live tests in
+commit `2831814`. Remaining untested items are listed there (full client GUI
+join, lower-permission live denial, client-without-JAR, LAN-open temporary
+address). **Do not integrate Tailcraft into the pack unless the user approves
+after reviewing results.**
 Tailcraft is not currently in the pack (0 lock/pakku/export-pin refs);
 candidate artifact is the separate workspace build
 `/home/debian/.t3/projects/tailcraft/run/tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar`

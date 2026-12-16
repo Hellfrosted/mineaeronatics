@@ -1,5 +1,7 @@
 # Server-only view-distance flapping: APT vs SSRD (2026-12-15)
 
+> Follow-up: the candidate `adaptive_view_distance` disable was applied in commit `1208ad6`; see the later record for the applied config and boot verification. This record covers only the pre-change A/B measurement.
+
 ## Question
 
 DD1 observed `ChunkMap: Changing watch distance` flapping throughout server sessions; earlier hypothesis blamed Sable/SSRD (Sable physics range). We isolated server-only boot behavior with **no players connected** on the current pack (Diorama-era server copy, Java 21, `-Xms8G -Xmx8G`, runtime flock held per boot) to separate Adaptive Performance Tweaks (APT) from SSRD.
