@@ -175,6 +175,7 @@ From the 2026-12-14 review of all 88 past top-level threads + 76 subagents in th
 | Mistake class | Rule | Enforced by |
 | --- | --- | --- |
 | CSV/ledger corruption (shifted/dropped rows, dropped columns) | Never hand-write CSV rows or add columns in an ad-hoc script; update `tools/validate-csvs.py` with any schema change | `tools/check.py` → `csv schemas` (pinned headers, local + CI), `017b9c1` |
+| Stale generated-doc links | Keep tracked OpenWiki and living-doc links resolving when docs move; preserve old anchors with an id alias | `tools/check.py` → unit tests (`tests/test_docs.py` checks living docs plus `openwiki/*.md`) |
 | RAM contention (concurrent JVMs) | One heavy JVM on this host; manual boots flock the shared gate | `.auto/receipt_cleanup.runtime_lane` (autoresearch lanes); `AGENTS.md` Runtime and server safety, `5d8feee` |
 | Duplicate parallel launches of one ask | Search/list threads for the same ask first; reuse or link, never launch a twin | Judgment (T3 thread lifecycle) |
 | Stop-at-checkpoint / résumé churn | A long loop's work order carries its own next action + state file; ending a turn is not a checkpoint | Judgment; autoresearch `.auto/` state |

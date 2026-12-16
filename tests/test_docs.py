@@ -90,6 +90,11 @@ INTERNAL_TOOLS = frozenset(
 )
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
+COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+OPENWIKI = tuple(
+    str(path.relative_to(ROOT))
+    for path in sorted((ROOT / "openwiki").rglob("*.md"))
+) if (ROOT / "openwiki").is_dir() else ()
 
 
 def text(rel):
@@ -114,9 +119,10 @@ class DocsTest(unittest.TestCase):
     def test_internal_links_resolve(self):
         cache = {}
         broken = []
-        for rel in LIVING:
+        for rel in LIVING + OPENWIKI:
             source = ROOT / rel
-            for target in LINK_RE.findall(FENCE_RE.sub("", text(rel))):
+            cleaned = COMMENT_RE.sub("", FENCE_RE.sub("", text(rel)))
+            for target in LINK_RE.findall(cleaned):
                 if target.startswith(("http://", "https://", "mailto:")):
                     continue
                 path_part, _, fragment = target.partition("#")
