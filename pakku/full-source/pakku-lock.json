@@ -874,7 +874,7 @@
         "modrinth": "jade"
       },
       "name": {
-        "modrinth": "Jade \ud83d\udd0d"
+        "modrinth": "Jade 🔍"
       },
       "id": {
         "modrinth": "nvQzSEkH"
@@ -2522,7 +2522,7 @@
         "modrinth": "create-avionics"
       },
       "name": {
-        "modrinth": "Create: Avionics \u2014 ComputerCraft for Aeronautics"
+        "modrinth": "Create: Avionics — ComputerCraft for Aeronautics"
       },
       "id": {
         "modrinth": "h4nsLvjf"
@@ -4369,7 +4369,7 @@
         "modrinth": "owo-lib"
       },
       "name": {
-        "modrinth": "o\u03c9o (owo-lib)"
+        "modrinth": "oωo (owo-lib)"
       },
       "id": {
         "modrinth": "ccKDOlHs"
@@ -5511,82 +5511,6 @@
           "required_dependencies": [],
           "size": 16235,
           "date_published": "2026-06-04T04:17:17.743837Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "BPeIbCPCxih0n8ls",
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "xaeros-minimap"
-      },
-      "name": {
-        "modrinth": "Xaero's Minimap"
-      },
-      "id": {
-        "modrinth": "1bokaNcj"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
-          "id": "irjR7dHk",
-          "parent_id": "1bokaNcj",
-          "hashes": {
-            "sha512": "d56b93ddb921285624b491d6a85aba23748bec9974867399c881c257eb25a746df92a735473adf3a6875e0928a56ff78245d5238eb9207b0e45c3fec20c896dc",
-            "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00"
-          },
-          "required_dependencies": [],
-          "size": 2186351,
-          "date_published": "2026-10-05T07:41:58.151551Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "DE8aNFndLHkyU5M9",
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "xaeros-world-map"
-      },
-      "name": {
-        "modrinth": "Xaero's World Map"
-      },
-      "id": {
-        "modrinth": "NcUtCpym"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
-          "id": "SnQ4SoDe",
-          "parent_id": "NcUtCpym",
-          "hashes": {
-            "sha512": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13",
-            "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f"
-          },
-          "required_dependencies": [],
-          "size": 1427078,
-          "date_published": "2026-10-05T07:28:39.529512Z"
         }
       ]
     },
@@ -17895,45 +17819,6 @@
       ]
     },
     {
-      "pakku_id": "wo0K0QOhjiznUtbi",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-xaeros-map"
-      },
-      "name": {
-        "modrinth": "Create - Xaero's map"
-      },
-      "id": {
-        "modrinth": "hqI03twF"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sablexaeromaps-1.21.1-1.4.2.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/hqI03twF/versions/x8eDZf7t/sablexaeromaps-1.21.1-1.4.2.jar",
-          "id": "x8eDZf7t",
-          "parent_id": "hqI03twF",
-          "hashes": {
-            "sha512": "98f9d99ec23c8ad7814a7bbf23984d371159ea26775e0cdc335d17f1822385776ac249aa9a1bed6d78b504c4918d775deecf41215b461ea7029d95e926593043",
-            "sha1": "1a8f809b7346448f9825db4d387a1e4a1439e243"
-          },
-          "required_dependencies": [
-            "NcUtCpym"
-          ],
-          "size": 111146,
-          "date_published": "2026-10-25T12:38:15.285094Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "eEkgOAXsHHJ9yh1Y",
       "type": "MOD",
       "side": "BOTH",
@@ -22260,46 +22145,6 @@
       ]
     },
     {
-      "pakku_id": "bpt9d5x2E9wUd5CT",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "xaero-train-map"
-      },
-      "name": {
-        "modrinth": "Xaero Train Map"
-      },
-      "id": {
-        "modrinth": "Ov2r3aVY"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "xaerotrainmap-1.0.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/Ov2r3aVY/versions/mgDpAA4x/xaerotrainmap-1.0.0.jar",
-          "id": "mgDpAA4x",
-          "parent_id": "Ov2r3aVY",
-          "hashes": {
-            "sha512": "6bdd0cc65492523cce939d2514632a60cbb38701ece15d4ab5caccc4a837fb28b0e1308698a0afe1921adb4f0ad0e6a69bf4aee68ab3277c47ea9b815d00068d",
-            "sha1": "4b9d3a53247b2f3977e32b246be5aeb131504eae"
-          },
-          "required_dependencies": [
-            "LNytGWDc",
-            "NcUtCpym"
-          ],
-          "size": 7646,
-          "date_published": "2025-06-27T19:03:39.590037Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "yJO7vhQTuPBJdY5K",
       "type": "MOD",
       "side": "BOTH",
@@ -24097,6 +23942,43 @@
           ],
           "size": 262977,
           "date_published": "2026-12-13T20:06:24.468528Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "1lLIZ8QR37iheKeL",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "diorama-map"
+      },
+      "name": {
+        "modrinth": "Diorama"
+      },
+      "id": {
+        "modrinth": "kwpTgbCk"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "diorama-0.14.0+neoforge-1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/kwpTgbCk/versions/Yy4C9tjR/diorama-0.14.0+neoforge-1.21.1.jar",
+          "id": "Yy4C9tjR",
+          "parent_id": "kwpTgbCk",
+          "hashes": {
+            "sha512": "c9467e855560f3c2ceb3630fb254b4fc9828b7c866fb9c4ecf0e9f5fb4e3b230029812edb20ab630b56dcdd0028f54dc26da9f1c076ab2e3836a878339e55f83",
+            "sha1": "c73ec559bb110c7cb0b7123b63f9d12d1c300ff7"
+          },
+          "required_dependencies": [],
+          "size": 2034910,
+          "date_published": "2026-12-13T09:31:26.172235Z"
         }
       ]
     }

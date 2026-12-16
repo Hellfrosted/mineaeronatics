@@ -2,6 +2,12 @@
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
+- **Private snapshot (2026-12-15):** Replaced the Xaero map stack (Xaero's Minimap,
+  Xaero's World Map, Create - Xaero's map, Xaero Train Map) with Diorama 0.14.0 on both
+  sides (MIT). Map Atlases and 3D Maps remain. Fresh and restarted dedicated server boots
+  reached `Done`, saved, and stopped cleanly; client join, gameplay, frame pacing, and
+  publication gates remain untested. [Receipt](research/diorama-map-2026-12-15.md)
+
 - **0.1.5 (private, 2026-12-13):** Removed Create Aeronautics Lift Patch and every mod whose
   sole purpose is adding Copycats blocks or patching them: Copycats+, Simulated Copycats,
   Copyfoxies, Weightworks, Copycats+ Additions. Forced collateral (hard Copycats

@@ -571,14 +571,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "xaeros-minimap": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "xaeros-world-map": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "complementary-reimagined": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -1787,10 +1779,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-xaeros-map": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create_oxidized": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -2235,10 +2223,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "xaero-train-map": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "zerocore": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -2401,6 +2385,10 @@
     },
     "toadlib": {
       "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "diorama-map": {
+      "side": "BOTH",
       "update_strategy": "NONE"
     }
   }
