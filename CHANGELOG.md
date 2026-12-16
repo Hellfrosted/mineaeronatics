@@ -1,5 +1,14 @@
 # Changelog
 
+- **Private snapshot (2026-12-16, client-heap perf cuts):** Removed Rechiseled 1.3.0,
+  Rechiseled: Create 1.1.1, Handcrafted 4.0.3, Create: Food 3.2.0, and ExtraDelight
+  2.7.2 per user directive toward a <=8 GB client heap (kept Display Delight;
+  Chipped/Athena were already removed). Cleaned the Create: Food recipe fix/filter and
+  EveryCompat's Rechiseled blacklist. Zero retained dependents; fresh (`Done 79.217s`)
+  and restart (`Done 37.706s`) dedicated boots reached Done, Tailcraft ready, saved, and
+  exited cleanly with TCP+UDP 25565 healthy and stable Tailcraft key. Client 8 GB join
+  remains untested. [Receipt](research/perf-cuts-2026-12-16.md)
+
 - **Private snapshot (2026-12-16, train consolidation):** Updated Create Train Parts
   0.6.1 -> 0.7.0 and removed seven overlapping/dependency-heavy train addons
   (Threaded Trains, Track API, Immersive Signals, Modern Train Parts, Train Utilities,

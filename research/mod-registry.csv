@@ -132,6 +132,7 @@ World Generation,,Dungeons and Taverns,dungeons-and-taverns,tpehi7ww,modrinth,cU
 World Generation,,Elysium API,elysium-api,6YTvv3aI,modrinth,d2JaQ362,BOTH,yes,in-pack,row 304; receipt in candidate-trials.md
 World Generation,,EMI Ores,emi-ores,sG4TqDb8,modrinth,V2MXZKsX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 World Generation,,Environmental,environmental,OqtiAZcV,modrinth,NdDV1AM8,BOTH,no,removed,user directive 2026-12-13
+World Generation,,ExtraDelight,extradelight,yRrY3XII,modrinth,QQ4o8Xu6,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)
 World Generation,,FarmersStructures,farmersstructures,1088877,curseforge,CF 8130121,BOTH,yes,in-pack,row 319; receipt in candidate-trials.md
 World Generation,,Featurify - WorldGen Control,featurify,BXeGCdww,modrinth,NaJhZ1PQ,BOTH,yes,in-pack,row 667; receipt in candidate-trials.md
 World Generation,,Friends&Foes (Forge/NeoForge),friends-and-foes-forge,BOCJKD49,modrinth,bWRbidVc,BOTH,yes,in-pack,row 330; receipt in candidate-trials.md
@@ -196,7 +197,6 @@ World Generation,Create Aeronautics,Create Aeronautics Structures,aeronautics-st
 World Generation,Create Aeronautics,Create Aeronautics: Structures,create-aeronautics-structures,2LNjkNSX,modrinth,zqu3Dyza,SERVER,yes,in-pack,row 79; receipt in candidate-trials.md
 World Generation,Create Aeronautics,Create Cosmonautics,create-cosmonatics,micg1iTH,modrinth,wqg1j31D,BOTH,yes,in-pack,row 51; receipt in candidate-trials.md
 World Generation,Create Aeronautics,planetary_expansion-1.0.5.1.jar,planetary_expansion,149,curseforge,,BOTH,yes,in-pack,direct add 2026-12-13 (CF beta); external pin
-World Generation,Farmer's Delight,ExtraDelight,extradelight,yRrY3XII,modrinth,QQ4o8Xu6,BOTH,yes,in-pack,row 555; receipt in candidate-trials.md
 Content,,3D Maps,3d maps,,curseforge,CF 9058757,CLIENT,no,trial-passed,row 213; receipt in candidate-trials.md
 Content,,3d-Skin-Layers,3dskinlayers,,,GUkNsVmU,CLIENT,yes,in-pack,row 214
 Content,,[Let's Do] Farm & Charm,lets-do-farm-charm,HJetCzWo,modrinth,zCSLrizN,BOTH,yes,in-pack,row 577; receipt in candidate-trials.md
@@ -340,7 +340,7 @@ Content,,Glow Sticks,glow-sticks,pr7UDXB2,modrinth,xhylvV0V,BOTH,yes,in-pack,pac
 Content,,Gnetum,gnetum,,,3WifnKNy,CLIENT,yes,in-pack,row 339
 Content,,Goblin Traders,goblin traders,363703,curseforge,CF 6427515,BOTH,yes,in-pack,row 340; receipt in candidate-trials.md
 Content,,greenhouseconfig-2.2.3+1.21.1-neoforge.jar,greenhouseconfig,,github,,BOTH,yes,in-pack,external pin (export-pins.json)
-Content,,handcrafted,handcrafted,,,JfqnpP2Z,BOTH,yes,in-pack,row 130
+Content,,handcrafted,handcrafted,,,JfqnpP2Z,,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)
 Content,,Hybrid Birds,hybrid-birds,txgXquyE,modrinth,CiOuxTdE,BOTH,yes,in-pack,row 249; receipt in candidate-trials.md
 Content,,Iceberg,iceberg,,,DNoLKINE,BOTH,yes,in-pack,row 343
 Content,,ImmediatelyFast,immediatelyfast,,,EJzmEPZV,CLIENT,yes,in-pack,row 344
@@ -503,7 +503,7 @@ Content,Create,Create: Delete and Repeat,create-delete-and-repeat,Zsq68DUA,modri
 Content,Create,Create: Deployer API,deployer,OZhUIuou,modrinth,XbXzZKZG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Create,Create: Electro Energetics,create-electro-energetics,qYJdIoAx,modrinth,ZMfRgLy5,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,Create,Create: FastSchematicCannon,create-fast-schematic-cannon,DebMSCVn,modrinth,yuDmUkL8,BOTH,yes,in-pack,row 525; receipt in candidate-trials.md
-Content,Create,Create: Food,create-food,4HnO3el1,modrinth,EiBkEYIv,BOTH,yes,in-pack,row 148; receipt in candidate-trials.md
+Content,Create,Create: Food,create-food,4HnO3el1,modrinth,EiBkEYIv,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)
 Content,Create,Create: Garnished,create-garnished,6e2SlzR4,modrinth,EKUHxs6i,BOTH,yes,in-pack,row 527; receipt in candidate-trials.md
 Content,Create,Create: Gunsmithing,cgs,7KCNsGPM,modrinth,AmBZCjMo,BOTH,yes,in-pack,row 57; receipt in candidate-trials.md
 Content,Create,Create: Immersive Signals,create-immersive-signals,OTTtjmrr,modrinth,cxiA1g35,BOTH,no,removed,user directive 2026-12-16: train consolidation (no content pack installed)
@@ -595,7 +595,8 @@ Cosmetics & Visuals,,Outline N' Stuff - Enchantments,outline n' stuff - enchantm
 Cosmetics & Visuals,,Photon Editor,photon-editor,gzevkJbM,modrinth,BfedmtpL,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,Presence Footsteps (NeoForge),presence footsteps (neoforge),JIEwmDVI,modrinth,f3SxKzof,CLIENT,no,hold,row 404
 Cosmetics & Visuals,,Punchy!,punchy,8aoMKplv,modrinth,aVZEe0j8,CLIENT,no,hold,row 408
-Cosmetics & Visuals,,Rechiseled,rechiseled,B0g2vT6l,modrinth,h8HUQt7K,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Cosmetics & Visuals,,Rechiseled,rechiseled,B0g2vT6l,modrinth,h8HUQt7K,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)
+Cosmetics & Visuals,,Rechiseled: Create,rechiseled-create,E6867niZ,modrinth,VnOezhJR,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (depends on Rechiseled)
 Cosmetics & Visuals,,Rolled Homongenous: Forked,rolled-homongenous-forked,UFXAeoqT,modrinth,WODSoRtT,BOTH,yes,in-pack,row 141; receipt in candidate-trials.md
 Cosmetics & Visuals,,Sooty Chimneys,sooty-chimneys,b3w1XM9H,modrinth,prx2oU0O,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request)
 Cosmetics & Visuals,,Stacked Blocks,stacked-blocks,UYrNpKJN,modrinth,3kRZPPGM,BOTH,yes,in-pack,row 626; receipt in candidate-trials.md
@@ -621,7 +622,6 @@ Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wi
 Cosmetics & Visuals,Create,Create: TFMG Community Edition,tfmg-community-edition,hC1xYvnS,modrinth,o8aSx7yp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Vibrant Vaults,create-vibrant-vaults,hddN8ksR,modrinth,t17qYXjn,BOTH,yes,in-pack,row 133; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Modern Train Parts,create-modern-train-parts,YlOA6mdQ,modrinth,l2cuppxH,BOTH,no,removed,user directive 2026-12-16: train consolidation (pantograph role now in Create Train Parts 0.7.0)
-Cosmetics & Visuals,Create,Rechiseled: Create,rechiseled-create,E6867niZ,modrinth,VnOezhJR,BOTH,yes,in-pack,row 138; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Steam 'n' Rails Neoforge,create-steam-n-rails-1.21.1,L3Jv0QZI,modrinth,czVeSmZo,BOTH,yes,in-pack,row 182; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Propeller Blur,aeronautics-propeller-blur,uKFK3MBp,modrinth,27nROiTP,BOTH,yes,in-pack,row 64; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Wind Sound,aeronautics-wind-sound,XU9MYvTx,modrinth,9p7pjRKb,BOTH,yes,in-pack,row 45; receipt in candidate-trials.md

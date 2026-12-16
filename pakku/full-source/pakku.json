@@ -379,10 +379,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "handcrafted": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "diegesis-api": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -907,14 +903,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "rechiseled-create": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "rechiseled": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "diagonal-fences": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -932,10 +920,6 @@
       "update_strategy": "NONE"
     },
     "cooking-for-blockheads": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-food": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1820,10 +1804,6 @@
       "update_strategy": "NONE"
     },
     "etcetera": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "extradelight": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

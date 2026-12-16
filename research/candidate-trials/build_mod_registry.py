@@ -174,6 +174,11 @@ REMOVED = {
     "trainutilities-neoforge-3.1.0.jar": "user directive 2026-12-16: train consolidation (overlapping passenger-stock addon)",
     "create_dual_guage_track-2.0.1-neoforge-1.21.1.jar": "user directive 2026-12-16: train consolidation (narrow-gauge niche; ARR notice)",
     "create_parallel_tracks-1.0-SNAPSHOT.jar": "user directive 2026-12-16: train consolidation (snapshot jar, provenance-thin)",
+    "rechiseled-1.3.0-neoforge-mc1.21.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
+    "rechiseledcreate-1.1.1-neoforge-mc1.21.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (depends on Rechiseled)",
+    "handcrafted-neoforge-1.21.1-4.0.3.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
+    "createfood-neoforge-1.21.1-3.2.0.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
+    "extradelight-2.7.2.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
 }
 
 REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible after removal
@@ -217,6 +222,20 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         status="removed",
         detail="removed 2026-12-16 (Chipped-only library; Chipped removed)",
         file="athena-neoforge-1.21.1-4.0.6.jar",
+    ),
+    "rechiseled": dict(
+        category="Cosmetics & Visuals",
+        parent_mod="",
+        name="Rechiseled",
+        slug="rechiseled",
+        project_id="B0g2vT6l",
+        source="modrinth",
+        version_pin="h8HUQt7K",
+        side="BOTH",
+        in_pack="no",
+        status="removed",
+        detail="user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
+        file="rechiseled-1.3.0-neoforge-mc1.21.jar",
     ),
 }
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
@@ -287,6 +306,7 @@ REMOVED_SLUG = {
     "create-railways-navigator": "user directive 2026-12-16: remove Create Railways Navigator",
     "create-cablecars": "user directive 2026-12-16: purge Create Cablecars (re-entry heap/tick stall on preliminary workstation pack)",
     "railways-untold": "user directive 2026-12-16: remove until out of beta and open source (first-entry worldgen tick stall)",
+    "handcrafted": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
 }
 
 

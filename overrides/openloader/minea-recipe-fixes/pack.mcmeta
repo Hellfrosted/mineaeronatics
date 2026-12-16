@@ -114,10 +114,6 @@
         "path": "^recipe/placard\\.json$"
       },
       {
-        "namespace": "createfood",
-        "path": "^recipe/brewinandchewin/fermenting/vinegar_from_fermenting\\.json$"
-      },
-      {
         "namespace": "createtreadmill",
         "path": "^recipe/maid_motor\\.json$"
       },

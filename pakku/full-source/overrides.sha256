@@ -228,7 +228,6 @@ f7992bd6c74c5c2935d3243ef074ff13bf873b7e5c681f2e1631eb5768f42741  .pakku/overrid
 f0eb392592b599e84366bf26d0bef61a3ad9c4000471bc501be34428c293dc61  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_creative_assembly/recipe/creative_thruster.json
 f0eb392592b599e84366bf26d0bef61a3ad9c4000471bc501be34428c293dc61  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_creative_assembly/recipe/creative_vector_thruster.json
 ddc3d0dd56b604d914bedbf2f985a2f0b5f7374eac79aad668a8a2cfd7cc154c  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createdeco/recipe/placard.json
-5168c70bf8f00715f3cf820bd285c87033908fb0f1ff180a54bc65b903b0575d  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createfood/recipe/brewinandchewin/fermenting/vinegar_from_fermenting.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createtreadmill/recipe/maid_motor.json
 339e702dfb2c3cbf924161ac8ae4a5d3ad88951e96412bea76be5bf35bf9b2ec  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/cherry_cream_soda.json
 ea5da294179218ef67f1061f2afa9a09ae9feed6a312f8eeaa66a258f2eed192  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/escargot.json
@@ -273,9 +272,9 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-e8ceb82ff7e5f2e807678c101ad93d0c3f3daf6ac498e89ae948a49885643015  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+411c2ed5519711161f7b21dbcf46e24fb77266156380c0c4700f621e25e842e8  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 5f34d919d0561146c7d5640de8bfe9b41e62110245100e67a0b53c8426fb92fc  .pakku/overrides/config/mineaero_core-common.toml
 4518a31a32109824d3c1328ea1593aa3c9f76b9d8dbe37c798b3df2634a7e736  .pakku/overrides/mods/mineaero_core-0.1.0.jar
 c6695c70817eea09f21e7c8667e03d3c31e19b445d6d92c70ce91adc7eb8c466  .pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar
-be1788a88766237b2dd56cb7534877a3ef0132d90ca42346be53f56d3f86dbc7  .pakku/overrides/config/everycomp-hazardous.toml
+690479feb778b02366b4def6f58586dca088b9472065a0a9d373101d66698ccd  .pakku/overrides/config/everycomp-hazardous.toml

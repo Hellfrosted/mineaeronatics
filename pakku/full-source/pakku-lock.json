@@ -874,7 +874,7 @@
         "modrinth": "jade"
       },
       "name": {
-        "modrinth": "Jade 🔍"
+        "modrinth": "Jade \ud83d\udd0d"
       },
       "id": {
         "modrinth": "nvQzSEkH"
@@ -2522,7 +2522,7 @@
         "modrinth": "create-avionics"
       },
       "name": {
-        "modrinth": "Create: Avionics — ComputerCraft for Aeronautics"
+        "modrinth": "Create: Avionics \u2014 ComputerCraft for Aeronautics"
       },
       "id": {
         "modrinth": "h4nsLvjf"
@@ -3683,48 +3683,6 @@
       ]
     },
     {
-      "pakku_id": "t4tdQBfqTI4M6vx6",
-      "pakku_links": [
-        "K7f59GwIBiXZJN6P"
-      ],
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "handcrafted"
-      },
-      "name": {
-        "modrinth": "Handcrafted"
-      },
-      "id": {
-        "modrinth": "pJmCFF0p"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "handcrafted-neoforge-1.21.1-4.0.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/JfqnpP2Z/handcrafted-neoforge-1.21.1-4.0.3.jar",
-          "id": "JfqnpP2Z",
-          "parent_id": "pJmCFF0p",
-          "hashes": {
-            "sha512": "4ff5fb2aa9582b886d03f647fe9b8c12a828d29a1787e9c9b463be18192ea798e6a4ac83479623042791bce0bacbf6e3e2c2e9ef086640aeeb6970d3404e7ee4",
-            "sha1": "8ecd27f1d66f9b742cfae3c8ffa773765f574b52"
-          },
-          "required_dependencies": [
-            "G1hIVOrD"
-          ],
-          "size": 7132842,
-          "date_published": "2025-03-22T00:24:01.545752Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "2pObASnNO0WxJxWQ",
       "type": "MOD",
       "side": "SERVER",
@@ -4369,7 +4327,7 @@
         "modrinth": "owo-lib"
       },
       "name": {
-        "modrinth": "oωo (owo-lib)"
+        "modrinth": "o\u03c9o (owo-lib)"
       },
       "id": {
         "modrinth": "ccKDOlHs"
@@ -9097,88 +9055,6 @@
       ]
     },
     {
-      "pakku_id": "OrQTK8nviMCMHUtc",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "rechiseled-create"
-      },
-      "name": {
-        "modrinth": "Rechiseled: Create"
-      },
-      "id": {
-        "modrinth": "E6867niZ"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "rechiseledcreate-1.1.1-neoforge-mc1.21.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/E6867niZ/versions/VnOezhJR/rechiseledcreate-1.1.1-neoforge-mc1.21.jar",
-          "id": "VnOezhJR",
-          "parent_id": "E6867niZ",
-          "hashes": {
-            "sha512": "ca77dea4dd3276105176578855b0ffd9f48256bed58701a86171b05db1116a29592871ca7d6d5acc9a023270a45654feb4ab7153026eb751d567e7bf892ca560",
-            "sha1": "6f7e53f39eb477d7cee8e21af215cd3db698deda"
-          },
-          "required_dependencies": [
-            "LNytGWDc",
-            "B0g2vT6l"
-          ],
-          "size": 983177,
-          "date_published": "2026-06-22T21:24:50.024392Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "lbQhdSbAz63IU4B9",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "rechiseled"
-      },
-      "name": {
-        "modrinth": "Rechiseled"
-      },
-      "id": {
-        "modrinth": "B0g2vT6l"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "rechiseled-1.3.0-neoforge-mc1.21.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/B0g2vT6l/versions/khGc65S0/rechiseled-1.3.0-neoforge-mc1.21.jar",
-          "id": "h8HUQt7K",
-          "parent_id": "B0g2vT6l",
-          "hashes": {
-            "sha512": "1d5e2c6e45641f6f9fb8277bc1454a3d119433dc203939cafe9a2fc30560847d2fc7e548395b17cb4c81e7179271466354fe8d907664aadd03518040246290e2",
-            "sha1": "a8d379d12e783f87338a79e76223da48efcc34a3"
-          },
-          "required_dependencies": [
-            "rOUBggPv",
-            "p19vrgc2",
-            "LN9BxssP"
-          ],
-          "size": 13882705,
-          "date_published": "2026-12-14T03:59:29.488690Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "4MRQEA0krgS1s1JJ",
       "type": "MOD",
       "side": "BOTH",
@@ -9371,43 +9247,6 @@
           ],
           "size": 1270630,
           "date_published": "2026-12-04T10:12:22.251812Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "2lbbqbMMiA7nIksX",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-food"
-      },
-      "name": {
-        "modrinth": "Create: Food"
-      },
-      "id": {
-        "modrinth": "4HnO3el1"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "createfood-neoforge-1.21.1-3.2.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/4HnO3el1/versions/EiBkEYIv/createfood-neoforge-1.21.1-3.2.0.jar",
-          "id": "EiBkEYIv",
-          "parent_id": "4HnO3el1",
-          "hashes": {
-            "sha512": "bd9696ec5c00d76567134b4bcce09052571223d68a0a86a280a8a5dfb49a88b6c1073e3ea671301b170e2a3db2cb0b2e1d50ec28a745c977f6c38ae6f17bbb24",
-            "sha1": "ccf03590bd01405b30a5098f5b84e4f480f6f6c3"
-          },
-          "required_dependencies": [],
-          "size": 12645700,
-          "date_published": "2026-12-03T09:46:57.949729Z"
         }
       ]
     },
@@ -18257,45 +18096,6 @@
           ],
           "size": 7125814,
           "date_published": "2026-11-05T19:36:24.052417Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "AsdMHENv4w154vSm",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "extradelight"
-      },
-      "name": {
-        "modrinth": "ExtraDelight"
-      },
-      "id": {
-        "modrinth": "yRrY3XII"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "extradelight-2.7.2.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/yRrY3XII/versions/QQ4o8Xu6/extradelight-2.7.2.jar",
-          "id": "QQ4o8Xu6",
-          "parent_id": "yRrY3XII",
-          "hashes": {
-            "sha512": "89a94d5eed30a1c16b22f50ca195af2cbd7735ddb785679d5b65efbe1789673432d03a094234b790975cb2a2d80a31db90f034c65b57f52b50eba74d4f109bed",
-            "sha1": "4b543ab53a09304481d29ea663328d91346f48f7"
-          },
-          "required_dependencies": [
-            "R2OftAxM"
-          ],
-          "size": 11569224,
-          "date_published": "2026-11-17T21:08:01.419261Z"
         }
       ]
     },

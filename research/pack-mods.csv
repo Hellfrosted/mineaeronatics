@@ -165,7 +165,6 @@ World Generation,Create Aeronautics,Create Aeronautics Structures,aeronautics-st
 World Generation,Create Aeronautics,Create Aeronautics: Structures,create-aeronautics-structures,2LNjkNSX,modrinth,zqu3Dyza,SERVER,yes,in-pack,row 79; receipt in candidate-trials.md
 World Generation,Create Aeronautics,Create Cosmonautics,create-cosmonatics,micg1iTH,modrinth,wqg1j31D,BOTH,yes,in-pack,row 51; receipt in candidate-trials.md
 World Generation,Create Aeronautics,planetary_expansion-1.0.5.1.jar,planetary_expansion,149,curseforge,,BOTH,yes,in-pack,direct add 2026-12-13 (CF beta); external pin
-World Generation,Farmer's Delight,ExtraDelight,extradelight,yRrY3XII,modrinth,QQ4o8Xu6,BOTH,yes,in-pack,row 555; receipt in candidate-trials.md
 Content,,3d-Skin-Layers,3dskinlayers,,,GUkNsVmU,CLIENT,yes,in-pack,row 214
 Content,,[Let's Do] Farm & Charm,lets-do-farm-charm,HJetCzWo,modrinth,zCSLrizN,BOTH,yes,in-pack,row 577; receipt in candidate-trials.md
 Content,,absolute-kinematics,absolute-kinematics,1619610,curseforge,CF 8511680,BOTH,yes,in-pack,row 47; receipt in candidate-trials.md
@@ -282,7 +281,6 @@ Content,,Glow Sticks,glow-sticks,pr7UDXB2,modrinth,xhylvV0V,BOTH,yes,in-pack,pac
 Content,,Gnetum,gnetum,,,3WifnKNy,CLIENT,yes,in-pack,row 339
 Content,,Goblin Traders,goblin traders,363703,curseforge,CF 6427515,BOTH,yes,in-pack,row 340; receipt in candidate-trials.md
 Content,,greenhouseconfig-2.2.3+1.21.1-neoforge.jar,greenhouseconfig,,github,,BOTH,yes,in-pack,external pin (export-pins.json)
-Content,,handcrafted,handcrafted,,,JfqnpP2Z,BOTH,yes,in-pack,row 130
 Content,,Hybrid Birds,hybrid-birds,txgXquyE,modrinth,CiOuxTdE,BOTH,yes,in-pack,row 249; receipt in candidate-trials.md
 Content,,Iceberg,iceberg,,,DNoLKINE,BOTH,yes,in-pack,row 343
 Content,,ImmediatelyFast,immediatelyfast,,,EJzmEPZV,CLIENT,yes,in-pack,row 344
@@ -412,7 +410,6 @@ Content,Create,Create: Delete and Repeat,create-delete-and-repeat,Zsq68DUA,modri
 Content,Create,Create: Deployer API,deployer,OZhUIuou,modrinth,XbXzZKZG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Create,Create: Electro Energetics,create-electro-energetics,qYJdIoAx,modrinth,ZMfRgLy5,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,Create,Create: FastSchematicCannon,create-fast-schematic-cannon,DebMSCVn,modrinth,yuDmUkL8,BOTH,yes,in-pack,row 525; receipt in candidate-trials.md
-Content,Create,Create: Food,create-food,4HnO3el1,modrinth,EiBkEYIv,BOTH,yes,in-pack,row 148; receipt in candidate-trials.md
 Content,Create,Create: Garnished,create-garnished,6e2SlzR4,modrinth,EKUHxs6i,BOTH,yes,in-pack,row 527; receipt in candidate-trials.md
 Content,Create,Create: Gunsmithing,cgs,7KCNsGPM,modrinth,AmBZCjMo,BOTH,yes,in-pack,row 57; receipt in candidate-trials.md
 Content,Create,"Create: Manned Cannons, An Ambush Addon",create-manned-cannons-an-ambush-addon,tBZpk3uU,modrinth,gJpN7C6L,BOTH,yes,in-pack,row 101; receipt in candidate-trials.md
@@ -492,7 +489,6 @@ Cosmetics & Visuals,,Make Bubbles Pop,make_bubbles_pop,gPCdW0Wr,modrinth,OkGl4Kh
 Cosmetics & Visuals,,MoreTraffic,moretraffic,ehd4WTU1,modrinth,Q7LwNzmY,BOTH,yes,in-pack,row 593; receipt in candidate-trials.md
 Cosmetics & Visuals,,Online Emotes,online-emotes,Dc4g4seU,modrinth,bMa9R0SG,BOTH,yes,in-pack,row 601; receipt in candidate-trials.md
 Cosmetics & Visuals,,Photon Editor,photon-editor,gzevkJbM,modrinth,BfedmtpL,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Cosmetics & Visuals,,Rechiseled,rechiseled,B0g2vT6l,modrinth,h8HUQt7K,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,Rolled Homongenous: Forked,rolled-homongenous-forked,UFXAeoqT,modrinth,WODSoRtT,BOTH,yes,in-pack,row 141; receipt in candidate-trials.md
 Cosmetics & Visuals,,Sooty Chimneys,sooty-chimneys,b3w1XM9H,modrinth,prx2oU0O,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request)
 Cosmetics & Visuals,,Stacked Blocks,stacked-blocks,UYrNpKJN,modrinth,3kRZPPGM,BOTH,yes,in-pack,row 626; receipt in candidate-trials.md
@@ -514,7 +510,6 @@ Cosmetics & Visuals,Create,Create: Mixed Casing,create-mixed-casing,wMgXLrSd,mod
 Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wires,VzdCnMqW,modrinth,CbRqaEft,BOTH,yes,in-pack,row 137; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: TFMG Community Edition,tfmg-community-edition,hC1xYvnS,modrinth,o8aSx7yp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Vibrant Vaults,create-vibrant-vaults,hddN8ksR,modrinth,t17qYXjn,BOTH,yes,in-pack,row 133; receipt in candidate-trials.md
-Cosmetics & Visuals,Create,Rechiseled: Create,rechiseled-create,E6867niZ,modrinth,VnOezhJR,BOTH,yes,in-pack,row 138; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Steam 'n' Rails Neoforge,create-steam-n-rails-1.21.1,L3Jv0QZI,modrinth,czVeSmZo,BOTH,yes,in-pack,row 182; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Propeller Blur,aeronautics-propeller-blur,uKFK3MBp,modrinth,27nROiTP,BOTH,yes,in-pack,row 64; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Wind Sound,aeronautics-wind-sound,XU9MYvTx,modrinth,9p7pjRKb,BOTH,yes,in-pack,row 45; receipt in candidate-trials.md
