@@ -1,28 +1,24 @@
-# mineaero-core structure distance gradient (shipped 2026-12-14, option 1).
-# Enabled at scaffold defaults for the first boot measurement; tune
-# surface_floor / global_density_scale / sparsestructures spreadFactor
-# from measured starts per 48x48 vs the 24-target (see
-# research/archive/audits-2026-12.md).
-
+#Enable the structure distance gradient gate.
 enabled = true
+#Surface acceptance probability at/below ramp start (near spawn).
+# Default: 0.25
+# Range: 0.0 ~ 1.0
 surface_floor = 0.25
+#Distance from world origin (blocks) where the ramp begins.
+# Default: 1000.0
+# Range: 0.0 ~ 1000000.0
 ramp_start_blocks = 1000.0
+#Distance from world origin (blocks) where full density is reached.
+# Default: 15000.0
+# Range: 0.0 ~ 1000000.0
 ramp_end_blocks = 15000.0
+#Global density scale applied at/beyond ramp end (1.0 = current config density).
+# Default: 1.0
+# Range: 0.0 ~ 5.0
 global_density_scale = 1.0
+#Extra multiplier for structures classified as underground (see underground_structure_sets).
+# Default: 0.7
+# Range: 0.0 ~ 1.0
 underground_multiplier = 0.7
-
-# Sets treated as underground (extra 0.7x): vanilla + the dense
-# underground set families identified in the 2026-12-14 audit.
-underground_structure_sets = [
-    "minecraft:mineshafts",
-    "minecraft:ancient_cities",
-    "minecraft:trial_chambers",
-    "terralith:underground",
-    "terralith:underground_dungeon",
-    "bettermineshafts:mineshafts",
-    "repurposed_structures:mineshafts_overworld",
-    "repurposed_structures:mineshafts_nether",
-    "repurposed_structures:mineshafts_end",
-    "repurposed_structures:mineshafts_ocean",
-    "spelunkery:cinnabar_wires",
-]
+#Structure set IDs treated as underground for the multiplier. Globs are not supported; exact IDs. Vanilla examples: minecraft:mineshafts, minecraft:ancient_cities.
+underground_structure_sets = ["minecraft:mineshafts", "minecraft:ancient_cities", "minecraft:trial_chambers", "terralith:underground", "terralith:underground_dungeon", "bettermineshafts:mineshafts", "repurposed_structures:mineshafts_overworld", "repurposed_structures:mineshafts_nether", "repurposed_structures:mineshafts_end", "repurposed_structures:mineshafts_ocean", "spelunkery:cinnabar_wires"]

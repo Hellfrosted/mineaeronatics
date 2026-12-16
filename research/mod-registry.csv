@@ -226,7 +226,7 @@ Content,,Astral Sorcery,astral sorcery,,curseforge,CF 9281073,BOTH,yes,in-pack,r
 Content,,Astral Sorcery JEI Fix,astral sorcery jei fix,,,GH v1.0.3,BOTH,yes,in-pack,row 665; receipt in candidate-trials.md
 Content,,Astral Sorcery: True Skies,astral sorcery: true skies,,,— (exact CurseForge file unresolved; ver,,no,pending,row 662
 Content,,Axiom,axiom,,,—,,no,hold,row 236
-Content,,backported-spells-irons-spells-x-vanilla-backport,backported-spells-irons-spells-x-vanilla-backport,1543731,curseforge,CF 8158731,BOTH,yes,in-pack,row 172; receipt in candidate-trials.md
+Content,,backported-spells-irons-spells-x-vanilla-backport,backported-spells-irons-spells-x-vanilla-backport,1543731,curseforge,CF 8158731,SERVER,no,removed,removed 2026-12-16: calls removed VanillaBackport ModItems class (0.1.2 API mismatch; no newer addon file)
 Content,,Balm,balm,,,8xlmMggp,BOTH,yes,in-pack,row 239
 Content,,BBE,bbe,1434533,curseforge,CF 8888765,CLIENT,no,removed,user directive 2026-12-16: remove Better Block Entities (keep OBE)
 Content,,Better Advancements,better-advancements,,,FjTYILOi,CLIENT,yes,in-pack,row 240

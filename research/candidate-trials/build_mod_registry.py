@@ -179,6 +179,7 @@ REMOVED = {
     "handcrafted-neoforge-1.21.1-4.0.3.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
     "createfood-neoforge-1.21.1-3.2.0.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
     "extradelight-2.7.2.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
+    "backportedspellbooks-0.1.2.jar": "removed 2026-12-16: calls removed VanillaBackport ModItems class (0.1.2 API mismatch; no newer addon file)",
 }
 
 REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible after removal

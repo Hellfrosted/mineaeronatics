@@ -337,18 +337,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/backportedspellbooks-0.1.2.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/8158/731/backportedspellbooks-0.1.2.jar"
-      ],
-      "fileSize": 209868,
-      "hashes": {
-        "sha1": "747847c1f38c73250ebac05ea06b41a381187850",
-        "sha512": "72de64ddb8f1877c03d89cf375bf384234c8038bffa58a3a7d7562eee981dc01bf22ef12928fd2b847a43d0dd47ce4015b81a98f14f13e3072a14f7694dec7fd"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar"

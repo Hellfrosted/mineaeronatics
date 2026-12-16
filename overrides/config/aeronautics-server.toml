@@ -19,8 +19,6 @@
 	propellerBearingAirflow = 0.05000000074505806
 	#.
 	#Thrust scaling for Wooden Propellers
-	# Mineaeronatics tiering (2026-12-13): wooden 0.8 / andesite 1.0 (anchor) / smart 1.15,
-	# airflow scaled likewise. Upstream default was 1.0 for all three materials.
 	# Default: 1.0
 	# Range: 0.0 ~ 3.4028234663852886E38
 	woodenPropellerThrust = 0.8

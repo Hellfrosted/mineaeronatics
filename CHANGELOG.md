@@ -1,5 +1,12 @@
 # Changelog
 
+- **Private snapshot (2026-12-16, client smoke fixes):** Removed Backported Spellbooks
+  0.1.2 (calls the old VanillaBackport `ModItems` class moved in 1.2.2; no newer addon
+  file) and canonicalized eight config overrides (added `quark-common.toml` and
+  `yammo-common.toml` with `autoStructureUpgrade = false` to stop YAMO's join structure
+  scan). Fresh dedicated boot reached `Done (76.665s)`, Tailcraft ready, saved, and
+  exited cleanly with no YAMO scan; client smoke retest pending. [Receipt](research/client-fixes-2026-12-16.md)
+
 - **Private snapshot (2026-12-16, optional macOS client mods):** Added GLA 1.2.0 and
   Slipstream 0.2.0 as client-only pins for macOS players (Apple Silicon; GLA requires
   macOS 15.4+). Both are inert on Windows/Linux: GLA exits when `os.name` is not Mac

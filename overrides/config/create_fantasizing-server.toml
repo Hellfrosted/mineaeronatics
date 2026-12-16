@@ -1,7 +1,3 @@
-# Mineaeronatics balance sweep #1 (2026-12-13): hydraulic/wind stress halved (were 8.5x
-# framework median). Sweep #2 (2026-12-13, grilled Q3): sculk/yin-yang halved for
-# consistency; yin-yang reclassified creative-tier pending hidden-input metering.
-# See research/power-balance.md.
 [engines]
 	#Stress units provided by the Hydraulic Engine
 	# Default: 8192.0

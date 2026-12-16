@@ -59,7 +59,7 @@ migrateCopycatsOnInitialize = true
 	#All components related to item and fluid transport
 	logistics = true
 	#.
-	#All copycats (disabled 2026-12-13: pack ships no copycat mods, incl. Copycats+)
+	#All copycats (Install Create: Copycats+ to upgrade)
 	copycats = false
 	#.
 	#All building palette blocks

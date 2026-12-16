@@ -1,4 +1,3 @@
-# Mineaeronatics balance sweep #1 (2026-12-13): wattFeTConversionRate 34 -> 25 (alternator FE buff).
 #.
 #Bulbs prevent mob spawns even when they are off
 bulbsPreventMobSpawns = true
