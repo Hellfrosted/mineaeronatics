@@ -13,8 +13,7 @@ Both tools are supplementary diagnostics for this pack (NeoForge 1.21.1). They d
 
 - Source: `https://github.com/Noisemaker111/minecraft-modding-tools` at `/home/debian/dev/minecraft-modding-tools`. Fetch and use the latest upstream commit: `git -C /home/debian/dev/minecraft-modding-tools fetch origin && git -C /home/debian/dev/minecraft-modding-tools pull --ff-only`.
 - Build from source with Java 25: `cd /home/debian/dev/minecraft-modding-tools && ./mmt package` (runs `java tools/cli/Bootstrap.java . package --json`).
-- Current built JAR: `build/distributions/mmt.jar`, 5,774,444 bytes, SHA-256 `783ae2705ec544d3d1b9ccbb6cb467a454b9d9f6981ffc9590ba898195a94a35`.
-- Before use, fetch the latest upstream commit and rebuild if the source changed or the JAR is missing. Record any new JAR size and checksum.
+- Before use, fetch the latest upstream commit and rebuild if the source changed or the JAR is missing. Record the build's JAR size and checksum.
 - MMT is treated as a read-only upstream tool: do not edit its source to work around a result; apply pack-side fixes only when the user asks or a work order directs.
 
 ### ModPackToolKit
@@ -23,8 +22,7 @@ Both tools are supplementary diagnostics for this pack (NeoForge 1.21.1). They d
 - Build the CLI-only static binary from source (no CGO/GUI/X11):
   `cd /home/debian/dev/modpack-toolkit && CGO_ENABLED=0 go build -tags cli_only -o build/modpacktoolkit .`
   `go.mod` pins Go 1.27.5; with an older installed Go, let `GOTOOLCHAIN=auto` fetch the toolchain.
-- Expected binary: `build/modpacktoolkit`, 13 MB, SHA-256 `eb9a8008728474ecde2f859b81d2a743494a5e5898705ce055e285027f93e4ad`.
-- Before use, fetch the latest upstream commit and rebuild if the source changed or the binary is missing. Record any new binary checksum.
+- Before use, fetch the latest upstream commit and rebuild if the source changed or the binary is missing. Record the build's binary size and checksum.
 - **Local modifications are allowed for this tool:** modify the ModPackToolKit source as you see fit to fit the situation better — add checks the pack needs, fix false positives, adjust report fields or output — then rebuild the CLI binary and record what changed, why, and the new checksum. Keep the modified source checkout outside the pack repo; do not commit GPL source or binaries into the pack repository.
 
 ## Choosing and running the tool
