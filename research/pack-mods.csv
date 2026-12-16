@@ -72,6 +72,7 @@ Performance,,FastFurnace,fastfurnace,9X0318ev,modrinth,pqj92Yco,BOTH,yes,in-pack
 Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,N3onEiRR,BOTH,yes,in-pack,row 324; receipt in candidate-trials.md
 Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row 321; receipt in candidate-trials.md
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials.md
+Performance,,GLA,gla,I8Eiesvj,modrinth,3y0lo8dU,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,GPUBooster,gputape,5CTSrY8X,modrinth,jJBnRYkf,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
 Performance,,Immersive Optimization,immersive-optimization,vNZgQmjg,modrinth,8pYXaw9M,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -88,6 +89,7 @@ Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,catqAAa
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,q7ekDWvQ,BOTH,yes,in-pack,row 605; receipt in candidate-trials.md
 Performance,,Redirected,redirected,hhnR8xqU,modrinth,BBhXDhmh,BOTH,yes,in-pack,row 606; receipt in candidate-trials.md
 Performance,,Saturn,saturn,2eT495vq,modrinth,V5lIEjKs,BOTH,yes,in-pack,row 611; receipt in candidate-trials.md
+Performance,,Slipstream,slipstream,XDGYMuZ6,modrinth,cWsuowVF,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,Structure Layout Optimizer,structure-layout-optimizer,ayPU0OHc,modrinth,cn0D1llp,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,thaumaturge-optimization,thaumaturge-optimization,1796128,curseforge,CF 9682633,BOTH,yes,in-pack,row 116; receipt in candidate-trials.md
 Performance,,TooManyRecipeViewers,toomanyrecipeviewers,yFypjcfd,modrinth,pEhG9g9P,BOTH,yes,in-pack,row 179

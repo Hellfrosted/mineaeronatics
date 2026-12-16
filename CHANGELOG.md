@@ -1,5 +1,11 @@
 # Changelog
 
+- **Private snapshot (2026-12-16, optional macOS client mods):** Added GLA 1.2.0 and
+  Slipstream 0.2.0 as client-only pins for macOS players (Apple Silicon; GLA requires
+  macOS 15.4+). Both are inert on Windows/Linux: GLA exits when `os.name` is not Mac
+  or arch is not aarch64, and Slipstream's presentation path returns to vanilla GLFW
+  off-macOS. Dedicated-server candidate has neither jar. [Receipt](research/macos-client-optional-mods-2026-12-16.md)
+
 - **Private snapshot (2026-12-16, client-heap perf cuts):** Removed Rechiseled 1.3.0,
   Rechiseled: Create 1.1.1, Handcrafted 4.0.3, Create: Food 3.2.0, and ExtraDelight
   2.7.2 per user directive toward a <=8 GB client heap (kept Display Delight;

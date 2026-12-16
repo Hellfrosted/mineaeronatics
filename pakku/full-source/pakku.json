@@ -2334,6 +2334,14 @@
     "thief": {
       "side": "BOTH",
       "update_strategy": "NONE"
+    },
+    "gla": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "slipstream": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
     }
   }
 }

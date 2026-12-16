@@ -78,6 +78,7 @@ Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,N3onEiRR,BOTH,yes,in-
 Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row 321; receipt in candidate-trials.md
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials.md
 Performance,,FTB Quests Optimizer,ftb-quests-optimizer,oPwMsrcf,modrinth,T0bGa7Hg,BOTH,no,trial-passed,row 563; receipt in candidate-trials.md
+Performance,,GLA,gla,I8Eiesvj,modrinth,3y0lo8dU,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,GPUBooster,gputape,5CTSrY8X,modrinth,jJBnRYkf,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Graphene,graphene,rmZ2S4Yi,modrinth,tJWeR9F1,BOTH,no,removed,user directive 2026-12-16: remove Graphene (redundant particle/entity optimizations)
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
@@ -101,6 +102,7 @@ Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,catqAAa
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,q7ekDWvQ,BOTH,yes,in-pack,row 605; receipt in candidate-trials.md
 Performance,,Redirected,redirected,hhnR8xqU,modrinth,BBhXDhmh,BOTH,yes,in-pack,row 606; receipt in candidate-trials.md
 Performance,,Saturn,saturn,2eT495vq,modrinth,V5lIEjKs,BOTH,yes,in-pack,row 611; receipt in candidate-trials.md
+Performance,,Slipstream,slipstream,XDGYMuZ6,modrinth,cWsuowVF,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,Smart Particles,smart-particles,l8rWP4Tc,modrinth,bsUPkcRL,CLIENT,no,hold,row 615
 Performance,,Sodium Extra,sodium extra,PtjYWJkn,modrinth,kOFSRP3C,CLIENT,no,hold,row 186
 Performance,,Sound Culling,sound-culling,sFgqI5oP,modrinth,slFd6BMg,CLIENT,no,hold,row 620

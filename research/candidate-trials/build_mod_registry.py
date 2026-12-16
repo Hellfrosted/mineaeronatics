@@ -273,6 +273,8 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "chalk-chars-1.0.1.jar": "direct add 2026-12-16 (user request)",
     "sootychimneys-neoforge-1.3.5.jar": "direct add 2026-12-16 (user request)",
     "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
+    "gla-1.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
+    "slipstream-1.21.1-neoforge-0.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
 }
 EMBEDDED = {
     "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar",
