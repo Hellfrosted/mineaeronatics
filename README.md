@@ -2,7 +2,7 @@
 
 # Mineaeronatics
 
-Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration and logistics. Intended Minecraft runtimes: Java 21 and Java 25 ([runtime notes](AGENTS.md#java-runtimes)).
+Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration and logistics. Intended Minecraft runtimes: Java 21 and Java 25 ([runtime notes](AGENTS.md#java-runtimes)). Client testing uses a 16 GB heap; 14 GB still stalls during EMI/TMRV reload ([receipt](research/client-fixes-2026-12-16.md)).
 
 Quick starts, by mode:
 

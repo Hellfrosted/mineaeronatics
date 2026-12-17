@@ -320,21 +320,49 @@ with Pakku 1.5.0 JAR; artifacts outside Git under
   behind` at 16:06:44 and a 48,955ms/979-tick stall at 16:07:48 during initial
   spawn/chunk generation; no further keep-up, timeout, or disconnect lines
   through 16:13:08 (server Java RSS ~10.6 GB, Tailcraft helper RSS 24 MB,
-  TCP+UDP 25565 listening). Workstation client-side LAN observation report
-  pending.
+  TCP+UDP 25565 listening). Server stopped 16:15:04 via SIGTERM after console
+  stdin commands proved nonfunctional in this wrapper: `Crunchmybeloved lost
+  connection: Disconnected` / `left the game` at 16:15:04, systemd unit
+  inactive, ports closed, `world/level.dat` saved 16:15 (`shutdown.receipt`).
+- Workstation client-side LAN report: >6 min in-world via `192.168.0.71:25565`
+  (launch 15:57:57 -> title/connect 16:06:28 = 8m31; ModernFix "Game took
+  512.366s"; in-world ~16:06:55-16:07:00; screenshots at 16:07:50, 16:12:04,
+  16:13:09); Sable client `Client UDP channel active` 16:06:29 and
+  `Received UDP authentication request, sending response over UDP to
+  192.168.0.71/192.168.0.71:25565` 16:06:50.762. Client logs showed zero
+  disconnects/timeouts/Watchdog/OOM/"Can't keep up"; window Responding=True
+  throughout. Post-join EMI/TMRV reload took ~2m02s total (TMRV plugins
+  21,049ms, EMI reload finished 16:08:57), no 102s block observed. `jcmd
+  GC.heap_info`: 16,384M/16,384M (100%, transient during post-join EMI reload)
+  -> 14,398M (87.9%) -> 10,310M (62.9%) -> 10,582M (64.6%) -> 10,488M (64.0%);
+  Metaspace ~0.98-1.00G; free physical RAM dipped to 853MB at 16:09 but client
+  stayed responsive. UAC prompt still blocked F3/keyboard injection, so FPS
+  and frame timing remain untested. Workstation client closed gracefully
+  16:15:01-03 (`taskkill /PID 47276` WM_CLOSE; log `Stopping!` -> `Exiting
+  event polling thread.`), no javaw/Prism processes left, workstation idle.
+- Nonfatal warnings from the LAN client log: Sable startup ERROR `Error while
+  loading physics block properties entry: DataResult.Error['Not a JSON object:
+  [{"selector":"aether:enchanted_gravitite",...` (array where Sable expects an
+  object); RightClickHarvest hello-packet timeout 16:12:16 (~5m25 after join,
+  no kick; initial hello at 16:06:51); Simple Voice Chat authentication never
+  completed (voice UDP port 24454 was not exposed on the test server); known
+  TMRV/JEI broken recipes/Paxi/Epic Fight errors (14 ERROR lines after connect,
+  none after 16:08:14); shader/MC3/patchouli warning noise.
 
 ## Known limits
 
-- Diorama removed from this candidate to clear recurring GPU-bake freezes; the
-  14 GB no-Diorama A/B still hit a 102s EMI/TMRV/heap-pressure stall during
-  loading. The 16 GB workstation trial removed that 102s stall in its partial
-  observation (76.8% heap at pause, seven 2.2-3.6s EMI/TMRV stalls only). A
-  Windows UAC prompt remains up on the workstation secure desktop (agent worked
-  around it with background clicks), so no F3 overlay; the workstation LAN
-  client joined this candidate from 192.168.0.209, passed Sable UDP
-  authentication, and showed no server-side timeout/disconnect through 16:13;
-  one 48.9s initial join stall and one 2.1s join tick remain, and the full
-  client-side LAN observation report is pending.
+- Working configuration for this candidate: Diorama removed + 16 GB client
+  heap (`-Xmx16384m`) + 16 GB workstation trial and LAN join both stable after
+  the post-join EMI/TMRV reload (heap settles 62-64%; 8m31 startup + ~2m EMI
+  reload; seven 2.2-3.6s load stalls). 14 GB still hit a 102s
+  EMI/TMRV/heap-pressure stall during loading; 16 GB is the verified minimum
+  for this test. Startup remains slow and is the next optimization target.
+- Untested/known limits: F3 FPS/frame timing blocked by the Windows UAC prompt;
+  Simple Voice Chat UDP 24454 not exposed/tested (auth did not complete);
+  Sable physics-properties JSON-array startup error and RightClickHarvest
+  hello timeout are nonfatal follow-ups; initial server join spawn/chunk
+  generation logged one 48.9s stall; server shutdown here used SIGTERM (wrapper
+  stdin unavailable), level.dat saved 16:15, no clean-stop exit marker.
 - Other client log follow-ups in `research/client-log-followups-2026-12-16.md`
   (Chunksmith/StreamsReflowing worldgen warnings, EMI initial reload slowness,
   AllTheLeaks 90% heap warning, Diorama tile bake timings) were not changed by
