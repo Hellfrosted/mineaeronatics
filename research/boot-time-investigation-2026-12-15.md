@@ -195,3 +195,112 @@ holds ~16 GiB RSS). Keep shipped pack unchanged until a measured win.
 Limits: all numbers are from build-033 (pre current removals/STA 0.7.1);
 inclusive sums on one thread's sampled time are not wall time; no lever
 above has been applied or A/B-tested yet.
+
+## Mod codebase review for startup costs (2026-12-17, Debian only)
+
+Bytecode/asset inspection of the pinned JARs in the 641-JAR hash-verified
+audit set plus the build-033 profile and the 2026-12-16 partial client log
+(`/var/opencode-tmp/perf-bench-20261216/baseline-client/logs/latest.log`,
+646 mods, before the five-mod perf cut). No client launch was run here and
+no pack/config change was applied; all client A/B remains on the Windows
+workstation. Build-033 profile numbers predate current removals and
+STA 0.7.1, so the mechanism evidence matters more than the exact totals.
+
+### Keep, with no change
+
+- **Split the Atom 0.7.1** (`sta-0.7.1.jar`) - keep. Beyond fixing
+  `Brinelogging.refreshFluidCaches` (0.7.0 called `BlockState.initCache()`
+  per logged state; 0.7.1 calls `sta$useBrineFluid()`), 0.7.1 also replaced
+  0.7.0's CPU `NukeNoise.generate()` (parallel `worleyFbm` stream; 19.4 s
+  inclusive on ForkJoinPool workers in build-033) with GPU shader layer
+  generation (`NukeNoise.build`; prewarms 16 layers in
+  `NukeRenderer.render`). `SplittheAtom.onModelBake` is only 0.8 s
+  (wraps tank/pipe models per state). Nuclear/engineering content fits
+  the pack direction.
+- **Lithium 0.15.4** - keep defaults. Mixins are tick/chunk/entity/AI/shape
+  optimizations; `mixin.shapes.shape_merging` only swaps
+  `IndirectMerger` -> `LithiumDoublePairList`. No startup toggle to add.
+- **ModernFix 5.28.0** - keep. `dynamic_resources` + lazy blockstate cache
+  work are deferred by design; MoreCulling's startup pass is what forces
+  those model loads/cache builds at launch. Keep `mixin.perf.dynamic_resources=true`
+  in the tracked properties.
+- **RandomOptimization 1.8.0** - keep defaults. Its `optimize_pack_lookup`
+  builds per-pack indexes and still validates the query path with
+  `FileUtil.decomposePath` (the validation cost in the profile is the
+  per-`listResources` path check, not an extra scan). It cancels overlapping
+  ModernFix/QuickPack/FancyMenu pack-lookup mixins when enabled. Other
+  switches are gameplay/startup helpers: `lazy_dfu` skips
+  `DataFixers.optimize` in client main; `structure_locate_speedup` early-
+  rejects impossible structure chunks; `predictable_item_drops=true`
+  removes drop-scatter randomness; `fix_boat_fall_damage=true` replaces
+  vanilla boat fall handling (Boat Break Fix is not in the pack). Review
+  the two gameplay toggles on preference grounds, not startup.
+- **FerriteCore 7.0.3** - keep. Its blockstate/model map compaction shows
+  4.0-5.8 s in the model path, but it is a major heap saver for the 8 GB
+  client target.
+- **VanillaBackport 1.2.2** - keep. `EmissiveModelHandler.onModelBake`
+  costs 5.5 s self in build-033 (2.4 s in the Dec 16 log); it wraps
+  emissive models, but the backport content is wanted.
+- **KubeJS 2101.7.2-build.381** - keep. The KubeJS thread totals 490.6 s
+  only because it waits on parallel children; self time is 4.4 s.
+  Script/recipe content is pack-core.
+- **Sodium 0.8.15** - keep. Core renderer; the declared Veil <4.5.3
+  incompatibility with Sable's nested Veil 4.3.2 remains unenforced and
+  already documented in the per-mod audit.
+- Minor startup items not worth action now: CRN `ModExtras.init` (4.1 s
+  class init in build-033, not in the current set), spell registry class
+  init (~1 s each), loconautics `ColorVariantPack.listResources` 2.1 s,
+  Moonlight in-memory pack listing 1.1 s. Mixin classloading/transform
+  (`MixinLaunchPluginLegacy.handlesClass` 94.2 s + `processClass` 28.6 s on
+  modloading-worker) is the cost of loading 641 heavily-mixined JARs.
+
+### Decision / fix candidates (worth keeping only if cost accepted or fixed)
+
+- **MoreCulling 1.0.11 (client-only)** - biggest startup cost (190.0 s
+  inclusive render-thread listener in build-033; forces model loads and
+  cache builds for every blockstate). No config can skip the pass:
+  `useBlockStateCulling` only gates runtime `Block_drawSideMixin` culling
+  and `initShapeCache`/its reload listener are unconditional (pinned
+  bytecode and upstream `1.21.1-multiloader`). Its runtime features
+  (aggressive blockstate culling on vanilla + modded blocks, leaves depth
+  culling, cloud/rain/sign/painting/beacon/item-frame culling) still help
+  low-end FPS, so this is a trade: remove the client-only JAR (no
+  dependents) for launch speed, or keep it and accept the startup pass /
+  seek a lazy-init upstream fix. Workstation A/B + user call; do not set
+  `useBlockStateCulling=false` (loses runtime culling, still pays init).
+- **SRTG / terraintool 1.0.2** (`srtg-1.0.2+1.21.1-neoforge.jar`) - 30.43 s
+  in the Dec 16 `ModifyBakingResult` breakdown. `NeoGroundModel.wrapAll`
+  iterates every block and every possible state, and per state calls
+  `GroundQuads.stands`, which does
+  `BuiltInRegistries.BLOCK.getKey(block).getPath()` plus a Stream over 16
+  suffix strings (`_log`, `_wood`, `_planks`, `_stairs`, `_wall`, ...)
+  for each state. That per-state allocation/string scan across all mods'
+  blockstates is a clear code bug/optimization target (move block-id test
+  outside the state loop or use an O(1) registry lookup); SRTG itself is a
+  worldgen preset referenced by the preset boot test, so keep/unpin is a
+  user/worldgen decision and an upstream bug report is warranted.
+- **PuzzlesLib 21.1.66 + EasyAnvils / EasyMagic / VisualWorkbench** -
+  QoL trio registers `ModelEvents.MODIFY_UNBAKED_MODEL` through PuzzlesLib;
+  `NeoForgeClientEventInvokers.lambda$registerLoadingHandlers$11` rebuilds
+  `getTopLevelModelLocations()` (all blockstate model locations +
+  `MISSING_MODEL_VARIANT` + spyglass model) on every `ModifyBakingResult`
+  post and invokes callbacks for every location. Under ModernFix dynamic
+  baking the Dec 16 log shows four 7.2-7.8 s "Modifying unbaked models
+  took" passes (~29.9 s attributed to visualworkbench); build-033 profile
+  shows 58.1 s inclusive for `getTopLevelModelLocations`. PuzzlesLib is
+  still required by four other QoL mods (DiagonalFences, EasyShulkerBoxes,
+  FastItemFrames, LeavesBeGone). Upstream fix: cache/scope model locations
+  or push targeted hooks; otherwise removing the three ModelEvents QoL
+  mods is a startup win if their utility is not essential.
+- **LDLib2 2.2.51** (dependents: Photon Editor 2.1.4, Sable Photomancy
+  1.0.1, Synaxis 1.6.3) - keep only with its dependents. Its
+  `SpriteSourceListMixin` calls `IRendererResource.onPrepareTextureAtlas`
+  at atlas prep, which initializes `ResourceInstance` and calls
+  `PackAssets.walkJars()` - a recursive scan of every mod file's
+  `assets/<namespace>` tree collecting suffixes (logs "Listed the assets
+  of ... namespaces in the mods' jars in ... ms"). Profile: 19.9 s self in
+  `Resource.getResourceInstance` on Worker-ResourceReload (LDLib2 package
+  21.1 s total). That editor-resource scan runs at startup even if the
+  editor UI is never opened; lazy/cached initialization upstream would
+  remove it. If the three dependents stay, keep; if not, LDLib2 removal is
+  clean.
