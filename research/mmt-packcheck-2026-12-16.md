@@ -80,3 +80,28 @@ CPU 44min 12s, memory peak 13.8G, exit 0. Log:
 `mixin-check --root /home/debian/.t3/projects/tailcraft`: **passed (28.28 s)**
 - 6 mixins, all applied by Mixin to 6 target classes.
 - Receipt: `/home/debian/.t3/projects/tailcraft/.runs/portable/2026-12-17T08-30-13.909870103Z-6475cc67/result.json`.
+
+## ModPackToolKit static scan (2026-12-17)
+
+- Source `/home/debian/dev/modpack-toolkit` at origin/main `3be114c`; CLI-only
+  build (`CGO_ENABLED=0 go build -tags cli_only`): `build/modpacktoolkit`
+  12,968,450 B, SHA-256
+  `2d1c5aee5e8f697c4ee7b4f51b97ff246744b097dc99dd2d16b12fe4685026c6`,
+  version 0.1.0.
+- `scan /var/opencode-tmp/build-cur/client.mrpack`: exit 0, **651 mods
+  scanned, 0 errors, 1 warning, 4 notes**:
+  - WARN duplicate-file (magiclib_core): same file name listed twice with
+    identical content claim; the archive holds exactly one
+    `overrides/mods/MagicLib-…stable.jar` entry (sha1 34f89852…), so this is
+    a tool-side quirk, not a shipped duplicate.
+  - INFO unreferenced: alternate_current, magiclib_minecraft_api,
+    mineaero_core, tailcraft — standalone/embedded by design.
+- Full report: `/var/opencode-tmp/mpk-scan.md` (+ `.json`).
+
+## data-check (mineaero-core, 2026-12-17)
+
+Unsupported on this loader in MMT `f3a5b169`: "data-check reads the game's
+data on Fabric only for now; this is a neoforge build. mixin-check and
+ui-check work here." Exit 1 is the tool's limitation, not a mod finding.
+mineaero-core receipt:
+`/home/debian/.t3/projects/mineaeronatics/mineaero-core/.runs/portable/2026-12-17T08-38-55.660919810Z-b16c4b31/result.json`.
