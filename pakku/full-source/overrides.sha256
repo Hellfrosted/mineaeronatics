@@ -306,3 +306,5 @@ e794dd4d03b551d42b92947eb61d0fdea3fa91b32ebc082a1fae00ff264c8e87  .pakku/overrid
 9462172dcc2c5bbddd9579f0529469c820f82cf09ba6b07dc4c3fa7cb8d5c0c7  .pakku/overrides/config/openloader/packs/minea-geology-fixes/pack.mcmeta
 51aaa77564e4fd62212e64f8de9d96e52662011103ae842bb982220f4799bfdd  .pakku/overrides/config/quark-common.toml
 bb116d0cff80fa8060525059daa2144eeaa6be19ca2df5473158292a00f5694a  .pakku/overrides/config/yammo-common.toml
+bae9ef5a537c1e3ddfc9f6cead73637231ff61f3a2d78cd38db0a4d24c3714b8  .pakku/overrides/config/openloader/packs/minea-sable-fixes/data/sable/tags/block/bouncy.json
+3905ebcd55c6f8b04fd3c30f557b4f5a4f18e264ed4192b1a645fd94db5cfe6d  .pakku/overrides/config/openloader/packs/minea-sable-fixes/pack.mcmeta

@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-16, Sable data fix):** Fixed `sablephysicscompat`
+  1.3.0's malformed Sable datapack entries via a filtered OpenLoader pack (hide
+  the JSON-array `physics_block_properties/float.json` and unreadable
+  `sable:bouncy` tag; ship the merged `sable:bouncy` tag with Sable's own
+  `minecraft:slime_block` plus 7 compat entries). Fresh and restart dedicated
+  boots at `-Xmx8G` and `-Xmx6G` all reached Done, logged zero Sable
+  physics/bouncy errors, saved, and stopped cleanly via the new FIFO stdin
+  runner; startup still ~200 s wall. Client 8 GB SP retest deferred.
+  [Receipt](research/sable-fix-2026-12-16.md)
+
 - **Private snapshot (2026-12-16, Diorama removal):** Removed Diorama 0.14.0
   (`diorama-map`) after the client A/B removed its recurring GPU-bake freezes (29 ->
   6 "Can't keep up", baseline stalls gone); the 14 GB no-Diorama run still showed

@@ -88,6 +88,10 @@ def tracked_override_target(path):
             "overrides/openloader/minea-geology-fixes/",
             ".pakku/overrides/config/openloader/packs/minea-geology-fixes/",
         ),
+        (
+            "overrides/openloader/minea-sable-fixes/",
+            ".pakku/overrides/config/openloader/packs/minea-sable-fixes/",
+        ),
     ):
         if path.startswith(prefix):
             return target + path[len(prefix) :]

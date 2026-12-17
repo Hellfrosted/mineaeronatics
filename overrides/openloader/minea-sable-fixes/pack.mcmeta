@@ -1,0 +1,18 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics Sable physics data fixes"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "sable",
+        "path": "^tags/block/bouncy\\.json$"
+      },
+      {
+        "namespace": "sable",
+        "path": "^physics_block_properties/float\\.json$"
+      }
+    ]
+  }
+}
