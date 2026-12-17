@@ -266,13 +266,62 @@ with Pakku 1.5.0 JAR; artifacts outside Git under
   (48,545,608 B, SHA-256 `fb08eaa9...`) via `diorama-http` and join server via
   `diorama-join`.
 
+### 16 GB workstation trial (resumed by background clicks; UAC still up)
+
+- Workstation directive from user: try 16 GB heap; get the pack working first,
+  optimize later. Same no-Diorama instance/world (`mineaeronatics-retest-1400`,
+  646 jars) with `MinMemAlloc`/`MaxMemAlloc` raised 14336->16384 MB; JVM args
+  unchanged (`-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`).
+- Launch 15:19:14 -> title 15:27:42 (~8m18s); world click 15:29:37 -> joined
+  15:32:05 (2m28s); ModernFix main-menu->in-game 98.9s. `jcmd VM.flags` confirmed
+  max heap 16,384 MB. Workstation UAC dialog ("User Account Control — allow
+  Windows PowerShell 5.1", consent.exe PID 46160, fg hwnd 3541910) appeared on
+  the secure desktop at 15:35:10, triggered by another concurrent bash process
+  running `Start-Process powershell -Verb RunAs -File
+  C:\Users\nguco\AppData\Local\Temp\setup_sshd.ps1` (not the test agent's
+  command; requester PID 5664 killed, consent.exe remains). Agent found cua
+  background clicks still reach Minecraft's window, clicked "Back to Game" at
+  15:48:21, and resumed; UAC was still up at report time (keyboard overlay
+  unavailable, so F3 was not captured; jcmd used instead). World resume
+  15:48:21-15:57:03 (~8m42), graceful WM_CLOSE quit and all dimensions saved at
+  15:57:07; total in-world ~8m27 before the quit pause, 13m11s UAC pause.
+- Full 16 GB run outcome: 8 "Can't keep up" total: seven during EMI/TMRV plugin
+  load (15:31:58 3431ms/68t, 15:32:22 3600ms/72t, 15:32:41 2185ms/43t,
+  15:33:03 3540ms/70t, 15:33:22 3158ms/63t, 15:33:40 2846ms/56t,
+  15:34:03 2184ms/43t) plus one at resume 15:48:25 2014ms/40t (catch-up after
+  forced pause, plus mod Login Protection timeout warning at 15:48:21).
+  ZERO keep-up warnings 15:34:04-15:35:10 and 15:48:25-15:57:03 (~8m20s clean);
+  NO 102s stall (14 GB had 102,282ms/2045t); world ticked normally post-resume
+  (HostileSkies tick 18001, storm events). jcmd heap: 15:35:23
+  12,576/16,384 MB (76.8%), Metaspace 1,038M; 15:50:40 11,588/16,384 (70.7%),
+  Metaspace 1,051M; 15:52:43 13,542/16,384 (82.7%), Metaspace 1,052M;
+  15:53:47 13,270/16,384 (81.0%), Metaspace 1,052M. No OOM/Watchdog/GC-overhead.
+  Free physical RAM 1.1-2.1GB during run; WS ~50GB with AlwaysPreTouch/pagefile.
+  After-join errors: 13, all known TMRV/JEI/EpicFight startup noise
+  15:32:05-15:33:50; zero after 15:33:50. Artifacts in workstation `retest2/`:
+  `latest-16g-inworld.log`, `latest-16g-afterquit.log`, `heap-info-16g-*.txt`,
+  `state_16g_end.png`. Verdict: 16 GB removes the 102s stall and is stable after
+  EMI reload (~8m20s clean, 81% heap); loading still has seven brief 2-3.6s
+  stalls during EMI/TMRV plugin load. Not yet optimized.
+- LAN archive verification: downloaded `http://192.168.0.71:8765/client.mrpack`
+  48,545,608 B, SHA-256 `fb08eaa948c97376491a12a0826b7a14f8f0ad49f4c39e0b049def032771cb2e`
+  matches; 646 files (642 index jars + 4 override jars), all 646 jars
+  byte-identical (SHA-1) to the 16 GB instance mods, Diorama absent, 308
+  override files. TCP 25565 and 8765 open; UDP 25565 to be verified via Sable
+  auth on join. LAN join launched 15:57:57 via
+  `prismlauncher.exe --launch mineaeronatics-retest-1400 --server 192.168.0.71:25565`
+  (javaw PID 47276), with test-only options `pauseOnLostFocus:false`,
+  `skipMultiplayerWarning:true`, `onboardAccessibility:false`; result pending.
+
 ## Known limits
 
 - Diorama removed from this candidate to clear recurring GPU-bake freezes; the
   14 GB no-Diorama A/B still hit a 102s EMI/TMRV/heap-pressure stall during
-  loading. A 16 GB workstation trial is in progress per user directive (get the
-  pack working first, optimize later); the LAN join test on this candidate is
-  pending the 16 GB result.
+  loading. The 16 GB workstation trial removed that 102s stall in its partial
+  observation (76.8% heap at pause, seven 2.2-3.6s EMI/TMRV stalls only) but is
+  paused by an unrelated Windows UAC prompt on the workstation secure desktop;
+  LAN join and the rest of the 16 GB/F3/error checks remain pending human
+  dismissal.
 - Other client log follow-ups in `research/client-log-followups-2026-12-16.md`
   (Chunksmith/StreamsReflowing worldgen warnings, EMI initial reload slowness,
   AllTheLeaks 90% heap warning, Diorama tile bake timings) were not changed by
