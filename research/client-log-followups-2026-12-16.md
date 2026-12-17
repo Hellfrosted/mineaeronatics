@@ -71,3 +71,18 @@ at 13:03:36; no crash/FATAL/OOM. New observations, still uninvestigated:
   Simple Voice Chat timeout during 42s watchdog stall; Diorama tile bake averages
   22.7s/tile at first (later 2.5s/1.5s); 4 advancements failed; EMI/Sable/Vista warnings
   as above.
+
+## Chunksmith pin 5.1.1 validation (2026-12-16, Debian only)
+
+Request relayed from the RW server thread: bump Chunksmith to 5.1.1 + validate.
+- Pin: already `chunksmith-5.1.1+1.21.1-neoforge.jar` (sha1
+  f1b5757f6cb9af775fa51c94971f5a473fd25fd6) in HEAD (carried by 6fe76ed).
+- Config schema: `javap` of `GsonConfig$ConfigModel` in the pinned
+  5.1.1 JAR has 41 fields; all 40 keys in our tuned
+  `config/chunksmith/config.json` exist; only jar-side `tasks` is absent
+  from ours and default-fills. No dead or guessed keys.
+- Boot: 5.1.1 boots were run today at Xmx8G and Xmx6G (fresh+restart,
+  Done, clean FIFO stop) in the Sable-fix verification (e3b7361), which
+  ships this pin.
+Untested: live-load behavior of the tuned throttle values at 6G (empty
+world only so far).
