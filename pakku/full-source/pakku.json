@@ -131,10 +131,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "visual-workbench": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "accessories": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -437,10 +433,6 @@
     },
     "moonlight": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "moreculling": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "notenoughrecipebook": {
@@ -1151,10 +1143,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "easy-anvils": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "easy-shulker-boxes": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1740,10 +1728,6 @@
       "update_strategy": "NONE"
     },
     "easy-arcane-an-irons-spells-spellbooks-addon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "easy-magic": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

@@ -1293,45 +1293,6 @@
       ]
     },
     {
-      "pakku_id": "kdjskbqI3EstAdxD",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "visual-workbench"
-      },
-      "name": {
-        "modrinth": "Visual Workbench"
-      },
-      "id": {
-        "modrinth": "kfqD1JRw"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/kfqD1JRw/versions/3646RfLS/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
-          "id": "3646RfLS",
-          "parent_id": "kfqD1JRw",
-          "hashes": {
-            "sha512": "3737a436143acc1c6f80d0633371dafb4e24026d585bf5afa80421e1d1d6bbd2243d040c43a70d6796377227c0762d058c27c2b16a3fb20d0c2602bd04ae2038",
-            "sha1": "dd5b71bff42ce3f845afc9c3640d4f4f63ccdb1b"
-          },
-          "required_dependencies": [
-            "QAGBst4M"
-          ],
-          "size": 76670,
-          "date_published": "2026-09-02T16:02:24.200434Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "ocqORbzLuQLGYGvM",
       "type": "MOD",
       "side": "BOTH",
@@ -4191,49 +4152,6 @@
           "required_dependencies": [],
           "size": 2394413,
           "date_published": "2026-12-13T09:17:46.915487Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "4ep8Bbd5QlnmxNgm",
-      "pakku_links": [
-        "OLm0qUJHWBPMqqdg"
-      ],
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "moreculling"
-      },
-      "name": {
-        "modrinth": "More Culling"
-      },
-      "id": {
-        "modrinth": "51shyZVL"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "moreculling-neoforge-1.21.1-1.0.11.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/51shyZVL/versions/ucyxnpWe/moreculling-neoforge-1.21.1-1.0.11.jar",
-          "id": "ucyxnpWe",
-          "parent_id": "51shyZVL",
-          "hashes": {
-            "sha512": "440573d65ac6068aa6adeb4a6851a2a49d40ac86cbb15578e96eeef736fe2967cf12fc0a288b03c0ed4a7bed325d4986c8f5186d3be6b97a57b84be52e963b24",
-            "sha1": "ea5ea2c826af8d8d4682d6cd867acb8e8ea983e7"
-          },
-          "required_dependencies": [
-            "9s6osm5g"
-          ],
-          "size": 337255,
-          "date_published": "2026-11-01T19:40:33.651370Z"
         }
       ]
     },
@@ -11552,45 +11470,6 @@
       ]
     },
     {
-      "pakku_id": "Q9EXgYjiuZ7UOSa5",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "easy-anvils"
-      },
-      "name": {
-        "modrinth": "Easy Anvils"
-      },
-      "id": {
-        "modrinth": "OZBR5JT5"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "EasyAnvils-v21.1.0-1.21.1-NeoForge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/OZBR5JT5/versions/fSQSKhdF/EasyAnvils-v21.1.0-1.21.1-NeoForge.jar",
-          "id": "fSQSKhdF",
-          "parent_id": "OZBR5JT5",
-          "hashes": {
-            "sha512": "366eed1f4831e4044566833e07e5f6201ef1d178d0b30938b8a8a34bcac08c904c95ca0afe87bd55ea06b87cce85ee70c95d0cddd0ae053b1302d288252fe98f",
-            "sha1": "376c02e44dfcb44b79a494b1dba87b2ffb24277f"
-          },
-          "required_dependencies": [
-            "QAGBst4M"
-          ],
-          "size": 152297,
-          "date_published": "2024-09-18T10:12:39.832604Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "6IEmCuhngpA9UuV0",
       "type": "MOD",
       "side": "BOTH",
@@ -17442,45 +17321,6 @@
           ],
           "size": 284064,
           "date_published": "2026-08-24T09:56:21.565225Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "xt3aZFw1bifXkHlV",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "easy-magic"
-      },
-      "name": {
-        "modrinth": "Easy Magic"
-      },
-      "id": {
-        "modrinth": "9hx3AbJM"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "EasyMagic-v21.1.4-1.21.1-NeoForge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/9hx3AbJM/versions/MxbfrOEv/EasyMagic-v21.1.4-1.21.1-NeoForge.jar",
-          "id": "MxbfrOEv",
-          "parent_id": "9hx3AbJM",
-          "hashes": {
-            "sha512": "30c7383c0f3b6d767652fa58c3b4e4ee7169c28f1e7653493db1cd62289447cd0698967453c4fa09dc1327b322e7c7ad8476d24a557ac0cb521d08e8ab5fc8da",
-            "sha1": "bbd1d7afd2b803f6c8055b5342d581ea542e132e"
-          },
-          "required_dependencies": [
-            "QAGBst4M"
-          ],
-          "size": 143992,
-          "date_published": "2025-10-26T07:28:07.351512Z"
         }
       ]
     },
