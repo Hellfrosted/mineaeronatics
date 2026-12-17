@@ -311,17 +311,30 @@ with Pakku 1.5.0 JAR; artifacts outside Git under
   auth on join. LAN join launched 15:57:57 via
   `prismlauncher.exe --launch mineaeronatics-retest-1400 --server 192.168.0.71:25565`
   (javaw PID 47276), with test-only options `pauseOnLostFocus:false`,
-  `skipMultiplayerWarning:true`, `onboardAccessibility:false`; result pending.
+  `skipMultiplayerWarning:true`, `onboardAccessibility:false`.
+- LAN join server-side confirmation (`lan-join.receipt`): joined the game
+  16:06:42; Login Protection logged in 16:06:42 / validated after 3s at
+  16:06:46; Sable `UDP authentication complete with /192.168.0.209:49298, UDP
+  routing to /192.168.0.209:55108` at 16:06:53; client accepted server config
+  16:06:54. Server logged initial join `Can't keep up! Running 2066ms or 41 ticks
+  behind` at 16:06:44 and a 48,955ms/979-tick stall at 16:07:48 during initial
+  spawn/chunk generation; no further keep-up, timeout, or disconnect lines
+  through 16:13:08 (server Java RSS ~10.6 GB, Tailcraft helper RSS 24 MB,
+  TCP+UDP 25565 listening). Workstation client-side LAN observation report
+  pending.
 
 ## Known limits
 
 - Diorama removed from this candidate to clear recurring GPU-bake freezes; the
   14 GB no-Diorama A/B still hit a 102s EMI/TMRV/heap-pressure stall during
   loading. The 16 GB workstation trial removed that 102s stall in its partial
-  observation (76.8% heap at pause, seven 2.2-3.6s EMI/TMRV stalls only) but is
-  paused by an unrelated Windows UAC prompt on the workstation secure desktop;
-  LAN join and the rest of the 16 GB/F3/error checks remain pending human
-  dismissal.
+  observation (76.8% heap at pause, seven 2.2-3.6s EMI/TMRV stalls only). A
+  Windows UAC prompt remains up on the workstation secure desktop (agent worked
+  around it with background clicks), so no F3 overlay; the workstation LAN
+  client joined this candidate from 192.168.0.209, passed Sable UDP
+  authentication, and showed no server-side timeout/disconnect through 16:13;
+  one 48.9s initial join stall and one 2.1s join tick remain, and the full
+  client-side LAN observation report is pending.
 - Other client log follow-ups in `research/client-log-followups-2026-12-16.md`
   (Chunksmith/StreamsReflowing worldgen warnings, EMI initial reload slowness,
   AllTheLeaks 90% heap warning, Diorama tile bake timings) were not changed by

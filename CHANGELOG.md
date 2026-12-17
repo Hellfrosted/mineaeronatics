@@ -5,8 +5,10 @@
   6 "Can't keep up", baseline stalls gone); the 14 GB no-Diorama run still showed
   one 102s EMI/TMRV/heap-pressure stall, so the 16 GB workstation trial continues.
   Fresh dedicated boot `Done (64.456s)` with exit 0; restart `Done (34.053s)`,
-  Tailcraft ready/key stable, TCP+UDP 25565 healthy, served for LAN join test.
-  [Receipt](research/client-fixes-2026-12-16.md)
+  Tailcraft ready/key stable, TCP+UDP 25565 healthy. Workstation LAN client joined
+  from 192.168.0.209 and passed Sable UDP auth; 16 GB no-Diorama run was stable
+  after EMI reload (~8m20s clean, 81% heap) with no 102s stall, but still had
+  seven 2-3.6s EMI/TMRV load stalls. [Receipt](research/client-fixes-2026-12-16.md)
 
 - **Private snapshot (2026-12-16, client smoke fixes):** Removed Backported Spellbooks
   0.1.2 (calls the old VanillaBackport `ModItems` class moved in 1.2.2; no newer addon
