@@ -16395,45 +16395,6 @@
       ]
     },
     {
-      "pakku_id": "GyhtMKCLHXdeJfFj",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "carryon-aeronautics-compat"
-      },
-      "name": {
-        "modrinth": "Carry On + Create Aeronautics Compat"
-      },
-      "id": {
-        "modrinth": "MpnDZ1Lx"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "CarryOnAeroCompat-1.21.1-1.1.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/MpnDZ1Lx/versions/z7xbAdje/CarryOnAeroCompat-1.21.1-1.1.1.jar",
-          "id": "z7xbAdje",
-          "parent_id": "MpnDZ1Lx",
-          "hashes": {
-            "sha512": "93684af538863a276232a8bf2a30a54573334023cff9c0a8290a7ff504c222562c447429bc402e591069a26e6fa20e861e5b438d0ce503d5ecdf385067643ed3",
-            "sha1": "fe5f43783baadf3d954493ccf7a0688ede794f1e"
-          },
-          "required_dependencies": [
-            "joEfVgkn"
-          ],
-          "size": 71561,
-          "date_published": "2026-05-17T16:07:32.719459Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "dRitwWcvF7vbduT4",
       "type": "MOD",
       "side": "BOTH",

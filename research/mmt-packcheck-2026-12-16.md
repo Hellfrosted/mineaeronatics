@@ -52,3 +52,31 @@ CPU 44min 12s, memory peak 13.8G, exit 0. Log:
   in-world repro before it means anything.
 - MMT is a supplementary diagnostic; `tools/check.py` and fresh boots still
   own the pack's verification.
+
+## start-check (2026-12-17, server side, current pair)
+
+`start-check --pack .../server.mrpack --side server`: **failed (796 s)**,
+597 passed, 4 failed, 1 clash of 602 jars. Triaged:
+
+- `CarryOnAeroCompat-1.21.1-1.1.1.jar` FAILED: Redirector for
+  `Vec3.distanceTo(Vec3)` in `PickupHandlerMixin` found 0 targets. Verified in
+  the pinned jars: Carry On 2.2.6.13's `PickupHandler` uses
+  `ServerPlayer.distanceToSqr(DDD)` instead. CarryOnAeroCompat 1.1.1 is the
+  newest upstream release, so no fixed version exists. Public crash reports
+  show the same InjectionError crashing on block interaction -> **removed from
+  the pack (user approved)**.
+- `VanillaBackport-neoforge-1.21.1-1.2.2.jar` CLASH (applies with only its
+  required jars): `compat.jer.BiomeHelperMixin` invokes
+  `Minecraft.getInstance()`, a client class absent on the dedicated side.
+  Real server boots do not reproduce any vanillabackport mixin error (checked
+  today's 033/035 logs), so this is a forced-target-load artifact of
+  start-check, not a fault. `Delightful-Backport`, `GeophilicBackported` and
+  `VanillaBackportXNET` failed only because they require VanillaBackport.
+- No `carryonaerocompat`/`jeresources` mixin errors appear in real boots - the
+  Carry On one only shows when `PickupHandler` loads (first pickup).
+
+## mixin-check (Tailcraft, 2026-12-17)
+
+`mixin-check --root /home/debian/.t3/projects/tailcraft`: **passed (28.28 s)**
+- 6 mixins, all applied by Mixin to 6 target classes.
+- Receipt: `/home/debian/.t3/projects/tailcraft/.runs/portable/2026-12-17T08-30-13.909870103Z-6475cc67/result.json`.
