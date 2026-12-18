@@ -1,7 +1,7 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS/Dye Depot/optional-track data)"
+    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS/Dye Depot/optional-track and stray mod-data fixes)"
   },
   "filter": {
     "block": [
@@ -44,6 +44,14 @@
       {
         "namespace": "aether_ores",
         "path": "^recipe/crushing/holystone_redstone_ore\\.json$"
+      },
+      {
+        "namespace": "arcon",
+        "path": "^loot_table/blocks/rangefinder\\.json$"
+      },
+      {
+        "namespace": "beyonddimensions",
+        "path": "^loot_table/blocks/mana_pool_pathway\\.json$"
       },
       {
         "namespace": "bigtires",
@@ -110,6 +118,18 @@
         "path": "^recipe/splashing/wheat_flour_pile\\.json$"
       },
       {
+        "namespace": "create_continuum",
+        "path": "^loot_table/blocks/pale_oak_window_pane\\.json$"
+      },
+      {
+        "namespace": "create_continuum",
+        "path": "^recipe/creaking_heart_crushing_recipe\\.json$"
+      },
+      {
+        "namespace": "create_continuum",
+        "path": "^recipe/ghast_tear_splashing_recipe\\.json$"
+      },
+      {
         "namespace": "create_creative_assembly",
         "path": "^recipe/creative_thruster\\.json$"
       },
@@ -128,6 +148,10 @@
       {
         "namespace": "createengenieering",
         "path": "^curios/tags/item/suit\\.json$"
+      },
+      {
+        "namespace": "createtreadmill",
+        "path": "^loot_table/blocks/treadmill\\.json$"
       },
       {
         "namespace": "createtreadmill",

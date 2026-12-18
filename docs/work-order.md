@@ -300,15 +300,16 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   errors 1054 → 8. Remaining upstream/advisory notes and 4 stray broken tables
   split to W-75. Evidence:
   [optional loot overrides and W-56 triage](../research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18).
-- [ ] **W-75 Remaining W-56 upstream/advisory data issues**: Every Compat 8
+- [ ] **W-75 Remaining W-56 upstream/advisory data issues** — the 4 stray
+  broken loot tables and 2 malformed Create: Continuum recipes were resolved
+  locally in 2026-12-18 overrides (fresh/restart loot errors 8 → 0, Continuum
+  recipe errors 8 → 0). Remaining upstream/advisory items: Every Compat 8
   missing Dawn of Time recipe templates, Spelunkery 111 `spelunkery:overrides/*`
   failures, GeckoLib malformed animations (Born in Chaos/Theurgy/Mowzie's),
-  CBC Going Ballistic stale/optional mapping noise, Railways two uppercase dead
-  assets, plus the 4 stray broken loot tables (`createtreadmill`, `arcon`,
-  `create_continuum`, `beyonddimensions`, 8 error lines per boot); NotEnoughTrials
-  guarded provider refs are runtime-safe with 0 log errors. Decide upstream
-  reports vs optional filters later; evidence:
-  [optional loot overrides and W-56 triage](../research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18).
+  CBC Going Ballistic 395 log lines/boot, Railways two uppercase dead assets;
+  NotEnoughTrials guarded provider refs remain runtime-safe with 0 log errors.
+  Evidence:
+  [stray mod-data overrides and W-75 notes](../research/archive/dec-2026-audits.md#w75-stray-mod-data-fixes-2026-12-18).
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
 - [x] **W-58 Review source code for all remaining hotspot mods** from the

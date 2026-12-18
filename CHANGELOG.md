@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-75 stray mod-data fixes):** Filtered four
+  stray broken loot tables (`arcon`, `beyonddimensions`, `create_continuum`
+  and a corrected `createtreadmill` replacement) and repaired two malformed
+  Create: Continuum recipe JSONs; rebuilt pair/ZIP; fresh `Done (71.051s)` and
+  restart `Done (31.816s)` clean boots with loot errors 8 → 0 and Continuum
+  recipe errors 8 → 0, 25 DFC compiles each, no `cache/c2me-dfc`. Remaining
+  Every Compat/Spelunkery/GeckoLib/CBC Going Ballistic/Railways items stay
+  open upstream/advisory in W-75.
+  [Receipt](research/archive/dec-2026-audits.md#w75-stray-mod-data-fixes-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-56 optional loot filter):** Added two
   exact OpenLoader filters for 256 Design n' Decor Dye-Depot-colored loot
   tables and 267 Railways optional-mod track tables; rebuilt pair/ZIP; fresh

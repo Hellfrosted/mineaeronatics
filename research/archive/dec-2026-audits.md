@@ -2305,3 +2305,69 @@ advisory notes and split to W-75; no pack change applied for them. Receipt:
   (unknown `create_continuum:deleted_mod_element`) and
   `beyonddimensions:blocks/mana_pool_pathway` (unknown item). Tracked for
   upstream/optional override follow-up in W-75.
+
+
+<!-- added 2026-12-18: W-75 stray mod-data overrides and remaining upstream notes -->
+
+<a id="w75-stray-mod-data-fixes-2026-12-18"></a>
+## Stray mod-data overrides and remaining W-75 notes (2026-12-18)
+
+Status: resolved the four stray broken loot tables and two malformed Create:
+Continuum recipe JSONs left after W-56; fresh/restart dedicated boots now have
+**0** loot parse errors and **0** Create: Continuum recipe parse errors.
+Remaining W-75 items are upstream/advisory candidates (Every Compat,
+Spelunkery, GeckoLib animations, CBC Going Ballistic, Railways dead assets);
+NotEnoughTrials remains runtime-safe. Receipt:
+`/var/opencode-tmp/receipt-w75.md`.
+
+### What changed
+
+- Extended `overrides/openloader/minea-recipe-fixes/pack.mcmeta` (89 → 95
+  filters; SHA-256
+  `13c8d585f6b32c59fe5fa7d871cfdcc64da99ed784daffb4a3d3753a9e491965`),
+  synced to the private witness and `overrides.sha256`:
+  - `arcon`: filter `^loot_table/blocks/rangefinder\.json$` with no
+    replacement. Pinned Arcon 1.0.0 static init sets `RANGEFINDER`,
+    `RANGEFINDER_ITEM`, `RANGEFINDER_BE` to `null` and registers neither
+    block nor item; no rangefinder item exists in the current pack.
+  - `beyonddimensions`: filter `^loot_table/blocks/mana_pool_pathway\.json$`
+    with no replacement. The Botania integration module
+    (`BotaniaModuleBlocks`) registers `mana_pool_pathway` only when the
+    `botania` module is loaded; Botania is absent. Revisit if Botania is ever
+    added.
+  - `create_continuum`: filter `^loot_table/blocks/pale_oak_window_pane\.json$`
+    with no replacement. The pinned 55-entry JAR registers no blocks/items
+    (only a networking `@Mod` and an unregistered `PaleOakWindowPaneBlock`
+    class); a corrected recipe replacement also fixes its two bad data files.
+  - `createtreadmill`: filter `^loot_table/blocks/treadmill\.json$` and
+    replace it with `data/createtreadmill/loot_table/blocks/treadmill.json`
+    (SHA-256 `60bea2095d79f5b6ec56b1b7de954c70a0a3c4482e6dfdd04733a836faf722b8`),
+    changing the unknown `createtreadmill:treadmill_item` to the registered
+    `CreateRegistrate.item("treadmill")` id `createtreadmill:treadmill`.
+  - `create_continuum`: filter and replace two malformed recipe JSONs with
+    missing commas fixed, preserving all entries:
+    `data/create_continuum/recipe/creaking_heart_crushing_recipe.json`
+    (SHA-256 `87c203fbecb6accac2792864a899b24d9afd709d189726191e96d306e02c63d5`)
+    and `ghast_tear_splashing_recipe.json` (SHA-256
+    `dfceb153856ee97d017d84d6058a2da4cfcd34eb4f22f590a0e1776133b4eec6`).
+- Rebuilt artifact set `/var/opencode-tmp/w75-20261218/`:
+  - `pair/client.mrpack` 48,687,007 bytes SHA-256
+    `91d736b91095823badf946088f5c22bb0f1100959552b76cb94d58e7f2ef4a43`
+  - `pair/server.mrpack` 48,664,578 bytes SHA-256
+    `2eba20b958bc1220e219e1fdba5328ec374c165f548c8a3019569f933f9d84c8`
+  - `server.zip` 1,734,681,266 bytes (598 mods, 1035 entries) SHA-256
+    `2975aafe3d5f5213ebe1c9f2e501d8e6d09136a747157662b3f34a906501b9fe`
+
+### Verification
+
+- Fresh extracted test copy: launch `2026-12-18T06:44:01Z` -> `Done
+  (71.051s)` at `06:47:09Z`; restart: `06:47:38Z` -> `Done (31.816s)` at
+  `06:50:11Z`; both clean stop exit 0 (`stopping=yes`, `chunks_saved=yes`),
+  25 DFC compiles each, no `cache/c2me-dfc`.
+- Fresh and restart logs: `loot_errors=0` (was 8 before this change; pre-W-56
+  was 1054) and `create_continuum_recipe_errors=0` (was 8); no new errors from
+  the replacement recipes.
+- Remaining W-75 counts on the fresh boot: NotEnoughTrials ERROR/WARN lines 0;
+  Every Compat template errors 8; Spelunkery override failures 111; CBC Going
+  Ballistic lines 395. These remain open upstream/advisory items; no further
+  pack change applied.
