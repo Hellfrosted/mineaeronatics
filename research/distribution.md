@@ -524,6 +524,16 @@ mod-data, Spelunkery and Dawn of Time records](archive/dec-2026-audits.md#w75-da
 and [KubeJS web server / Epic Fight client config records](archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18) and [Cosmonautics border-prompt suppression](archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18).
 Distribution gate remains **blocked**; rights review stays W-74.
 
+Update (2026-12-18, W-77 Reggadium client trial): added one **CLIENT-only
+CurseForge external reference**, `mods/reggadium-neoforge-1.21.1-1.3-beta.jar`
+(CF 9401116, 1,221,335 bytes, SHA-512 `745cf3fc…`, JAR metadata LGPL-3.0;
+source `https://github.com/Reggarfgod/Reggadium`, CF page
+`https://www.curseforge.com/minecraft/mc-mods/reggadium-embeddium-sodium-create`).
+It is present only in the client MRPACK (63 external refs, 638 files) and absent
+from the server MRPACK/ZIP (596 server mods). It is an add-on alongside Sodium,
+not a Sodium replacement; client co-existence with existing CreateBetterFps /
+culling / memory-leak patches remains for W-07.
+
 ### Embedded JARs (4 pinned local/embedded JARs in the runnable server ZIP)
 
 | Artifact | Bytes / SHA-256 | Source / license | Notice and status |

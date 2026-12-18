@@ -77,6 +77,12 @@ CAT_OVERRIDE = {
     "createsky-0.1.2.jar": "World Generation",
     "mineaero_core-0.1.2.jar": "World Generation",
     "ftb-library-neoforge-2101.1.41.jar": "Libraries & Core",
+    "reggadium-neoforge-1.21.1-1.3-beta.jar": "Performance",
+}
+# External-pin identity overrides (filename -> name, slug, project id) for
+# direct adds whose filename does not yield a clean registry identity.
+EXTERNAL_IDENTITY = {
+    "reggadium-neoforge-1.21.1-1.3-beta.jar": ("Reggadium", "reggadium", "1772884"),
 }
 # Main mods that are never subcategorized under another mod: slug -> display name.
 SELF_MAIN = {
@@ -323,6 +329,8 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "chalk-chars-1.0.1.jar": "direct add 2026-12-16 (user request)",
     "sootychimneys-neoforge-1.3.5.jar": "direct add 2026-12-16 (user request)",
     "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
+    "reggadium-neoforge-1.21.1-1.3-beta.jar": "direct add 2026-12-18 (CLIENT-only trial)",
+    "smart_bounds-1.1.0.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {
@@ -638,6 +646,8 @@ def main():
             )
             r["status"] = "in-pack"
             r["detail"] = "external pin (export-pins.json)"
+            if fn in EXTERNAL_IDENTITY:
+                r["name"], r["slug"], r["project_id"] = EXTERNAL_IDENTITY[fn]
             if fn in DIRECT_FILES:
                 r["detail"] = DIRECT_FILES[fn] + "; external pin"
         if src:

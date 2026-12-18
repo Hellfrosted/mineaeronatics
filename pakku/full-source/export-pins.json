@@ -743,6 +743,18 @@
         "sha512": "5afefda3cc910f02b099b32360bc742f12ef3816c14e264671c8077bf67159c5239f66b0aadf2c9e53b916390a9b8baf791aa76668ce416513257f50a9a43479"
       },
       "side": "BOTH"
+    },
+    {
+      "path": "mods/reggadium-neoforge-1.21.1-1.3-beta.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9401/116/reggadium-neoforge-1.21.1-1.3-beta.jar"
+      ],
+      "fileSize": 1221335,
+      "hashes": {
+        "sha1": "138b15b5ec9ed84b87a6520d5470c018b1397dfa",
+        "sha512": "745cf3fc8aa51d93bef82ed4c7fffa6628f8c8b012c8002d601fe2a587fb826daa1435c16c4824b8582830d931ebf6b3c5639ab37bdaa2aab65529353bcbd3b7"
+      },
+      "side": "CLIENT"
     }
   ],
   "embedded": {

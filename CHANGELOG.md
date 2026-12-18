@@ -1,5 +1,17 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-77 Reggadium client trial):** Added
+  Reggadium 1.3-beta (`reggadium-neoforge-1.21.1-1.3-beta.jar`, CurseForge
+  file 9401116, SHA-512 `745cf3fc…`, LGPL-3.0) as a CLIENT-only external pin
+  alongside Sodium (it is an add-on with Sodium/Embeddium settings integration,
+  not a Sodium swap); staged exact publisher bytes in `run/candidate-intake/artifacts/`
+  and updated registry CSVs (793 registry / 642 pack rows). Rebuilt pair/ZIP:
+  client MRPACK 638 files includes the Reggadium reference; server MRPACK/ZIP
+  are byte-identical to the W-72 snapshot (596 server mods, no Reggadium).
+  Fresh `Done (46.760s)` / restart `Done (32.318s)` clean boots, 0 Every
+  Compat/Spelunkery/loot/Continuum errors; client smoke/co-existence checks
+  remain W-07. [Receipt](research/archive/dec-2026-audits.md#reggadium-client-add-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-72 Cosmonautics prompt suppression):**
   Added `side-overrides/client/config/rocketnautics-client.toml` from the pinned
   Cosmonautics 26.12.310 generated client config with only

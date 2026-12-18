@@ -2870,3 +2870,87 @@ for every row below (including the duplicate rows). No update action needed.
   are HOLD/rejected by user direction.
 - No other pack changes or pins changed in this review.
 
+
+<!-- added 2026-12-18: Reggadium client-only external pin -->
+<a id="reggadium-client-add-2026-12-18"></a>
+## Reggadium 1.3-beta client performance trial added (W-77, 2026-12-18)
+
+Status: owner requested adding Reggadium after the Sodium-swap investigation.
+Reggadium is **not** a Sodium replacement: its `net.caffeinemc.mods.sodium.api`
+integration is an optional settings-page hook and its JAR contains no chunk
+renderer; it runs alongside Sodium/Embeddium. Added as a CLIENT-only external
+pin and verified at the archive/dedicated-server level; client co-existence
+smoke remains open.
+
+### Investigation summary
+
+- Pinned publisher artifact: `reggadium-neoforge-1.21.1-1.3-beta.jar` from
+  CurseForge file `9401116` (`edge.forgecdn.net/files/9401/116/...`),
+  1,221,335 bytes, SHA-1 `138b15b5ec9ed84b87a6520d5470c018b1397dfa`,
+  SHA-512 `745cf3fc8aa51d93bef82ed4c7fffa6628f8c8b012c8002d601fe2a587fb826daa1435c16c4824b8582830d931ebf6b3c5639ab37bdaa2aab65529353bcbd3b7`,
+  SHA-256 `cf9fe8c1d9d72269b35d4693df20166c39bfa37774aafdee150beaae4417fd3c`.
+  Exact bytes staged at
+  `run/candidate-intake/artifacts/reggadium-neoforge-1.21.1-1.3-beta.jar`.
+- Metadata: `modId = reggadium`, `version = 1.3-beta`, `license = LGPL-3.0`,
+  optional dependencies `sodium`/`embeddium` (CLIENT, ordering AFTER),
+  `create`/`flywheel` optional; CurseForge project ID `1772884`; no Modrinth
+  listing found on 2026-12-18; GitHub repo `Reggarfgod/Reggadium` license
+  LGPL-3.0. Source inspection found Create renderer optimizations, culling,
+  memory-leak patches, kinetic tick throttling, and a HUD; no chunk renderer.
+- Overlap notes retained for W-07: `CreateBetterFps` 1.21.1-1.1.6 already
+  mixins the same `ShadedBlockSbbBuilder.end` and `SuperBufferFactory.create`
+  targets; pack also has `EntityCulling`, `Optimized Block Entities [OBE]`,
+  `ImmediatelyFast`, `AsyncParticles`, `ModernFix` and `AllTheLeaks`. All
+  Reggadium mixins are listed under the common `mixins` array with
+  `required: true` and no client-only `@Mod` declaration, so it must stay
+  CLIENT-side/Pakku-filtered off dedicated servers (verified absent below).
+  Server-side Create `KineticBlockEntity.tick` cancellation is present in the
+  JAR; client smoke should watch Create/Aeronautics behavior.
+
+### Pack changes and artifacts
+
+- Added external pin `mods/reggadium-neoforge-1.21.1-1.3-beta.jar` with
+  `side: CLIENT` to `pakku/full-source/export-pins.json` (62 → 63 external
+  refs; 575 lock projects unchanged).
+- Updated `research/candidate-trials/build_mod_registry.py` (`CAT_OVERRIDE`,
+  `EXTERNAL_IDENTITY`, `DIRECT_FILES`) and regenerated CSVs: registry rows
+  792 → 793, pack rows 641 → 642, `Performance` pack rows 40 → 41; no missing
+  or extra pack files; removed rows unchanged at 68.
+- Rebuilt artifact set `/var/opencode-tmp/reggadium-20261218/` (Pakku 1.5.0,
+  Java 25; server ZIP builder with Java 21):
+  - `pair/client.mrpack` 48,885,670 bytes SHA-256
+    `fb6a4b55d30f6c474f8ffc1cb21954c934ef665d18b31e8b649ca96d6f7476f0`
+    (638 files; contains Reggadium with `client: required`,
+    `server: unsupported`, hash/size verified against staged JAR).
+  - `pair/server.mrpack` 48,858,959 bytes SHA-256
+    `5e634fcc04587eca8fadf993738026bbc8f168f47c9cf49531af105085839537`
+    (592 files; byte-identical to the W-72/W-79b snapshot; no Reggadium).
+  - `server.zip` 1,732,826,810 bytes (596 server mods, 1,154 entries) SHA-256
+    `87e03b5509fb52d73499726cd17d9706503f0a66eb1d977ed101d4ee86804f69`
+    (byte-identical to the W-72/W-79b snapshot; no Reggadium paths).
+
+### Verification
+
+- Fresh extracted `server.zip` under shared heavy-JVM lock (Java 25, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `2026-12-18T11:16:40Z` -> Done
+  `11:19:12Z` (`Done (46.760s)`), Tailcraft ready, save+stop clean exit 0
+  (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `2026-12-18T11:19:31Z` -> Done `11:22:11Z`
+  (`Done (32.318s)`), Tailcraft ready, save+stop clean exit 0.
+- Both boots: no Reggadium mod file loaded (`reggadium-neoforge` / mod-file
+  scan 0); density-function compilation ran with 0 `cache/c2me-dfc` and 0 DFC
+  dump lines; Every Compat/Spelunkery/loot/Continuum/mineaero-mixin error
+  checks all 0.
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed
+  (later run). Receipts:
+  `/var/opencode-tmp/receipt-reggadium-build.md` and
+  `/var/opencode-tmp/receipt-reggadium-boot.md`; combined claim receipt at
+  `/var/opencode-tmp/receipt-reggadium.md`.
+
+### Unresolved
+
+- Client join/smoke not run: co-existence of Reggadium with Sodium,
+  CreateBetterFps, culling/memory-leak mods and Iris shaders, plus Create
+  kinetic/Aeronautics behavior, remain W-07 client work. No server-side
+  behavior or gameplay verdict is claimed.
+

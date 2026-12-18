@@ -98,6 +98,17 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `cache/c2me-dfc`, 27 Curio slots, and 0 wrench/clipboardslot/
   createengineering/rice/map/advancement error lines. Evidence:
   [combined snapshot verification](../research/archive/snapshots-2026-12.md#combined-snapshot-verification-2026-12-18).
+- [x] **W-77 Add Reggadium 1.3-beta client performance trial** — owner
+  request 2026-12-18: added `reggadium-neoforge-1.21.1-1.3-beta.jar` (CF
+  9401116, LGPL-3.0, SHA-512 `745cf3fc…`) as a **CLIENT-only external pin**
+  alongside Sodium/Embeddium; it is an add-on, not a Sodium replacement.
+  Registry CSVs updated (793 registry / 642 pack rows); rebuilt pair/ZIP with
+  client MRPACK 638 files and server archives byte-identical to the W-72
+  snapshot (596 server mods, Reggadium absent); fresh `Done (46.760s)` and
+  restart `Done (32.318s)` clean boots. Client co-existence with Sodium,
+  CreateBetterFps, EntityCulling/OBE, ModernFix/AllTheLeaks and Iris remains
+  for W-07 client smoke. Evidence:
+  [Reggadium client add](../research/archive/dec-2026-audits.md#reggadium-client-add-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
 
