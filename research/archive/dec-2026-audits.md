@@ -2619,3 +2619,51 @@ reverse required dependencies; registry and rebuilt artifacts updated. Receipt:
   Spelunkery override failures 0, loot errors 0, Continuum recipe errors 0.
 - Private override inputs and `overrides.sha256` were unchanged by this
   mod-removal batch.
+
+
+<!-- added 2026-12-18: KubeJS web server disabled via override -->
+<a id="kubejs-web-server-override-2026-12-18"></a>
+## KubeJS local web server disabled (W-69, 2026-12-18)
+
+Status: applied the owner decision to disable the KubeJS local editor web
+server via a tracked shared override; all pair/ZIP archives carry
+`kubejs/config/web_server.json` with `enabled: false`, and both fresh/restart
+dedicated boots preserve the disabled file. Client-side verification of the
+web-server startup check remains for the next client smoke. Receipt:
+`/var/opencode-tmp/receipt-w77.md`.
+
+### What changed and verification
+
+- Added `overrides/kubejs/config/web_server.json` (SHA-256
+  `bafa949b91f6db0d3cf3c4ed986f61bbc9d682bfb949926971396c07b47a8cd2`):
+  KubeJS `WebServerProperties` schema keys (`enabled`, `port`,
+  `public_address`, `auth`) with `enabled` set to `false`; pinned KubeJS
+  2101.7.2-build.381 JAR metadata declares GNU LGPLv3. Synced the exact file to
+  the private witness `.pakku/overrides/kubejs/config/web_server.json`.
+- Updated `pakku/full-source/overrides.sha256` (455 → 456 entries) and
+  `licenses/OVERRIDE-NOTICES.md` (22,917 bytes, SHA-256
+  `64aa243896f3c87a763d0bca40330a53581108b140921cda2960bf3936d2ba14`;
+  tracked override count 432 → 433), synced to the private
+  `mineaeronatics-licenses` mirror.
+- Rebuilt artifact set `/var/opencode-tmp/w77-20261218/`:
+  - `pair/client.mrpack` 48,879,464 bytes SHA-256
+    `8d5629cc10629f2efe72ce879f6efe71b75f4af8e38b26472475c840f66e76e5`
+  - `pair/server.mrpack` 48,857,888 bytes SHA-256
+    `46463834f31aef7aa46469b438395b2d345b526053b799f0839db041988313b4`
+  - `server.zip` 1,732,825,739 bytes (596 server mods, 1,154 entries) SHA-256
+    `a41ce3597104be381f3c9d804ae938e84ba0d10e0ea06195be958b44ba364fc9`
+
+### Verification
+
+- Fresh/restart extracted test copy: launch `2026-12-18T08:43:21Z` -> Done
+  `08:46:04Z` (`Done (47.807s)`); restart `08:46:21Z` -> Done `08:48:51Z`
+  (`Done (32.767s)`); both clean stop exit 0, Tailcraft ready, 25 DFC compiles
+  each, no `cache/c2me-dfc`.
+- The override file is present and identical in both mrpack archives and the
+  server ZIP; `srv/kubejs/config/web_server.json` remains byte-identical after
+  fresh/restart boots (`post_boot_unchanged=yes`).
+- Fresh/restart logs: `Started the local web server` lines 0, KubeJS Server
+  script errors 0, Every Compat recipe errors 0, Spelunkery failures 0, loot
+  errors 0; dedicated `serverBeforeStart` only starts the KubeJS web server when
+  `enabled` and a non-empty `public_address` are set, so client-side startup
+  remains the definitive smoke check.

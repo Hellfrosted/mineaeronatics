@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-69 KubeJS web server override):** Added
+  `kubejs/config/web_server.json` with `enabled: false` to shared overrides,
+  synced private mirror/`overrides.sha256` (456 entries) and updated
+  `licenses/OVERRIDE-NOTICES.md` (433 tracked overrides). Rebuilt pair/ZIP;
+  fresh `Done (47.807s)` / restart `Done (32.767s)` clean boots preserve the
+  disabled config, 0 local-web-server lines, 0 Every Compat/Spelunkery/loot/
+  Continuum errors, 25 DFC compiles each, no `cache/c2me-dfc`. Client-side
+  web-server verification remains in the next client smoke.
+  [Receipt](research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18)
+
 - **Private snapshot (2026-12-18, owner-approved removals):** Removed Create:
   Pantographs & Wires, Fast Async Backups (WorldBackup 3.0.0), and client-only
   GLA/Slipstream from the Pakku manifest/lock (579 → 575 projects), updated

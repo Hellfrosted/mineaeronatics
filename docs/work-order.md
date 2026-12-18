@@ -393,7 +393,9 @@ upstream items remain watch-only.
   keep W-02 uppercase recipe issue tracked separately.
 - [ ] **W-69 Small source-review decisions**: owner decisions 2026-12-18:
   keep ModernFix's current `faster_item_rendering` setting and verify visually
-  in the next client smoke (disable if items look flat/invisible); disable
-  KubeJS local web server (`enabled:false`) since the editor is unused;
-  investigate Sodium's config rewrite before deciding; leave stale
-  bettergrass/betterbiomeblend mixin warnings noted only.
+  in the next client smoke (disable if items look flat/invisible); KubeJS local
+  web server disabled via tracked + private `kubejs/config/web_server.json`
+  override (`enabled=false`, preserved through fresh/restart boot; client smoke
+  pending); investigate Sodium's config rewrite before deciding; leave stale
+  bettergrass/betterbiomeblend mixin warnings noted only. KubeJS evidence:
+  [KubeJS web server override](../research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18).
