@@ -723,10 +723,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ldlib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "create-coasters-simulated": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -768,14 +764,6 @@
       "update_strategy": "NONE"
     },
     "create-cosmonatics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeroie": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "photon-editor": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -836,14 +824,6 @@
       "update_strategy": "NONE"
     },
     "create-assembly-animations": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "synaxis": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sable-schematic-tool": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

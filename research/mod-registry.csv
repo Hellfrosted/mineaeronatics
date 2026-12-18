@@ -26,7 +26,7 @@ Libraries & Core,,Integrated API,integrated-api,V6fKbpBN,modrinth,HrOJz6OH,BOTH,
 Libraries & Core,,JamLib,jamlib,IYY9Siz8,modrinth,n6UM6TcS,BOTH,yes,in-pack,row 360; receipt in candidate-trials.md
 Libraries & Core,,JinxedLib,jinxedlib,Vrr7WtS4,modrinth,xcKH5vNL,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Konkrete,konkrete,J81TRJWm,modrinth,stJDU839,BOTH,yes,in-pack,row 369; receipt in candidate-trials.md
-Libraries & Core,,LDLib,ldlib,B1CBVXHX,modrinth,DrfVVKAZ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,LDLib,ldlib,B1CBVXHX,modrinth,DrfVVKAZ,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Libraries & Core,,libIPN,libipn,onSQdWhM,modrinth,BGe4KMlE,BOTH,yes,in-pack,row 579; receipt in candidate-trials.md
 Libraries & Core,,Lodestone,lodestonelib,bN3xUWdo,modrinth,CohX6yP1,BOTH,yes,in-pack,row 377; receipt in candidate-trials.md
 Libraries & Core,,MaFgLib,mafglib,SKI34J7B,modrinth,CgDQ0u0Q,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -208,7 +208,6 @@ Content,,absolute-kinematics,absolute-kinematics,1619610,curseforge,CF 8511680,B
 Content,,Accessories,accessories,jtmvUHXj,modrinth,dy9BbDEy,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,aeroengine,aeroengine,,,eqi1VZul,BOTH,yes,in-pack,row 53
 Content,,aeronautical-explorations,aeronautical-explorations,1556386,curseforge,CF 8251276,BOTH,yes,in-pack,row 106; receipt in candidate-trials.md
-Content,,Aeronautics: Interstellar Expansion,aeroie,5A304hpb,modrinth,peQmIZcG,BOTH,yes,in-pack,row 52; receipt in candidate-trials.md
 Content,,aether,aether,,,K5X5qMwG,BOTH,yes,in-pack,row 8
 Content,,Alex Mobs: Tweaks,alex mobs: tweaks,1611566,curseforge,CF 9350198,BOTH,no,trial-passed,row 217; receipt in candidate-trials.md
 Content,,Alex's Mobs (Unofficial Port),alex's mobs,EmNhnNnt,modrinth,KSgki4uc,BOTH,no,trial-passed,row 219; receipt in candidate-trials.md
@@ -522,6 +521,7 @@ Content,Create,EMI: Create Schematics,emi-create-schematics,5bgqgixq,modrinth,U2
 Content,Create,Farmer's Delight: Extended,farmers-delight-extended,CxjQ2P6f,modrinth,3zUEyjxn,BOTH,yes,in-pack,row 150; receipt in candidate-trials.md
 Content,Create,numismatics,numismatics,,,kVi3TESX,BOTH,yes,in-pack,row 32
 Content,Create Aeronautics,aeronautics-mecanumwheels,aeronautics-mecanumwheels,1711322,curseforge,CF 9373137,BOTH,yes,in-pack,row 119; receipt in candidate-trials.md
+Content,Create Aeronautics,Aeronautics: Interstellar Expansion,aeronautics-interstellar-expansion,5A304hpb,modrinth,peQmIZcG,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Content,Create Aeronautics,Aeronautics: Joy of Creation,aeronautics-joy-of-creation,9hwV1OSS,modrinth,Z7bLLekT,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Create Aeronautics,cosmonautics-asteroid-config-1.2.1.jar,cosmonautics-asteroid-config,556,curseforge,CF 10248556,BOTH,yes,in-pack,direct add 2026-12-13; external pin
 Content,Create Aeronautics,Create Aeronautics [Offroad] Addon: StickyWheels,create-aeronautics-offroad-addon-stickywheels,WHj1Nss6,modrinth,deDogNwF,BOTH,yes,in-pack,row 69; receipt in candidate-trials.md
@@ -556,7 +556,7 @@ Content,Sable,create-avionics,create-avionics,,,5ONoEedX,BOTH,yes,in-pack,row 18
 Content,Sable,create-walking-steel,create-walking-steel,,,OmBephw6,BOTH,yes,in-pack,row 82
 Content,Sable,Create: Aeroworks,create-aeroworks,P26k79kP,modrinth,6kk7ruR3,BOTH,yes,in-pack,row 36; receipt in candidate-trials.md
 Content,Sable,IronSable (Create Aeronautics),ironsable,WB9oQ4EQ,modrinth,gJ94u27P,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Content,Sable,Sable Photomancy,sable-schematic-tool,hNGBYvQN,modrinth,hwxjOCxE,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Content,Sable,Sable Photomancy,sable-schematic-tool,hNGBYvQN,modrinth,hwxjOCxE,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Content,Sable,sable-floaters,sable-floaters,,,PjmCUp0h,BOTH,yes,in-pack,row 77
 Content,Sable,sable-trees-aeronautics-falling-trees,sable-trees-aeronautics-falling-trees,1756903,curseforge,CF 10027901,BOTH,no,trial-passed,row 104; receipt in candidate-trials.md
 Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc1,modrinth,ds8cqZB1,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -597,7 +597,7 @@ Cosmetics & Visuals,,Make Bubbles Pop,make_bubbles_pop,gPCdW0Wr,modrinth,OkGl4Kh
 Cosmetics & Visuals,,MoreTraffic,moretraffic,ehd4WTU1,modrinth,Q7LwNzmY,BOTH,yes,in-pack,row 593; receipt in candidate-trials.md
 Cosmetics & Visuals,,Online Emotes,online-emotes,Dc4g4seU,modrinth,bMa9R0SG,BOTH,yes,in-pack,row 601; receipt in candidate-trials.md
 Cosmetics & Visuals,,Outline N' Stuff - Enchantments,outline n' stuff - enchantments (bundle),JjiaUeWd,modrinth,rIFLq4c6,CLIENT,no,hold,row 395
-Cosmetics & Visuals,,Photon Editor,photon-editor,gzevkJbM,modrinth,BfedmtpL,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Cosmetics & Visuals,,Photon Editor,photon-editor,gzevkJbM,modrinth,BfedmtpL,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Cosmetics & Visuals,,Presence Footsteps (NeoForge),presence footsteps (neoforge),JIEwmDVI,modrinth,f3SxKzof,CLIENT,no,hold,row 404
 Cosmetics & Visuals,,Punchy!,punchy,8aoMKplv,modrinth,aVZEe0j8,CLIENT,no,hold,row 408
 Cosmetics & Visuals,,Rechiseled,rechiseled,B0g2vT6l,modrinth,h8HUQt7K,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)
@@ -730,7 +730,7 @@ Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,B
 Quality of Life & Utility,,Sound Physics Remastered,sound-physics-remastered,qyVF9oeo,modrinth,LLvKGlDG,BOTH,yes,in-pack,row 428; receipt in candidate-trials.md
 Quality of Life & Utility,,Storage Drawers,storagedrawers,guitPqEi,modrinth,px0CCB06,BOTH,yes,in-pack,row 629; receipt in candidate-trials.md
 Quality of Life & Utility,,Storage Labels,labels,x6r7yhfi,modrinth,oQH8Om8c,BOTH,yes,in-pack,row 644; receipt in candidate-trials.md
-Quality of Life & Utility,,Synaxis,synaxis,aJewFWOb,modrinth,nm5hV39x,BOTH,yes,in-pack,row 100; receipt in candidate-trials.md
+Quality of Life & Utility,,Synaxis,synaxis,aJewFWOb,modrinth,nm5hV39x,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Quality of Life & Utility,,TabTPS,tabtps,cUhi3iB2,modrinth,JkFbz8lE,BOTH,yes,in-pack,row 632; receipt in candidate-trials.md
 Quality of Life & Utility,,TCDCommons API,tcdcommons,Eldc1g37,modrinth,mro8KOYg,BOTH,yes,in-pack,row 437; receipt in candidate-trials.md
 Quality of Life & Utility,,Tips,tips,AMCbgyVw,modrinth,dFBz1Le7,BOTH,yes,in-pack,row 443; receipt in candidate-trials.md

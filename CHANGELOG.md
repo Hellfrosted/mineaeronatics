@@ -1,5 +1,20 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-33 LDLib2 closure removal):** Removed
+  LDLib2 2.2.51 (`ldlib`), Photon Editor 2.1.4, Sable Photomancy 1.0.1,
+  Synaxis 1.6.3, and AeroIE 1.1.0 (which hard-requires Photon) from the Pakku
+  manifest/lock (576 → 571 projects) and cleaned stale lock
+  `required_dependencies` references to removed IDs on KubeJS/Create Big
+  Cannons. Updated registry CSVs (pack rows 643 → 638; removed rows 68 → 73)
+  and the private Mods Optimizer override (dropped dead `photon` entry;
+  `overrides.sha256` updated). Rebuilt pair/ZIP: client MRPACK 634 files,
+  server MRPACK 587 files, server ZIP 591 mods (1,149 entries). Fresh
+  `Done (41.885s)` / restart `Done (26.951s)` clean boots with 0 removed-mod
+  log mentions, 0 mandatory dependency errors, 0 Every Compat/Spelunkery/loot/
+  Continuum errors, 25 DFC compiles each, no `cache/c2me-dfc`; client
+  smoke/ModernFix warning check remains W-07/workstation.
+  [Receipt](research/archive/dec-2026-audits.md#w33-ldlib2-removal-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-78 Create: Smart Bounds client add):** Added
   Create: Smart Bounds 1.1.0 (`smart_bounds-1.1.0.jar`, Modrinth project
   `kSok4DxT`, version `7hxjQATG`, 132,904 bytes, SHA-512 `1376bb34…`, MIT) as a

@@ -3148,3 +3148,83 @@ No technical blocker; the next work step is to execute this plan:
    resolution errors and no references to removed mod ids. Run the client smoke
    (W-07) to confirm no ModernFix/LDLib atlas-prep mixin warnings or missing
    renderer errors and confirm the expected loss of the five mods' content/UI.
+
+<a id="w33-ldlib2-removal-2026-12-18"></a>
+## LDLib2 dependency-closure removal executed (W-33, 2026-12-18)
+
+Status: executed the owner-approved W-33 removal after the closure review
+above. Removed the five-project required closure, cleaned stale lock dependency
+references, refreshed the private Mods Optimizer override/checksum, rebuilt the
+pair and server ZIP, and passed fresh + restart dedicated boots. Client smoke
+remains under W-07 (workstation-only). Receipt:
+`/var/opencode-tmp/receipt-w33r.md`; artifacts under
+`/var/opencode-tmp/w33r-20261218/`.
+
+### Pack, registry and config changes
+
+- Removed from `pakku/full-source/pakku.json` and
+  `pakku/full-source/pakku-lock.json` (576 → 571 projects; targets absent):
+  - `ldlib` — LDLib2 2.2.51 (`ldlib2-neoforge-1.21.1-2.2.51-all.jar`)
+  - `photon-editor` — Photon Editor 2.1.4 (`photon-neoforge-1.21.1-2.1.4.jar`)
+  - `sable-schematic-tool` — Sable Photomancy 1.0.1 (`sable-photomancy-1.0.1.jar`)
+  - `synaxis` — Synaxis 1.6.3 (`synaxis-1.6.3.jar`)
+  - `aeroie` — Aeronautics: Interstellar Expansion 1.1.0 (`AeroIE-1.1.0.jar`)
+- Cleaned stale `required_dependencies` entries referencing removed project IDs
+  from remaining lock projects: `kubejs` 3 → 2 and `create-big-cannons`
+  11 → 8; no remaining lock project references any removed ID.
+- Updated `research/candidate-trials/build_mod_registry.py` with `REMOVED`
+  entries for `AeroIE-1.1.0.jar` and `synaxis-1.6.3.jar` and `REMOVED_EXTRA`
+  entries for `ldlib`, `photon-editor`, and `sable-schematic-tool`; regenerated
+  both CSVs: `research/mod-registry.csv` 794 rows (`in-pack` 636, `removed`
+  increased 68 → 73; all five target rows `in_pack=no`, `status=removed`) and
+  `research/pack-mods.csv` 638 rows (643 → 638; no target rows).
+- Edited the private Mods Optimizer override
+  `/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/config/mods_optimizer/mods-database-override.json`
+  to remove the dead `photon` entry and its AeroIE rationale from the
+  description (new SHA-256
+  `913d1738026165b9f6d1267620dba91633ab4b377f354e7b0d8fc988ee88b7eb`);
+  updated line 189 of `pakku/full-source/overrides.sha256` to match.
+  `validate-pack.py` passed; the rebuilt client MRPACK and server ZIP carry the
+  updated override and the file remains unchanged after both boots.
+
+### Rebuilt artifacts
+
+- `/var/opencode-tmp/w33r-20261218/pair/client.mrpack` — 48,883,903 bytes,
+  SHA-256 `342a5d19bb9da353804481a2ddde9173ee5c08426fa1d16c8f2b870625d33703`,
+  634 files; no removed mod paths.
+- `/var/opencode-tmp/w33r-20261218/pair/server.mrpack` — 48,856,771 bytes,
+  SHA-256 `35cbce10558bc3a8219a519cf9a9b895c7bff6aee45e29d029295cd28ea03bef`,
+  587 files; no removed mod paths.
+- `/var/opencode-tmp/w33r-20261218/server.zip` — 1,709,733,763 bytes, SHA-256
+  `290aadcefe34a44b2614e3eeb39c9ff068550abe7e29e3692c8dc704bc8ed8a9`,
+  591 mods (596 → 591), 1,149 entries; no removed mod paths.
+
+### Verification
+
+- Fresh extracted server ZIP under the shared heavy-JVM lock (Java 25, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `2026-12-18T12:00:15Z` → Done
+  `12:02:37Z` (`Done (41.885s)`, ModernFix dedicated load 152.628s);
+  Tailcraft ready `12:02:45Z`; save-all flush + stop clean exit 0 at
+  `12:02:53Z` (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `12:03:17Z` → Done `12:05:23Z` (`Done (26.951s)`,
+  ModernFix 135.732s); Tailcraft ready `12:05:31Z`; clean stop exit 0 at
+  `12:05:48Z` (`stopping=yes`, `chunks_saved=yes`).
+- Both logs: 0 mentions of `ldlib`/`photon`/`synaxis`/`sable_schematic`/
+  `sable-photomancy`/`aeroie`/`vsie`; 0 mandatory dependency resolution errors
+  (`Missing or unsupported mandatory dependencies`, `Mod file ... needs`,
+  `failed to load mod`, `ModLoadingException`, `Mod resolution failed`); the
+  130 `ClassNotFoundException` mixin warnings are unchanged from the W-72/W-78
+  baseline. Regression metrics unchanged: Every Compat recipe-template errors
+  0, Spelunkery override failures 0, loot-table parse errors 0, Continuum recipe
+  errors 0, 25 density-function compiles each, `cache/c2me-dfc` absent,
+  Tailcraft ready 1 each.
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed (70 tests,
+  Ruff OK); `git diff --check` clean.
+
+### Open follow-up
+
+- Client smoke (mod construction/resource reload, ModernFix legacy LDLib mixin
+  check, atlas-prep `walkJars` improvement observation) was **not** run on the
+  agent machine due to host RAM/OOM limits and the workstation-only client test
+  boundary; it remains under W-07 on the user's workstation. No client-side
+  claim is made from the dedicated boot alone.

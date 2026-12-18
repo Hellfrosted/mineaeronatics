@@ -38,8 +38,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   server; auth never completed in the 16 GB LAN session.
 - [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
   in the last session).
-- [ ] **W-10 macOS client test** for GLA 1.2.0 and Slipstream 0.2.0
-  (unverified on Linux host; inert off macOS by inspection).
+- [x] **W-10 macOS client test** for GLA 1.2.0 and Slipstream 0.2.0 —
+  moot: both client-only external references were removed in `67e6728`
+  (W-76); no macOS-only test target remains.
 
 ## P1 — pack correctness, gameplay risks, runtime
 
@@ -173,22 +174,22 @@ upstream items remain watch-only.
   `NeoGroundModel.wrapAll`, per-state 16-suffix `stands`, plus secondary join
   `allChanged()` rebuild; owner decision 2026-12-18: keep SRTG and monitor
   upstream for a fix/release (no upstream report now).
-- [ ] **W-33 Remove LDLib2 2.2.51 and its dependents**: source review
-  confirmed atlas-prep `ResourceInstance` triggers `PackAssets.walkJars`
-  (1058 ms logged for 682 namespaces) plus a second unlogged `list()` walk; no
-  config toggle, required by Photon/Synaxis/Sable Photomancy. Owner decision
-  2026-12-18: plan removal of LDLib2 together with all three dependents;
-  verify dependency closure before removing (no upstream report now).
-  Closure review 2026-12-18 (JAR metadata, top-level + nested) found the
-  required closure is **five** projects: LDLib2, Photon Editor, Sable
-  Photomancy, Synaxis, and AeroIE (AeroIE hard-requires Photon; Synaxis/AeroIE
-  have no dependents). KubeJS and Create Big Cannons are not dependents; their
-  lock `required_dependencies` are stale/mixed, with JAR metadata/class scans
-  showing no LDLib2/Photon dependence. Removal not executed yet; plan = drop
-  the five manifest/lock projects, regen both CSVs, drop the private Mods
-  Optimizer `photon` override + checksum, rebuild pair/ZIP, fresh+restart boot,
-  client smoke. Evidence:
-  [LDLib2 closure review](../research/archive/dec-2026-audits.md#w33-ldlib2-dependency-closure-2026-12-18).
+- [x] **W-33 Remove LDLib2 2.2.51 and its dependents** — closure review
+  2026-12-18 confirmed the required five-project closure (LDLib2 2.2.51,
+  Photon Editor 2.1.4, Sable Photomancy 1.0.1, Synaxis 1.6.3, AeroIE 1.1.0);
+  KubeJS and Create Big Cannons are not dependents (stale lock metadata; JAR
+  metadata/class scans clean). Removed all five from `pakku.json`/lock
+  (576 → 571 projects), cleaned their IDs from remaining lock dependency
+  metadata, and regenerated CSVs (pack rows 643 → 638; removed 68 → 73).
+  Dropped the dead `photon` entry from the private Mods Optimizer override
+  and refreshed `overrides.sha256`. Rebuilt pair/ZIP: client MRPACK 634 files,
+  server MRPACK 587 files, server ZIP 591 mods (1,149 entries). Fresh
+  `Done (41.885s)` / restart `Done (26.951s)` clean boots, 0 removed-mod log
+  mentions, 0 mandatory dependency errors, no regression in Every
+  Compat/Spelunkery/loot/Continuum/DFC checks. Client smoke/ModernFix warning
+  check remains under W-07 on the workstation. Evidence:
+  [closure review](../research/archive/dec-2026-audits.md#w33-ldlib2-dependency-closure-2026-12-18)
+  and [removal execution](../research/archive/dec-2026-audits.md#w33-ldlib2-removal-2026-12-18).
 - [x] **W-34 EMI/TMRV reload slowness and AllTheLeaks 90% heap notice** —
   static investigation complete: the old 582 s/63 s numbers came from the
   Diorama/YAMO/14 GB train-smoke run; later 16 GB join reloaded in ~2m02s

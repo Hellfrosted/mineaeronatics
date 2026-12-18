@@ -7133,8 +7133,7 @@
           },
           "required_dependencies": [
             "iHLDc0eo",
-            "sk9knFPE",
-            "B1CBVXHX"
+            "sk9knFPE"
           ],
           "size": 2295092,
           "date_published": "2026-11-01T15:40:10.497679Z"
@@ -7180,44 +7179,6 @@
           "required_dependencies": [],
           "size": 980936,
           "date_published": "2026-07-19T10:21:12.972114Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "DEnIvlPmaj28jJ7f",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ldlib"
-      },
-      "name": {
-        "modrinth": "LDLib"
-      },
-      "id": {
-        "modrinth": "B1CBVXHX"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "ldlib2-neoforge-1.21.1-2.2.51-all.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/B1CBVXHX/versions/DrfVVKAZ/ldlib2-neoforge-1.21.1-2.2.51-all.jar",
-          "id": "DrfVVKAZ",
-          "parent_id": "B1CBVXHX",
-          "hashes": {
-            "sha1": "e5d77cfd54f7cb9260479309cd9834cc6151cde6",
-            "sha512": "2561c1872635197914319bbf9afa1384aa8cfba862a70ad2945f689543faa697ad30308c31d7e939993698efd2315937881a39892fdd7f73b73ce55cf543df00"
-          },
-          "required_dependencies": [],
-          "size": 8495818,
-          "date_published": "2026-12-14T16:59:10.338459Z"
         }
       ]
     },
@@ -7412,9 +7373,6 @@
             "B3pb093D",
             "LNytGWDc",
             "BLu2Yqfq",
-            "5A304hpb",
-            "gzevkJbM",
-            "B1CBVXHX",
             "tBZpk3uU",
             "9sJ2Gcnx",
             "xxaCKdq3",
@@ -7680,96 +7638,6 @@
           ],
           "size": 22513684,
           "date_published": "2026-12-10T16:31:43.284961Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "B77FNUw4firrUpfX",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "aeroie"
-      },
-      "name": {
-        "modrinth": "Aeronautics: Interstellar Expansion"
-      },
-      "id": {
-        "modrinth": "5A304hpb"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "AeroIE-1.1.0.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21.10",
-            "1.21.11",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
-            "1.21.8",
-            "1.21.9"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/5A304hpb/versions/peQmIZcG/AeroIE-1.1.0.jar",
-          "id": "peQmIZcG",
-          "parent_id": "5A304hpb",
-          "hashes": {
-            "sha512": "0fdc546465b379fab3b0fc1951883886dcd8c8317b5ee2e676941c7d9a44be8cca7ed7aec45ba6b14d9c95b81c886f13e4c050313cc7a542baccf86cccb7907c",
-            "sha1": "077904fad5fd397ee451bf5759b5f857f0550eb8"
-          },
-          "required_dependencies": [
-            "gzevkJbM",
-            "B1CBVXHX",
-            "GWp4jCJj",
-            "B3pb093D"
-          ],
-          "size": 6021796,
-          "date_published": "2026-10-05T03:04:12.806481Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "GLObF6aa1bxhXhsK",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "photon-editor"
-      },
-      "name": {
-        "modrinth": "Photon Editor"
-      },
-      "id": {
-        "modrinth": "gzevkJbM"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "photon-neoforge-1.21.1-2.1.4.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/gzevkJbM/versions/BfedmtpL/photon-neoforge-1.21.1-2.1.4.jar",
-          "id": "BfedmtpL",
-          "parent_id": "gzevkJbM",
-          "hashes": {
-            "sha512": "05a65123110fde2804caba328c0932f197e549b8440fbd92cc89bdfee659ecdffc92a52b9da4fd97d97a40b4ced67df074f0f463c33e2a9aff97e97a6d3498a7",
-            "sha1": "a265ee3ba1cc8ee3b991b3817d2e66295436e89d"
-          },
-          "required_dependencies": [],
-          "size": 1744069,
-          "date_published": "2026-02-21T13:49:17.392304Z"
         }
       ]
     },
@@ -8356,83 +8224,6 @@
           ],
           "size": 593470,
           "date_published": "2026-11-12T12:37:30.682274Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "5J1sV8hfouCItrps",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "synaxis"
-      },
-      "name": {
-        "modrinth": "Synaxis"
-      },
-      "id": {
-        "modrinth": "aJewFWOb"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "synaxis-1.6.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/aJewFWOb/versions/nm5hV39x/synaxis-1.6.3.jar",
-          "id": "nm5hV39x",
-          "parent_id": "aJewFWOb",
-          "hashes": {
-            "sha512": "74dc3c2704ec59944430fc8f9d24779a6ec4ce98e2048e7d3926e10f3c3afadc2d401771078064e0673693ce6113af1d9be6bb2a2252ff46cc4f6017d64a53bf",
-            "sha1": "45098489a364e4a50ebf4e3b10074292b7aa84ad"
-          },
-          "required_dependencies": [
-            "hNGBYvQN",
-            "B1CBVXHX"
-          ],
-          "size": 5223162,
-          "date_published": "2026-11-12T02:56:51.192422Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "aSWRXkwGndrk9QPl",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "sable-schematic-tool"
-      },
-      "name": {
-        "modrinth": "Sable Photomancy"
-      },
-      "id": {
-        "modrinth": "hNGBYvQN"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sable-photomancy-1.0.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/hNGBYvQN/versions/hwxjOCxE/sable-photomancy-1.0.1.jar",
-          "id": "hwxjOCxE",
-          "parent_id": "hNGBYvQN",
-          "hashes": {
-            "sha512": "3a02e10c10d96a8fde75a5e625207f5452991d48ec4b4762dff3ea870952fdb922b93ad3d0b84c66bdb7875bcf96f3c6f61076c595a13652ddf86fd9a6dc9730",
-            "sha1": "4f33a1ce8f4c241afe0963d7c96e2d612cc62ee1"
-          },
-          "required_dependencies": [],
-          "size": 1607474,
-          "date_published": "2026-08-09T03:47:57.264273Z"
         }
       ]
     },
