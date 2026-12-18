@@ -2651,3 +2651,93 @@ Artifacts (local, outside Git, `/var/opencode-tmp/w55-20261218/`):
   values.
 - Not run: client resource-reload/visual or gameplay checks; fence result is
   recorded with the commit.
+
+<!-- added 2026-12-18: work order W-17 world backup/restore test -->
+
+<a id="world-backup-restore-2026-12-18"></a>
+## World backup/restore test (W-17) — 2026-12-18
+
+Status: complete. A fresh-dedicated-boot world was clean-stopped, its complete
+`world/` copied off-instance to a backup directory, and only that backup restored
+into a fresh same-build server directory. The old server and untouched save were
+kept together for rollback. The restored world booted to `Done`, and the marker
+block plus command-storage marker persisted; save + clean stop exited 0.
+
+### Inputs and test layout
+
+All test data stayed outside Git under `/var/opencode-tmp/w17-20261218/`; the
+canonical private witness `/var/opencode-tmp/diorama-20261215/private` was not
+modified. The server ZIP reused from the W-61 receipt was verified against the
+current pack inputs (`pakku.json`, `pakku-lock.json`, `export-pins.json` identical
+to the W-61 staged source; staged `chunksmith/config.json` matches the reviewed
+override hash; commits since the W-61 build changed only docs/tooling):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `server.zip` (from `/var/opencode-tmp/wo5-20261218/`) | `0bd4b94f8e5a1021af93f8eb007f897d5881430cdc00f8758dbcd881024b5201` |
+| `old-srv/world/level.dat` (before backup) | `51b4bb9c739076e1665066a6b9d0535f64d67c010a5eade0a5f0c0072445e406` |
+| `backup/world/level.dat` (= old after backup) | `51b4bb9c739076e1665066a6b9d0535f64d67c010a5eade0a5f0c0072445e406` |
+| `fresh-srv/world/level.dat` (restored, before boot) | `51b4bb9c739076e1665066a6b9d0535f64d67c010a5eade0a5f0c0072445e406` |
+| `fresh-srv/world/level.dat` (after clean stop) | `355d0227ffdf6036ad193f07a661a796bf8bcf53a68151f581e5e13a892e700a` |
+| `backup/world/data/command_storage_w17.dat` | `98a5328c54b91e2bca7779af8429fed4bdc6baf5b679069f1a153b5e01812b0d` |
+| `fresh-srv/world/data/command_storage_w17.dat` | `98a5328c54b91e2bca7779af8429fed4bdc6baf5b679069f1a153b5e01812b0d` |
+| `backup/world/region/r.0.0.mca` | `a74acb48b9d5b495d6967c03ca023ab31645c5bfcf587be5a9a96d7d33a5b7ca` |
+| `backup/world/entities/r.0.0.mca` | `423e45cb1d6c4eaf4e0d05ebe031025e5e38270d0441d047f3b91398fd839ed0` |
+| `backup/world.sha256` (258-file manifest) | `c78d35af28952f160942c9a371635aa6b1dcb598236d79ac6009ca74390f815b` |
+
+Both test copies accepted the EULA locally and used the test-copy-only
+`voicechat` port 24455 (the host `amp` server holds UDP 24454 and TCP/UDP 25566;
+the fresh boot logged `Voice chat server started at port 24455`; pack config was
+not changed). Boots ran under `tools/heavy-jvm.py` with Java 25 and the template
+`-Xmx8G`; the restore boot used the main-project shared runtime lock
+`/home/debian/.t3/projects/mineaeronatics/run/candidate-intake/.runtime.lock`.
+
+### Procedure and evidence
+
+1. **Old server clean stop.** Extracted the verified `server.zip` to
+   `old-srv/`, accepted EULA, set the test-copy port, booted under the runtime
+   gate. `Done (54.388s)` at `2026-12-18T02:31:46Z`, Tailcraft ready
+   `02:31:55Z`. Via console FIFO: `forceload add 0 0` (logged `Marked chunk
+   [0, 0] in Overworld to be force loaded`), `setblock 0 250 0
+   minecraft:diamond_block` (logged `Changed the block at 0, 250, 0`), and
+   `data merge storage w17:marker {token:"w17-20261218-restore-test",
+   block:"minecraft:diamond_block", pos:"0 250 0"}` (logged `Storage w17:marker
+   has the following contents: {pos: "0 250 0", token:
+   "w17-20261218-restore-test", block: "minecraft:diamond_block"}`). Then
+   `save-all flush` + `stop`: exit 0 at `02:32:14Z`, `stopping=yes`,
+   `chunks_saved=yes` (44 `All chunks are saved` lines). Logs/timeline:
+   `evidence/old/`.
+2. **Off-instance backup.** After the clean stop, copied `old-srv/world` with
+   `cp -a` to `backup/world` and generated `backup/world.sha256` (258 files,
+   8,381,895 bytes); `sha256sum --quiet -c backup/world.sha256` from `old-srv/`
+   passed, proving the backup matched the untouched old save. `old-srv/` and its
+   world remain together and unchanged (`old-srv/world/level.dat` still
+   `51b4bb9c…`) for rollback.
+3. **Fresh restore.** Extracted the same `server.zip` into a new `fresh-srv/`,
+   accepted EULA, applied only the test-copy port, and copied only
+   `backup/world` to `fresh-srv/world`. The pre-boot manifest check passed and
+   `fresh-srv/world/level.dat` matched the backup hash. Booted to `Done
+   (33.617s)` at `2026-12-18T04:22:44Z`, Tailcraft ready `04:22:54Z`. Via console
+   FIFO: `data get storage w17:marker` returned `{block:
+   "minecraft:diamond_block", pos: "0 250 0", token:
+   "w17-20261218-restore-test"}`; `execute if block 0 250 0
+   minecraft:diamond_block run say W17_MARKER_BLOCK_PRESENT` logged
+   `W17_MARKER_BLOCK_PRESENT`; `forceload query 0 0` logged `Chunk at [0, 0] in
+   Overworld is marked for force loading`. `save-all flush` + `stop`: exit 0 at
+   `2026-12-18T04:23:09Z`, `stopping=yes`, `chunks_saved=yes` (44 `All chunks
+   are saved` lines). Logs/timeline: `evidence/fresh/`.
+4. **Persistence checks.** Parsed `fresh-srv/world/level.dat` as gzip NBT: valid
+   end-of-file, `LevelName="world"`, `DataVersion=3955`, spawn `336/68/-336`,
+   `LastPlayed` advanced to `1797567787586`; OpenLoader datapack paths refreshed
+   to the `fresh-srv` path. `command_storage_w17.dat` was byte-identical to the
+   backup (`98a5328c…`) and decompressed strings contain the token, block and
+   position. The post-boot `level.dat` hash change is expected from the clean
+   save (`LastPlayed` update), while the old/backup `level.dat` stayed unchanged.
+
+- Note: an attempted extra armor-stand entity marker (`summon minecraft:armor_stand
+  0 251 0 {Tags:["w17_marker"],NoGravity:1b}`) logged `Summoned new Armor Stand`
+  on the old boot but did not verify after restore; the persisted block at `0 250 0`
+  and `w17:marker` command-storage record are the verified markers.
+- Not covered: client join/gameplay and in-place Prism/server updates; this test
+  proves clean-stop off-instance backup and fresh same-build restore only.
+- Fence result recorded with the commit.

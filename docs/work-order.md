@@ -61,8 +61,10 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   the server ZIP template still ships `-Xmx8G`. Evidence: [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
 - [ ] **W-16 Server startup wall clock** ~191–200 s fresh/restart; target under
   3 minutes not yet met. Current-candidate server boot profile is not run.
-- [ ] **W-17 World backup/restore test** off-instance after clean stop; keep old
-  server and untouched save for rollback.
+- [x] **W-17 World backup/restore test** — complete: old world clean-stopped,
+  copied off-instance, and restored into a fresh same-build server dir; marker
+  block + command storage persisted, old server/world kept for rollback
+  ([evidence](../research/archive/snapshots-2026-12.md#world-backup-restore-2026-12-18)).
 - [ ] **W-18 Fast Async Backups hardening**: confirmed statically on pinned
   WorldBackup 3.0.0 — `/backup` and `/backuplimit` have no permission gate,
   config contains only `backupLimit`, and no scheduler exists (receipt:
