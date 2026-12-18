@@ -4092,11 +4092,13 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
   per the file's own `# Default:` comment and `javap`; the 1.0 value was the
   1.1.0 default and leaked through the 1.1.1 update).
 - **Create: Connected:** `overrides/config/create_connected-common.toml`
-  restored the three undocumented genesis toggles to mod defaults:
-  `features.empty_fan_catalyst`, `features.redstone_link_wildcard` and
-  `features.six_way_gearbox` false → true (pinned 1.3.4 `CFeatures` defaults are
-  true). The documented copycat disables (9 features + `feature_categories.copycats`)
-  remain.
+  keeps the three undocumented genesis toggles disabled per owner direction
+  (2026-12-18 follow-up): `features.empty_fan_catalyst`,
+  `features.redstone_link_wildcard` and `features.six_way_gearbox` remain
+  `false` vs pinned 1.3.4 `CFeatures` defaults `true` (the initial audit-fix
+  restoration to `true` was reversed on the owner's explicit request; original
+  rationale is still unrecorded, so this is now the recorded decision). The
+  documented copycat disables (9 features + `feature_categories.copycats`) remain.
 - **spark:** removed the inert `useOsTmpDir` key from
   `overrides/config/spark/config.json` (pinned 1.10.124 reads only the JVM
   system property) and added `-Dspark.useOsTmpDir=true` to `USER_JVM_ARGS` in
@@ -4136,30 +4138,30 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
 - `tools/check.py --self-test` and the full fence passed (Ruff 0.17.5, export
   pins/checksums, CSV schemas, Pakku metadata, 70 unit tests).
 - Pair/ZIP rebuilt from private inputs under `tools/heavy-jvm.py`:
-  - `pair/client.mrpack` 38,774,023 bytes — SHA-256
-    `350bc4bd51f12c67cfbf3ff3e7ac4056bee35457b5d31e670335ccca993dd712`
-  - `pair/server.mrpack` 38,746,889 bytes — SHA-256
-    `7f26c440fd9922039cc7d73f366dc0ada8461d48b548557b333087880840fc9c`
-  - `server.zip` 1,674,289,329 bytes — SHA-256
-    `50400d4160ee23851ce5ae413fbc23bbb285ed96c19837b040b02da80ffd79bf`
+  - `pair/client.mrpack` 38,774,026 bytes — SHA-256
+    `9d9b8b9059a451e8933d694237ba30dbbd605d16ebbdacc417204fe3adedca43`
+  - `pair/server.mrpack` 38,746,892 bytes — SHA-256
+    `d0768b1b207ef1389b007baf4002397fdf5864b83e3077e58137cf86076678f8`
+  - `server.zip` 1,674,289,332 bytes — SHA-256
+    `91869c37b55e1ad36421e943c554572a04f8353f81942ef929a93e120256e608`
     (586 server mods, 1,143 entries, 1,674.3 MB); artifacts retained at
-    `/var/opencode-tmp/cfgfix2-20261218/`.
+    `/var/opencode-tmp/cfgfix3-20261218/`.
 - Fresh extracted `server.zip` (isolated test copy, EULA accepted by the
   agent, Java 21, `-Xmx8G`, host voicechat port 24455 because an unrelated
-  long-running server holds UDP 24454): `Done (84.360s)`, `Saved the game`,
+  long-running server holds UDP 24454): `Done (61.433s)`, `Saved the game`,
   clean `Stopping server`, exit 0. Restart boot on the same directory with
-  Java 25: `Done (27.670s)`, saved, clean stop, exit 0; world `level.dat`
+  Java 25: `Done (33.584s)`, saved, clean stop, exit 0; world `level.dat`
   persisted. Both logs had 0 failed-start, 0 missing mandatory dependencies,
   0 recipe parse errors, 0 server-tick exceptions, and one `Can't keep up`
   warning during settle/save (baseline pack logs had 0; no config-related
   error appeared).
 - Packed configs verified after both boots: `config/thaumaturge-common.toml`,
-  `config/create_connected-common.toml`, `config/spark/config.json`,
+  `config/create_connected-common.toml` (`empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox`, `copycats` all `false`), `config/spark/config.json`,
   `config/modernfix-mixins.properties`, `kubejs/config/web_server.json` and
   `user_jvm_args.txt` are byte-identical between the ZIP and the persisted
   server copy; `everycomp-hazardous.toml` is absent from the ZIP and generated
   at the 2.11.64 defaults on boot; `user_jvm_args.txt` contains
   `-Dspark.useOsTmpDir=true`. Receipt:
-  `/var/opencode-tmp/cfgfix2-20261218/receipt-configfix.md`.
+  `/var/opencode-tmp/cfgfix3-20261218/receipt-configfix.md`.
 - Client construction/in-world verification was not run; W-07/W-49 client
   smoke remains the open check for the client-side config effects.
