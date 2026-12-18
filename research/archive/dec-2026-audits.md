@@ -1978,3 +1978,101 @@ unit suite pass. The full `tools/check.py` stops at `export pins and checksums`
 on a pre-existing CRLF-vs-LF checksum mismatch for two unrelated
 `minea-recipe-fixes` advancement files (`give_quest_trader_trade.json`,
 `wander_add_map.json`) from commit `444597f`; those were not changed here.
+
+<a id="w34-w35-static-log-dispositions-2026-12-17"></a>
+## W-34/W-35 static log and source dispositions — 2026-12-17
+
+Static review (no JVM launched) of the train-smoke flags and remaining W-35
+noise against the pinned JARs in `/var/opencode-tmp/audit-cur/mods`, captured
+local client/server configs and logs, and the existing trial records. The
+13:06 train-smoke log itself is retained only on the workstation; local
+captures cover the same pinned mod versions and later trials. No pack config or
+data change was made by this investigation.
+
+- **EMI/TMRV initial in-world reload (582,807 ms) and recipe bake (63,304 ms):**
+  stale pre-cleanup measurement, not a current 582 s baseline. The train-smoke
+  client (`a3d01608…e6b4`, 14,336 MB heap) also ran the synchronous YAMO
+  15,305-structure scan and Diorama GPU bakes, with ModernFix watchdog
+  42.3 s/40.0 s ticks, and heap was 87% at splash. Later trials without Diorama
+  (and with YAMO auto-scan off, Rechiseled and Backported Spellbooks removed)
+  completed EMI in-world reload with `Baked 208,964 recipes in 30,809 ms`; at
+  16 GB LAN join the post-join EMI/TMRV reload took ~2m02s (TMRV plugins
+  21,049 ms), heap was transiently 100% then settled 62–64%, no 102 s block and
+  seven 2.2–3.6 s stalls during plugin load. At 14 GB the same indexing hit a
+  102 s stall while heap was 100% (ZGC pressure). Pinned EMI 1.1.24
+  `EmiReloadManager` runs a daemon reload worker (`Starting EMI reload...`,
+  `Baked ... recipes in ...`, `Reloaded EMI in ...`); `EmiSearch.bake` publishes
+  `names/tooltips/mods/aliases` only at the end, and `NameQuery`/`ModQuery`
+  dereference `EmiSearch.names`, explaining the 18 search NPEs if the player
+  searches before bake completes. TMRV 0.9.4 `JEIPluginManager` loads JEI
+  plugins via `ForkJoinPool`/main/`singleThreadedDispatch` and logs per-phase
+  `[TMRV] Dispatching '%s' took %dms`, per-plugin `Loaded in {}ms`, and
+  `[{}] {} threw exception after {}ms`; per-plugin attribution needs the next
+  workstation client log. ExMI Rechiseled plugin failure and VanillaBackport
+  `ModItems` repair errors are resolved by the removals (0 in later logs).
+  Disposition: old numbers were amplified by 14 GB heap pressure plus YAMO and
+  Diorama stalls; keep the 16 GB client floor (W-03/W-06); capture current-HEAD
+  timing/plugin attribution in W-70; no EMI/TMRV change until a specific slow
+  or failing plugin is identified via `config/tmrv_plugins.json5`
+  (`typeOverrides`, `defaultPhaseOverrides`, `pluginPhaseOverrides`,
+  `blockedEMIPluginModIDs`).
+- **AllTheLeaks 90% heap warning:** threshold symptom, not proof of a leak.
+  `ATLProperties` defaults `memoryUsageWarningPercentage=90` (generated
+  `config/alltheleaks.json`, not tracked). `MemoryMonitor.tooMuchMemoryUsage`
+  compares `Statistics.getCurrentMinMemoryInMb()/getMaxMemoryInMb()` to that
+  threshold, sends the `too_much_memory_usage` chat message, prints the
+  `checkLeaking(false)` summary, and stops the report. The 14,336 MB run was
+  already 87% at splash and hit 90% quickly; 16 GB settled 62–64%.
+  `BlockTestLevel` is Supplementaries' fake cauldron `ServerLevel`
+  (`FaucetBehaviorsManager.onLevelLoad` -> `BlockTestLevel.get` -> Moonlight
+  `FakeLevelManager`, invalidated at the end of `onLevelLoad`); AllTheLeaks
+  `LevelMixin` tracks `Level` instances by weak reference and
+  `checkLeaking(false)` skips explicit GC before summarizing, so that entry is
+  not evidence of persistent retention. Disposition: keep the 90% threshold;
+  keep the 16 GB heap floor and re-check only if the warning appears at 16 GB
+  after settle (W-07).
+- **RightClickHarvest hello-packet timeout:** cosmetic client warning. The
+  server sends `HelloPacket` S2C on `PlayerEvent.PLAYER_JOIN`;
+  `RightClickHarvestClient` counts `delay=100` client-level ticks, then if
+  `showServerWarning` is true and `serverHasSaidHello` is false logs
+  `WARN Server has RightClickHarvest installed, but the hello packet was not
+  received before timeout` at most once per session. Harvest behavior is
+  server-side and does not depend on this packet. `config/rightclickharvest.json5`
+  has `showServerWarning: true`; setting `false` suppresses the line.
+  Disposition: no pack change; optional suppression if noise matters (W-71);
+  no harvest failure was observed (W-07).
+- **Epic Fight offline web-server `ConnectException`:** source confirms an
+  existing client toggle. `ClientConfig` registers `[ingame] enable_cosmetics`
+  (default `true` in `config/epicfight-client.toml`); `EpicSkins.initEpicSkins`
+  checks `EpicFightServerConnectionHelper.supported()` and `enableCosmetics`,
+  then calls native `getPlayerSkinInfo()` to `https://epic-fight.com` (helper
+  `HttpClient` connect timeout 60,000 ms); its callback logs
+  `ERROR Failed at connecting Epic Fight web server: <message>` on exception.
+  `RemoteAssets.getRemoteMesh/getRemoteTexture` serve cosmetics. Setting
+  `enable_cosmetics = false` skips the HTTP request and uses the default cape;
+  no gameplay effect, only patron cosmetics disabled. Disposition: corrects the
+  earlier "no toggle found" note; optional client override decision and
+  verification in W-71; nonfatal.
+- **Simple Voice Chat timeout during watchdog stall:** expected keep-alive
+  timeout under a 42 s stall. Server sends keep-alives from dedicated UDP
+  `Server$ProcessThread` every `keep_alive=1000 ms` (config default) and drops
+  connections after `keep_alive*10` = 10 s (`Player {} timed out`, then
+  `initializePlayerConnection` reconnects); client
+  `ClientVoicechatConnection.checkTimeout` logs `Connection timeout` and
+  disconnects after the same 10 s without a server keep-alive. A 42 s
+  JVM/server-tick stall starves keep-alive exchange; it is downstream of the
+  stall work (W-11/W-07), not a voice-config defect. Disposition: no config
+  change; retest voice UDP 24454/LAN under W-08/W-07.
+- **Cosmonautics/Sable world-border prompt:** client-only one-time chat prompt.
+  `RocketNauticsClientEvents.onClientTick` on the first in-world tick with
+  `config/rocketnautics-client.toml` `hasShownWorldBorderWarning=false`
+  (default) calls `showWorldBorderWarning`: it sets and saves the flag true
+  immediately, then sends the prompt. `[Yes]` runs client command
+  `/rn limit_world_border`, sending `LimitWorldBorderPayload` to the server;
+  `NetworkHandler.handleLimitWorldBorder` allows the singleplayer owner or
+  permission level >=2 to call `setSize(40000.0)` and show
+  `chat.rocketnautics.world_border_warning.success`, otherwise sends
+  `no_permission`. `[No]` has no click event (keeps the current border). No
+  crash and no server config; multiplayer non-ops get `no_permission` if they
+  click Yes. Disposition: no pack change; live click/no-permission check in
+  W-72/W-07; ops can run `/worldborder set 40000`.

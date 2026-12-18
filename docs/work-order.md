@@ -123,14 +123,43 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   for 682 namespaces) plus a second unlogged `list()` walk; no config toggle,
   required by Photon/Synaxis/Sable Photomancy. Keep and file upstream lazy-init
   issue, or remove only if all three dependents go.
-- [ ] **W-34 EMI/TMRV initial reload slowness and AllTheLeaks 90% heap notice**
-  in the train smoke run; investigate after startup levers/W-07.
-- [ ] **W-35 Live/remaining nonfatal noise checks**: RightClickHarvest hello
-  timeout, Epic Fight web-server `ConnectException` (no config toggle found),
-  TMRV/JEI broken recipes (needs next workstation client log), Simple Voice Chat
-  timeout during watchdog stall, Cosmonautics world-border prompt. (MC3-Zouzs
-  metadata is not reproducible/absent from current inputs; Tectonic overlay
-  done in W-25.)
+- [x] **W-34 EMI/TMRV reload slowness and AllTheLeaks 90% heap notice** —
+  static investigation complete: the old 582 s/63 s numbers came from the
+  Diorama/YAMO/14 GB train-smoke run; later 16 GB join reloaded in ~2m02s
+  (TMRV plugins ~21 s) with heap settling 62–64%; AllTheLeaks 90% is its
+  default threshold symptom at 14 GB and `BlockTestLevel` is a weak-ref pre-GC
+  summary entry, not a proven leak. Dispositions/evidence in
+  [W-34/W-35 static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17);
+  current-HEAD log capture/plugin attribution split to W-70.
+- [x] **W-35 Live/remaining nonfatal noise checks** — static dispositions
+  recorded: RightClickHarvest timeout is a once-per-session client warning
+  (optional `showServerWarning=false`), Epic Fight has
+  `ingame.enable_cosmetics=false` in `config/epicfight-client.toml` to skip its
+  offline web call (W-71 decision), Simple Voice Chat's 10 s keep-alive timeout
+  is downstream of the watchdog stall (W-08/W-07), Cosmonautics `[Yes]` sends
+  `/rn limit_world_border` (set 40,000; owner/op only) and marks itself shown
+  (W-72 click check), and TMRV/JEI broken-recipe attribution still needs the
+  next workstation log (W-70). Evidence:
+  [W-34/W-35 static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
+  (MC3-Zouzs metadata is not reproducible/absent from current inputs; Tectonic
+  overlay done in W-25.)
+- [ ] **W-70 Current-HEAD EMI/TMRV reload and broken-recipe log attribution**:
+  capture the next workstation client log on the 16 GB current pair; parse
+  `[TMRV] Dispatching ... took`, `Loaded in ...ms`, `Reloaded EMI in`,
+  `Baked ... recipes`, duplicate-category and plugin-exception lines; use
+  `config/tmrv_plugins.json5` overrides only if a specific plugin dominates.
+  Also confirm post-join reload no longer hits the 14 GB heap-pressure stall.
+  Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
+- [ ] **W-71 Optional client noise configs (decision + verification)**:
+  decide whether to ship `ingame.enable_cosmetics = false` in client
+  `epicfight-client.toml` (stops offline web-server `ConnectException`, loses
+  patron cosmetics only) and optionally `"showServerWarning": false` in
+  `rightclickharvest.json5`; verify in the next client smoke.
+- [ ] **W-72 Cosmonautics world-border prompt live check**: exercise `[Yes]`
+  and `[No]` on a fresh client join; verify singleplayer sets the 40,000-block
+  border and saves `hasShownWorldBorderWarning=true`, and non-op multiplayer
+  gets `no_permission`. No pack change unless pre-limit/suppress is wanted.
+  Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
 - [ ] **W-36 Chunkgen comparison follow-ups**: repeated/multi-run variance,
   SuperChunk GPU/OpenCL and licensing/terrain parity only if reconsidered;
   current decision is keep C2ME, keep GA2 out, do not adopt SuperChunk.
