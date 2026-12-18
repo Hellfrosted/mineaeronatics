@@ -2084,3 +2084,70 @@ data change was made by this investigation.
   crash and no server config; multiplayer non-ops get `no_permission` if they
   click Yes. Disposition: no pack change; live click/no-permission check in
   W-72/W-07; ops can run `/worldborder set 40000`.
+
+
+<!-- added 2026-12-18: W-24 Connected catalyst guard true-branch test -->
+
+<a id="connected-catalyst-true-branch-w24-2026-12-18"></a>
+## Connected catalyst guard true-branch test (W-24) — 2026-12-18
+
+Status: true branch verified in an isolated dedicated-server test copy with
+test-only Dye Depot 2.1.3; clears W-24. No pack input, config or override
+changed; Dye Depot remains outside the pack.
+
+### Setup and static check
+
+- Base: extracted `/var/opencode-tmp/w39-20261218/server.zip` (SHA-256
+  `4abff681a7d3bf016c08bd0aff09ca0a4e19c2fa0069a56b4846f6e3fa103985`) into
+  `/var/opencode-tmp/w24-20261218/srv`; added test-only
+  `dye-depot-1.21.1-neoforge-2.1.3.jar` from Modrinth version `CLaWmYU6`
+  (1,624,537 bytes; SHA-256
+  `77825c5e8f9fe4d23fa9b63076c8fe8f259be19f9b01d2b6344371a2f7b09377`,
+  SHA-512
+  `94e04613e5b46fd57cc977d2ed646a834d6f69b137ab5ea6ae301c1b55956f5c430d207ba11857fae32fda09e605eec477f32ad7b86759dbd64c6080f2b25c5f`)
+  to `mods/` only. Voicechat remained on test-only port 24455. Dye Depot's
+  metadata says `CC0-1.0` while its embedded `LICENSE_Dye Depot` says
+  `The ARR License (ARR)`; it is test-only and is not a pack candidate here.
+- With Dye Depot present, Create Connected 1.3.4 conditionally registers the
+  16 extra DyeColor fan dyeing catalyst blocks, making the guarded
+  `neoforge:item_exists` conditions true.
+- Static check confirmed 16/16 local
+  `overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_*.json`
+  files match upstream Create Connected 1.3.4 tables exactly after removing
+  `neoforge:conditions`; each condition is `neoforge:item_exists` for
+  `create_connected:<file stem>`.
+
+### Verification
+
+- Fresh boot with test-only Dye Depot: launch `2026-12-18T06:08:51Z` ->
+  `Done (70.543s)` at `06:11:57Z`; clean stop (`exit=0`, `stopping=yes`,
+  `chunks_saved=yes`); **0** `dye_depot` catalyst loot parse errors (guarded
+  tables loaded through the true branch). The first probe script had a shell
+  quoting bug (`${color}` literal in single quotes) so its commands failed
+  without changing the world; results below come from the corrected restart
+  probe.
+- Restart same world with corrected probe script: launch
+  `2026-12-18T06:13:04Z` -> `Done (31.559s)` at `06:15:35Z`; clean stop
+  `exit=0`, `stopping=yes`, `chunks_saved=yes`; **0** catalyst parse errors.
+- Probe for all 16 colors (amber, aqua, beige, coral, forest, ginger, indigo,
+  maroon, mint, navy, olive, rose, slate, tan, teal, verdant): after
+  `forceload add 0 0`, each iteration ran
+  `setblock 0 100 0 create_connected:dye_depot_<color>_fan_dyeing_catalyst`,
+  `loot spawn 0 102 0 mine 0 100 0`, then
+  `execute if entity @e[type=item,nbt={Item:{id:"create_connected:dye_depot_<color>_fan_dyeing_catalyst"}}] run say W24_DROP_<color>_OK`,
+  followed by `kill @e[type=item]`. The server log recorded
+  `Dropped 1 [<Color> Fan Dyeing Catalyst] from loot table create_connected:blocks/dye_depot_<color>_fan_dyeing_catalyst`
+  and the matching `W24_DROP_<color>_OK` marker for **16/16** colors.
+- False branch without Dye Depot remains clean: the final snapshot's fresh
+  boot `/var/opencode-tmp/w39-20261218/run/server-fresh.out` has **0**
+  `dye_depot` catalyst parse errors; the earlier guard comparison showed 16
+  parse errors without guards and 0 with guards.
+- Receipt: `/var/opencode-tmp/receipt-w24.md`.
+
+### Limits
+
+- This is a dedicated-server command simulation (`setblock` + `loot ... mine`
+  block-loot path), not a human block-break/tool test or client render check;
+  tool-based drops use the same loot table path. No pack rebuild or config
+  change was needed. If Dye Depot is ever considered as a pack addition, review
+  its conflicting metadata/license text and gameplay/balance independently.

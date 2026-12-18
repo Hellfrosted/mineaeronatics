@@ -105,9 +105,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [x] **W-23 Lithium/ModernFix `getTemperature` overlap** — resolved harmless:
   ModernFix 5.28.0 applies the same `getTemperature` overwrite first, Lithium/
   Saturn identical overwrites skipped; upstream #11/#290/#698 confirm.
-- [ ] **W-24 OpenLoader Connected catalyst guards**: guard verified (16/16
-  tables match Create Connected 1.3.4 after condition removal; error count 0
-  with guard). True-branch catalyst item drop still untested without Dye Depot.
+- [x] **W-24 OpenLoader Connected catalyst guards** — true branch verified in
+  an isolated test copy with test-only Dye Depot 2.1.3 (not shipped): all 16
+  catalyst blocks dropped their matching item via `loot spawn ... mine` with
+  0 catalyst parse errors on fresh and restart boots; 16/16 guarded tables
+  match Create Connected 1.3.4 after condition removal. Evidence:
+  [Connected catalyst true-branch test](../research/archive/dec-2026-audits.md#connected-catalyst-true-branch-w24-2026-12-18).
 - [x] **W-25 Tectonic #377 overlap warning** — informational (Tectonic #377;
   #482 open NeoForge report); local boots clean, no pack change.
 - [x] **W-26 Config-key audit inconclusives** — all three files valid in pinned
