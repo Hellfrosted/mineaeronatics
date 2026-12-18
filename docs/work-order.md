@@ -70,8 +70,10 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   (`/var/opencode-tmp/receipt-w19.md`). Existing extracted servers must be
   updated separately; client-side launch args tracked in W-48.
 - [ ] **W-20 Chunksmith tuned throttle values live-load at 6 GB** (only empty
-  world booted at 6 GB/8 GB so far); also review Chunksmith overreach warnings
-  and StreamsReflowing fallback from the train smoke run.
+  world booted at 6 GB/8 GB so far); review confirmed throttle values are 5.1.1
+  defaults and overreach warnings are diagnostic-only (vanilla far-chunk write
+  refusals from Geology); see W-61 for the LOD config finding and keep the
+  StreamsReflowing fallback check.
 - [ ] **W-21 Existing-world migration after removals**: removed Chipped/Athena,
   Rechiseled family, Diorama, Cablecars/Railways Untold, etc. in saved worlds.
 
@@ -111,10 +113,16 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `7ce1d32`; PuzzlesLib stays for DiagonalFences, EasyShulkerBoxes, FastItemFrames
   and LeavesBeGone. Validate the removal in W-49.
 - [ ] **W-32 SRTG 1.0.2 hot path**: upstream issue
-  `sprezmods/sprezs-realistic-terrain-generator#62` filed and source-verified;
-  watch for fix/release decision (keep SRTG worldgen preset vs optimize/unpin).
-- [ ] **W-33 LDLib2 2.2.51 startup asset scan**: keep with Photon Editor / Sable
-  Photomancy / Synaxis or remove only if all three dependents go.
+  `sprezmods/sprezs-realistic-terrain-generator#62` open; corrected 2026-12-18
+  that pinned 1.21.1 JAR is branch `mc/1.21.1` (`3bc8ca77`) with
+  `NeoGroundModel.wrapAll`, per-state 16-suffix `stands`, plus secondary join
+  `allChanged()` rebuild; watch for fix/release decision (keep SRTG worldgen
+  preset vs optimize/unpin).
+- [ ] **W-33 LDLib2 2.2.51 startup asset scan**: source review confirmed
+  atlas-prep `ResourceInstance` triggers `PackAssets.walkJars` (1058 ms logged
+  for 682 namespaces) plus a second unlogged `list()` walk; no config toggle,
+  required by Photon/Synaxis/Sable Photomancy. Keep and file upstream lazy-init
+  issue, or remove only if all three dependents go.
 - [ ] **W-34 EMI/TMRV initial reload slowness and AllTheLeaks 90% heap notice**
   in the train smoke run; investigate after startup levers/W-07.
 - [ ] **W-35 Live/remaining nonfatal noise checks**: RightClickHarvest hello
@@ -207,3 +215,54 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   (real resource gap), CBC Going Ballistic 188 stale/optional mappings.
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
+- [x] **W-58 Review source code for all remaining hotspot mods** from the
+  client-launch, server/join and player-present profiles — completed for all
+  listed mods with exact pinned revisions/verdicts recorded in the
+  [hotspot source review](../research/archive/dec-2026-audits.md#hotspot-mod-source-review-2026-12-17);
+  actionable follow-ups split into W-59..W-69.
+- [ ] **W-59 Sable 2.0.6 repeated physics-property application**: `applyAll()`
+  runs for every `ServerLevel` (25 levels), ~42.3 s exclusive server-thread self
+  in fresh boot; no config toggle. File upstream issue/PR for once-per-reload
+  application + pre-resolved property/override lookups; no redistributed patch
+  (PolyForm Shield).
+- [ ] **W-60 C2ME unconditional DFC debug dumps**: `GenDumper.dumpClass`/`dumpDot`
+  run on every compilation (26 compiles/6.2 MB/78 files, ~2.65 s self); file
+  upstream issue/PR to gate behind a debug option and optionally cache compiled
+  routers. Keep DFC and integrations enabled.
+- [ ] **W-61 Chunksmith LOD config decision**: `lodEnabled="auto"` enables the
+  LOD store on dedicated servers with no client renderer, and
+  `lodFromExploredChunks=true` extracts on every explored chunk save/unload;
+  recommend `lodEnabled:"false"` (or `lodFromExploredChunks:false`) in tracked
+  config + private mirror + sha, then boot/pregen check; keep `worldEnterPregen:false`.
+- [ ] **W-62 Moonlight + EveryCompat upstream performance bundle**: gate/cache
+  `ResourceLocationSanityCheck.validateNamespace` (~2.7 s self), replace regex
+  `PathSearchTrie.splitPath` and slow `FastSearchPathPackResources.getResource`
+  (~4.4+3.8 s incl), index merged provider; ask EveryCompat to use
+  `CACHED_FOLDER` instead of `REGEN_ON_EVERY_RELOAD` (1.398 s/reload).
+- [ ] **W-63 LocoNautics `ColorVariantPack` upstream fix**: full 1,890-entry
+  asset scan per `listResources` query with per-entry prefix concat (~2.2 s);
+  upstream namespace/prefix index, hoist prefix, cache per PackType, fix empty
+  prefix matching.
+- [ ] **W-64 Spell Engine upstream fixes**: targeted model discovery instead of
+  scanning all models (1.156 s), pre-group/cache loot fallback regex matches
+  (~0.7 s), cache `Pattern` in `PatternMatching`; minor Spell Power
+  `getVulnerability` allocation cleanup.
+- [ ] **W-65 YUNG's Better Caves upstream fixes**: per-column `HashMap`
+  thresholds, noise cubes generated to terrain surface instead of `top_y`,
+  nested array allocations in `NoiseGen`, per-block aquifer lookup before
+  altitude check, unbounded caches; fixed-seed output parity required.
+- [ ] **W-66 Split the Atom runtime profile/upstream**: per-mob 40-tick
+  `RadiationExposure.measure` and global `asState()` wrapper need runtime
+  profiling before config/upstream action (`affectMobs`/interval only if shown).
+- [ ] **W-67 VanillaBackport `EmissiveModelHandler`**: three full model-registry
+  scans in `onModelBake` + per-call wrapper allocations; optional upstream issue,
+  no pack config/patch without A/B.
+- [ ] **W-68 Create: Geology performance report**: no public source/config;
+  custom `TectonicField` sampler ~13.5 s self plus ~11 s wrapped vanilla noise in
+  fresh boot; report via publisher form (fixed-seed terrain parity required),
+  keep W-02 uppercase recipe issue tracked separately.
+- [ ] **W-69 Small source-review decisions**: accept/reject ModernFix
+  `faster_item_rendering=true` in client visual smoke (disable if items look
+  flat/invisible), decide KubeJS local web server (`enabled:false` config) if
+  editor unused, and track Sodium config-rewrite nit + stale
+  bettergrass/betterbiomeblend mixin warnings.

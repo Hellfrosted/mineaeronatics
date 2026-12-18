@@ -822,24 +822,28 @@ STA 0.7.1, so the mechanism evidence matters more than the exact totals.
   remove it. If the three dependents stay, keep; if not, LDLib2 removal is
   clean.
 
-### Source-verified correction (2026-12-17): SRTG hot path
+### Source-verified correction (2026-12-17; branch corrected 2026-12-18): SRTG hot path
 
-Checked against upstream source (github.com/sprezmods/sprezs-realistic-
-terrain-generator, commit d935979 = SRTG 1.0.2), not bytecode:
+The initial check used the repository `main` branch (`d935979`, which targets
+MC 26.3) and wrongly claimed `wrapAll` did not exist. The pinned 1.21.1 JAR is
+built from branch `mc/1.21.1` (commit `3bc8ca77`); that source and bytecode
+use `NeoGroundModel.wrapAll(e.getModels())`, not `replaceAll(NeoGroundModel::wrap)`.
 
-- The entry point is `ModelEvent.ModifyBakingResult` →
-  `blockStateModels().replaceAll(NeoGroundModel::wrap)` in
-  `TerrainToolNeoForgeClient` (no `wrapAll` method exists; the earlier
-  bytecode-derived name was wrong).
+- Entry point: `ModelEvent.ModifyBakingResult` →
+  `NeoGroundModel.wrapAll(e.getModels())` in `TerrainToolNeoForgeClient`
+  (branch `mc/1.21.1`), looping `BuiltInRegistries.BLOCK` and every possible
+  state.
 - Per state: `GroundQuads.kind(state)` → `stands(state)` →
   `BuiltInRegistries.BLOCK.getKey(block).getPath()` +
   `BUILT.stream().anyMatch(name::endsWith)` with 16 suffixes
   (`_log, _wood, _stem, _hyphae, _planks, _stairs, _slab, _fence,
   _fence_gate, _wall, _door, bricks, _wool, _concrete, _tiles,
   cobblestone`) - the per-state path+16-suffix cost is confirmed exactly.
-- The 30.43s measurement and profile are unchanged. Filed upstream as
-  sprezmods/sprezs-realistic-terrain-generator#62 with the correction
-  comment.
+- Secondary join observation: `TerrainToolClient` registers an `END_TICK`
+  listener calling `RenderLayers.assign` on the first in-world tick, which calls
+  `mc.levelRenderer.allChanged()` and forces a chunk-renderer rebuild.
+- The 30.43s measurement and profile are unchanged. Issue #62 has a correction
+  comment (2026-12-18) recording the branch/API fix and the join observation.
 
 
 <!-- consolidated from research/chunk-generation-comparison-2026-12-16.md -->
@@ -1760,3 +1764,154 @@ reports: `/var/opencode-tmp/wo-investigations-a.md` and
   noise needs next workstation client log; Epic Fight offline web-server noise
   has no config toggle; `MC3-Zouzs-Edition` is absent from current inputs (stale
   workstation resource pack).
+
+<!-- added 2026-12-18: W-58 hotspot mod source-code review -->
+
+<a id="hotspot-mod-source-review-2026-12-17"></a>
+## Hotspot mod source review — 2026-12-17
+
+Read-only source/bytecode review of every mod named in the client-launch,
+server/join and player-present hotspot profiles. Pinned JARs were checked
+against upstream tags/commits where available; closed/unpublished sources were
+reviewed from pinned bytecode and marked. Local working reports:
+`/var/opencode-tmp/wo-hotspot-{a,b,c,d,e}.md`. Profile numbers are sampled CPU
+from build-033 or the fresh-world boot, not wall time; build-033 predates the
+MoreCulling/QoL-trio removals and STA 0.7.1.
+
+### Highest-value actionable findings
+
+- **Sable 2.0.6 (`ryanhcode/sable` tag `mc1.21.1-2.0.6-neoforge` = `ad8b4d3`):**
+  `PhysicsBlockPropertiesDefinitionLoader.INSTANCE.applyAll()` runs from
+  `defaultSubLevelContainerInitializer` for **every `ServerLevel` construction**
+  (25 levels in the fresh boot), re-applying all 36 definitions and resolving
+  state properties/overrides per state each time. Profile exclusive self:
+  **~42.3 s on the server thread** (37.5 s in one aggregate node + three smaller
+  nodes; 14.8 s `ImmutableMap.entrySet`, 8.5 s `sable$applyPropertySet`,
+  10.8 s `getProperty` binary search in override matching). No config toggle;
+  upstream fix: apply once per resource reload with a generation guard (or fix
+  `/reload` handling), pre-resolve property IDs and override conditions; client
+  `ClientboundPhysicsPropertyPacket` repeats per-state work on join too. PolyForm
+  Shield license: upstream issue/PR, no redistributed patch.
+- **C2ME 0.4.0-alpha.0.124 (source chain `C2ME-neoforge` `backports/1.21.1`
+  `88b41272` + `C2ME-fabric` `12896cb2`/@`0126574c`):** worldgen noise time
+  (74.3 s `ImprovedNoise`+`PerlinNoise` self) is compiled Tectonic/Geology/vanilla
+  multi-noise density work, not C2ME's own code (C2ME package self 3.1 s total).
+  Avoidable C2ME cost: `BytecodeGen.finalizeCompilation` unconditionally calls
+  `GenDumper.dumpClass`/`dumpDot` on every DFC compilation (`cache/c2me-dfc`;
+  26 compiles/6.2 MB/78 files in fresh boot; ~2.65 s self under `dumpDot`).
+  Upstream: gate dumps behind a debug option/system property and optionally
+  cache identical compiled routers. Keep DFC/integrations enabled; no config key
+  disables dumping.
+- **Moonlight Lib 1.21.1-3.9.6 (source `MehVahdJukaar/Moonlight` `1.21` HEAD
+  `76f51a83`; no 3.9.6 public tag/commit; hot classes match bytecode):**
+  `ResourceLocationMixin` calls `ResourceLocationSanityCheck.validateNamespace`
+  on every `ResourceLocation` construction (2.676 s self, runtime-wide; no
+  config). In-memory/listing trie costs: `InMemoryPackResources.listResources`
+  1.212 s self / 4.432 s incl; `PathSearchTrie.splitPath` regex `String.split`
+  2.664 s incl; `FastSearchPathPackResources.getResource` 3.796 s incl +
+  `listResources` 1.0 s incl. Adjacent EveryCompat dynamic pack
+  (`REGEN_ON_EVERY_RELOAD`) is 1.398 s per reload vs CACHED_FOLDER providers.
+  Upstream: dev/config-gate or cache namespace validation, replace regex split
+  with manual scan/O(1) exact lookup, index merged provider; suggest EveryCompat
+  use `CACHED_FOLDER`. Keep Moonlight defaults; no local patch.
+- **Create: Loconautics 0.1.4BETA (`e6ad5a7`):**
+  `ColorVariantPack.listResources` scans all 1,890 asset entries per
+  namespace/prefix query and concatenates `prefix + "/"` inside the loop
+  (2.224 s self/2.244 s incl; also empty-prefix matching bug and rebuild per
+  supplier). Upstream fix: namespace/prefix index, hoist prefix, cache per
+  PackType, handle empty prefix. Keep.
+- **Spell Engine 1.10.9 (`1.10.9+1.21.1-neoforge` tag `42dc4721`):**
+  `CustomModelDiscovery.discoverScrollModels` scans every `models` resource and
+  allocates substrings (1.156 s incl) -> four targeted queries;
+  `LootHelper.configureFallback` repeats regex match per entry/table (~0.7 s
+  incl) -> pre-group/cache applicable entries; runtime
+  `PatternMatching.regexMatches` recompiles `Pattern` on every call -> cache.
+  Spell Power 1.6.0 startup negligible; minor `getVulnerability` allocations.
+  Iron's Spells 1.21.1-3.16.4 (`v1.21.1-3.16.4` = `3d6165c7`): `SpellRegistry`
+  class init 1.212 s incl is cold classloading of 114 spells, not an avoidable
+  loop; optional cache of serialized spell-config bytes on player join; 7
+  nonstandard GeckoLib animation filenames + duplicate `spectral_hammer.json`,
+  no parse errors. Spells Gone Wrong (1.568 s incl) and Dark Doppelganger
+  (1.056 s incl) are cold `<clinit>` classloading too.
+- **Chunksmith 5.1.1 (`39f61a74`):** `lodEnabled="auto"` auto-enables the LOD
+  store on dedicated servers even with no renderer, and
+  `lodFromExploredChunks=true` synchronously extracts LODs on every explored
+  chunk save/unload; pregen LOD store roughly halves pregen throughput (~5 KB
+  per chunk) per upstream. Throttle keys match 5.1.1 defaults; overreach
+  warnings are diagnostic-only aggregation of vanilla far-chunk write refusals
+  (Geology features). No LOD renderer is in the current pack. Candidate config:
+  `lodEnabled:"false"` (or `lodFromExploredChunks:false` if optional-LOD store
+  is desired) plus existing `worldEnterPregen:false`; verify log and a live
+  6 GB pregen A/B (W-20/W-61).
+- **YUNG's Better Caves 3.1.7 (`YUNG-GANG/YUNGs-Mods` `b1851344`):** no useful
+  TOML config; startup cost small. Worldgen hotspots: per-column
+  `HashMap<Integer,Float>` thresholds (~2 MB/chunk short-lived), `CavernLayer`/
+  `CaveLayer` noise cubes generated to terrain surface instead of `top_y`
+  (~70% wasted cavern noise work), `NoiseGen` nested array allocations per
+  subchunk, `AquiferMixin.computeSubstance` `BlockPos`/`ChunkPos` + hash lookup
+  before the `y > liquidAltitude` early exit, unbounded `LiquidRegions.cache`
+  and `carvedChunkCache`. Upstream fixes for 1–4 preserve output; datapack
+  overrides (`cavern_layers: []`, `override_surface_detection`, liquidregions)
+  are gameplay-changing fallbacks only. Keep.
+- **SRTG/terraintool 1.0.2+1.21.1 (correct source branch `mc/1.21.1` commit
+  `3bc8ca77`):** pinned JAR uses `NeoGroundModel.wrapAll(e.getModels())` over
+  all block states and `GroundQuads.stands` per-state 16-suffix stream; issue
+  #62 corrected with a comment 2026-12-18. Secondary join cost: `END_TICK`
+  `RenderLayers.assign` calls `mc.levelRenderer.allChanged()` on first in-world
+  tick. Keep; upstream issue #62.
+- **Create: Geology 6.0.2 (no public source; CFR decompile of pinned JAR):**
+  `ShiftedNoiseMixin` wraps vanilla shifted noise with `GeologyDensity`; custom
+  sampler/boundary ≈13.5 s self plus ~11 s wrapped vanilla noise under Geology
+  (24 taps per corner, repeated boundary computation, two `terrain()` calls per
+  compute; `GeologyChunkPass` per-chunk work also). No config/source repo;
+  upstream performance report via publisher form; keep. 75/678 uppercase recipe
+  paths confirmed (W-02).
+- **Tectonic 3.0.28 (`e4310af1`):** Java classes <0.5 s; real cost is
+  data-pack density functions compiled by C2ME DFC (largest root
+  `multiNoiseSampler_depth` 31.26 s self = `tectonic:depth` spline path, plus
+  biome parameter splines). No safe perf config lever; keep.
+- **Split the Atom 0.7.1 (`83a112d`):** fixes confirmed
+  (`refreshFluidCaches` -> `sta$useBrineFluid()`, GPU `NukeNoise`); model bake
+  loop bounded (~0.8 s). Runtime items for profiling/upstream: every mob every
+  40 ticks calls full `RadiationExposure.measure` (before exposure/tracked
+  checks), and `BlockStateBaseBrineMixin` wraps `asState()` on global shape/cache
+  methods. Optional config mitigation (`affectMobs=false` / longer interval)
+  only if server profile confirms; no startup fix.
+- **Remaining keep/default verdicts:** RandomOptimization 1.8.0 closed source
+  bytecode (extra `ResourceLocation.tryBuild` per query; `optimize_pack_lookup`
+  stays W-05 A/B; review `predictable_item_drops`/`fix_boat_fall_damage`);
+  ModernFix 5.28.0 (`fe4d0fd6`; dynamic_resources deliberate; `faster_item_rendering`
+  is GUI visual-only and needs visual smoke); Lithium 0.15.4
+  (`mc1.21.1-0.15.4` = `4fe34360`; shape cost caller-driven, no toggle);
+  FerriteCore 7.0.3 (`build-7.0.3` = `fa7e105e`; dedup heap tradeoff);
+  VanillaBackport 1.2.2 (`fc8d41e6`; three model-registry scans in
+  `EmissiveModelHandler.onModelBake` + per-call wrapper allocations — optional
+  upstream issue); LDLib2 2.2.51 (`1.21` HEAD `668dca91`, v2.2.51; atlas-prep
+  `PackAssets.walkJars` 1058 ms for 682 namespaces + second unlogged `list()`
+  walk; no toggle, required by Photon/Synaxis/Sable Photomancy — upstream issue
+  warranted); PuzzlesLib 21.1.66 (`89c548f`; remaining four dependents do not
+  register `ModelEvents`, so heavy bake loops are dead; keep); KubeJS
+  2101.7.2-build.381 (`2461c98c`; startup ~3 s client is engine/context, script
+  0.168 s; local web server defaults enabled — optional config disable; update
+  check background-only with no opt-out); Sodium 0.8.15 (`mc1.21.1-0.8.15` =
+  `8cd84c26`; keep defaults; optional config-rewrite nit, Veil Bonk mitigation
+  confirmed, stale bettergrass/betterbiomeblend mixin-target warnings).
+
+### Corrections to earlier notes
+
+- **SRTG source branch:** the prior "Source-verified correction" below cited
+  `main` `d935979` (MC 26.3) and claimed no `wrapAll`; the shipped 1.21.1 JAR
+  matches branch `mc/1.21.1` (`3bc8ca77`) where `wrapAll` exists. Issue #62 has
+  a correction comment; the 30.43 s/per-state finding stands.
+- **Sable cost:** earlier summary "~9 s" counted only mixed-in method self time;
+  the full `applyAll` call subtree is ~42.3 s exclusive self on the Server thread
+  in the same boot, repeated across 25 `ServerLevel` constructions.
+- **C2ME attribution:** the 74.3 s noise time is compiled terrain density
+  functions; C2ME's avoidable cost is the 6.2 s DFC compilation/debug dump, not
+  noise math.
+- **PuzzlesLib:** after QoL-trio removal, no current dependent registers
+  `ModelEvents`; the previously measured 58 s `getTopLevelModelLocations` path
+  should no longer run.
+- **Geology:** the earlier "~21 s Geology/Tectonic" combines ~13.5 s Geology
+  custom sampler self + ~11 s wrapped vanilla noise under Geology; Tectonic's
+  Java cost is <0.5 s, with its density data costing via C2ME DFC.
