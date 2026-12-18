@@ -3322,3 +3322,78 @@ Sable client test remains open before W-47 is closed.
 - Live Minecraft Sable UDP authentication and snapshot traffic through the
   tunnel remain subject to the W-42/W-07 workstation client test; the helper
   e2e verifies the tunnel datagram path only, not in-game Sable behavior.
+
+<a id="w47-tailcraft-pack-embed-2026-12-18"></a>
+## Tailcraft UDP-capable build embedded in the pack (W-47, 2026-12-18)
+
+Status: rebuilt Tailcraft from commit `be680945b9a825c5acdefc5869bfa8228302623a`
+with all native helpers and replaced the pack's embedded Tailcraft JAR; pair and
+server ZIP rebuilt and fresh/restart dedicated boots passed. Live Sable UDP
+activation in a Minecraft client remains W-42/W-07 workstation work. Receipt:
+`/var/opencode-tmp/receipt-w47p.md`; artifacts under
+`/var/opencode-tmp/w47p-20261218/`.
+
+### Build and embedded pin changes
+
+- Built native helpers with `scripts/build-natives.sh` (Go 1.27.4 toolchain;
+  all six OS/arch targets; linux-amd64 helper SHA-256
+  `645f1b8766f54fbc76ac571cc4215e399b38b59386deb03b8341a68c1e0cb868`,
+  15,925,372 bytes) and ran `./gradlew :mod:build` with Java 21. New
+  `tailcraft-0.1.0-neoforge.1.21.1.jar` is 35,753,193 bytes, SHA-256
+  `a31f399f136c56ae4512e17983b8dedea5db829829a63f782ce52e46d2ff6f4c`,
+  SHA-512 `c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28`;
+  JAR contains `TCU1` framing and UDP helper strings plus updated notices.
+- Replaced the private witness
+  `.pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (old JAR backup
+  at `/var/opencode-tmp/w47-20261218/old-tailcraft-c6695c70.jar`) and updated:
+  - `pakku/full-source/export-pins.json` embedded SHA-512 for
+    `mods/tailcraft-0.1.0-neoforge.1.21.1.jar`;
+  - `pakku/full-source/overrides.sha256` Tailcraft JAR line (SHA-256
+    `a31f399f…`);
+  - `licenses/OVERRIDE-NOTICES.md` Tailcraft section (commit `be680945…`, new
+    SHA-256/SHA-512 and UDP-helper note; file SHA-256
+    `697c11a7fab7c1ed6a31c7fb47ab38c8e3b0fe700674bf0c6bf0d5a005d71812`),
+    synced to the private witness and refreshed its `overrides.sha256` line.
+  - `validate-pack.py` passed.
+
+### Rebuilt artifacts
+
+- `pair/client.mrpack` — 38,776,363 bytes, SHA-256
+  `fcd264113e76df1230aa11946c9a15a4fffc767f32718b74b95d26b672755cce`,
+  634 files; override JAR SHA-256 `a31f399f…`.
+- `pair/server.mrpack` — 38,749,231 bytes, SHA-256
+  `31362efd11c2fa3b345f48ece6519978f8aba760da0d404610b5fa4fe1328963`,
+  587 files; override JAR SHA-256 `a31f399f…`.
+- `server.zip` — 1,699,626,223 bytes, SHA-256
+  `26fa4c607062a69d2f2fcdafeed7dde9d5575e6c127e58fc98437d8b06125851`,
+  591 mods (1,149 entries); `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` SHA-256
+  `a31f399f…` and `mineaeronatics-licenses/OVERRIDE-NOTICES.md` SHA-256
+  `697c11a7…`.
+
+### Dedicated boot and helper verification
+
+- Fresh extracted server ZIP under the shared heavy-JVM lock (Java 25, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `13:05:02Z` → Done `13:07:36Z`
+  (`Done (56.711s)`, ModernFix 164.71s); Tailcraft ready `13:07:44Z`; clean
+  stop exit 0 at `13:07:52Z` (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `13:08:19Z` → Done `13:10:26Z` (`Done (28.712s)`,
+  ModernFix 136.311s); Tailcraft ready `13:10:33Z`; clean stop exit 0 at
+  `13:10:48Z` (`stopping=yes`, `chunks_saved=yes`).
+- Both logs: Tailcraft ready 1 each, mandatory dependency errors 0, Every
+  Compat recipe-template errors 0, Spelunkery override failures 0, loot parse
+  errors 0, Continuum recipe errors 0, 25 DFC compiles each, `cache/c2me-dfc`
+  absent.
+- Extracted server helper
+  `srv/.tailcraft/0.1.0-neoforge.1.21.1/linux-amd64/tailcraft-helper` SHA-256
+  `645f1b8766f54fbc76ac571cc4215e399b38b59386deb03b8341a68c1e0cb868`,
+  matching the newly built helper in the embedded JAR.
+- Extracted-helper e2e rerun against a local TCP+UDP echo backend over real
+  DERP: `JOIN_UDP_LISTENER present OSError`, `TCP_TUNNEL ok bytes 27`,
+  `UDP_TUNNEL` small/1220/1221/4096 bytes passed, `UDP_DUAL_FLOWS ok`,
+  `HELPERS_ALIVE yes`, `EXIT_CODES 0 0`.
+
+### Remaining
+
+- Live Minecraft client Sable UDP authentication, keepalive and snapshot
+  traffic through the tunnel still require the W-42/W-07 workstation client
+  test; helper-level verification does not establish in-game Sable behavior.

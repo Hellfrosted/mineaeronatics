@@ -293,8 +293,9 @@ upstream items remain watch-only.
 
 - [ ] **W-42 Tailcraft remaining tests**: full GUI join via `tc…` address,
   server-list GUI ping, failure toast, helper idle close, single-player Open to
-  LAN toggle, second remote client, Sable UDP activation through tunnel (known
-  impossible with TCP-only helper), online-mode + whitelist live behavior,
+  LAN toggle, second remote client, Sable UDP activation through tunnel (helper
+  UDP forwarding embedded in W-47; live client test pending), online-mode +
+  whitelist live behavior,
   IP-ban caveat, reconnect, live lower-permission denial, client-without-JAR,
   key copy/move, client startup/RAM impact. See
   [Tailcraft tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
@@ -327,17 +328,20 @@ upstream items remain watch-only.
   no FE generation. Remaining in-game metering/flight/submersion probes are
   workstation-blocked under W-03/W-07. Evidence:
   [W-46 static probe pass](../research/power-balance.md#w46-static-probe-pass-2026-12-18).
-- [ ] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
-  TCP-only tunnel is not sufficient; add UDP support to the Tailcraft
-  helper/upstream path for Sable game traffic. Helper/upstream implementation
-  complete in Tailcraft commit `be68094`: host `ServedUDPPorts`/`OnUDP`
-  forwarding to target UDP, join loopback TCP+UDP on the same port with
-  per-local-source flows, datagram framing/reassembly for Tailcat's 1232-byte
-  MTU, Go unit tests, and a helper-level TCP+UDP tunnel e2e pass. Remaining:
-  build/embed the new Tailcraft JAR in the pack (current embedded JAR is still
-  `c00a0c7`), rebuild/boot the pack, and verify live Sable UDP activation in
-  the W-42/W-07 workstation client test. Evidence:
-  [Tailcraft UDP forwarding](../research/archive/dec-2026-audits.md#w47-tailcraft-udp-forwarding-2026-12-18).
+- [x] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
+  TCP-only tunnel not sufficient; added UDP support in Tailcraft commit
+  `be68094` (host `ServedUDPPorts`/`OnUDP` forwarding to target UDP, join
+  loopback TCP+UDP on the same port with per-local-source flows, datagram
+  framing/reassembly for Tailcat's 1232-byte MTU, Go unit tests, helper-level
+  TCP+UDP e2e pass). Rebuilt the Tailcraft JAR from `be68094`, updated the
+  pack embedded pin/private witness/`OVERRIDE-NOTICES.md`, rebuilt pair/ZIP
+  (client 634 files, server 587, ZIP 591 mods), and passed fresh/restart
+  dedicated boots with Tailcraft ready and the new helper (`645f1b87…`)
+  extracted; extracted-helper e2e passed TCP, UDP, two-client and 4096-byte
+  fragmented paths. Live Sable UDP activation through the tunnel remains
+  under W-42/W-07 workstation client testing. Evidence:
+  [helper implementation](../research/archive/dec-2026-audits.md#w47-tailcraft-udp-forwarding-2026-12-18)
+  and [pack embedding](../research/archive/dec-2026-audits.md#w47-tailcraft-pack-embed-2026-12-18).
 - [x] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
   Prism JVM args; added `-XX:-UseBASE64Intrinsics` to the client setup
   instructions (AGENTS Build and install Prism **Settings → Java → JVM

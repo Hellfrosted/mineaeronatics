@@ -1,5 +1,18 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-47 Tailcraft UDP embedding):** Rebuilt
+  Tailcraft 0.1.0 from `be680945b9a825c5acdefc5869bfa8228302623a` with the
+  UDP-capable helper for Sable traffic (host UDP forwarding, join loopback
+  TCP+UDP on one port, datagram fragmentation/reassembly). Updated the embedded
+  JAR pin/checksum (`a31f399f…`, 35,753,193 bytes), private witness and
+  `OVERRIDE-NOTICES.md`. Rebuilt pair/ZIP: client MRPACK 38,776,363 bytes,
+  server MRPACK 38,749,231 bytes, server ZIP 1,699,626,223 bytes (591 mods,
+  1,149 entries). Fresh `Done (56.711s)` / restart `Done (28.712s)` clean
+  boots with Tailcraft ready and the new helper extracted (SHA-256
+  `645f1b8766f54fbc…`); helper-level TCP+UDP e2e passed on the extracted
+  helper; regression metrics unchanged. Live Sable UDP activation remains
+  W-42/W-07 client work. [Receipt](research/archive/dec-2026-audits.md#w47-tailcraft-pack-embed-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-33 LDLib2 closure removal):** Removed
   LDLib2 2.2.51 (`ldlib`), Photon Editor 2.1.4, Sable Photomancy 1.0.1,
   Synaxis 1.6.3, and AeroIE 1.1.0 (which hard-requires Photon) from the Pakku
