@@ -1952,7 +1952,7 @@ The sixteen reconciled files and their current pins:
 | `cbcaeronauticsmissiles-0.2.1.jar` | create-simulated-missiles-create-aeronautics (row 46) | CF 10098316 |
 | `ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar` | Extreme Sound Muffler (row 193) | CF 10188149 |
 | `MecanumWheels-1.21.1-1.0.2.jar` | aeronautics-mecanumwheels (row 119) | CF 9373137 |
-| `mineaero_core-0.1.0.jar` | mineaero-core (new) | embedded local build |
+| `mineaero_core-0.1.1.jar` | mineaero-core (new) | embedded local build |
 | `SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar` | skylands-neoforge-port (row 80) | CF 10218974 |
 | `sta-0.7.1.jar` | Create: Split the Atom (row 669) | CF 10309927 |
 | `thaumaturge-1.21.1-NeoForge-1.1.1.jar` | thaumaturge (row 110) | CF 9815157 |
