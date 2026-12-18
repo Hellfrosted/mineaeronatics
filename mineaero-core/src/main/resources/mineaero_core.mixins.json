@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "StructurePlacementMixin",
-    "C2meGenDumperMixin"
+    "C2meGenDumperMixin",
+    "NtglConfigUtilsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

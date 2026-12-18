@@ -6,7 +6,7 @@ done, tick it and record the dated evidence link or receipt path next to it.
 Dated research records are evidence only, not work queues; link them here.
 
 Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
-2026-12-17.
+2026-12-18.
 
 ## P0 — owner / workstation decisions and playtests
 
@@ -59,8 +59,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   but heap reached 90–92% with the AllTheLeaks 90% memory notice and four
   `Can't keep up!` warnings. Long play and 10–15 players remain unmeasured, so
   the server ZIP template still ships `-Xmx8G`. Evidence: [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
-- [ ] **W-16 Server startup wall clock** ~191–200 s fresh/restart; target under
-  3 minutes not yet met. Current-candidate server boot profile is not run.
+- [x] **W-16 Server startup wall clock** — current-candidate profile showed
+  NTGL 3.2.0 `ConfigUtils` rescans (upstream #22); shipped `mineaero-core`
+  0.1.2 listing cache. Controlled A/B: fresh 251→164 s, restart 201→153 s
+  (datapack phases ~77→28 s); final rebuilt snapshot fresh 176 s
+  (`Done (55.617s)`) / restart 153 s (`Done (32.505s)`), both under 3 minutes.
+  Evidence: [NTGL listing-cache fix and boot A/B](../research/archive/snapshots-2026-12.md#ntgl-listing-cache-w16-2026-12-18).
 - [x] **W-17 World backup/restore test** — complete: old world clean-stopped,
   copied off-instance, and restored into a fresh same-build server dir; marker
   block + command storage persisted, old server/world kept for rollback

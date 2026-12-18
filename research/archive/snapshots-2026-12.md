@@ -2783,3 +2783,123 @@ Built from canonical private witness staged to
   test copy used voicechat port 24455.
 - Not run: client resource-reload/visual/gameplay checks; distribution gate
   remains blocked.
+
+<!-- added 2026-12-18: work order W-16 current-candidate boot profile and NTGL listing-cache fix -->
+
+<a id="ntgl-listing-cache-w16-2026-12-18"></a>
+## NTGL datapack listing-cache fix and server boot A/B (W-16) — 2026-12-18
+
+Status: shipped in embedded `mineaero-core` 0.1.2; rebuilt pair/ZIP and final
+fresh + restart dedicated boots passed at Java 21. Controlled A/B cut
+fresh launch-to-Done from 251 s to 164 s and restart from 201 s to 153 s;
+final rebuilt snapshot booted in 176 s fresh and 153 s restart, meeting the
+under-3-minute W-16 target. Client-side launch/world-join impact and in-game
+Create Gunsmithing/NTGL equipment/chassis behavior remain under W-07; the
+distribution gate is unchanged.
+
+### Current-candidate server boot profile (before change)
+
+- Profile:
+  `/var/opencode-tmp/w16-profile-20261218/srv/spark-modernfix/profile-launch-2026-12-17_21.02.05.sparkprofile`
+  (87,386,137 bytes, SHA-256
+  `a8c28e5839bbf910d6f253d750c4885198ee5bc3b79301082c3ea9d97357785d`).
+  Captured in a test copy only: ModernFix
+  `mixin.feature.spark_profile_launch=true` plus JVM
+  `-Dmodernfix.allowSparkProfiling=true -Dmodernfix.profileSaveToFile=true`,
+  Java 21, `-Xmx8G`, isolated voicechat port 24455; no tracked pack config
+  changed.
+- Timings (profile run): launch 2026-12-18T04:57:22Z (20:57:22 local) ->
+  `Done (58.033s)` at 21:01:31 local = 249 s; ModernFix reported 262.992 s
+  server load. Profiling adds overhead (the
+  earlier non-profile combined fresh log ran first-line-to-Done in 219 s);
+  sampled sums below are summed thread time, not wall clock.
+- Phase markers: ModernFix bootstrap 31.22 s; vanilla bootstrap 10.641 s;
+  first initial datapack load 46.70 s (modloading-worker-0); second initial
+  datapack load 41.84 s (main); server setup `Done` 58.033 s (the last
+  3.659 s was spawn-area preparation; the rest is multi-dimension/structure
+  setup). Mod construct ran from about 20:58:04 to 20:59:01 (~57 s).
+- Dominant sampled costs: NTGL `NetworkEquipmentManager.prepare` took
+  33.116 s in the first reload window and 27.356 s in the second (Worker-Main
+  flat-node times), with `NetworkChassisManager.prepare` adding 6.112 s in
+  the first window. Stacks ran through `ConfigUtils.getConfigMap` ->
+  `getJsonResources` -> `MultiPackResourceManager.listResources` /
+  `PathPackResources...listResources` (50.34 s inclusive sampled on Worker-Main
+  paths, including `PackResourcesIndex.listResources` 23.22 s and regex path
+  checks). Other large sampled costs: `ImprovedNoise.noise` 79.20 s
+  (worldgen), `MixinLaunchPluginLegacy.handlesClass` 51.52 s self +
+  `processClass` 22.33 s, `ClassLoader.defineClass1` 47.08 s,
+  `FileInputStream.readBytes` 72.08 s, Geology `TectonicField.boundary`
+  9.96 s (Geology total 15.47 s).
+- Cause: NTGL 3.2.0 `NetworkEquipmentManager.prepare` passes predicate
+  `v -> true` over all registered items and `NetworkChassisManager.prepare`
+  does the same over all entity types; `ConfigUtils.getConfigMap` calls
+  `ResourceManager.listResources(path, fileName -> fileName.getPath().endsWith(id.getPath() + ".json"))`
+  once per registry entry. The current pack ships only 7 equipment JSON files
+  and 1 chassis JSON file (all in `ntgl-1.21.1-3.2.0.jar`), yet every item
+  and entity type rescans all packs. Upstream issue
+  [Jetug/NukaTeamGunLib#22](https://github.com/Jetug/NukaTeamGunLib/issues/22)
+  is open (reported 2026-09-07; maintainer comment 2026-11-11; 3.2.0 remained
+  the latest release on 2026-12-18).
+
+### Fix
+
+- Added
+  `mineaero-core/src/main/java/io/mineaero/core/mixin/NtglConfigUtilsMixin.java`
+  and `ListingCache.java`: a `@Mixin(targets = "com.nukateam.ntgl.modules.datapack.ConfigUtils", remap = false)`
+  HEAD-returns from private static `getJsonResources`, caches one list of all
+  `.json` resources per `(ResourceManager, path)` in a weakly keyed
+  `ListingCache` (one listing per reload), and applies the original
+  `endsWith(id.getPath() + ".json")` suffix filter locally. Registered the
+  mixin; added `ListingCacheTest`; bumped `mineaero-core` to 0.1.2 in
+  `gradle.properties`/`neoforge.mods.toml`; updated the module README, vendor
+  mirror, private witness, `export-pins.json`, `overrides.sha256`, notices,
+  and `build_mod_registry.py` category key.
+- Built jar: `vendor/mineaero-core/mineaero_core-0.1.2.jar`, 12,906 bytes,
+  SHA-256 `cbb6bc53cb0a8e5cecca3fc1d73e0b7b79d4f8d0c58b7810f6c258e40d6c45d9`,
+  SHA-512 `471e0cf7cda4ec7f17d0572fe7caa33dbe66b1326ecb592b10576281904d3fe1e345f132919b01df7365244496720f57a29c7119ee920c6e3c47a4b566b7dfdb`.
+  `./gradlew build` (Java 21 under `tools/heavy-jvm.py`) passed including unit
+  tests.
+
+### Controlled A/B (same ZIP/script/config, Java 21, `-Xmx8G`)
+
+| boot | jar | launch UTC | Done UTC | launch->Done | `Done (...)` | initial datapack loads | ModernFix load |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: |
+| fresh | 0.1.1 | 05:11:19 | 05:15:30 | 251 s | 85.060 s | 41.72 + 35.57 s | 262.594 s |
+| fresh | 0.1.2 | 05:08:01 | 05:10:45 | 164 s | 46.587 s | 16.97 + 10.71 s | 175.475 s |
+| restart | 0.1.1 | 05:18:49 | 05:22:10 | 201 s | 31.620 s | 42.05 + 36.36 s | 211.426 s |
+| restart | 0.1.2 | 05:15:57 | 05:18:30 | 153 s | 31.395 s | 17.82 + 11.17 s | 163.509 s |
+
+- Fresh `Done`/spawn varies with the random fresh seed; the two initial
+  datapack loads drop consistently from 77.3/78.4 s to 27.7/29.0 s, and the
+  same-world restart `Done` is essentially unchanged (31.620 -> 31.395 s),
+  isolating the ~48-50 s gain to the NTGL listing cache. All four runs exited
+  0 with Tailcraft ready, save-all flush and clean stop (`stopping=yes`,
+  `chunks_saved=yes`).
+
+### Final rebuilt snapshot
+
+Built from `/var/opencode-tmp/ntgl-fix-snapshot-20261218/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` (48,604,339 bytes) | `2569261e90dbed91f2b4ff176beeb4320064c5bba8e6d37b0321abc4204752f1` |
+| `pair/server.mrpack` (48,581,910 bytes) | `a0567551b9b287934f9fffa3dcaf84e977f2b382a9af6197b48e5778b016790f` |
+| `server.zip` (598 server mods, 1020 entries, 1,734,598,898 bytes) | `1a72a9a58b5f82e9f9e84b3396adb3e1f97105e0fda16a774df1dd08162337cd` |
+
+- Fresh extracted `server.zip` (isolated test copy, voicechat port 24455):
+  launch 05:27:31 -> `Done (55.617s)` 05:30:27 = 176 s; datapack loads
+  18.20 + 11.08 s; ModernFix load 187.555 s; Tailcraft ready, save + stop,
+  exit 0.
+- Restart same world: launch 05:30:50 -> `Done (32.505s)` 05:33:23 = 153 s;
+  datapack loads 17.57 + 11.25 s; ModernFix load 163.678 s; clean stop exit 0.
+- Both final boots: 25 `Density function compilation finished` lines, no
+  `cache/c2me-dfc`, packed `mineaero_core-0.1.2.jar` and no 0.1.1 jar;
+  `logs/debug.log` records `Mixing NtglConfigUtilsMixin from mineaero_core.mixins.json into com.nukateam.ntgl.modules.datapack.ConfigUtils`
+  and the injector uses its `CallbackInfoReturnable`; no
+  `NtglConfigUtilsMixin`/`mineaero` errors. Receipt:
+  `/var/opencode-tmp/receipt-w16.md`.
+- Limits: one run per arm; fresh `Done`/spawn varies by seed; profile run
+  carries profiler overhead; server-only test (no client launch, no in-game
+  gun/equipment/chassis interaction); distribution gate remains blocked.
+- Not run: client resource reload/visual/gameplay under W-07; repeat boot
+  timing distribution; 6 GB server variant after this fix.

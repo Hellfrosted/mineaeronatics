@@ -9,7 +9,7 @@ The following `overrides/config/` files contain upstream-generated text. This no
 
 ## Embedded JAR: mineaero-core
 
-`mods/mineaero_core-0.1.1.jar` (SHA-256 `246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0`, SHA-512 `f1fb3308077cb2f934c4f4487eb4c2a957aa1431cdecee3c0c567cd3bf5a765f6fb96d29eb46b48405c8d2e2fc830fb2d41e05f64a2ca62cf1dc2c5bb3f99384`) is a local source build of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.1; source in this repository; module metadata declares MIT). It gates structure starts by distance from origin and suppresses C2ME's debug DFC dumps while keeping compilation active. This is a private-development inclusion; distribution rights and notices for the selected channel remain under review and the distribution gate stays blocked.
+`mods/mineaero_core-0.1.2.jar` (SHA-256 `cbb6bc53cb0a8e5cecca3fc1d73e0b7b79d4f8d0c58b7810f6c258e40d6c45d9`, SHA-512 `471e0cf7cda4ec7f17d0572fe7caa33dbe66b1326ecb592b10576281904d3fe1e345f132919b01df7365244496720f57a29c7119ee920c6e3c47a4b566b7dfdb`) is a local source build of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.2; source in this repository; module metadata declares MIT). It gates structure starts by distance from origin, suppresses C2ME's debug DFC dumps while keeping compilation active, and caches NTGL 3.2.0 datapack directory listings per resource reload to avoid one pack walk per registered item/entity type. This is a private-development inclusion; distribution rights and notices for the selected channel remain under review and the distribution gate stays blocked.
 
 ## Embedded JAR: Tailcraft
 

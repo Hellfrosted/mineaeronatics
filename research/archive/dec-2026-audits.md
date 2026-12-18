@@ -845,6 +845,14 @@ use `NeoGroundModel.wrapAll(e.getModels())`, not `replaceAll(NeoGroundModel::wra
 - The 30.43s measurement and profile are unchanged. Issue #62 has a correction
   comment (2026-12-18) recording the branch/API fix and the join observation.
 
+Current-candidate (2026-12-18) server launch profile decode and the shipped
+NTGL datapack listing-cache fix are recorded in the
+[snapshots archive](snapshots-2026-12.md#ntgl-listing-cache-w16-2026-12-18):
+NTGL 3.2.0 `ConfigUtils` rescanned every resource pack once per registered
+item/entity type, costing ~33.1 s + 27.4 s in the two reload windows; the
+mineaero-core 0.1.2 cache cut controlled fresh/restart launch-to-Done by
+~48-50 s to 164 s / 153 s (final snapshot 176 s / 153 s).
+
 
 <!-- consolidated from research/chunk-generation-comparison-2026-12-16.md -->
 

@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-16 NTGL listing cache):** Added
+  `NtglConfigUtilsMixin` + `ListingCache` to `mineaero-core` 0.1.2 so NTGL
+  3.2.0 lists `cc/equipment`/`cc/chassis` JSON once per reload instead of once
+  per registered item/entity type (upstream issue #22). Controlled fresh/
+  restart A/B cut launch-to-Done from 251→164 s and 201→153 s (initial
+  datapack loads ~77→28 s); rebuilt pair/ZIP; final snapshot fresh
+  `Done (55.617s)` (176 s launch-to-Done) and restart `Done (32.505s)`
+  (153 s), 25 DFC compiles each, no `cache/c2me-dfc`, clean stops.
+  [Receipt](research/archive/snapshots-2026-12.md#ntgl-listing-cache-w16-2026-12-18)
+
 - **Private snapshot (2026-12-18, combined verification):** Rebuilt the pair/ZIP
   from merged HEAD with C2ME DFC dump suppression (mineaero-core 0.1.1),
   `create:wrench_pickup` replacement tag, Create: Engineering Curios fixes,

@@ -43,6 +43,23 @@ produced 75 files / 6.26 MB), `Done (51.266s)` / restart `Done (31.923s)` and
 clean stops passed. MMT `start-check` passed the source-change test build
 (before the metadata-only version bump).
 
+## NTGL datapack listing cache
+
+NTGL 3.2.0 `ConfigUtils.getConfigMap` calls `ResourceManager.listResources`
+once per registry entry, so `NetworkEquipmentManager` scans every pack for
+every registered item and `NetworkChassisManager` does the same for every
+entity type (upstream issue Jetug/NukaTeamGunLib#22; current-candidate server
+boot profile measured 60.5 s of sampled Worker-Main time in `prepare`). The
+pinned upstream release has no fix yet.
+
+`NtglConfigUtilsMixin` (`@Mixin(targets = "com.nukateam.ntgl.modules.datapack.ConfigUtils")`,
+remap=false) HEAD-returns from private static `getJsonResources` using
+`ListingCache`: list all `.json` files under a `(ResourceManager, path)` once
+per resource reload (weak owner key), then apply the original
+`path.endsWith(id.getPath() + ".json")` suffix filter locally. Results and
+fallback order match the original method; cache entries disappear with the
+reload's `ResourceManager`.
+
 ## Verification (2026-12-07)
 
 Same seed/area as the worldgen audit control world (frozen pack only,
@@ -56,6 +73,9 @@ Scaffold v0.1.0: gradient gate implemented and verified near-origin.
 **v0.1.1 (2026-12-18):** adds `C2meGenDumperMixin` to suppress C2ME's
 unconditional DFC debug dumps; metadata bumped to 0.1.1 in
 `gradle.properties` and `META-INF/neoforge.mods.toml`.
+**v0.1.2 (2026-12-18):** adds `NtglConfigUtilsMixin` +
+`ListingCache` for NTGL 3.2.0's per-item/per-entity-type pack walks
+(upstream issue #22); metadata bumped to 0.1.2.
 **Shipping (2026-12-14):** wired into the embedded pins like the patched
 Alternate Current jar — `export-pins.json` embedded sha512,
 `overrides.sha256` line, jar vendored at `vendor/mineaero-core/`, pack

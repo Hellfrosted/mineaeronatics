@@ -75,7 +75,7 @@ CAT_OVERRIDE = {
     "alltheleaks-1.1.16-1.21.1-neoforge.jar": "Performance",
     "generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar": "Performance",
     "createsky-0.1.2.jar": "World Generation",
-    "mineaero_core-0.1.1.jar": "World Generation",
+    "mineaero_core-0.1.2.jar": "World Generation",
     "ftb-library-neoforge-2101.1.41.jar": "Libraries & Core",
 }
 # Main mods that are never subcategorized under another mod: slug -> display name.
