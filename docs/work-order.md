@@ -247,12 +247,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   scanning all models (1.156 s), pre-group/cache loot fallback regex matches
   (~0.7 s), cache `Pattern` in `PatternMatching`; minor Spell Power
   `getVulnerability` allocation cleanup.
-- [ ] **W-65 YUNG's Better Caves upstream fixes**: filed upstream issue
-  https://github.com/YUNG-GANG/YUNGs-Mods/issues/239 with source locations and
-  proposed fixes for per-column `HashMap` thresholds, noise cubes generated to
+- [ ] **W-65 YUNG's Better Caves upstream fixes**: review identified
+  avoidable hotspots (per-column `HashMap` thresholds, noise cubes generated to
   terrain surface instead of `top_y`, nested array allocations in `NoiseGen`,
-  per-block aquifer lookup before altitude check, and unbounded caches. Wait for
-  upstream; validate fixed-seed cave output parity on any release.
+  per-block aquifer lookup before altitude check, unbounded caches); upstream
+  report was withdrawn at the user's request. Apply upstream fixes only if they
+  become available; fixed-seed cave output parity required (no local patch).
 - [ ] **W-66 Split the Atom runtime profile/upstream**: per-mob 40-tick
   `RadiationExposure.measure` and global `asState()` wrapper need runtime
   profiling before config/upstream action (`affectMobs`/interval only if shown).
