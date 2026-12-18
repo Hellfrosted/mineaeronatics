@@ -68,7 +68,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   (48.902s)`, clean stop, RSS peak 8,168 MB, host MemAvailable min 6,557 MB),
   but heap reached 90–92% with the AllTheLeaks 90% memory notice and four
   `Can't keep up!` warnings. Long play and 10–15 players remain unmeasured, so
-  the server ZIP template still ships `-Xmx8G`. Evidence: [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
+  the server ZIP template still ships `-Xmx8G`. Synthetic vanilla `mineflayer`
+  bots were attempted on 2026-12-18 and rejected by NeoForge 21.1.266
+  (`multiplayer.disconnect.incompatible`); test-only protocol-bypass mixins
+  still failed on modded payloads/login checks and are not valid pack
+  evidence, so real NeoForge client load remains workstation/LAN-gated.
+  Evidence: [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18)
+  and [synthetic-player blocker](../research/archive/dec-2026-audits.md#w15-synthetic-player-blocker-2026-12-18).
 - [x] **W-16 Server startup wall clock** — current-candidate profile showed
   NTGL 3.2.0 `ConfigUtils` rescans (upstream #22); shipped `mineaero-core`
   0.1.2 listing cache. Controlled A/B: fresh 251→164 s, restart 201→153 s

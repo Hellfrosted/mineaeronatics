@@ -3856,3 +3856,51 @@ artifacts at `jei/`, maintainer release asset at `tmrv-forge-release.jar`).
   5. Use CurseForge's own existing-system reference for a future CurseForge
      listing (owner target remains Modrinth first; needs separate channel
      assessment).
+
+<a id="w15-synthetic-player-blocker-2026-12-18"></a>
+## W-15 synthetic-player blocker — 2026-12-18
+
+Status: bounded negative method result; **no valid 10–15-player headroom
+evidence was produced**. The test copy remains local under
+`/var/opencode-tmp/w15-20261218/` and is stopped. Receipt:
+`/var/opencode-tmp/receipt-w15-synth.md`.
+
+### What was tried
+
+- Extracted the current server ZIP into a fresh 6 GB test copy
+  (`-Xms6G -Xmx6G -XX:-UseBASE64Intrinsics`, test-only `online-mode=false`,
+  `white-list=false`, `enforce-secure-profile=false`, `max-players=15`) and
+  installed `mineflayer@4.39.1` / `minecraft-protocol@1.68.0` bots (up to 14)
+  with a runner that boots, holds, samples RSS/heap/host availability, saves
+  and stops.
+- Run 1 (14 bots): fresh boot `Done (42.910s)`, but NeoForge rejected every
+  vanilla client with
+  `neoforge.network.negotiation.failure.vanilla.client.not_supported`
+  (`multiplayer.disconnect.incompatible`); no bot joined and the runner had
+  to terminate.
+- Runs 2–6 used a **test-only** `w15test.jar` mixin harness in the extracted
+  copy (never in pack inputs or archives) to bypass NeoForge vanilla-client
+  negotiation and custom configuration tasks, then finally to set the
+  connection type to `OTHER`:
+  - Runs 2–4: vanilla bots reached configuration but timed out or stalled
+    because NeoForge/modded configuration tasks cannot be sent to a client with
+    no payload setup.
+  - Runs 5–6: skipping custom configuration tasks let a bot log in
+    (`W15Bot02 logged in with entity id 1830`), but the server then failed
+    `Couldn't place player in world` on unconditional mod payloads
+    (`sable:udp_activation`, `accessories:main`, `kubejs:sync_server_data`),
+    kicked with `Incompatible client! Please use NeoForge 21.1.266`, and in
+    run 6 crashed the test copy (`Server tick took 180.00 seconds` watchdog)
+    after the rejected join. Runs 2–5 exited cleanly; all produced
+    `ready=0`.
+
+### Conclusion and bounds
+
+- Vanilla `mineflayer` bots are not compatible with this NeoForge 21.1.266
+  pack; making them work would require implementing NeoForge's modded
+  negotiation/configuration protocol or shipping test-only server behavior
+  changes, and even then would not exercise client mods, voice chat, or real
+  network/player behavior. That path is not valid W-15 evidence.
+- W-15 remains open for real NeoForge client load (10–15 clients) on the
+  workstation/LAN setup; the existing zero-player 6 GB evidence and the
+  `-Xmx8G` server template remain unchanged.
