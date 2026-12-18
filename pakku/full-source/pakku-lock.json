@@ -23087,6 +23087,45 @@
           "date_published": "2026-09-22T14:07:29.597241Z"
         }
       ]
+    },
+    {
+      "pakku_id": "XYnDK8E3Hycq2P9w",
+      "type": "MOD",
+      "side": "CLIENT",
+      "slug": {
+        "modrinth": "create-smart-bounds"
+      },
+      "name": {
+        "modrinth": "Create Smart Bounds"
+      },
+      "id": {
+        "modrinth": "kSok4DxT"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "smart_bounds-1.1.0.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/kSok4DxT/versions/7hxjQATG/smart_bounds-1.1.0.jar",
+          "id": "7hxjQATG",
+          "parent_id": "kSok4DxT",
+          "hashes": {
+            "sha512": "1376bb34aa16ec703b9dbc0f8e819387696bc91703522a176b8bd0f2e40f9ac4aec4d0937ace5144db338075f3c7734428972aae4e26295195c269d05a2af485",
+            "sha1": "315a85b3996c9bff38ae974ff79164b3f60d0881"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 132904,
+          "date_published": "2026-11-30T09:20:05.995236Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2

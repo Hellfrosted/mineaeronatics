@@ -2954,3 +2954,84 @@ smoke remains open.
   kinetic/Aeronautics behavior, remain W-07 client work. No server-side
   behavior or gameplay verdict is claimed.
 
+<!-- added 2026-12-18: Create: Smart Bounds client-only lock project -->
+<a id="smart-bounds-client-add-2026-12-18"></a>
+## Create: Smart Bounds 1.1.0 added client-side (W-78, 2026-12-18)
+
+Status: owner requested adding Create: Smart Bounds client-side to the pack.
+Added as a CLIENT-only Modrinth lock project and verified at the archive and
+dedicated-server level; client rendering smoke remains open.
+
+### Pin and compatibility
+
+- Pinned publisher artifact: `smart_bounds-1.1.0.jar` from Modrinth project
+  `kSok4DxT` (`create-smart-bounds`), version `7hxjQATG`, 132,904 bytes,
+  SHA-1 `315a85b3996c9bff38ae974ff79164b3f60d0881`, SHA-512
+  `1376bb34aa16ec703b9dbc0f8e819387696bc91703522a176b8bd0f2e40f9ac4aec4d0937ace5144db338075f3c7734428972aae4e26295195c269d05a2af485`,
+  SHA-256 `506ef97305ceda8d82d65621d72096ac9a20decfc58cabafe55fa3a771cd646b`.
+  Exact bytes staged at
+  `run/candidate-intake/artifacts/smart_bounds-1.1.0.jar`.
+- Metadata: `modId = smart_bounds`, `version = 1.1.0`, `license = MIT`, source
+  `https://github.com/LIUKRAST/SmartBounds` (commit `1cf071f` inspected);
+  required dependencies `neoforge [21.1.265,)`, `minecraft [1.21.1]`,
+  `create [6.0.10,)`, all CLIENT. Modrinth reports `client_side: required`,
+  `server_side: unsupported`; upstream source has `@Mod(value = "smart_bounds",
+  dist = Dist.CLIENT)`, all 11 mixins under the `client` list, a client config
+  (`config/smart_bounds-client.toml`), and no server/network code. Pack runtime
+  is NeoForge 21.1.266 with Create 6.0.10, satisfying both floors.
+- It is a render-bounds optimization for Create block entities (mechanical
+  arms, belts, chain conveyors, factory panels, PSI/deployers, rollers, frog
+  ports, weighted ejectors, curved tracks, schematicannons), with per-block
+  client config toggles.
+
+### Pack changes and artifacts
+
+- Added `create-smart-bounds` to `pakku/full-source/pakku.json` with
+  `side: CLIENT`, `update_strategy: NONE`; added the exact lock entry to
+  `pakku/full-source/pakku-lock.json` (`pakku_id XYnDK8E3Hycq2P9w`, version
+  URL `https://cdn.modrinth.com/data/kSok4DxT/versions/7hxjQATG/smart_bounds-1.1.0.jar`,
+  `required_dependencies: ["LNytGWDc"]`); lock projects 575 → 576.
+- Updated `research/candidate-trials/build_mod_registry.py` (`DIRECT_FILES`
+  entry `smart_bounds-1.1.0.jar`) and regenerated CSVs: registry rows
+  793 → 794, pack rows 642 → 643, `Performance` pack rows 41 → 42; no missing
+  or extra pack files; removed rows unchanged at 68. The `DIRECT_FILES` line
+  was already committed in `5c96b91` during the concurrent Reggadium commit.
+- Final pair rebuilt from HEAD `5c96b91` + this change under
+  `/var/opencode-tmp/smartbounds-20261218/` (Pakku 1.5.0, Java 25; server ZIP
+  builder with Java 21):
+  - `pair2/client.mrpack` 48,886,091 bytes, SHA-256
+    `398cf612fb9e6980d28ca513fb29718c92e7f05198e3ebb46c7676a5f4f80a09`
+    (639 files; includes `mods/smart_bounds-1.1.0.jar` with `client: required`,
+    `server: unsupported`, SHA-512/size matching the staged JAR, plus
+    `mods/reggadium-neoforge-1.21.1-1.3-beta.jar`).
+  - `pair2/server.mrpack` 48,858,959 bytes, SHA-256
+    `5e634fcc04587eca8fadf993738026bbc8f168f47c9cf49531af105085839537`
+    (592 files; byte-identical to the W-72/W-77 server MRPACK; no Smart
+    Bounds).
+  - `server.zip` 1,732,826,810 bytes (596 server mods, 1,154 entries), SHA-256
+    `87e03b5509fb52d73499726cd17d9706503f0a66eb1d977ed101d4ee86804f69`
+    (built from the identical server.mrpack; no `smart_bounds` paths).
+
+### Verification
+
+- Fresh extracted `server.zip` under shared heavy-JVM lock (Java 21, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `2026-12-18T11:24:25Z` -> Done
+  `11:27:24Z` (`Done (60.667s)`); Tailcraft ready `11:27:32Z`; save-all flush +
+  stop clean exit 0 at `11:27:40Z` (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `2026-12-18T11:27:54Z` -> Done `11:30:33Z`
+  (`Done (31.237s)`); Tailcraft ready `11:30:41Z`; clean stop exit 0 at
+  `11:30:51Z` (`stopping=yes`, `chunks_saved=yes`).
+- Both server logs: 0 `smart_bounds` mentions (client-only mod not loaded
+  server-side), 25 density-function compiles, `cache/c2me-dfc` absent, 0 Every
+  Compat recipe-template errors, 0 Spelunkery override failures, 0 loot-table
+  parse errors.
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed. Receipt:
+  `/var/opencode-tmp/receipt-smartbounds.md`.
+
+### Unresolved
+
+- Client join/resource reload and rendering behavior (Create contraptions and
+  per-block config toggles) were not tested; remains W-07 client work. No
+  gameplay or performance verdict is claimed.
+- Distribution gate remains blocked; Modrinth first and rights review (W-74)
+  still apply, though this JAR metadata is MIT with public source.

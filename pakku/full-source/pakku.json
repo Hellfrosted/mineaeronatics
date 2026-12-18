@@ -291,6 +291,10 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
+    "create-smart-bounds": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "create-train-lights": {
       "side": "BOTH",
       "update_strategy": "NONE"

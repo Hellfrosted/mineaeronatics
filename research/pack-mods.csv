@@ -93,6 +93,7 @@ Performance,,Structure Layout Optimizer,structure-layout-optimizer,ayPU0OHc,modr
 Performance,,thaumaturge-optimization,thaumaturge-optimization,1796128,curseforge,CF 10342544,BOTH,yes,in-pack,row 116; receipt in candidate-trials.md
 Performance,,Veil Bonk,veil-bonk,uS8gMGuE,modrinth,WLqv0cLZ,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,CC: Tweaked,CC: Tweaked Unicode Support,cc-tweaked-unicode-support,rs5qthkA,modrinth,uhTiPJvG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (1.0.4 substituted: 1.0.2 pins CC 1.120.2 exactly)
+Performance,Create,Create Smart Bounds,create-smart-bounds,kSok4DxT,modrinth,7hxjQATG,CLIENT,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-18 (user request, CLIENT-only)"
 Performance,Create,Create: The Air War,create-the-air-war,GMrNnOis,modrinth,moqz93W3,BOTH,yes,in-pack,row 61; receipt in candidate-trials.md
 Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,ENpbCFK1,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md
 World Generation,, Integrated Dungeons and Structures,idas,Z8OZShAU,modrinth,tGToFAx2,BOTH,yes,in-pack,row 348; receipt in candidate-trials.md

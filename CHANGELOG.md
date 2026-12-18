@@ -1,5 +1,17 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-78 Create: Smart Bounds client add):** Added
+  Create: Smart Bounds 1.1.0 (`smart_bounds-1.1.0.jar`, Modrinth project
+  `kSok4DxT`, version `7hxjQATG`, 132,904 bytes, SHA-512 `1376bb34…`, MIT) as a
+  **CLIENT-only** lock project alongside Create: Better FPS; requires NeoForge
+  21.1.265+ and Create 6.0.10+ (pack: NeoForge 21.1.266 / Create 6.0.10). Lock
+  projects 575 → 576; registry CSVs 794 / 643 rows. Rebuilt final pair/ZIP from
+  HEAD `5c96b91` + this change: client MRPACK 639 files includes Smart Bounds
+  and Reggadium; server MRPACK/ZIP byte-identical to the W-72/W-77 snapshot
+  (596 server mods, no Smart Bounds). Fresh `Done (60.667s)` / restart `Done
+  (31.237s)` clean boots; client render-bounds behavior remains W-07 client
+  smoke. [Receipt](research/archive/dec-2026-audits.md#smart-bounds-client-add-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-77 Reggadium client trial):** Added
   Reggadium 1.3-beta (`reggadium-neoforge-1.21.1-1.3-beta.jar`, CurseForge
   file 9401116, SHA-512 `745cf3fc…`, LGPL-3.0) as a CLIENT-only external pin

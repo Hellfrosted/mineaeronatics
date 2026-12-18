@@ -114,6 +114,7 @@ Performance,,Veil Bonk,veil-bonk,uS8gMGuE,modrinth,WLqv0cLZ,CLIENT,yes,in-pack,p
 Performance,,Very Many Players (NeoForge),very-many-players-neoforge,Qm8qDPDy,modrinth,21419Ub4,SERVER,no,removed,user directive 2026-12-16: remove VMP + Sable VMP Compatibility
 Performance,,Vista Aeronautics Fix,vista-aeronautics-fix,ayWsj31j,modrinth,q4MJ1X5o,CLIENT,no,hold,row 83
 Performance,CC: Tweaked,CC: Tweaked Unicode Support,cc-tweaked-unicode-support,rs5qthkA,modrinth,uhTiPJvG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (1.0.4 substituted: 1.0.2 pins CC 1.120.2 exactly)
+Performance,Create,Create Smart Bounds,create-smart-bounds,kSok4DxT,modrinth,7hxjQATG,CLIENT,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-18 (user request, CLIENT-only)"
 Performance,Create,Create: The Air War,create-the-air-war,GMrNnOis,modrinth,moqz93W3,BOTH,yes,in-pack,row 61; receipt in candidate-trials.md
 Performance,Create,Create: Threaded Trains,create-threaded-trains,RYJzdkDr,modrinth,ry1hvo4l,SERVER,no,removed,user directive 2026-12-16: train consolidation (thread-safety freeze risk)
 Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,ENpbCFK1,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md

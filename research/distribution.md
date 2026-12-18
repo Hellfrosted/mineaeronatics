@@ -534,6 +534,15 @@ from the server MRPACK/ZIP (596 server mods). It is an add-on alongside Sodium,
 not a Sodium replacement; client co-existence with existing CreateBetterFps /
 culling / memory-leak patches remains for W-07.
 
+Update (2026-12-18, W-78 Create: Smart Bounds client add): added one
+**CLIENT-only Modrinth lock project**, `mods/smart_bounds-1.1.0.jar`
+(`create-smart-bounds`, project `kSok4DxT`, version `7hxjQATG`, 132,904 bytes,
+SHA-512 `1376bb34…`, JAR metadata MIT; source
+`https://github.com/LIUKRAST/SmartBounds`). It is present only in the client
+MRPACK (639 files, alongside Reggadium) and absent from the server MRPACK/ZIP
+(596 server mods; byte-identical to the W-72/W-77 snapshot). It modifies Create
+block-entity render bounds client-side; client rendering behavior remains W-07.
+
 ### Embedded JARs (4 pinned local/embedded JARs in the runnable server ZIP)
 
 | Artifact | Bytes / SHA-256 | Source / license | Notice and status |

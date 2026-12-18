@@ -109,6 +109,18 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   CreateBetterFps, EntityCulling/OBE, ModernFix/AllTheLeaks and Iris remains
   for W-07 client smoke. Evidence:
   [Reggadium client add](../research/archive/dec-2026-audits.md#reggadium-client-add-2026-12-18).
+- [x] **W-78 Add Create: Smart Bounds 1.1.0 client-side** — owner request
+  2026-12-18: added Modrinth lock project `create-smart-bounds` (`kSok4DxT`,
+  version `7hxjQATG`, `smart_bounds-1.1.0.jar`, 132,904 bytes, MIT) as a
+  **CLIENT-only** mod alongside Create: Better FPS; source confirms
+  `@Mod(dist=CLIENT)` and all 11 mixins client-side. Lock projects 575 → 576;
+  registry CSVs 794 registry / 643 pack rows. Final pair/ZIP rebuilt from HEAD
+  `5c96b91` + this change: client MRPACK 639 files includes Smart Bounds and
+  Reggadium; server MRPACK/ZIP byte-identical to the W-72/W-77 snapshot (596
+  server mods, Smart Bounds absent); fresh `Done (60.667s)` and restart `Done
+  (31.237s)` clean boots, 0 Smart Bounds server log mentions. Client
+  render-bounds behavior remains W-07 client smoke. Evidence:
+  [Smart Bounds client add](../research/archive/dec-2026-audits.md#smart-bounds-client-add-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
 
