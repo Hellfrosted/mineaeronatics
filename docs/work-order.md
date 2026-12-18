@@ -329,7 +329,15 @@ upstream items remain watch-only.
   [W-46 static probe pass](../research/power-balance.md#w46-static-probe-pass-2026-12-18).
 - [ ] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
   TCP-only tunnel is not sufficient; add UDP support to the Tailcraft
-  helper/upstream path for Sable game traffic.
+  helper/upstream path for Sable game traffic. Helper/upstream implementation
+  complete in Tailcraft commit `be68094`: host `ServedUDPPorts`/`OnUDP`
+  forwarding to target UDP, join loopback TCP+UDP on the same port with
+  per-local-source flows, datagram framing/reassembly for Tailcat's 1232-byte
+  MTU, Go unit tests, and a helper-level TCP+UDP tunnel e2e pass. Remaining:
+  build/embed the new Tailcraft JAR in the pack (current embedded JAR is still
+  `c00a0c7`), rebuild/boot the pack, and verify live Sable UDP activation in
+  the W-42/W-07 workstation client test. Evidence:
+  [Tailcraft UDP forwarding](../research/archive/dec-2026-audits.md#w47-tailcraft-udp-forwarding-2026-12-18).
 - [x] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
   Prism JVM args; added `-XX:-UseBASE64Intrinsics` to the client setup
   instructions (AGENTS Build and install Prism **Settings → Java → JVM

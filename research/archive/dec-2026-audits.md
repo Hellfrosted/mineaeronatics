@@ -3264,3 +3264,61 @@ The flag is honored on both runtimes; a CVE-2026-114938-fixed vendor build
 remains an alternative, but users must still verify their actual Prism
 runtime rather than assume the launcher-selected Java. Client gameplay/join
 testing remains W-07 on the workstation.
+
+<a id="w47-tailcraft-udp-forwarding-2026-12-18"></a>
+## Tailcraft UDP forwarding for Sable (W-47, 2026-12-18)
+
+Status: helper/upstream implementation and helper-level TCP+UDP tunnel
+verification are complete in Tailcraft repo commit
+`be68094` (`feat(helper): forward Sable UDP traffic over Tailcat tunnels`).
+The mineaeronatics pack still embeds the older `c00a0c7` Tailcraft JAR, so
+rebuilding/replacing the embedded JAR and re-running pack boot plus a live
+Sable client test remains open before W-47 is closed.
+
+### Implementation (Tailcraft repo `be68094`)
+
+- `helper/cmd/tailcraft-helper/main.go`: host helper now declares
+  `ServedUDPPorts` for virtual port 25565 and an `OnUDP` handler that dials the
+  configured `--target` UDP address and proxies each Tailcat UDP flow with a
+  64-flow semaphore; TCP forwarding is unchanged.
+- Join helper now reserves loopback TCP and UDP on the same port
+  (`listenLoopbackPair`) because Sable's client derives its UDP destination
+  from Minecraft's `Connection.getRemoteAddress()` (`InetSocketAddress`).
+  `localUDPProxy` maps each local UDP source address to a separate
+  `Client.DialUDPPort(..., 25565)` flow and writes replies back to that source.
+- `helper/cmd/tailcraft-helper/udpproxy.go`: datagram framing/reassembly over
+  Tailcat's 1232-byte UDP MTU (12-byte `TCU1` header, 1220-byte payload chunks,
+  bounded pending reassembly with expiry), allowing Sable datagrams up to
+  65535 bytes to cross the tunnel with datagram boundaries preserved.
+- `helper/cmd/tailcraft-helper/udpproxy_test.go`: offline Go tests for framing,
+  invalid/expired fragments, bidirectional proxy fragmentation, local UDP flow
+  mapping/two clients, and matching loopback TCP/UDP port reservation.
+- Tailcraft `main` also carried pending commits `2f2a4bb` and `b63e8fe` before
+  this change; all three are now pushed to `origin/main` (`be68094`).
+
+### Verification
+
+- Tailcraft helper: `go test ./...` passed (`cmd/tailcraft-helper` 0.006s and
+  `internal/identity` cached), `go vet ./...` clean; linux-amd64 helper binary
+  built for the e2e run (SHA-256
+  `9f6beb6d64975acebd9b239d475a2b60c0441ada991b9315594b1532611ae0b7`).
+- Helper-level e2e receipt `/var/opencode-tmp/receipt-w47.md` (script
+  `/var/opencode-tmp/w47-20261218/e2e_udp_test.py`; local TCP+UDP echo backend
+  on loopback, fresh host/join helpers over real DERP):
+  - `JOIN_UDP_LISTENER present OSError` — join port now has a UDP listener.
+  - `TCP_TUNNEL ok bytes 27` — TCP path unchanged.
+  - `UDP_TUNNEL small ok bytes=22`, `single-chunk-limit ok bytes=1220`,
+    `two-chunks ok bytes=1221`, `four-chunks ok bytes=4096`.
+  - `UDP_DUAL_FLOWS ok` — two local UDP source ports receive their own replies.
+  - `HELPERS_ALIVE yes`, `EXIT_CODES 0 0`, backend saw `[22, 1220, 1221, 4096,
+    500, 10]` (the dual-flow send order varied; replies mapped correctly).
+
+### Open follow-ups
+
+- Rebuild the Tailcraft mod JAR from `be68094` with all native helpers, update
+  the pack embedded pin (`pakku/full-source/export-pins.json`), private witness
+  JAR, `overrides.sha256` and `OVERRIDE-NOTICES.md`, then rebuild pair/ZIP and
+  run fresh/restart dedicated boots.
+- Live Minecraft Sable UDP authentication and snapshot traffic through the
+  tunnel remain subject to the W-42/W-07 workstation client test; the helper
+  e2e verifies the tunnel datagram path only, not in-game Sable behavior.
