@@ -271,7 +271,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-475a32c0686a72d57e5e8d1a2be3c194f035d4e8a8563505a6e6d8ab513fe1cd  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+e018bce5d94f9147bd7b046ffbe3f4e9016e3d97ae8f73c944955e8968198f7d  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
 246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0  .pakku/overrides/mods/mineaero_core-0.1.1.jar
@@ -315,3 +315,6 @@ b4923a80a5cdc1c22a28250b09d14fe18be9afe6eb170ba9325c0a07b5d5a037  .pakku/overrid
 e7dc7ced944c80f68566c7dfbc5810a01157bdf37fbb1a3b92eb68e5a910d654  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/wander_add_map.json
 ee18ee69a2a391fd4a7d3faf6e34baf436aa62ea706ed97728e031bddf7cd139  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json
 138bc01d0505530d6388f34d5db970a5ce86ed473264454157f4e7ac154f66f4  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json
+53843520a6ac696227f8f83d2df081d76a15ea31b347563a3052b1a6ddae7134  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/slots/clipboardslot.json
+ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/tags/item/suit.json
+ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/curios/tags/item/suit.json

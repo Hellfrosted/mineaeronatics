@@ -2581,3 +2581,73 @@ LOD_WORLD_DIRS []
 TASK_FILES ['server/config/chunksmith/config.json', 'server/config/chunksmith/tasks/minecraft/overworld.properties']
 WORLD_REGION 15
 ```
+
+<!-- added 2026-12-18: work order W-55 Create: Engineering Curios fixes -->
+
+<a id="create-engineering-curios-fixes-2026-12-18"></a>
+## Create: Engineering Curios fixes — 2026-12-18
+
+Status: tracked overrides, private witness mirror, and `overrides.sha256` updated;
+pair/ZIP rebuilt; fresh and restart dedicated boots passed at Java 21. Client
+resource-reload/visual checks were not run.
+
+### What changed
+
+Extended `overrides/openloader/minea-recipe-fixes/` (tracked reference + private
+`.pakku` mirror + `pakku/full-source/overrides.sha256`), keeping the existing
+OpenLoader filter pattern:
+
+- **Create: Engineering 1.0.0 `clipboardslot`**: filter and replace
+  `data/createengenieering/curios/slots/clipboardslot.json` (shipped 0 bytes;
+  caused `Couldn't parse data file createengenieering:clipboardslot` and
+  `clipboardslot is not a registered slot type!`). Replacement uses only keys
+  accepted by Curios 9.6.1 `CuriosSlotManager.fromJson` (`size`, `icon`,
+  `add_cosmetic`) with the built-in `curios:slot/empty_curio_slot` icon.
+- **Suit item tag**: filter and replace
+  `data/createengenieering/curios/tags/item/suit.json` with the registered
+  `createengenieering:engenieerssuit` item id (was misspelled
+  `createengineering:`). Curios 9.6.1 loads item tags through the vanilla
+  `data/curios/tags/item/<tag>.json` path (`curios:tag` validator checks
+  `curios:<slot>` / `curios:curio`); the upstream
+  `data/createengenieering/curios/tags/item/...` path is not a loaded tag, so a
+  canonical `data/curios/tags/item/suit.json` with the same corrected item id was
+  added in the same pack.
+- Also aligned the two pre-existing W-52 advancement checksum entries
+  (`give_quest_trader_trade.json`, `wander_add_map.json`) with the tracked LF
+  files and normalized those two files in this branch's private copy, so
+  `validate-pack.py` and `stage-private-inputs.sh` pass on the branch.
+
+### Verification
+
+Artifacts (local, outside Git, `/var/opencode-tmp/w55-20261218/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` (641 index files) | `8542ba15ce4226b18a550da618c94b93b8b52ec3e0dea3e5034c855c3c3e9095` |
+| `pair/server.mrpack` (594 index files) | `392a03c9ba5e7d74cc5d6c6ccf50ecb80989babdda7533af577efeac453602ae` |
+| `server.zip` (598 server mods, 1019 entries, 1734.6 MB) | `7df9c95118fae570c022dc00fade19f51594e614cc80cd8dc1fa43a6ec188288` |
+
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`, runtime
+  lock held: `Done (48.741s)`, Tailcraft ready, `save-all flush` + `stop`,
+  exit 0, `stopping=yes`, `chunks_saved=yes`; `fresh/server.out` SHA-256
+  `079494ed03c0d4ee113b3384780f7e14ac90f76a599c8901cae8b39556688784`.
+- Restart same world, Java 21 `-Xmx8G`, runtime lock held: `Done (39.545s)`,
+  Tailcraft ready, `save-all flush` + `stop`, exit 0, `stopping=yes`,
+  `chunks_saved=yes`; `restart/server.out` SHA-256
+  `c9e9be1b759c1836fecf23e5cff94f9c33e857fd421bd263cd1ca7ed9794dfaf`.
+- Fresh and restart logs: `Loaded 27 curio slots` (baseline 26) in both reload
+  passes; `Couldn't parse data file createengenieering:clipboardslot` 0 and
+  `clipboardslot is not a registered slot type` 0; `createengineering` mentions
+  0.
+- Test-copy-only runtime probe placed `createengenieering:engenieerssuit` in a
+  chest and matched it with `execute if items block ...` predicate:
+  `W55_SUIT_TAG_OK` (tag `#curios:suit`) and `W55_SUIT_ITEM_OK` both logged in
+  fresh and restart boots.
+- Test-copy-only port workaround: host `amp` server holds UDP 24454; isolated
+  test copy used `voicechat` port 24455 (`Voice chat server started at port
+  24455`); pack configs were not changed.
+- Packed server ZIP contains the three replacement files under
+  `config/openloader/packs/minea-recipe-fixes/data/...` with the corrected
+  values.
+- Not run: client resource-reload/visual or gameplay checks; fence result is
+  recorded with the commit.

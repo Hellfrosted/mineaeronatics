@@ -1,7 +1,7 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades)"
+    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags)"
   },
   "filter": {
     "block": [
@@ -120,6 +120,14 @@
       {
         "namespace": "createdeco",
         "path": "^recipe/placard\\.json$"
+      },
+      {
+        "namespace": "createengenieering",
+        "path": "^curios/slots/clipboardslot\\.json$"
+      },
+      {
+        "namespace": "createengenieering",
+        "path": "^curios/tags/item/suit\\.json$"
       },
       {
         "namespace": "createtreadmill",

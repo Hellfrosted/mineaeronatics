@@ -15,6 +15,17 @@
   wrench_pickup/copper_coghweel missing-ref or KubeJS errors and exited 0.
   [Receipt](research/archive/snapshots-2026-12.md#wrench-pickup-tag-fix-2026-12-18)
 
+- **Private snapshot (2026-12-18, Create: Engineering Curios fixes):** Fixed
+  Create: Engineering 1.0.0's empty `clipboardslot.json` (0-byte; parse and
+  unregistered-slot errors) with a Curios 9.6.1-valid slot override, and fixed
+  the `suit.json` tag item namespace typo
+  (`createengineering:` → `createengenieering:engenieerssuit`), adding the
+  canonical `data/curios/tags/item/suit.json` path Curios actually loads.
+  Fresh dedicated boot `Done (48.741s)` and restart `Done (39.545s)` at Java 21
+  logged 27 Curios slots, zero `clipboardslot` errors, and matched both
+  `#curios:suit` and the registered suit item via runtime probe; both stopped
+  cleanly with exit 0. [Receipt](research/archive/snapshots-2026-12.md#create-engineering-curios-fixes-2026-12-18)
+
 - **Private snapshot (2026-12-18, Chunksmith LOD disabled):** Set tracked
   `chunksmith/config.json` `lodEnabled` from `auto` to `false` to stop the
   unused dedicated-server LOD store/extraction (source review W-61). Fresh

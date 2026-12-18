@@ -244,9 +244,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-54 IDAS Ice-and-Fire compat data** — 5 chest tables and
   `idas:dread_citadel` spawner reference absent `iceandfire:*` entries; decide
   upstream gating vs override/removal.
-- [ ] **W-55 Create: Engineering (`createengenieering`) Curios defects** — empty
-  `clipboardslot.json` and `createengineering:` namespace typo in `suit.json`
-  tag; report upstream and/or add validated slot/tag overrides.
+- [x] **W-55 Create: Engineering (`createengenieering`) Curios defects** — fixed
+  via filtered OpenLoader overrides: valid Curios 9.6.1 `clipboardslot.json`
+  slot, corrected `suit.json` tag item id, and canonical
+  `data/curios/tags/item/suit.json`; fresh/restart boots clean with 27 Curios
+  slots, zero clipboardslot errors, runtime tag/item probe matches and exit 0
+  ([evidence](../research/archive/snapshots-2026-12.md#create-engineering-curios-fixes-2026-12-18)).
 - [ ] **W-56 Upstream issue/report batch (or optional overrides if noise
   matters)**: Design n' Decor 256 Dye-Depot loot tables, Railways 267 optional
   track loot tables + two uppercase dead assets, NotEnoughTrials 339 guarded
