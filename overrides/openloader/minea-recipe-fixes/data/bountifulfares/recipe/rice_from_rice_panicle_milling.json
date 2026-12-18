@@ -1,0 +1,12 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "farmersdelight:rice_panicle"
+  },
+  "primary": {
+    "count": 2,
+    "id": "farmersdelight:rice"
+  },
+  "primary_category": "materials",
+  "primary_group": "rice"
+}

@@ -271,7 +271,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-411c2ed5519711161f7b21dbcf46e24fb77266156380c0c4700f621e25e842e8  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+a61e9a6d2a6130d4d2b1e742a3c8ec08c2288f479914a9277980c63b1b775fd1  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
 4518a31a32109824d3c1328ea1593aa3c9f76b9d8dbe37c798b3df2634a7e736  .pakku/overrides/mods/mineaero_core-0.1.0.jar
@@ -307,3 +307,10 @@ e794dd4d03b551d42b92947eb61d0fdea3fa91b32ebc082a1fae00ff264c8e87  .pakku/overrid
 bb116d0cff80fa8060525059daa2144eeaa6be19ca2df5473158292a00f5694a  .pakku/overrides/config/yammo-common.toml
 bae9ef5a537c1e3ddfc9f6cead73637231ff61f3a2d78cd38db0a4d24c3714b8  .pakku/overrides/config/openloader/packs/minea-sable-fixes/data/sable/tags/block/bouncy.json
 3905ebcd55c6f8b04fd3c30f557b4f5a4f18e264ed4192b1a645fd94db5cfe6d  .pakku/overrides/config/openloader/packs/minea-sable-fixes/pack.mcmeta
+500990016aa68745e01d3a2431e61f9fbf004ab03875d16d02c886e72ae63df8  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/bountifulfares/recipe/rice_from_rice_panicle_milling.json
+7abdd2e97b21a63d3b39f9069539925e9d2064db36bbd959ad9087327e20abc3  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/dungeons_arise/advancement/find_fishing_hut.json
+f6e799c1a9ad3da74e2ee73349b245c4be3a8f89b8a7ddb344b0a79e9a34ea5c  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/dungeons_arise/advancement/find_thornborn_towers.json
+bd749cb75bd7ddaac122e2a9342f6e91b7c49e22ddb59553bfd3706fe684d303  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/integrated_api/integrated_structure_map_trades/idas_maps.json
+7d1f1733d052bc94d0cfe45ee910d3bf9514718c6515272a69d798a42e46302e  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/give_quest_trader_trade.json
+d5eecb87e81a04d5c44283066ec4ece0c3912613c2e6cfe943af85b2731cd101  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/wander_add_map.json
+ee18ee69a2a391fd4a7d3faf6e34baf436aa62ea706ed97728e031bddf7cd139  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json

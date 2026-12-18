@@ -1,5 +1,19 @@
 # Changelog
 
+- **Private snapshot (2026-12-17, data-pack fixes + removals verified):** Fixed
+  Bountiful Fares 3.1.2's stale `rice_from_rice_panicle_milling` recipe schema,
+  lowercased 14 IDA map-trade icons, and fixed invalid advancement parents
+  (dungeons-and-taverns, Dungeons Arise, Nether Expansion) via the existing
+  `minea-recipe-fixes` OpenLoader pack. Also includes the startup hot-path removals:
+  client-only MoreCulling 1.0.11, PuzzlesLib QoL trio Easy Anvils/Easy Magic/Visual
+  Workbench (PuzzlesLib kept for four other dependents), and CarryOnAeroCompat 1.1.1
+  (dead mixin target in Carry On 2.2.6.13). Registry regenerated. Fresh dedicated boot
+  `Done (72.076s)` and restart `Done (33.153s)` at Java 21, clean stop; fixed log
+  errors dropped to 0. Client reload/gameplay untested.
+  [Verification](research/archive/snapshots-2026-12.md#data-pack-fixes-and-current-head-verification-2026-12-17)
+  · [Startup review](research/archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17)
+  · [MMT checks](research/archive/dec-2026-audits.md#mmt-pack-check-on-current-pack-2026-12-16-debian-only)
+
 - **Private snapshot (2026-12-16, Sable data fix):** Fixed `sablephysicscompat`
   1.3.0's malformed Sable datapack entries via a filtered OpenLoader pack (hide
   the JSON-array `physics_block_properties/float.json` and unreadable

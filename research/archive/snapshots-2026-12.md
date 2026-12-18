@@ -2116,3 +2116,73 @@ client.mrpack sha256 c0ee6810f55361be9f80bcaf5daf5ad127bbfec6c44951d090ccc3ae1f8
 server.mrpack sha256 4d20744f10688c823ac000081c827ae252000d9d581764869b9496153f4b2601 entries 301 removed_entries []
 server.zip sha256 48c9b5f20c9ee0b8fd6c360e7e95ad656432600cf56d75bcd4f699b50d14a0ab entries 1020 removed_entries []
 ```
+
+<!-- added 2026-12-17: work order W-49/W-50 and data-pack follow-up fixes -->
+
+<a id="data-pack-fixes-and-current-head-verification-2026-12-17"></a>
+## Data-pack fixes and current-HEAD verification — 2026-12-17
+
+Status: tracked overrides, private witness mirror, and `overrides.sha256` updated;
+pair/ZIP rebuilt; fresh and restart dedicated boots passed at Java 21. Client
+resource reload/visual checks remain under the work order (W-07). This build also
+covers the CarryOnAeroCompat (`fdd49dc`) and MoreCulling/QoL-trio (`7ce1d32`)
+removals that had no prior build/boot receipt.
+
+### What changed
+
+Extended `overrides/openloader/minea-recipe-fixes/` (tracked reference + private
+`.pakku` mirror + `pakku/full-source/overrides.sha256`), keeping the existing
+OpenLoader filter pattern:
+
+- **Bountiful Fares 3.1.2 milling recipe**: filter and replace
+  `data/bountifulfares/recipe/rice_from_rice_panicle_milling.json` (shipped in
+  the mod's auto-loaded `farmersdelight_dat` resource pack with obsolete
+  `result`/`result_count` keys; `MillingRecipe$Serializer` requires `primary` +
+  `primary_category`). Replacement: 2 `farmersdelight:rice` from
+  `farmersdelight:rice_panicle`, category `materials`, group `rice`.
+- **IDA 2.1.3 map trades**: filter and replace
+  `data/integrated_api/integrated_structure_map_trades/idas_maps.json` with the
+  14 uppercase `BANNER_*` `mapIcon` values lowercased (invalid
+  `ResourceLocation`s caused IntegratedAPI map-decoration key errors).
+- **Advancement parents** (filter + corrected parent):
+  - `dungeons-and-taverns-v4.4.4`: `wander_add_map` and
+    `give_quest_trader_trade` `minecraft:root` → `nova_structures:root`.
+  - `DungeonsArise-1.21.1-2.1.68-release`: `find_fishing_hut` and
+    `find_thornborn_towers` missing `find_small_prairie_house` parent →
+    `dungeons_arise:wda_root`.
+  - `Jadens-Nether-Expansion-2.4.1`: `big_brain_time` parent →
+    `netherexp:nether/brain_food`.
+
+### Verification
+
+Artifacts (local, outside Git, `/var/opencode-tmp/wo2-20261217/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` (641 index files) | `0eeff8e48407987df2190cc40a53be587de7cc1bdaf673d2dec23892e5b282c0` |
+| `pair/server.mrpack` (594 index files) | `7fd0cd8dc1bbe877a09f4c5c1b6e81d0f2359836c8f787a90f9a071343a6a50e` |
+| `server.zip` (598 server mods, 1016 entries) | `c6966c1b8e2ea55edb2c873a9013f4fd4bfcaffe2642fc1f93ce00371f98d4ff` |
+
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`, runtime
+  lock held: `Done (72.076s)`, Tailcraft ready, `save-all flush` + `stop`,
+  exit 0, `stopping=yes`, `chunks_saved=yes`.
+- Restart same world: `Done (33.153s)`, Tailcraft ready, save + stop, exit 0,
+  `stopping=yes`, `chunks_saved=yes`.
+- Fresh-log error counts after the fixes: `rice_from_rice_panicle` 0 (was
+  logged per reload), `map_decoration_type / null` 0 (was 14 per reload),
+  `Couldn't load advancements` 0 (was 4 per reload). Remaining
+  `Integrated API Error ... idas:dread_citadel` is the untouched Ice-and-Fire
+  spawner list (W-54).
+- Removals absent from pair: `moreculling`, `easy-anvils`, `easy-magic`,
+  `visual-workbench`, `carryonaerocompat`; `puzzleslib` and Tailcraft retained.
+- Test-copy-only port workaround: the host's separate `amp` server holds UDP
+  24454 and TCP/UDP 25566; the isolated test copy used `voicechat` port 24455
+  and Chunksmith `lodBackchannelPort` 25568. Pack configs were not changed.
+- Earlier build of the removal-only HEAD (`/var/opencode-tmp/wo-20261217/`,
+  before these data-pack fixes) also passed fresh `Done (86.112s)` and restart
+  `Done (34.690s)` with exit 0; client.mrpack SHA-256
+  `e740838aec39323682c88121cd090ecb622cd1e9642acd56206c2f6cbc669f36`,
+  server.mrpack `203e26f721dadc8c5a0795dcd9bb629255ebbf577a5da888872483190b9e703e`,
+  server.zip `26f00aa601c355e51b6407bdf1ed0c43a2fd08774112ea9d099ad05e60e457c8`.
+- Not run: client resource-reload/visual verification, gameplay; fence result
+  recorded with the commit.
