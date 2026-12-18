@@ -2521,3 +2521,53 @@ datapack recipe for `oak_beam`). Receipt:
 - Remaining W-75 items: GeckoLib malformed client animations (Born in
   Chaos/Theurgy/Mowzie's), CBC Going Ballistic 395 log lines/boot, Railways
   two uppercase dead assets; NotEnoughTrials 0 errors.
+
+
+<!-- added 2026-12-18: owner decisions from interrogation -->
+<a id="owner-decisions-2026-12-18"></a>
+## Owner decisions from interrogation (2026-12-18)
+
+Scope: owner decisions collected through the interrogation question set. These
+are decision records; pack/config/removal execution is tracked in the linked
+work-order items. No external upstream reports were authorized.
+
+- **W-05 RandomOptimization:** keep both gameplay defaults
+  (`predictable_item_drops=true`, `fix_boat_fall_damage=true`); include the
+  `optimize_pack_lookup=false` A/B in the next workstation smoke.
+- **W-12 Pantographs & Wires:** remove `1.21.1-beta-0.2.3-C6` from the pack.
+- **W-18 Fast Async Backups:** remove WorldBackup 3.0.0 for now and rely on
+  off-instance backups until a gated/scheduled replacement is chosen.
+- **W-32 SRTG:** keep the SRTG preset and monitor upstream issue #62.
+- **W-33 LDLib2:** plan removal of LDLib2 together with Photon, Synaxis and
+  Sable Photomancy; verify dependency closure.
+- **W-36 Chunkgen:** confirm current stance — keep C2ME, keep GA2 out, do not
+  adopt SuperChunk.
+- **W-37 Complementary shader ZIP:** target CurseForge/Modrinth reference-only
+  hosting with visible credit and shader disabled by default; do not upload the
+  ZIP or offer off-platform sharing without clarification.
+- **W-38 TMRV Updated 0.9.4:** keep pinned private while resolving exact source
+  mapping and component rights before publication.
+- **W-41 release channel:** target **Modrinth first** once the gate is
+  unblocked.
+- **W-74 rights:** copied ARR/custom/unspecified overrides stay private-only
+  until permissions; change `mineaero-core` metadata to LGPL-3.0 to match the
+  repository root; publish via platform modpack references only (not a bundled
+  public server ZIP); remove both GLA and Slipstream client-only references.
+- **W-45 ledger:** review all failed/hold/update rows now.
+- **W-46 power/progression:** run optional probes now (report findings without
+  changing knobs).
+- **W-47 Tailcraft UDP:** add UDP support to the helper/upstream path for Sable
+  traffic; TCP-only tunnel not accepted.
+- **W-48 client CVE:** add `-XX:-UseBASE64Intrinsics` to client launch/setup and
+  verify with `-XX:+PrintFlagsFinal -version`.
+- **W-71 client noise:** ship Epic Fight `ingame.enable_cosmetics=false`; keep
+  RightClickHarvest default server warning.
+- **W-72 Cosmonautics border prompt:** investigate pre-limit/suppress in the
+  pack rather than only testing the prompt.
+- **W-69 small source decisions:** verify ModernFix current
+  `faster_item_rendering` setting in visual smoke; disable KubeJS local web
+  server; investigate Sodium config rewrite; leave stale
+  bettergrass/betterbiomeblend mixin warnings noted only.
+- **Upstream reports:** none authorized now; upstream items remain watch-only.
+- **W-75 remaining advisory items:** leave GeckoLib/CBC/Railways items
+  advisory only; no further local changes unless an upstream fix changes them.

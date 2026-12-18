@@ -25,8 +25,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   — decided by user and removed in commit `7ce1d32`; no workstation A/B was run
   first, so post-removal startup/FPS measurement remains under W-07/W-49.
 - [ ] **W-05 Workstation client A/B: `randomoptimization-common.toml`
-  `optimize_pack_lookup=false`** and review its two gameplay defaults
-  (`predictable_item_drops`, `fix_boat_fall_damage`) on preference grounds.
+  `optimize_pack_lookup=false`** — owner decision 2026-12-18: include this A/B
+  in the next workstation smoke; keep both gameplay defaults
+  (`predictable_item_drops=true`, `fix_boat_fall_damage=true`).
 - [ ] **W-06 8 GB client heap verification** after the perf cuts and Diorama
   removal; largest untested client target (`<=8 GB` heap, 16 GB currently the
   verified minimum).
@@ -45,9 +46,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-11 Isolate/reproduce the HostileSkies Lookout + Sable/LocoNautics
   entity-collision watchdog stall** from the 2026-12-16 LAN session; do not call
   that pair gameplay-clean. See [known limits](../research/archive/snapshots-2026-12.md#create-cablecars-railways-untold-removal-2026-12-16).
-- [ ] **W-12 Decide whether to remove Create: Pantographs & Wires
-  1.21.1-beta-0.2.3-C6** (overlaps Train Parts 0.7.0 catenary); outside the
-  approved removal list.
+- [ ] **W-12 Remove Create: Pantographs & Wires 1.21.1-beta-0.2.3-C6**
+  (overlaps Train Parts 0.7.0 catenary) — owner decision 2026-12-18: remove
+  from the pack; execution/rebuild pending.
 - [ ] **W-13 Exercise Train Parts 0.7.0 catenary/electrification and retained
   train mods in gameplay**; only load verification exists.
 - [ ] **W-14 Review Create Aviate, SeedGen Vulkanite and Caves Reflowing** stay
@@ -69,11 +70,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   copied off-instance, and restored into a fresh same-build server dir; marker
   block + command storage persisted, old server/world kept for rollback
   ([evidence](../research/archive/snapshots-2026-12.md#world-backup-restore-2026-12-18)).
-- [ ] **W-18 Fast Async Backups hardening**: confirmed statically on pinned
-  WorldBackup 3.0.0 — `/backup` and `/backuplimit` have no permission gate,
+- [ ] **W-18 Remove Fast Async Backups (WorldBackup 3.0.0) for now**:
+  confirmed statically — `/backup` and `/backuplimit` have no permission gate,
   config contains only `backupLimit`, and no scheduler exists (receipt:
-  `/var/opencode-tmp/receipt-w18.md`). Needs owner decision: remove/replace or
-  patch before admitting untrusted players.
+  `/var/opencode-tmp/receipt-w18.md`). Owner decision 2026-12-18: remove for
+  now and rely on off-instance backups until a gated replacement is chosen;
+  removal/rebuild pending.
 - [x] **W-19 CVE-2026-114938 server mitigation**: the server ZIP template
   already ships `-XX:-UseBASE64Intrinsics` ([`build-server-zip.py`](../AGENTS.md#build-server-zip.py) line 101);
   verified `UseBASE64Intrinsics = false` on installed Java 21 and 25
@@ -95,6 +97,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   [combined snapshot verification](../research/archive/snapshots-2026-12.md#combined-snapshot-verification-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
+
+Owner decision (2026-12-18): do not file external upstream reports now;
+upstream items remain watch-only.
 
 - [x] **W-22 C2ME client-module warning on dedicated server** — resolved as
   harmless expected log noise (nested `clientSideOnly=true` ignored by NeoForge
@@ -140,13 +145,14 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `sprezmods/sprezs-realistic-terrain-generator#62` open; corrected 2026-12-18
   that pinned 1.21.1 JAR is branch `mc/1.21.1` (`3bc8ca77`) with
   `NeoGroundModel.wrapAll`, per-state 16-suffix `stands`, plus secondary join
-  `allChanged()` rebuild; watch for fix/release decision (keep SRTG worldgen
-  preset vs optimize/unpin).
-- [ ] **W-33 LDLib2 2.2.51 startup asset scan**: source review confirmed
-  atlas-prep `ResourceInstance` triggers `PackAssets.walkJars` (1058 ms logged
-  for 682 namespaces) plus a second unlogged `list()` walk; no config toggle,
-  required by Photon/Synaxis/Sable Photomancy. Keep and file upstream lazy-init
-  issue, or remove only if all three dependents go.
+  `allChanged()` rebuild; owner decision 2026-12-18: keep SRTG and monitor
+  upstream for a fix/release (no upstream report now).
+- [ ] **W-33 Remove LDLib2 2.2.51 and its dependents**: source review
+  confirmed atlas-prep `ResourceInstance` triggers `PackAssets.walkJars`
+  (1058 ms logged for 682 namespaces) plus a second unlogged `list()` walk; no
+  config toggle, required by Photon/Synaxis/Sable Photomancy. Owner decision
+  2026-12-18: plan removal of LDLib2 together with all three dependents;
+  verify dependency closure before removing (no upstream report now).
 - [x] **W-34 EMI/TMRV reload slowness and AllTheLeaks 90% heap notice** —
   static investigation complete: the old 582 s/63 s numbers came from the
   Diorama/YAMO/14 GB train-smoke run; later 16 GB join reloaded in ~2m02s
@@ -174,27 +180,32 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `config/tmrv_plugins.json5` overrides only if a specific plugin dominates.
   Also confirm post-join reload no longer hits the 14 GB heap-pressure stall.
   Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
-- [ ] **W-71 Optional client noise configs (decision + verification)**:
-  decide whether to ship `ingame.enable_cosmetics = false` in client
+- [ ] **W-71 Optional client noise configs (verification)**: owner decision
+  2026-12-18: ship `ingame.enable_cosmetics = false` in client
   `epicfight-client.toml` (stops offline web-server `ConnectException`, loses
-  patron cosmetics only) and optionally `"showServerWarning": false` in
-  `rightclickharvest.json5`; verify in the next client smoke.
-- [ ] **W-72 Cosmonautics world-border prompt live check**: exercise `[Yes]`
-  and `[No]` on a fresh client join; verify singleplayer sets the 40,000-block
-  border and saves `hasShownWorldBorderWarning=true`, and non-op multiplayer
-  gets `no_permission`. No pack change unless pre-limit/suppress is wanted.
+  patron cosmetics only); keep RightClickHarvest's default server warning;
+  verify Epic Fight config in the next client smoke.
+- [ ] **W-72 Cosmonautics world-border prompt pre-limit/suppress**: owner
+  decision 2026-12-18: investigate a pack-side way to pre-limit or suppress
+  the prompt; then exercise `[Yes]`/`[No]` on a fresh client join and verify
+  singleplayer border behavior and non-op `no_permission`.
   Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
-- [ ] **W-36 Chunkgen comparison follow-ups**: repeated/multi-run variance,
-  SuperChunk GPU/OpenCL and licensing/terrain parity only if reconsidered;
-  current decision is keep C2ME, keep GA2 out, do not adopt SuperChunk.
+- [x] **W-36 Chunkgen comparison follow-ups** — owner decision 2026-12-18:
+  confirmed keep C2ME, keep GA2 out, do not adopt SuperChunk; no further
+  variance/GPU comparison runs unless reconsidered
+  ([owner decision record](../research/archive/dec-2026-audits.md#owner-decisions-2026-12-18)).
 
 ## P3 — distribution / release gate (blocked)
 
 - [ ] **W-37 Complementary shader ZIP**: do not upload; verify exact file,
   credit and platform terms; obtain exact-channel clarification or review a
-  shader-free variant.
+  shader-free variant. Owner decision 2026-12-18: target CurseForge/Modrinth
+  reference-only hosting with visible credit and shader disabled by default;
+  do not offer off-platform sharing or upload the ZIP without clarification.
 - [ ] **W-38 TMRV Updated 0.9.4**: CurseForge CDN fails Modrinth upload
-  validation; resolve exact source mapping and component rights.
+  validation; resolve exact source mapping and component rights. Owner
+  decision 2026-12-18: keep the pinned 0.9.4 file private while resolving exact
+  source mapping and component rights before publication.
 - [x] **W-39 Copied config/data provenance inventory (2026-12-18)** — current
   override tree inventoried (310 tracked overrides plus side/default refs):
   notices updated for Create: Connected, Sparse Structures, Tectonic,
@@ -212,7 +223,8 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-41 Release-gate verification for a designated snapshot**: build twice,
   compare with [`compare-pack-archives.py`](../AGENTS.md#compare-pack-archives.py), record SHA-256/SHA-512, inspect
   files/sides/hashes/notices, clean install, startup + join, then gameplay/load
-  gates and human channel decision. Current gate remains **blocked**.
+  gates and human channel decision. Current gate remains **blocked**. Owner
+  decision 2026-12-18: target **Modrinth first** once the gate is unblocked.
 - [ ] **W-74 Copied-data and bundled-JAR rights decisions before publication**:
   owner/channel review of the 2026-12-18 provenance inventory: unresolved
   Sparse Structures/Tectonic/Create: Connected/ServerCore notice questions;
@@ -223,7 +235,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   notices; client-only GLA (ARR) and Slipstream (MIT placeholder); and 598
   bundled server JARs (2 missing license metadata, 172 restrictive/ARR
   labels, 254 nested JAR entries with 71 lacking metadata/license) plus
-  `libraries/`. Distribution gate remains blocked until resolved. Record:
+  `libraries/`. Distribution gate remains blocked until resolved. Owner
+  decisions 2026-12-18: keep copied ARR/custom/unspecified overrides
+  private-only until permissions; change `mineaero-core` metadata to LGPL-3.0
+  to match the repository root license; publish via platform modpack references
+  only, not a bundled public server ZIP; remove both client-only GLA and
+  Slipstream. Record:
   [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 
 ## P4 — deferred product/candidate items
@@ -242,16 +259,19 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-45 Candidate ledger review**: failed/hold/update rows in
   [candidate-decisions](../research/candidate-decisions.md) (e.g. automodpack
   and Create Central Kitchen trial failures, newer releases noted for inherited
-  pins, held upstream incompatibilities); revisit only on new upstream files.
+  pins, held upstream incompatibilities). Owner decision 2026-12-18: review all
+  failed/hold/update rows now.
 - [ ] **W-46 Optional power/progression probes** noted in
-  [power-balance](../research/power-balance.md) remain proposal/verification
-  work only on user request.
-- [ ] **W-47 Tailcraft Sable UDP limitation**: decide whether TCP-only tunnel is
-  acceptable for players or needs an upstream/helper change.
+  [power-balance](../research/power-balance.md): owner decision 2026-12-18:
+  run the optional power/progression probes now (report findings without
+  changing knobs).
+- [ ] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
+  TCP-only tunnel is not sufficient; add UDP support to the Tailcraft
+  helper/upstream path for Sable game traffic.
 - [ ] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
-  Prism JVM args; verify the client runtime is a fixed vendor Java 21/25 build
-  or add `-XX:-UseBASE64Intrinsics` to the client launch arguments and confirm
-  with `-XX:+PrintFlagsFinal -version`.
+  Prism JVM args; owner decision 2026-12-18: add `-XX:-UseBASE64Intrinsics` to
+  the client launch/setup instructions and verify with
+  `-XX:+PrintFlagsFinal -version` (also verify the runtime).
 - [x] **W-49 Rebuild pair/ZIP and fresh + restart dedicated boot on current HEAD**
   — passed at Java 21 with data-pack fixes: fresh `Done (72.076s)`, restart
   `Done (33.153s)`, both clean stop exit 0; fixed log errors 0; hashes and caveats
@@ -313,6 +333,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   [Spelunkery override-source restoration](../research/archive/dec-2026-audits.md#w75-spelunkery-overrides-2026-12-18),
   and
   [Dawn of Time recipe templates](../research/archive/dec-2026-audits.md#w75-dawn-of-time-recipes-2026-12-18).
+  Owner decision 2026-12-18: leave remaining GeckoLib/CBC/Railways items as
+  advisory only; no further local changes unless an upstream fix changes the
+  picture (no upstream reports now).
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
 - [x] **W-58 Review source code for all remaining hotspot mods** from the
@@ -365,8 +388,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   custom `TectonicField` sampler ~13.5 s self plus ~11 s wrapped vanilla noise in
   fresh boot; report via publisher form (fixed-seed terrain parity required),
   keep W-02 uppercase recipe issue tracked separately.
-- [ ] **W-69 Small source-review decisions**: accept/reject ModernFix
-  `faster_item_rendering=true` in client visual smoke (disable if items look
-  flat/invisible), decide KubeJS local web server (`enabled:false` config) if
-  editor unused, and track Sodium config-rewrite nit + stale
-  bettergrass/betterbiomeblend mixin warnings.
+- [ ] **W-69 Small source-review decisions**: owner decisions 2026-12-18:
+  keep ModernFix's current `faster_item_rendering` setting and verify visually
+  in the next client smoke (disable if items look flat/invisible); disable
+  KubeJS local web server (`enabled:false`) since the editor is unused;
+  investigate Sodium's config rewrite before deciding; leave stale
+  bettergrass/betterbiomeblend mixin warnings noted only.
