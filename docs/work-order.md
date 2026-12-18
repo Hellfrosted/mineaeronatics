@@ -284,9 +284,15 @@ upstream items remain watch-only.
   pack or update ledger/hold records. Evidence:
   [candidate-ledger review](../research/archive/dec-2026-audits.md#w45-candidate-ledger-review-2026-12-18).
 - [ ] **W-46 Optional power/progression probes** noted in
-  [power-balance](../research/power-balance.md): owner decision 2026-12-18:
-  run the optional power/progression probes now (report findings without
-  changing knobs).
+  [power-balance](../research/power-balance.md): static JAR probe pass completed
+  2026-12-18 without changes — AeroEngine alloy/engine chain is netherite +
+  blaze-cake gated (`late`), Create Nuclear T1 pattern requires a
+  `reactor_controller` (netherite/nether-star entry), Geology has no rod-lifetime
+  config knob (P-cond negative), Vis Generator is research-gated with fixed
+  1000 FE buffer/20 FE/t cap, and Enigmatic Engine is absent (Alex's Caves) with
+  no FE generation. Remaining in-game metering/flight/submersion probes are
+  workstation-blocked under W-03/W-07. Evidence:
+  [W-46 static probe pass](../research/power-balance.md#w46-static-probe-pass-2026-12-18).
 - [ ] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
   TCP-only tunnel is not sufficient; add UDP support to the Tailcraft
   helper/upstream path for Sable game traffic.

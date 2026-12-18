@@ -500,3 +500,62 @@ Record: `analysis/complexity-analyzer/proof-t2-results.json`.
 
 Status: **applied 2026-12-14** on `chore/complexity-analyzer-analysis`;
 whole-branch PR opened for coordinator cherry-pick/merge of valuable parts.
+
+
+<!-- added 2026-12-18: W-46 static probe pass -->
+<a id="w46-static-probe-pass-2026-12-18"></a>
+### Static probe pass (W-46, 2026-12-18)
+
+Status: owner-approved static fact-finding from pinned JARs completed; no
+knobs or configs changed. In-game/workstation probes remain open and blocked on
+the workstation boundary (W-03/W-07). Receipt: `/var/opencode-tmp/receipt-w46.md`.
+
+- **AeroEngine material gate (AeroEngine 1.3.0 JAR):** `aviation_alloy_ingot`
+  is superheated mixing (`iron_ingot` + `netherite_powder`); `netherite_powder`
+  is crushing `netherite_ingot`; pressing makes `aviation_alloy_sheet`, cutting
+  gives `aviation_blade` (75% chance). `engine_casing` uses 4 alloy ingots;
+  `engine_gearbox` uses 6 alloy sheets + `simulated:analog_transmission` +
+  observer + shaft; `engine_combustor` requires a `turbine_component`
+  (8 aviation blades + cogwheel), blaze burner, tinted glass and redstone links;
+  `gas_turbine_gearbox`/`turboshaft_gearbox` each add 4 turbine components
+  (turboshaft also 2 large cogwheels). Fuel `aviation_kerosene` is mixing
+  `blaze_cake` + 2 coal/charcoal + 500 mB water -> 500 mB. The engine chain is
+  netherite/blaze-cake gated (`late` materials), reinforcing the provisional
+  `late` powered-flight era; no earlier flight skip found.
+- **Create Nuclear controller and entry (2.0.2 JAR):** every T1 5×5 multiblock
+  pattern contains `OA*AO`; `CNMultiblock` bytecode maps `*` (char 42) to
+  `REACTOR_CONTROLLER`, and `ReactorPattern.scanControllerCandidates` searches
+  for a `ReactorControllerBlockEntity`. Therefore even the smallest T1 reactor
+  requires a controller (resolves the F2 residual statically). Controller
+  recipe is 5×5 mechanical crafting: 16 reactor casings + 4 netherite ingots +
+  1 nether star + content observer + 2 electron tubes + item vault; core uses
+  16 casings + 4 precision mechanisms + 4 steel + uranium bucket; uranium rod
+  is 5 `enriched_yellowcake`. Entry materials are `late`/endgame-tier
+  (netherite/star), consistent with the earlier probe result. Config confirms
+  all three rod lifetimes at 5000 ticks (legal range max 5000).
+- **Create Geology rod-lifetime knob (P-cond, 6.0.2 JAR):** no non-`META-INF`
+  TOML/config file exists; `GeologyConfig` only holds structure dimensions; no
+  class references `ModConfigSpec`; the only `lifetime` strings are in client
+  particle classes. Confirms P-cond is negative — rod lifetime is hardcoded/no
+  config knob, so the proposed +50% mirror is unavailable (beyond-cap/no-knob).
+- **Vis Generator / Enigmatic Engine (F6):** Thaumaturge 1.1.1
+  `vis_generator` is an arcane-workbench recipe (25 vis) using `vis_resonator`,
+  brass nuggets, piston, redstone and planks; its research entry descends from
+  `thaumaturge:redstone_relay` and requires basics + artifice theory, a scanned
+  potentia aspect, and redstone-block/piston obtain items. `BlockEntityVisGenerator`
+  constants are `CAPACITY=1000`, `MAX_PUSH=20`, `VIS_PER_CHARGE=1.0`,
+  `ENERGY_PER_VIS=1000`: drains 1 vis to 1000 FE and pushes at most 20 FE/t;
+  `energizedNodeVisPerPoint=7.5` does not raise the 20 FE/t cap. Enigmatic
+  Engine belongs to Alex's Caves, which is absent from the current lock (and
+  had no energy capability in the prior audit), so it is not a pack power
+  source. F6 is resolved with no pack change.
+- **Current sweep config spot-check:** Create Nuclear rod lifetimes 5000;
+  Fantasizing hydraulic/wind/sculk 4096, yin-yang 16384; Electro-Energetics
+  `wattFeTConversionRate` 25.0; Thaumaturge `energizedNodeVisPerPoint` 7.5 —
+  matching the applied sweeps/this probe.
+- **Remaining probes (workstation/in-game only):** goggles/command metering of
+  steam engine large, locomotive, combustion engines, alternator, nuclear
+  reactors/turbines (Create Nuclear, STA, Geology), TFMG large engine, treadmill
+  maid factor, sculk/yin-yang hidden inputs; dynamic-mass flight A/B; Sable
+  Beyond water-wheel realistic submersion; Fantasizing hidden-input check.
+  These remain open under W-46/W-03/W-07 and were not faked locally.
