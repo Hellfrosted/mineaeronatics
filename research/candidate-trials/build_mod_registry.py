@@ -68,6 +68,7 @@ CAT_OVERRIDE = {
     "create-easy-schematics-1.0.0.jar": "Quality of Life & Utility",
     "srtg-1.0.1+1.21.1-neoforge.jar": "World Generation",
     "planetary_expansion-1.0.5.1.jar": "World Generation",
+    "planetary_expansion-1.0.5.2.jar": "World Generation",
     "cosmonautics-asteroid-config-1.2.1.jar": "Content",
     "createnuclear-2.0.2-neoforge.jar": "Content",
     "kubejstweaks-1.0.7.jar": "Libraries & Core",
@@ -83,6 +84,11 @@ CAT_OVERRIDE = {
 # direct adds whose filename does not yield a clean registry identity.
 EXTERNAL_IDENTITY = {
     "reggadium-neoforge-1.21.1-1.3-beta.jar": ("Reggadium", "reggadium", "1772884"),
+    "planetary_expansion-1.0.5.2.jar": (
+        "planetary_expansion-1.0.5.2.jar",
+        "planetary_expansion",
+        "149",
+    ),
 }
 # Main mods that are never subcategorized under another mod: slug -> display name.
 SELF_MAIN = {
@@ -109,6 +115,7 @@ PARENT_OVERRIDE = {  # filename -> parent display name
     "create_engines-2.9.0-1.21.1.jar": "Create",
     "cosmonautics-asteroid-config-1.2.1.jar": "Create Aeronautics",
     "planetary_expansion-1.0.5.1.jar": "Create Aeronautics",
+    "planetary_expansion-1.0.5.2.jar": "Create Aeronautics",
     "ponderjs-neoforge-1.21.1-2.4.0.jar": "KubeJS",
     "kubejstweaks-1.0.7.jar": "KubeJS",
     "create-easy-schematics-1.0.0.jar": "",
@@ -366,6 +373,7 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "create_delete_and_repeat-1.3.0-neoforge-1.21.1.jar": "direct add 2026-12-13",
     "createtreadmill-1.17.jar": "direct add 2026-12-13",
     "planetary_expansion-1.0.5.1.jar": "direct add 2026-12-13 (CF beta)",
+    "planetary_expansion-1.0.5.2.jar": "direct add 2026-12-13 (CF beta)",
     "cosmonautics-asteroid-config-1.2.1.jar": "direct add 2026-12-13",
     "createnuclear-2.0.2-neoforge.jar": "direct add 2026-12-13 (Planetary dep)",
     "ccgraphics-1.21.1-forge-0.2.1.jar": "direct add 2026-12-13",

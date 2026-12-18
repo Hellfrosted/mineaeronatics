@@ -62,8 +62,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `pakku-lock.json` on 2026-12-18; rebuilt artifacts/boots have 596 server mods
   and no Pantographs references. Evidence:
   [owner-approved removals](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18).
-- [ ] **W-13 Exercise Train Parts 0.7.0 catenary/electrification and retained
-  train mods in gameplay**; only load verification exists.
+- [ ] **W-13 Exercise Train Parts 0.7.1 catenary/electrification and retained
+  train mods in gameplay** (updated from 0.7.0 on 2026-12-18); only load
+  verification exists.
 - [ ] **W-14 Review Create Aviate, SeedGen Vulkanite and Caves Reflowing** stay
   out until released, exact 1.21.1 NeoForge files pinned, compatibility/load
   gates pass, and the LOD path is checked (no Distant Horizons). Reviewed
@@ -144,6 +145,18 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   (31.237s)` clean boots, 0 Smart Bounds server log mentions. Client
   render-bounds behavior remains W-07 client smoke. Evidence:
   [Smart Bounds client add](../research/archive/dec-2026-audits.md#smart-bounds-client-add-2026-12-18).
+- [x] **W-79 Batch update release/beta pins + Just Enough Resources** — user
+  request 2026-12-18: updated 34 pins (31 Modrinth lock projects + Boids 2.0.1
+  and Planetary Expansion 1.0.5.2 CurseForge + Create Engines v2.9.2 GitHub;
+  includes JER 1.6.0.66 alpha). Held Create: Manned Cannons at 0.1.5 (known
+  boot failure, W-43) and rolled back Create: Armored Constructs
+  1.05-prerelease-2.19 beta after it added 32 `arcon` recipe-parse error lines
+  (16 unique recipes). Rebuilt pair/ZIP (client 629 files, server 582 files,
+  server ZIP 586 mods/1,144 entries) and passed fresh `Done (61.455s)` /
+  restart `Done (31.944s)` clean boots with 0 recipe/loot/dependency errors,
+  25 DFC compiles each, Tailcraft ready, clean stops. Registry CSVs regenerated
+  (794/633 rows). Evidence:
+  [batch mod updates](../research/archive/dec-2026-audits.md#batch-mod-updates-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
 

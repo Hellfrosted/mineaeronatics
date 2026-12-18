@@ -361,14 +361,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/boids-1.21.1-NeoForge-2.0.0.jar",
+      "path": "mods/boids-1.21.1-NeoForge-2.0.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9966/272/boids-1.21.1-NeoForge-2.0.0.jar"
+        "https://edge.forgecdn.net/files/10419/380/boids-1.21.1-NeoForge-2.0.1.jar"
       ],
-      "fileSize": 71060,
+      "fileSize": 72170,
       "hashes": {
-        "sha1": "cb02dc9e77ac36a359218ae485f0e58a338fc6b8",
-        "sha512": "03d5ffad7d35d07e9379877aa5b3ea1e7b30767d1b00fa60367a55981708ca9540fb022d72a9eff1197c5ec136ebfe49d9277a38b9a78b9a27d315353de22ace"
+        "sha1": "c75befa81079f6b2248f969077192dd0e56a6f7c",
+        "sha512": "33f9a103af0b150b6e39745bad4fbbcf0fddda8a10553cb7f68d562387bf81ce78a9a26249f7163fdada7895d3daece2d403b7cb6479fdf06a73a16b01dc667d"
       },
       "side": "BOTH"
     },
@@ -553,14 +553,14 @@
       "side": "CLIENT"
     },
     {
-      "path": "mods/planetary_expansion-1.0.5.1.jar",
+      "path": "mods/planetary_expansion-1.0.5.2.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/10227/149/planetary_expansion-1.0.5.1.jar"
+        "https://edge.forgecdn.net/files/10320/650/planetary_expansion-1.0.5.2.jar"
       ],
-      "fileSize": 7264606,
+      "fileSize": 7270210,
       "hashes": {
-        "sha1": "7e17ca94ab41f8330b8733657301982f5ad95cb0",
-        "sha512": "9643b27ee6b597e1ef50ef405db511b81d7bb4703c8249538018e3cbdcdc36c94788e966fb9aea03ce3b1d8644ba02b5fe44dc7b927cecd47de76f96d3522fb0"
+        "sha1": "449e4d9472925197462ca2aa81c2541185a6d392",
+        "sha512": "ffbe1f455d6d7de5b9e05dab2426cf00a074a8fde7ee74c06b0b814606ea18362cc828d7754f3ff4a0448ca72b2055bd369b9c845dd8fbc1a35fd7d4f57c5a04"
       },
       "side": "BOTH"
     },
@@ -697,14 +697,14 @@
       "side": "CLIENT"
     },
     {
-      "path": "mods/create_engines-2.9.1-1.21.1.jar",
+      "path": "mods/create_engines-2.9.2-1.21.1.jar",
       "downloads": [
-        "https://github.com/R-unic/create-engines/releases/download/v2.9.1/create_engines-2.9.1-1.21.1.jar"
+        "https://github.com/R-unic/create-engines/releases/download/v2.9.2/create_engines-2.9.2-1.21.1.jar"
       ],
-      "fileSize": 4887232,
+      "fileSize": 4910871,
       "hashes": {
-        "sha1": "6b1ff52d79069e2111d9eb896692e7a855e9fb04",
-        "sha512": "8020b2c63143ecf0add42a1b70d4d7fa82a7e7030b5d0db0b4a676a498e031944dc2fc7984adab31996dd0f5e58461a6be9036ae094389a151a20bba2004d7cd"
+        "sha1": "f492121b5a5e2c962d9af2a7994150f0ded2f858",
+        "sha512": "fb5ef8577daa8eed187747c21569ad1caa8cdff06fba52354dbf33312c8490a93e7b71e226aca4886c556f50bede62ad4295442089e2ab1fabf75c7c68fd3b82"
       },
       "side": "BOTH"
     },

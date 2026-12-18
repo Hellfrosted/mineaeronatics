@@ -1,18 +1,18 @@
 category,parent_mod,name,slug,project_id,source,version_pin,side,in_pack,status,detail
-Libraries & Core,,[Let's Do] Foundation,lets-do-foundation,fUmGbGfK,modrinth,eJNr3phb,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,[Let's Do] Foundation,lets-do-foundation,fUmGbGfK,modrinth,w1L8gjjz,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Apollib,apollib,VDI2Ytax,modrinth,zMAIdVwq,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Armor Model API,armor-model-api,onz2NN2n,modrinth,QRkmKYGJ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,Asphodel API,asphodel-api,ZLBHdIxU,modrinth,bdJTCpig,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,AzureLib,azurelib,7zlUOZvb,modrinth,4i9tCplB,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,Asphodel API,asphodel-api,ZLBHdIxU,modrinth,Q3EV0tXR,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,AzureLib,azurelib,7zlUOZvb,modrinth,yBDVqEzD,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,AzureLib Armor,azurelib-armor,pduQXSbl,modrinth,XMxzq2Fd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,BCLib: New Dawn,bclib,7bdKEtKC,modrinth,OMgD6Y0C,BOTH,no,trial-passed,row 238; receipt in candidate-trials.md
 Libraries & Core,,Blueprint,blueprint,VsM5EDoI,modrinth,mXKFxfXV,BOTH,yes,in-pack,row 250; receipt in candidate-trials.md
 Libraries & Core,,CERBON's API,cerbons-api,GkIc6rRo,modrinth,5wbxkBQ1,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,CodeChicken Lib,codechicken-lib,2gq0ALnz,modrinth,vLDGhjNJ,BOTH,no,removed,dependent of Ender Storage removal (W-76)
 Libraries & Core,,CodxLib,codxlib,6oyMM4yX,modrinth,MMcDASmX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,Collective,collective,e0M1UDsY,modrinth,tHomO90k,BOTH,yes,in-pack,row 265; receipt in candidate-trials.md
+Libraries & Core,,Collective,collective,e0M1UDsY,modrinth,5LHGr6h0,BOTH,yes,in-pack,row 265; receipt in candidate-trials.md
 Libraries & Core,,CorgiLib,corgilib,ziOp6EO8,modrinth,Za7PInLk,BOTH,yes,in-pack,row 273; receipt in candidate-trials.md
-Libraries & Core,,CreativeCore,creativecore,OsZiaDHq,modrinth,xqoq04Zj,BOTH,yes,in-pack,row 284; receipt in candidate-trials.md
+Libraries & Core,,CreativeCore,creativecore,OsZiaDHq,modrinth,mXAx1bZ6,BOTH,yes,in-pack,row 284; receipt in candidate-trials.md
 Libraries & Core,,Cristel Lib,cristel-lib,cl223EMc,modrinth,Sduz0AWP,BOTH,yes,in-pack,row 286; receipt in candidate-trials.md
 Libraries & Core,,Diegesis,diegesis-api,pyljrXOa,modrinth,RX1N28i6,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,DragonLib,dragonlib,sbIsGaOV,modrinth,afL4RKxC,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -31,12 +31,12 @@ Libraries & Core,,libIPN,libipn,onSQdWhM,modrinth,BGe4KMlE,BOTH,yes,in-pack,row 
 Libraries & Core,,Lodestone,lodestonelib,bN3xUWdo,modrinth,CohX6yP1,BOTH,yes,in-pack,row 377; receipt in candidate-trials.md
 Libraries & Core,,MaFgLib,mafglib,SKI34J7B,modrinth,CgDQ0u0Q,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,MagicLib,magiclib,mv1zH6ln,modrinth,t8Km6ejk,BOTH,yes,in-pack,row 585; receipt in candidate-trials.md
-Libraries & Core,,MezzConfig,mezzconfig,7tEfOcA7,modrinth,EhHegHg5,BOTH,yes,in-pack,row 379; receipt in candidate-trials.md
+Libraries & Core,,MezzConfig,mezzconfig,7tEfOcA7,modrinth,ZDOLrQnj,BOTH,yes,in-pack,row 379; receipt in candidate-trials.md
 Libraries & Core,,MidnightLib,midnightlib,codAaoxh,modrinth,BnYxyl21,BOTH,yes,in-pack,row 380; receipt in candidate-trials.md
 Libraries & Core,,MonoLib,monolib,9leXt4A5,modrinth,YIL3k0PZ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,More RPG Library,more-rpg-library,Wkc3lwHo,modrinth,xKCPgUwd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,MossyLib,mossylib,ffLDUGbm,modrinth,f7iYuHso,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,NexusLib,nexuslib,bgDhVmqz,modrinth,y8nzE8x2,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,MossyLib,mossylib,ffLDUGbm,modrinth,LfPWcDQM,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,NexusLib,nexuslib,bgDhVmqz,modrinth,GdszxPZU,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,OR-Lib,or-lib,2ij5JwkW,modrinth,iIsbGNHX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,oωo (owo-lib),owo-lib,ccKDOlHs,modrinth,wbdHEItB,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Placebo,placebo,tCkE8p2N,modrinth,B5zbSVlT,BOTH,yes,in-pack,row 400; receipt in candidate-trials.md
@@ -47,7 +47,7 @@ Libraries & Core,,RunicLib,runiclib,mk0Htq87,modrinth,tk5EQpUG,BOTH,yes,in-pack,
 Libraries & Core,,SnAssets Library - General,snassets-library-general,E40iGlJ7,modrinth,iBTikNyJ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Structure Pool API,structure-pool-api,LrYZi08Q,modrinth,kdWVYKdx,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,SuperMartijn642's Config Lib,supermartijn642s-config-lib,LN9BxssP,modrinth,qKL9jM75,BOTH,yes,in-pack,row 435; receipt in candidate-trials.md
-Libraries & Core,,SuperMartijn642's Core Lib,supermartijn642s-core-lib,rOUBggPv,modrinth,JtTbcADK,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,SuperMartijn642's Core Lib,supermartijn642s-core-lib,rOUBggPv,modrinth,Lu5uVMEP,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,ToadLib,toadlib,CYQ7VYrM,modrinth,Ljldqqcx,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,TxniLib,txnilib,vBbPDuOs,modrinth,ReiQl3xW,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Valhelsia Core,valhelsia-core,HsdNFinx,modrinth,cttRekq9,BOTH,yes,in-pack,row 448; receipt in candidate-trials.md
@@ -72,9 +72,9 @@ Performance,,Distant Horizons,distant horizons,uCdwusMi,modrinth,9w34y8ai,BOTH,n
 Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials.md
 Performance,,Fast Item Frames,fast-item-frames,FsoeTIV0,modrinth,gAkkWcSn,BOTH,yes,in-pack,row 558; receipt in candidate-trials.md
 Performance,,Fast Noise,zfastnoise,OnlVIpq5,modrinth,9vSFkDAr,BOTH,yes,in-pack,row 320; receipt in candidate-trials.md
-Performance,,Fast Paintings,fast-paintings,z3TzcquW,modrinth,rmMrheaC,BOTH,yes,in-pack,row 559; receipt in candidate-trials.md
+Performance,,Fast Paintings,fast-paintings,z3TzcquW,modrinth,jnHMGnty,BOTH,yes,in-pack,row 559; receipt in candidate-trials.md
 Performance,,FastFurnace,fastfurnace,9X0318ev,modrinth,pqj92Yco,BOTH,yes,in-pack,row 323; receipt in candidate-trials.md
-Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,N3onEiRR,BOTH,yes,in-pack,row 324; receipt in candidate-trials.md
+Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,bM7BCnon,BOTH,yes,in-pack,row 324; receipt in candidate-trials.md
 Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row 321; receipt in candidate-trials.md
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials.md
 Performance,,FTB Quests Optimizer,ftb-quests-optimizer,oPwMsrcf,modrinth,T0bGa7Hg,BOTH,no,trial-passed,row 563; receipt in candidate-trials.md
@@ -117,7 +117,7 @@ Performance,CC: Tweaked,CC: Tweaked Unicode Support,cc-tweaked-unicode-support,r
 Performance,Create,Create Smart Bounds,create-smart-bounds,kSok4DxT,modrinth,7hxjQATG,CLIENT,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-18 (user request, CLIENT-only)"
 Performance,Create,Create: The Air War,create-the-air-war,GMrNnOis,modrinth,moqz93W3,BOTH,yes,in-pack,row 61; receipt in candidate-trials.md
 Performance,Create,Create: Threaded Trains,create-threaded-trains,RYJzdkDr,modrinth,ry1hvo4l,SERVER,no,removed,user directive 2026-12-16: train consolidation (thread-safety freeze risk)
-Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,ENpbCFK1,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md
+Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,wAQJNu0O,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md
 World Generation,, Integrated Dungeons and Structures,idas,Z8OZShAU,modrinth,tGToFAx2,BOTH,yes,in-pack,row 348; receipt in candidate-trials.md
 World Generation,,[Let's Do] BloomingNature,lets-do-bloomingnature,4Vno77MY,modrinth,EKgADGat,BOTH,no,removed,user directive 2026-12-13
 World Generation,,Aether: Basic Ores,aether-basic-ores,XrpsNJah,modrinth,KhqgoxtV,BOTH,yes,in-pack,row 10; receipt in candidate-trials.md
@@ -200,7 +200,7 @@ World Generation,Create Aeronautics,Create Aeronautics Discovery,create-aeronaut
 World Generation,Create Aeronautics,Create Aeronautics Structures,aeronautics-structures,PZIWeQhv,modrinth,NGkhoehn,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 World Generation,Create Aeronautics,Create Aeronautics: Structures,create-aeronautics-structures,2LNjkNSX,modrinth,zqu3Dyza,SERVER,yes,in-pack,row 79; receipt in candidate-trials.md
 World Generation,Create Aeronautics,Create Cosmonautics,create-cosmonatics,micg1iTH,modrinth,wqg1j31D,BOTH,yes,in-pack,row 51; receipt in candidate-trials.md
-World Generation,Create Aeronautics,planetary_expansion-1.0.5.1.jar,planetary_expansion,149,curseforge,CF 10227149,BOTH,yes,in-pack,direct add 2026-12-13 (CF beta); external pin
+World Generation,Create Aeronautics,planetary_expansion-1.0.5.2.jar,planetary_expansion,149,curseforge,CF 10320650,BOTH,yes,in-pack,direct add 2026-12-13 (CF beta); external pin
 Content,,3D Maps,3d maps,,curseforge,CF 9058757,CLIENT,no,trial-passed,row 213; receipt in candidate-trials.md
 Content,,3d-Skin-Layers,3dskinlayers,,,GUkNsVmU,CLIENT,yes,in-pack,row 214
 Content,,[Let's Do] Farm & Charm,lets-do-farm-charm,HJetCzWo,modrinth,zCSLrizN,BOTH,yes,in-pack,row 577; receipt in candidate-trials.md
@@ -236,7 +236,7 @@ Content,,Better ModList,better-modlist,,,QRL2q28j,CLIENT,yes,in-pack,row 243
 Content,,Better Third Person,better-third-person,,,aG5y4JUQ,CLIENT,yes,in-pack,row 246
 Content,,BetterF3,betterf3,,,maXNB1dn,,no,inherited,row 247
 Content,,BetterGrassify,bettergrassify,,,Rt96zVC1,CLIENT,yes,in-pack,row 248
-Content,,Boids,boids,1515836,curseforge,CF 9966272,BOTH,yes,in-pack,row 252; receipt in candidate-trials.md
+Content,,Boids,boids,1515836,curseforge,CF 10419380,BOTH,yes,in-pack,row 252; receipt in candidate-trials.md
 Content,,Bookshelf,bookshelf-lib,,,1sdJl7J1,BOTH,yes,in-pack,row 253
 Content,,Bosses of Mass Destruction Forge,bosses-of-mass-destruction-forge,hFUzfDsn,modrinth,snhDYBxP,BOTH,yes,in-pack,row 507; receipt in candidate-trials.md
 Content,,Bountiful,bountiful,,,swTb6NU9,BOTH,yes,in-pack,row 255
@@ -271,7 +271,7 @@ Content,,CraftPresence,craftpresence,,,tjZKI2uh,CLIENT,yes,in-pack,row 275
 Content,,Crawl,crawl,H1JOVjhn,modrinth,AD7UZON8,BOTH,yes,in-pack,row 192; receipt in candidate-trials.md
 Content,,Create,create,,,UjX6dr61,SERVER,yes,in-pack,row 279
 Content,,Create Aeronautics,create-aeronautics,,,demX2roU,BOTH,yes,in-pack,row 280
-Content,,Create Aeronautics: AMBUSH,ambush,9sJ2Gcnx,modrinth,HnvSlTCP,BOTH,yes,in-pack,row 102; receipt in candidate-trials.md
+Content,,Create Aeronautics: AMBUSH,ambush,9sJ2Gcnx,modrinth,3hdgzk0A,BOTH,yes,in-pack,row 102; receipt in candidate-trials.md
 Content,,Create Aeronautics: Claims,aeroclaims,CwZ8q37q,modrinth,GBQG9g6R,BOTH,yes,in-pack,row 38; receipt in candidate-trials.md
 Content,,Create Big Cannons addons,create big cannons addons,,,—,,no,pending,row 206
 Content,,Create Slice & Dice,create slice & dice,,,D6mQaFRW,,no,duplicate,row 281
@@ -279,7 +279,7 @@ Content,,Create: Astral Sorcery,create: astral sorcery,,,— (exact CurseForge f
 Content,,Create: OSHA violation,create: osha violation,,,createoshaviolation-1.0.0.jar,,no,pending,row 657
 Content,,Create: Oxidation,create: oxidation,1810413,curseforge,CF 9682933,BOTH,yes,in-pack,row 492; receipt in candidate-trials.md
 Content,,Create: Split the Atom,create: split the atom,,curseforge,CF 10309927,BOTH,yes,in-pack,row 669; receipt in candidate-trials.md
-Content,,create_engines-2.9.1-1.21.1.jar,create_engines,,github,GH v2.9.1,BOTH,yes,in-pack,external pin (export-pins.json)
+Content,,create_engines-2.9.2-1.21.1.jar,create_engines,,github,GH v2.9.2,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Create_Step_Up-1.21.1-0.3.4.jar,Create_Step_Up,132,curseforge,CF 10115132,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Creeper Overhaul,creeper-overhaul,MI1LWe93,modrinth,HNrAYCLH,BOTH,yes,in-pack,row 285; receipt in candidate-trials.md
 Content,,Cross-mod compatibility addons,cross-mod compatibility addons,,,—,,no,pending,row 210
@@ -330,7 +330,7 @@ Content,,Forcemaster (RPG Series Plus),forcemaster-rpg-class,K3yHebFL,modrinth,6
 Content,,Forgified Fabric API,forgified-fabric-api,,,C4eskNuR,BOTH,yes,in-pack,row 327
 Content,,Framework,framework,549225,curseforge,CF 7530361,BOTH,yes,in-pack,row 329; receipt in candidate-trials.md
 Content,,Fresh Animations,fresh-animations,50dA9Sha,modrinth,HC1XRKGD,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
-Content,,Fresh Animations: Extensions,fresh-animations-extensions,YAVTU8mK,modrinth,bQvLff4B,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
+Content,,Fresh Animations: Extensions,fresh-animations-extensions,YAVTU8mK,modrinth,ZEbc9x74,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Fresh Animations: Player Extension,fa-player-extension,TAIMVZCL,modrinth,Wj7NeGjP,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,functional-storage,functional-storage,,,FWnouoF2,BOTH,yes,in-pack,row 128
 Content,,Fzzy Config,fzzy-config,hYykXjDp,modrinth,jRuOkBAG,BOTH,yes,in-pack,row 333; receipt in candidate-trials.md
@@ -353,8 +353,8 @@ Content,,Iris,iris,,,KduFYu4t,CLIENT,yes,in-pack,row 354
 Content,,Iron's Lib,irons-lib,9nfaJPtX,modrinth,UhUo5Pkj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Iron's Spells 'n Spellbooks,irons-spells-n-spellbooks,,,Gzh2DpBL,BOTH,yes,in-pack,row 196
 Content,,Ixeris,ixeris,,,wOoIT8ub,CLIENT,yes,in-pack,row 357
-Content,,Jade,jade,,,eYz2YBGT,BOTH,yes,in-pack,row 358
-Content,,JAOPCA,jaopca,,,hiHu7gRH,BOTH,yes,in-pack,row 661; receipt in candidate-trials.md
+Content,,Jade,jade,,,5BzeyUzn,BOTH,yes,in-pack,row 358
+Content,,JAOPCA,jaopca,,,9X2qbe1T,BOTH,yes,in-pack,row 661; receipt in candidate-trials.md
 Content,,Just Enough Items,just enough items,,,—,,no,duplicate,row 362
 Content,,Just Enough Professions (JEP),just-enough-professions-jep,kB56GtWA,modrinth,Avs9oGLn,BOTH,yes,in-pack,row 363; receipt in candidate-trials.md
 Content,,Just Hammers,just-hammers,edU0NbZZ,modrinth,SobtrAG5,BOTH,yes,in-pack,row 365; receipt in candidate-trials.md
@@ -414,8 +414,8 @@ Content,,SnackPirate's Aeromancy Additions,aeromancy-additions,joX0o9VN,modrinth
 Content,,Sodium,sodium,,,ZVYHhZXx,CLIENT,yes,in-pack,row 421
 Content,,Sodium Extra,sodium extra,,,T819dLGI,,no,duplicate,row 422
 Content,,Sophisticated Backpacks,sophisticated-backpacks,,,lSUgi9Vt,BOTH,yes,in-pack,row 423
-Content,,Sophisticated Core,sophisticated-core,,,EexSDUja,BOTH,yes,in-pack,row 424
-Content,,Sophisticated Storage,sophisticated-storage,,,UJaEGInt,BOTH,yes,in-pack,row 425
+Content,,Sophisticated Core,sophisticated-core,,,guc1JTVp,BOTH,yes,in-pack,row 424
+Content,,Sophisticated Storage,sophisticated-storage,,,T6k3EznG,BOTH,yes,in-pack,row 425
 Content,,spark,spark,,,v5qtqRQi,BOTH,yes,in-pack,row 470
 Content,,Spell Engine,spell-engine,XvoWJaA2,modrinth,IYoY9AHA,BOTH,yes,in-pack,row 621; receipt in candidate-trials.md
 Content,,Spell Power Attributes,spell-power,8ooWzSQP,modrinth,RFCD8Aio,BOTH,yes,in-pack,row 622; receipt in candidate-trials.md
@@ -423,7 +423,7 @@ Content,,Spellbooks Of Twilight : Iron's Spells x The Twilight Forest Add,spellb
 Content,,Spice of Life: Carrot Edition,spice of life: carrot edition,277616,curseforge,CF 7374098,BOTH,yes,in-pack,row 430; receipt in candidate-trials.md
 Content,,srtg-1.0.2+1.21.1-neoforge.jar,srtg,,github,GH srtg/1.0.2+1.21.1,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Stackable,stackable127,,,TBKpK48U,BOTH,yes,in-pack,row 653; receipt in candidate-trials.md
-Content,,Supplementaries,supplementaries,,,jyDnidnY,BOTH,yes,in-pack,row 436
+Content,,Supplementaries,supplementaries,,,70UyzVwB,BOTH,yes,in-pack,row 436
 Content,,Tailcraft,tailcraft,,local,,BOTH,yes,in-pack,embedded JAR (export-pins.json); local source build
 Content,,Tectonic,tectonic,,,n4iyW7aB,SERVER,yes,in-pack,row 439
 Content,,thaumaturge,thaumaturge,1628024,curseforge,CF 9815157,BOTH,yes,in-pack,row 110; receipt in candidate-trials.md
@@ -473,7 +473,7 @@ Content,Create,Create Big Cannons: Going Ballistic,create-big-cannons-going-ball
 Content,Create,Create Nuclear,createnuclear,z611fdf7,modrinth,uTHdAs6t,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (Planetary dep)
 Content,Create,Create Offroad: Narrow Roads,create-offroad-narrow-roads,SFV6RPwE,modrinth,emWZVXrx,BOTH,yes,in-pack,row 73; receipt in candidate-trials.md
 Content,Create,Create Slice & Dice,slice-and-dice,GmjmRQ0A,modrinth,D6mQaFRW,BOTH,yes,in-pack,row 146; receipt in candidate-trials.md
-Content,Create,Create Train Parts,create-train-parts,h0bu4oDk,modrinth,KSmAPzBl,BOTH,yes,in-pack,row 534; receipt in candidate-trials.md
+Content,Create,Create Train Parts,create-train-parts,h0bu4oDk,modrinth,aRaVNkWW,BOTH,yes,in-pack,row 534; receipt in candidate-trials.md
 Content,Create,create-aerofreight,create-aerofreight,1763177,curseforge,CF 9634238,BOTH,no,removed,user directive 2026-12-13
 Content,Create,create-aerowarptics,create-aerowarptics,1659672,curseforge,CF 9953657,BOTH,yes,in-pack,row 49; receipt in candidate-trials.md
 Content,Create,create-cablecars,create-cablecars,1691619,curseforge,CF 9741195,BOTH,no,removed,user directive 2026-12-16: purge Create Cablecars (re-entry heap/tick stall on preliminary workstation pack)
@@ -504,7 +504,7 @@ Content,Create,Create: Components and Additions,create-ca,exLPXAoq,modrinth,6SvD
 Content,Create,Create: Continuum (Vanilla Backport Integration),create-continuum-vanilla-backport-integration,qGSCOjVE,modrinth,B6xXrx6O,BOTH,yes,in-pack,row 170; receipt in candidate-trials.md
 Content,Create,Create: Deep Seas Lava Fix,create-deep-seas-lava-fix,,,9LUKMhCi,BOTH,yes,in-pack,row 191
 Content,Create,Create: Delete and Repeat,create-delete-and-repeat,Zsq68DUA,modrinth,maeKWzjp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
-Content,Create,Create: Deployer API,deployer,OZhUIuou,modrinth,XbXzZKZG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Content,Create,Create: Deployer API,deployer,OZhUIuou,modrinth,26Z9nplf,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Create,Create: Electro Energetics,create-electro-energetics,qYJdIoAx,modrinth,ZMfRgLy5,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,Create,Create: FastSchematicCannon,create-fast-schematic-cannon,DebMSCVn,modrinth,yuDmUkL8,BOTH,yes,in-pack,row 525; receipt in candidate-trials.md
 Content,Create,Create: Food,create-food,4HnO3el1,modrinth,EiBkEYIv,BOTH,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)
@@ -559,11 +559,11 @@ Content,Sable,IronSable (Create Aeronautics),ironsable,WB9oQ4EQ,modrinth,gJ94u27
 Content,Sable,Sable Photomancy,sable-schematic-tool,hNGBYvQN,modrinth,hwxjOCxE,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Content,Sable,sable-floaters,sable-floaters,,,PjmCUp0h,BOTH,yes,in-pack,row 77
 Content,Sable,sable-trees-aeronautics-falling-trees,sable-trees-aeronautics-falling-trees,1756903,curseforge,CF 10027901,BOTH,no,trial-passed,row 104; receipt in candidate-trials.md
-Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc1,modrinth,ds8cqZB1,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
+Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc1,modrinth,kSvrfdXh,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,[Let's Do] HerbalBrews,lets-do-herbalbrews,Eh11TaTm,modrinth,kGYbyn9P,BOTH,yes,in-pack,row 578; receipt in candidate-trials.md
 Cosmetics & Visuals,,Abnormals Delight,abnormals-delight,ts3qjo5t,modrinth,jIwrgr25,BOTH,yes,in-pack,row 216; receipt in candidate-trials.md
 Cosmetics & Visuals,,Aether Addon: Emissivity,aether-emissivity,sKHHynnb,modrinth,WrVhiqkc,BOTH,yes,in-pack,row 89; receipt in candidate-trials.md
-Cosmetics & Visuals,,AmbientSounds,ambientsounds,fM515JnW,modrinth,zntdLRuX,BOTH,yes,in-pack,row 224; receipt in candidate-trials.md
+Cosmetics & Visuals,,AmbientSounds,ambientsounds,fM515JnW,modrinth,12V0ayN5,BOTH,yes,in-pack,row 224; receipt in candidate-trials.md
 Cosmetics & Visuals,,Athena,athena-ctm,b1ZV3DIJ,modrinth,dJgL278E,BOTH,no,removed,removed 2026-12-16 (Chipped-only library; Chipped removed)
 Cosmetics & Visuals,,Bathymetry,bathymetry,jn3yCCDl,modrinth,MVaUr2ix,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (CLIENT-only)
 Cosmetics & Visuals,,Bountiful Fares,bountiful-fares,YgrSDjlb,modrinth,TqdhHrt6,BOTH,yes,in-pack,row 508; receipt in candidate-trials.md
@@ -585,10 +585,10 @@ Cosmetics & Visuals,,Etcetera,etcetera,TaRVOwJr,modrinth,K5RYytzB,BOTH,yes,in-pa
 Cosmetics & Visuals,,Firmalife,firmalife,5bKeBHw2,modrinth,399OE1al,BOTH,no,hold,row 560
 Cosmetics & Visuals,,First-person Model,first-person-model,H5XMjpHi,modrinth,UnFqHSAN,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (CLIENT-only)
 Cosmetics & Visuals,,Forbidden and Arcanus ,forbidden arcanus,MdlnLS7Q,modrinth,fNjxgZPH,BOTH,no,removed,user rejection 2026-12-07: remove Forbidden Arcanus (W-76)
-Cosmetics & Visuals,,Fusion (Connected Textures),fusion-connected-textures,p19vrgc2,modrinth,bMsje0Q7,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Cosmetics & Visuals,,Fusion (Connected Textures),fusion-connected-textures,p19vrgc2,modrinth,xEbGEUfl,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,,Highlight,highlight,Vz96hXMh,modrinth,AhmYRg22,BOTH,yes,in-pack,row 342; receipt in candidate-trials.md
 Cosmetics & Visuals,,Incubation,incubation,A4Xrv60A,modrinth,4iwA7bGH,BOTH,yes,in-pack,row 345; receipt in candidate-trials.md
-Cosmetics & Visuals,,LittleTiles,littletiles,RCRxC1tD,modrinth,2C9KH58t,BOTH,yes,in-pack,row 580; receipt in candidate-trials.md
+Cosmetics & Visuals,,LittleTiles,littletiles,RCRxC1tD,modrinth,6yzPW7Rv,BOTH,yes,in-pack,row 580; receipt in candidate-trials.md
 Cosmetics & Visuals,,Macaw's Bridges,macaws-bridges,GURcjz8O,modrinth,aQ7rY7ng,BOTH,yes,in-pack,row 581; receipt in candidate-trials.md
 Cosmetics & Visuals,,Macaw's Fences and Walls,macaws-fences-and-walls,GmwLse2I,modrinth,jVdb0r4W,BOTH,yes,in-pack,row 582; receipt in candidate-trials.md
 Cosmetics & Visuals,,Macaw's Roofs,macaws-roofs,B8jaH3P1,modrinth,jiXRXiSt,BOTH,yes,in-pack,row 583; receipt in candidate-trials.md
@@ -610,7 +610,7 @@ Cosmetics & Visuals,,Strut Your Stuff (Struts),strut-your-stuff,sHO3MhQx,modrint
 Cosmetics & Visuals,,Thaumon,thaumon,PvssKrgi,modrinth,rx9dpWVN,BOTH,yes,in-pack,row 633; receipt in candidate-trials.md
 Cosmetics & Visuals,,The Magic Mirror,the-magic-mirror,I6a5IY5k,modrinth,IwljwFUh,BOTH,yes,in-pack,row 636; receipt in candidate-trials.md
 Cosmetics & Visuals,,TrafficCraft,trafficcraft,Y1PXWvWn,modrinth,ddJimXLT,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Cosmetics & Visuals,,Trash Cans,trash-cans,4QrnfueM,modrinth,TbzPls06,BOTH,yes,in-pack,row 165; receipt in candidate-trials.md
+Cosmetics & Visuals,,Trash Cans,trash-cans,4QrnfueM,modrinth,kdPwqhAo,BOTH,yes,in-pack,row 165; receipt in candidate-trials.md
 Cosmetics & Visuals,,Traveler's Titles,travelers-titles,JtifUr64,modrinth,2y01mBUy,BOTH,yes,in-pack,row 474; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create - Xaero's map,create-xaeros-map,hqI03twF,modrinth,x8eDZf7t,CLIENT,no,trial-passed,row 539; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create Deco,create-deco,sMvUb4Rb,modrinth,qrcMVoBD,BOTH,yes,in-pack,row 120; receipt in candidate-trials.md
@@ -676,7 +676,7 @@ Quality of Life & Utility,,Equipment Compare,equipment-compare,CYSUVOdj,modrinth
 Quality of Life & Utility,,Every Compat (Wood Good),every-compat,eiktJyw1,modrinth,4HpI9x7u,BOTH,yes,in-pack,row 315; receipt in candidate-trials.md
 Quality of Life & Utility,,Explorer's Compass,explorers-compass,RV1qfVQ8,modrinth,hIJ2Ev1Q,BOTH,yes,in-pack,row 316; receipt in candidate-trials.md
 Quality of Life & Utility,,ExtraStorage,extrastorage,T34cBZKl,modrinth,7jMnOIzn,BOTH,yes,in-pack,row 556; receipt in candidate-trials.md
-Quality of Life & Utility,,Field Guide,field-guide,72RRCWM6,modrinth,lk0LNTaH,BOTH,yes,in-pack,row 655; receipt in candidate-trials.md
+Quality of Life & Utility,,Field Guide,field-guide,72RRCWM6,modrinth,PkBx9UJs,BOTH,yes,in-pack,row 655; receipt in candidate-trials.md
 Quality of Life & Utility,,Functional Storage: Create & Aero,functional-storage-create-aero,DvdmuWPu,modrinth,3x3kSOMY,BOTH,no,hold,row 127
 Quality of Life & Utility,,Horseman,horseman,qIv5FhAA,modrinth,DIRZhymX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request)
 Quality of Life & Utility,,Immersive Overlays,immersive-overlays,PKoLkD98,modrinth,RHNCVivh,BOTH,yes,in-pack,row 656; receipt in candidate-trials.md
@@ -687,7 +687,7 @@ Quality of Life & Utility,,Jade Addons (Neo/Forge),jade-addons-forge,xuDOzCLy,mo
 Quality of Life & Utility,,JourneyMap,journeymap,lfHFW1mp,modrinth,CtFE7hwT,BOTH,no,trial-passed,row 572; receipt in candidate-trials.md
 Quality of Life & Utility,,Just Enough Breeding (JEBr),justenoughbreeding,9Pk89J3g,modrinth,tnIqG3cu,BOTH,yes,in-pack,row 361; receipt in candidate-trials.md
 Quality of Life & Utility,,Just Enough Items (JEI),jei,u6dRKJwZ,modrinth,oXFV6wK5,BOTH,no,hold,row 212
-Quality of Life & Utility,,Just Enough Resources (JER),just-enough-resources-jer,uEfK2CXF,modrinth,A2G7NFcD,BOTH,yes,in-pack,row 364; receipt in candidate-trials.md
+Quality of Life & Utility,,Just Enough Resources (JER),just-enough-resources-jer,uEfK2CXF,modrinth,qUtOXf7O,BOTH,yes,in-pack,row 364; receipt in candidate-trials.md
 Quality of Life & Utility,,Just Zoom,just-zoom,iAiqcykM,modrinth,Ha3713r0,BOTH,yes,in-pack,row 366; receipt in candidate-trials.md
 Quality of Life & Utility,,KleeSlabs,kleeslabs,7uh75ruZ,modrinth,p2xTwdDd,BOTH,yes,in-pack,row 368; receipt in candidate-trials.md
 Quality of Life & Utility,,KubeJS,kubejs,umyGl7zF,modrinth,GDXCpKlp,BOTH,yes,in-pack,row 649 (queue only)
@@ -696,7 +696,7 @@ Quality of Life & Utility,,Lionfish-API,lionfish-api,FoVacERa,modrinth,fTRMVgyZ,
 Quality of Life & Utility,,Load My F***ing Tags,lmft,67kVxsaO,modrinth,poGMd0AE,BOTH,yes,in-pack,row 376; receipt in candidate-trials.md
 Quality of Life & Utility,,Lootr,lootr,EltpO5cN,modrinth,SPOrIzX8,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Quality of Life & Utility,,MmmMmmMmmMmm,mmmmmmmmmmmm,Adega8YN,modrinth,DldwQTMc,BOTH,yes,in-pack,row 381; receipt in candidate-trials.md
-Quality of Life & Utility,,Modonomicon,modonomicon,692GClaE,modrinth,StiQWkT7,BOTH,yes,in-pack,row 587; receipt in candidate-trials.md
+Quality of Life & Utility,,Modonomicon,modonomicon,692GClaE,modrinth,GBHLE94w,BOTH,yes,in-pack,row 587; receipt in candidate-trials.md
 Quality of Life & Utility,,More Bows and Arrows,more-bows-and-arrows,E8mxlh6j,modrinth,i3UZqTTK,BOTH,yes,in-pack,row 589; receipt in candidate-trials.md
 Quality of Life & Utility,,More Craftings of Runes  [More Magic Series],more-craftings-of-runes,kv3gfOjN,modrinth,L2pgt4wb,BOTH,yes,in-pack,row 590; receipt in candidate-trials.md
 Quality of Life & Utility,,Nature's Compass,natures-compass,fPetb5Kh,modrinth,nFniEtJV,BOTH,yes,in-pack,row 387; receipt in candidate-trials.md
@@ -723,7 +723,7 @@ Quality of Life & Utility,,Simple Storage Network,simple-storage-network,cVIr8Vz
 Quality of Life & Utility,,Simple Voice Chat,simple-voice-chat,9eGKb6K1,modrinth,nFXHndQz,BOTH,yes,in-pack,row 614; receipt in candidate-trials.md
 Quality of Life & Utility,,Sinytra Connector,sinytra connector,u58R1TMW,modrinth,IITF0PRC,BOTH,no,rejected,row 420
 Quality of Life & Utility,,Sophisticated Inventory Interactions,sophisticated-inventory-interactions,orgY0JIo,modrinth,RQf0ASCf,BOTH,yes,in-pack,row 616; receipt in candidate-trials.md
-Quality of Life & Utility,,Sophisticated JEI Index,sophisticated-jei-index,u7Rbf90L,modrinth,D9N5WqWP,BOTH,yes,in-pack,row 617; receipt in candidate-trials.md
+Quality of Life & Utility,,Sophisticated JEI Index,sophisticated-jei-index,u7Rbf90L,modrinth,OOIuvsHV,BOTH,yes,in-pack,row 617; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Sorter,sophisticated-sorter,2LPywrDb,modrinth,NBVaQWhY,BOTH,yes,in-pack,row 618; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Storage in Motion,sophisticated-storage-in-motion,6vtFbyaJ,modrinth,f9uClJ0z,BOTH,yes,in-pack,row 427; receipt in candidate-trials.md
 Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,BOTH,yes,in-pack,row 619; receipt in candidate-trials.md
@@ -781,7 +781,7 @@ Quality of Life & Utility,Iron's Spells 'n Spellbooks,Spells Gone Wrong (Iron's 
 Quality of Life & Utility,KubeJS,Ponder for KubeJS,ponder-kjs,5A34Stj8,modrinth,BqhDf7W8,CLIENT,no,removed,0.1.4 client boot: Flywheel jarjar resolution picks 1.0.4
 Quality of Life & Utility,Sable,Climbable Ropes for Create Aeronautics,create-aeronautics-climbable-rope,jImqv1M5,modrinth,MQNJGin9,BOTH,yes,in-pack,row 85; receipt in candidate-trials.md
 Quality of Life & Utility,Sable,Sable Beyond,sable_beyond,PrW3B4fH,modrinth,BWQxgVOj,BOTH,yes,in-pack,row 609; receipt in candidate-trials.md
-Quality of Life & Utility,Sable,Separate Sable Render Distance (Create Aeronautics Addon),ssrd,fJ183v3D,modrinth,Zdhm9p2k,BOTH,yes,in-pack,row 4; receipt in candidate-trials.md
+Quality of Life & Utility,Sable,Separate Sable Render Distance (Create Aeronautics Addon),ssrd,fJ183v3D,modrinth,PU8IWsiv,BOTH,yes,in-pack,row 4; receipt in candidate-trials.md
 Server & Admin,,Emojiful,emojiful,72GXx2MO,modrinth,G0UiiVXl,BOTH,yes,in-pack,row 194; receipt in candidate-trials.md
 Server & Admin,,Streamotes: Streamer Emotes,streamotes,IAJz3K09,modrinth,cfEBcwJi,BOTH,no,removed,0.1.4 boot: JPMS split package with KubeJS gif lib
 Server & Admin,Create,Create: SchematicChecker,createschematicchecker,ULzrAD1U,modrinth,3jINtJxH,BOTH,yes,in-pack,row 541; receipt in candidate-trials.md

@@ -3990,3 +3990,89 @@ remains open. No pack/config change made. Receipt:
   wait for a Sable release containing the collision fix. No config change was
   applied without a live reproduction/owner decision; W-11 remains open for a
   controlled raid reproduction with a NeoForge client.
+
+<a id="batch-mod-updates-2026-12-18"></a>
+## Batch mod updates: release/beta pins + Just Enough Resources (2026-12-18)
+
+Status: applied and dedicated-boot verified; no client join was run on the
+agent machine. User requested all release and beta updates from the
+2026-12-18 availability table plus Just Enough Resources (whose newest build is
+alpha). Final update count: **34 pins** = 31 Modrinth lock projects + 2
+CurseForge external pins + 1 GitHub external pin. Receipt:
+`/var/opencode-tmp/receipt-modupd.md`; staged external file hashes:
+`/var/opencode-tmp/receipt-modupd-artifacts.md`.
+
+### Pin changes
+
+- **Modrinth (31 lock projects):** AmbientSounds 6.4.0, Asphodel API 1.4.5,
+  Autochef's Delight 2.1.1 (beta), AzureLib 3.2.12, Collective 9.3,
+  Create Aeronautics: AMBUSH 1.1.10-hotfix, Create Train Parts 0.7.1,
+  Create: Deployer API 1.3.0, CreativeCore 2.13.59, Fast Paintings 1.3.2,
+  FastLeafDecay 2.2.0, Field Guide 1.27.5, Fresh Animations: Extensions
+  1.10.3, Fusion 1.3.18, JAOPCA 5.0.17.27, Jade 15.11.0 (beta), Just Enough
+  Resources 1.6.0.66
+  (alpha, explicit user request), LittleTiles 1.6.0-pre247 (beta), MezzConfig
+  0.7.5 (beta), Modonomicon 1.123.4, MossyLib 2.2.0, NexusLib 1.2.3, Separate
+  Sable Render Distance 2.1.1, Sophisticated Core 1.5.51.2541, Sophisticated
+  JEI Index 1.2.5 (beta), Sophisticated Storage 1.6.30.2280,
+  SuperMartijn642's Core Lib 1.1.29, Supplementaries 4.1.7, Trash Cans 1.1.3,
+  [ETF] Entity Texture Features 7.2.10, and [Let's Do] Foundation 1.1.1.
+  Exact old/new file names, file IDs, SHA-512s and dates are in the lock diff
+  and receipt. Lock `required_dependencies` were refreshed from each new
+  Modrinth version (no missing required project was introduced).
+- **CurseForge external pins (2):** Boids `boids-1.21.1-NeoForge-2.0.0.jar`
+  → `boids-1.21.1-NeoForge-2.0.1.jar` (CF 10419380, 72,170 bytes, SHA-512
+  `33f9a103…dc667d`); Cosmonautics: Planetary Expansion
+  `1.0.5.1` → `1.0.5.2` (CF 10320650, beta, 7,270,210 bytes, SHA-512
+  `ffbe1f45…c5a04`). Exact publisher files staged in
+  `run/candidate-intake/artifacts/`.
+- **GitHub external pin (1):** Create Engines `v2.9.1` → `v2.9.2`
+  (`create_engines-2.9.2-1.21.1.jar`, 4,910,871 bytes, SHA-512
+  `fb5ef857…d3b82`, GitHub asset SHA-256 matched); staged in
+  `run/candidate-intake/artifacts/`.
+- Registry CSVs regenerated (`research/mod-registry.csv` / `research/pack-mods.csv`,
+  794 registry / 633 pack rows); `build_mod_registry.py` gained the new
+  Planetary Expansion filename keys and identity preservation while its
+  `project_id` remains the previously recorded `149`. External and generator
+  copies stayed in sync.
+
+### Holds and rolled-back update
+
+- **Create: Armored Constructs 1.05-prerelease-2.19 (beta) held at 1.0.0.**
+  The first build with the beta reached dedicated `Done` and stopped cleanly,
+  but fresh and restart logs added 32 `Parsing error loading recipe arcon:...`
+  lines (16 unique recipes failed: unknown registry key
+  `neoforge:fluid_ingredient_type: arcon:material` for nickel/tungsten recipes,
+  plus Still/Unified error lines). That is a real recipe-load regression, so
+  the beta was reverted to the pinned 1.0.0 release and the pair/ZIP rebuilt;
+  the failed-beta attempt is preserved locally at
+  `/var/opencode-tmp/modupd-20261218/` as negative evidence.
+- **Create: Manned Cannons, An Ambush Addon held at 0.1.5** (W-43): 2.0.1
+  remains the known failed-boot version (optional `openpartiesandclaims`
+  range `<0.33` vs installed 0.34.1), so it was not upgraded.
+- Remaining alpha-only updates not requested (AsyncParticles, Create: Bits 'n'
+  Tracks CE, Create: CC Better Recipes) were left unchanged.
+
+### Build and boot verification
+
+Final artifacts under `/var/opencode-tmp/modupd-final-20261218/`:
+
+- `client.mrpack` — 38,775,959 bytes, SHA-256
+  `32ce6524d85c945e5b3048874c3630dec7dc90c038ad3b83b117367cde27857a`
+- `server.mrpack` — 38,748,825 bytes, SHA-256
+  `b6724671f740a2ebd8ee33590fe83ce2feda986c969cef0fcbb2e2bb8961ad8e`
+  (582 files)
+- `server.zip` — 1,674,291,060 bytes, SHA-256
+  `51c50dd69caa21f8cea69a5397f96a50c059d98e09277d83b6e0b42f65f58add`
+  (586 server mods, 1,144 entries)
+
+Fresh extracted dedicated boot: `Done (61.455s)` at 2026-12-18T20:49:37Z,
+Tailcraft ready, save-all + stop, exit 0, chunks saved. Restart boot:
+`Done (31.944s)` at 20:52:51Z, Tailcraft ready, save-all + stop, exit 0, chunks
+saved. Each boot had 25 DFC compiles, 0 recipe parse errors, 0 failed-start or
+mandatory-dependency errors, 0 Every Compat/Spelunkery/loot/Continuum errors,
+and no `Can't keep up!` lines. Log error triage vs the W-74 baseline differs
+only in known classloading noise (Sophisticated Core's client-only
+dist-cleaner target class name changed, the pre-existing `highlight` path
+warning, and MixinHelper field warnings). `tools/check.py --self-test` and the
+full fence passed before commit.

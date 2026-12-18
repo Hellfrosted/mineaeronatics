@@ -1,5 +1,22 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-79 batch mod updates):** Updated 34 pins
+  requested from the 2026-12-18 update table: 31 Modrinth release/beta pins
+  (including Just Enough Resources 1.6.0.57 → 1.6.0.66 alpha, Jade 15.11.0
+  beta, LittleTiles pre247 beta, MezzConfig 0.7.5 beta, Autochef's Delight
+  2.1.1 beta, Sophisticated JEI Index 1.2.5 beta, Create Train Parts 0.7.1,
+  Create AMBUSH 1.1.10-hotfix, Foundation 1.1.1, Supplementaries 4.1.7,
+  Sophisticated Core/Storage and others), plus Boids 2.0.1 (CF), Planetary
+  Expansion 1.0.5.2 (CF beta) and Create Engines v2.9.2 (GitHub). Held Create:
+  Manned Cannons at 0.1.5 (W-43 known boot failure) and rolled back Create:
+  Armored Constructs 1.05-prerelease-2.19 after 32 arcon recipe-parse error
+  lines (16 unique recipes). Regenerated registry CSVs (794 registry / 633
+  pack rows). Rebuilt pair/ZIP: client MRPACK 629 files, server MRPACK 582
+  files, server ZIP 586 mods/1,144 entries (SHA-256 `51c50dd6…f58add`). Fresh
+  `Done (61.455s)` / restart `Done (31.944s)` clean boots, Tailcraft ready,
+  0 recipe/loot/dependency errors, 25 DFC compiles each.
+  [Receipt](research/archive/dec-2026-audits.md#batch-mod-updates-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-74 embedded-rights notice correction):**
   Corrected the MagicLib provenance notice to record that the embedded
   1,730,664-byte JAR (`c5412ed7…`) is a local metadata-only repack from
