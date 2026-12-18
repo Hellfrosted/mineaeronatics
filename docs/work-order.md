@@ -229,11 +229,11 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   run on every compilation (26 compiles/6.2 MB/78 files, ~2.65 s self); file
   upstream issue/PR to gate behind a debug option and optionally cache compiled
   routers. Keep DFC and integrations enabled.
-- [ ] **W-61 Chunksmith LOD config decision**: `lodEnabled="auto"` enables the
-  LOD store on dedicated servers with no client renderer, and
-  `lodFromExploredChunks=true` extracts on every explored chunk save/unload;
-  recommend `lodEnabled:"false"` (or `lodFromExploredChunks:false`) in tracked
-  config + private mirror + sha, then boot/pregen check; keep `worldEnterPregen:false`.
+- [x] **W-61 Chunksmith LOD config decision** — applied `"lodEnabled": "false"`
+  in tracked config + private mirror + sha; pair/ZIP rebuilt and fresh
+  `Done (105.069s)` / restart `Done (38.706s)` boots logged LOD disabled and
+  exited cleanly. Evidence: [Chunksmith LOD disabled](../research/archive/snapshots-2026-12.md#chunksmith-lod-disabled-2026-12-18).
+  Live 6 GB pregen comparison remains W-20.
 - [ ] **W-62 Moonlight + EveryCompat upstream performance bundle**: gate/cache
   `ResourceLocationSanityCheck.validateNamespace` (~2.7 s self), replace regex
   `PathSearchTrie.splitPath` and slow `FastSearchPathPackResources.getResource`
@@ -247,10 +247,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   scanning all models (1.156 s), pre-group/cache loot fallback regex matches
   (~0.7 s), cache `Pattern` in `PatternMatching`; minor Spell Power
   `getVulnerability` allocation cleanup.
-- [ ] **W-65 YUNG's Better Caves upstream fixes**: per-column `HashMap`
-  thresholds, noise cubes generated to terrain surface instead of `top_y`,
-  nested array allocations in `NoiseGen`, per-block aquifer lookup before
-  altitude check, unbounded caches; fixed-seed output parity required.
+- [ ] **W-65 YUNG's Better Caves upstream fixes**: filed upstream issue
+  https://github.com/YUNG-GANG/YUNGs-Mods/issues/239 with source locations and
+  proposed fixes for per-column `HashMap` thresholds, noise cubes generated to
+  terrain surface instead of `top_y`, nested array allocations in `NoiseGen`,
+  per-block aquifer lookup before altitude check, and unbounded caches. Wait for
+  upstream; validate fixed-seed cave output parity on any release.
 - [ ] **W-66 Split the Atom runtime profile/upstream**: per-mob 40-tick
   `RadiationExposure.measure` and global `asState()` wrapper need runtime
   profiling before config/upstream action (`affectMobs`/interval only if shown).

@@ -2186,3 +2186,53 @@ Artifacts (local, outside Git, `/var/opencode-tmp/wo2-20261217/`):
   server.zip `26f00aa601c355e51b6407bdf1ed0c43a2fd08774112ea9d099ad05e60e457c8`.
 - Not run: client resource-reload/visual verification, gameplay; fence result
   recorded with the commit.
+
+<!-- added 2026-12-18: work order W-61 Chunksmith LOD config change -->
+
+<a id="chunksmith-lod-disabled-2026-12-18"></a>
+## Chunksmith LOD disabled — 2026-12-18
+
+Status: tracked config + private witness mirror + `overrides.sha256` updated;
+pair/ZIP rebuilt; fresh and restart dedicated boots passed at Java 21 with LOD
+generation explicitly off. No game renderer in the current pack consumes the
+CSLOD store (Distant Horizons/Xaero were removed), so this removes wasted
+dedicated-server LOD extraction and pregen overhead identified by W-58/W-61.
+
+### What changed
+
+- `overrides/config/chunksmith/config.json`: `"lodEnabled": "auto"` →
+  `"lodEnabled": "false"` (minimal change; `worldEnterPregen` stays `false`;
+  throttle values remain 5.1.1 defaults). Mirrored into the private
+  `.pakku/overrides/config/chunksmith/config.json`; checksum line updated in
+  `pakku/full-source/overrides.sha256` (config SHA-256
+  `8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1`).
+- Why: Chunksmith `lodEnabled="auto"` enables the LOD store on dedicated
+  servers without a renderer, and `lodFromExploredChunks=true` synchronously
+  extracts LODs on explored chunk save/unload; upstream measures roughly half
+  pregen throughput with LOD store enabled. `lodEnabled=false` disables the
+  store, extraction and LOD backchannel/index.
+
+### Verification
+
+Artifacts (local, outside Git, `/var/opencode-tmp/wo5-20261218/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` | `2f143f865015512196dbda4d520bc7dd45ca2a3c551283d2a35fd56100c09b56` |
+| `pair/server.mrpack` | `c54f80e3b89f649db3bb38d36889edc66ab170198406e3f23783432493d6c62c` |
+| `server.zip` (598 server mods, 1016 entries) | `0bd4b94f8e5a1021af93f8eb007f897d5881430cdc00f8758dbcd881024b5201` |
+
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`: `Done
+  (105.069s)`, Tailcraft ready, save + stop, exit 0, `stopping=yes`,
+  `chunks_saved=yes`.
+- Restart same world: `Done (38.706s)`, save + stop, exit 0, `stopping=yes`,
+  `chunks_saved=yes`.
+- Both boots logged `Chunksmith: LOD generation off (lodEnabled=false set
+  explicitly in the config)` and `Chunksmith: LOD is disabled; not serving
+  LODs`; no LOD store directory created under `world/`. Packed
+  `config/chunksmith/config.json` in the server ZIP has `"lodEnabled": "false"`.
+- Test-copy-only port workaround unchanged: host `amp` server holds UDP 24454;
+  isolated test copy used `voicechat` port 24455 (pack config untouched).
+- Not run: live 6 GB pregen throughput comparison (still W-20); if an optional
+  LOD consumer is later intended, revisit `lodEnabled` (or keep it enabled with
+  `lodFromExploredChunks:false`).

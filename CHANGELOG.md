@@ -1,5 +1,11 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, Chunksmith LOD disabled):** Set tracked
+  `chunksmith/config.json` `lodEnabled` from `auto` to `false` to stop the
+  unused dedicated-server LOD store/extraction (source review W-61). Fresh
+  `Done (105.069s)` and restart `Done (38.706s)` dedicated boots both logged LOD
+  disabled and exited cleanly. [Receipt](research/archive/snapshots-2026-12.md#chunksmith-lod-disabled-2026-12-18)
+
 - **Private snapshot (2026-12-17, data-pack fixes + removals verified):** Fixed
   Bountiful Fares 3.1.2's stale `rice_from_rice_panicle_milling` recipe schema,
   lowercased 14 IDA map-trade icons, and fixed invalid advancement parents

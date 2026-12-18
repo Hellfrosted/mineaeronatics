@@ -16,7 +16,7 @@
   "throttleCeilingMillis": 150,
   "autoPauseOnOverload": true,
   "autoPauseGraceSeconds": 120,
-  "lodEnabled": "auto",
+  "lodEnabled": "false",
   "throttleMaxLodQueue": 512,
   "throttleLodDrainTo": 0,
   "dispatchMaxConcurrent": 200,
