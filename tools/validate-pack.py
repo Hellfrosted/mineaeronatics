@@ -114,13 +114,15 @@ def _tracked_files(base):
 
 def _matches_reviewed_digest(path, digest):
     data = path.read_bytes()
-    # The checkout may retain CRLF even though Git stores the reference as LF;
-    # only try the normalized form when the exact byte hash differs (binary
-    # files can legitimately contain CRLF bytes).
-    return (
-        hashlib.sha256(data).hexdigest() == digest
-        or hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
-    )
+    # The checkout may store the reference as LF while the reviewed private
+    # mirror uses CRLF, or vice versa; only try the normalized forms when the
+    # exact byte hash differs (binary files can legitimately contain CRLF bytes).
+    if hashlib.sha256(data).hexdigest() == digest:
+        return True
+    lf = data.replace(b"\r\n", b"\n")
+    if hashlib.sha256(lf).hexdigest() == digest:
+        return True
+    return hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest() == digest
 
 
 def checksum_errors(checksum_text, defaults_dir, overrides_dir=None, side_dir=None):

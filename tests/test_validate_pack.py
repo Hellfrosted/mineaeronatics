@@ -80,6 +80,19 @@ class ValidatePackTest(unittest.TestCase):
         self.assertIn('tracked override differs from reviewed hash: overrides/config/extra.toml',
                       errors)
 
+    def test_accepts_lf_checkout_for_crlf_reviewed_digest(self):
+        source = self.fixture()
+        target = source / 'overrides/config/extra.toml'
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b'line\n')
+        checksum = source / 'overrides.sha256'
+        digest = hashlib.sha256(b'line\r\n').hexdigest()
+        checksum.write_text(checksum.read_text()
+            + f'{digest}  .pakku/overrides/config/extra.toml\n')
+        errors = pack.validate(source, overrides_dir=source / 'overrides',
+                               side_dir=source / 'side-overrides')
+        self.assertEqual([], errors)
+
     def test_maps_geology_reference_to_openloader_pack_path(self):
         source = self.fixture()
         target = source / 'overrides/openloader/minea-geology-fixes/data/a.json'
