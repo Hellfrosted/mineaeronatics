@@ -2571,3 +2571,51 @@ work-order items. No external upstream reports were authorized.
 - **Upstream reports:** none authorized now; upstream items remain watch-only.
 - **W-75 remaining advisory items:** leave GeckoLib/CBC/Railways items
   advisory only; no further local changes unless an upstream fix changes them.
+
+
+<!-- added 2026-12-18: owner-approved removals batch -->
+<a id="w76-owner-removals-2026-12-18"></a>
+## Owner-approved removals: Pantographs, Fast Async Backups, GLA, Slipstream (2026-12-18)
+
+Status: applied the owner decisions for W-12, W-18 and the GLA/Slipstream
+portion of W-74. Four projects removed from the Pakku manifest/lock with zero
+reverse required dependencies; registry and rebuilt artifacts updated. Receipt:
+`/var/opencode-tmp/receipt-w76.md`.
+
+### Changes
+
+- Removed from `pakku/full-source/pakku.json` and
+  `pakku/full-source/pakku-lock.json` (579 → 575 projects; targets absent):
+  - `create-pantographs-and-wires` (W-12; overlaps Train Parts 0.7.0 catenary)
+  - `fastasyncbackups` (W-18; WorldBackup 3.0.0 ungated commands/no scheduler)
+  - `gla` and `slipstream` (client-only external references; W-74 decision to
+    remove both for rights simplicity)
+- Reverse-required-dependency scan found no project requiring any of the four
+  removed project ids.
+- Updated `research/candidate-trials/build_mod_registry.py`: added removed
+  entries for `pantographsandwires-neoforge-1.21.1-beta-0.2.3-C6.jar` and
+  `worldbackup-3.0.0.jar`, added `REMOVED_EXTRA` rows for GLA/Slipstream, added
+  `fastasyncbackups` to `REMOVED_SLUG`, and removed GLA/Slipstream from
+  `DIRECT_FILES`; regenerated CSVs (registry 792 rows; pack rows 645 → 641;
+  `removed` rows 64 → 68; no missing/extra pack files).
+- Rebuilt artifact set `/var/opencode-tmp/w76-20261218/`:
+  - `pair/client.mrpack` 48,878,771 bytes SHA-256
+    `fe281b57c61ad3125eacffc373c12e9ed6414126380a3b36f301e2623009ec8f`
+  - `pair/server.mrpack` 48,857,195 bytes SHA-256
+    `78f66c97f9e6a5395449a3a7cb6dff3c9753639b0d3d68c0298a8baa7043ef27`
+  - `server.zip` 1,732,825,066 bytes (596 server mods, 1,153 entries) SHA-256
+    `d4997118c73eee5e784c94157e8b82ae49bab3099160ad03e06be7afce179c0d`
+
+### Verification
+
+- Fresh/restart extracted test copy: launch `2026-12-18T08:24:28Z` -> Done
+  `08:27:17Z` (`Done (53.734s)`); restart `08:27:34Z` -> Done `08:30:03Z`
+  (`Done (30.962s)`); both clean stop exit 0 (`stopping=yes`,
+  `chunks_saved=yes`), Tailcraft ready, 25 DFC compiles each, no
+  `cache/c2me-dfc`.
+- Target JAR/log references: 0 in fresh/restart logs; no target paths in
+  client/server mrpack indexes; no target JARs in server ZIP (596 mods).
+- Regression metrics unchanged: Every Compat recipe-template errors 0,
+  Spelunkery override failures 0, loot errors 0, Continuum recipe errors 0.
+- Private override inputs and `overrides.sha256` were unchanged by this
+  mod-removal batch.

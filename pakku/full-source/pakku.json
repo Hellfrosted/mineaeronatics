@@ -547,10 +547,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "fastasyncbackups": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "complementary-reimagined": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -888,10 +884,6 @@
       "update_strategy": "NONE"
     },
     "fusion-connected-textures": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-pantographs-and-wires": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -2309,14 +2301,6 @@
     },
     "thief": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "gla": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "slipstream": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     }
   }

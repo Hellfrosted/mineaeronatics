@@ -46,9 +46,11 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-11 Isolate/reproduce the HostileSkies Lookout + Sable/LocoNautics
   entity-collision watchdog stall** from the 2026-12-16 LAN session; do not call
   that pair gameplay-clean. See [known limits](../research/archive/snapshots-2026-12.md#create-cablecars-railways-untold-removal-2026-12-16).
-- [ ] **W-12 Remove Create: Pantographs & Wires 1.21.1-beta-0.2.3-C6**
-  (overlaps Train Parts 0.7.0 catenary) — owner decision 2026-12-18: remove
-  from the pack; execution/rebuild pending.
+- [x] **W-12 Remove Create: Pantographs & Wires 1.21.1-beta-0.2.3-C6**
+  (overlaps Train Parts 0.7.0 catenary) — removed from `pakku.json` and
+  `pakku-lock.json` on 2026-12-18; rebuilt artifacts/boots have 596 server mods
+  and no Pantographs references. Evidence:
+  [owner-approved removals](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18).
 - [ ] **W-13 Exercise Train Parts 0.7.0 catenary/electrification and retained
   train mods in gameplay**; only load verification exists.
 - [ ] **W-14 Review Create Aviate, SeedGen Vulkanite and Caves Reflowing** stay
@@ -70,12 +72,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   copied off-instance, and restored into a fresh same-build server dir; marker
   block + command storage persisted, old server/world kept for rollback
   ([evidence](../research/archive/snapshots-2026-12.md#world-backup-restore-2026-12-18)).
-- [ ] **W-18 Remove Fast Async Backups (WorldBackup 3.0.0) for now**:
-  confirmed statically — `/backup` and `/backuplimit` have no permission gate,
-  config contains only `backupLimit`, and no scheduler exists (receipt:
-  `/var/opencode-tmp/receipt-w18.md`). Owner decision 2026-12-18: remove for
-  now and rely on off-instance backups until a gated replacement is chosen;
-  removal/rebuild pending.
+- [x] **W-18 Remove Fast Async Backups (WorldBackup 3.0.0) for now** —
+  confirmed statically `/backup` and `/backuplimit` had no permission gate,
+  config contained only `backupLimit`, and no scheduler existed (receipt:
+  `/var/opencode-tmp/receipt-w18.md`). Removed from `pakku.json` and
+  `pakku-lock.json` on 2026-12-18; rebuilt boots have no WorldBackup JAR or
+  log references. Evidence:
+  [owner-approved removals](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18).
 - [x] **W-19 CVE-2026-114938 server mitigation**: the server ZIP template
   already ships `-XX:-UseBASE64Intrinsics` ([`build-server-zip.py`](../AGENTS.md#build-server-zip.py) line 101);
   verified `UseBASE64Intrinsics = false` on installed Java 21 and 25
@@ -239,8 +242,8 @@ upstream items remain watch-only.
   decisions 2026-12-18: keep copied ARR/custom/unspecified overrides
   private-only until permissions; change `mineaero-core` metadata to LGPL-3.0
   to match the repository root license; publish via platform modpack references
-  only, not a bundled public server ZIP; remove both client-only GLA and
-  Slipstream. Record:
+  only, not a bundled public server ZIP; GLA and Slipstream removed 2026-12-18
+  ([evidence](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18)). Record:
   [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 
 ## P4 — deferred product/candidate items

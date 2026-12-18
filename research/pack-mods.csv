@@ -72,7 +72,6 @@ Performance,,FastFurnace,fastfurnace,9X0318ev,modrinth,pqj92Yco,BOTH,yes,in-pack
 Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,N3onEiRR,BOTH,yes,in-pack,row 324; receipt in candidate-trials.md
 Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row 321; receipt in candidate-trials.md
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials.md
-Performance,,GLA,gla,I8Eiesvj,modrinth,3y0lo8dU,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,GPUBooster,gputape,5CTSrY8X,modrinth,jJBnRYkf,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
 Performance,,Immersive Optimization,immersive-optimization,vNZgQmjg,modrinth,8pYXaw9M,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -89,7 +88,6 @@ Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,catqAAa
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,q7ekDWvQ,BOTH,yes,in-pack,row 605; receipt in candidate-trials.md
 Performance,,Redirected,redirected,hhnR8xqU,modrinth,BBhXDhmh,BOTH,yes,in-pack,row 606; receipt in candidate-trials.md
 Performance,,Saturn,saturn,2eT495vq,modrinth,V5lIEjKs,BOTH,yes,in-pack,row 611; receipt in candidate-trials.md
-Performance,,Slipstream,slipstream,XDGYMuZ6,modrinth,cWsuowVF,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
 Performance,,Structure Layout Optimizer,structure-layout-optimizer,ayPU0OHc,modrinth,cn0D1llp,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,thaumaturge-optimization,thaumaturge-optimization,1796128,curseforge,CF 10342544,BOTH,yes,in-pack,row 116; receipt in candidate-trials.md
 Performance,,Veil Bonk,veil-bonk,uS8gMGuE,modrinth,WLqv0cLZ,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -262,7 +260,6 @@ Content,,Exposure,exposure,,,tjX0GpFW,BOTH,yes,in-pack,row 317
 Content,,Extreme Sound Muffler,extreme sound muffler,363363,curseforge,CF 10188149,BOTH,yes,in-pack,row 193; receipt in candidate-trials.md
 Content,,Farmer's Delight,farmers-delight,,,XTVZDOol,BOTH,yes,in-pack,row 318
 Content,,Farmer's Pizzeria,farmers-pizzeria,L4BVXQ8I,modrinth,gBsjDqcT,BOTH,yes,in-pack,row 557; receipt in candidate-trials.md
-Content,,fastasyncbackups,fastasyncbackups,,,9MexhgnS,SERVER,yes,in-pack,row 7
 Content,,Ferrite Core,ferrite-core,,,x7kQWVju,BOTH,yes,in-pack,row 325
 Content,,flerovium,flerovium,,,fCSfXd4K,CLIENT,yes,in-pack,row 175
 Content,,Forcemaster (RPG Series Plus),forcemaster-rpg-class,K3yHebFL,modrinth,6Kq3jVnt,BOTH,yes,in-pack,row 562; receipt in candidate-trials.md
@@ -504,7 +501,6 @@ Cosmetics & Visuals,Create,Create: Framed,create-framed,15fFZ3f4,modrinth,yioQUG
 Cosmetics & Visuals,Create,Create: Gears n' Kinetics,gears-n-kinetics,gEWECBVL,modrinth,qr9hMBnj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Cosmetics & Visuals,Create,Create: Geology,create-geology,RyBM5Kmd,modrinth,fEowlQGd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Mixed Casing,create-mixed-casing,wMgXLrSd,modrinth,xo79epr6,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
-Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wires,VzdCnMqW,modrinth,CbRqaEft,BOTH,yes,in-pack,row 137; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: TFMG Community Edition,tfmg-community-edition,hC1xYvnS,modrinth,o8aSx7yp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Vibrant Vaults,create-vibrant-vaults,hddN8ksR,modrinth,t17qYXjn,BOTH,yes,in-pack,row 133; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Steam 'n' Rails Neoforge,create-steam-n-rails-1.21.1,L3Jv0QZI,modrinth,czVeSmZo,BOTH,yes,in-pack,row 182; receipt in candidate-trials.md

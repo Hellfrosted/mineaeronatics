@@ -78,7 +78,7 @@ Performance,,FastLeafDecay,fastleafdecay,FnE6S0Zk,modrinth,N3onEiRR,BOTH,yes,in-
 Performance,,FastSuite,fastsuite,roccmqou,modrinth,OQZRQcDM,BOTH,yes,in-pack,row 321; receipt in candidate-trials.md
 Performance,,FastWorkbench,fastworkbench,5NYPwQRn,modrinth,IwciHwPN,BOTH,yes,in-pack,row 322; receipt in candidate-trials.md
 Performance,,FTB Quests Optimizer,ftb-quests-optimizer,oPwMsrcf,modrinth,T0bGa7Hg,BOTH,no,trial-passed,row 563; receipt in candidate-trials.md
-Performance,,GLA,gla,I8Eiesvj,modrinth,3y0lo8dU,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
+Performance,,GLA,gla,I8Eiesvj,modrinth,3y0lo8dU,CLIENT,no,removed,user directive 2026-12-18: remove client-only external reference (W-74 rights)
 Performance,,GPUBooster,gputape,5CTSrY8X,modrinth,jJBnRYkf,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Graphene,graphene,rmZ2S4Yi,modrinth,tJWeR9F1,BOTH,no,removed,user directive 2026-12-16: remove Graphene (redundant particle/entity optimizations)
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
@@ -102,7 +102,7 @@ Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,catqAAa
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,q7ekDWvQ,BOTH,yes,in-pack,row 605; receipt in candidate-trials.md
 Performance,,Redirected,redirected,hhnR8xqU,modrinth,BBhXDhmh,BOTH,yes,in-pack,row 606; receipt in candidate-trials.md
 Performance,,Saturn,saturn,2eT495vq,modrinth,V5lIEjKs,BOTH,yes,in-pack,row 611; receipt in candidate-trials.md
-Performance,,Slipstream,slipstream,XDGYMuZ6,modrinth,cWsuowVF,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-16 (user request: optional macOS client)
+Performance,,Slipstream,slipstream,XDGYMuZ6,modrinth,cWsuowVF,CLIENT,no,removed,user directive 2026-12-18: remove client-only external reference (W-74 rights)
 Performance,,Smart Particles,smart-particles,l8rWP4Tc,modrinth,bsUPkcRL,CLIENT,no,hold,row 615
 Performance,,Sodium Extra,sodium extra,PtjYWJkn,modrinth,kOFSRP3C,CLIENT,no,hold,row 186
 Performance,,Sound Culling,sound-culling,sFgqI5oP,modrinth,slFd6BMg,CLIENT,no,hold,row 620
@@ -320,7 +320,7 @@ Content,,Extra Recipe,extra recipe,,,wBRCRiHK,,no,pending,row 660
 Content,,Extreme Sound Muffler,extreme sound muffler,363363,curseforge,CF 10188149,BOTH,yes,in-pack,row 193; receipt in candidate-trials.md
 Content,,Farmer's Delight,farmers-delight,,,XTVZDOol,BOTH,yes,in-pack,row 318
 Content,,Farmer's Pizzeria,farmers-pizzeria,L4BVXQ8I,modrinth,gBsjDqcT,BOTH,yes,in-pack,row 557; receipt in candidate-trials.md
-Content,,fastasyncbackups,fastasyncbackups,,,9MexhgnS,SERVER,yes,in-pack,row 7
+Content,,fastasyncbackups,fastasyncbackups,,,9MexhgnS,,no,removed,user directive 2026-12-18: remove until permission-gated/scheduled backup replacement
 Content,,fastasyncworldsave mod,fastasyncworldsave mod,951499,curseforge,CF 6935204,SERVER,no,trial-passed,row 467; receipt in candidate-trials.md
 Content,,Ferrite Core,ferrite-core,,,x7kQWVju,BOTH,yes,in-pack,row 325
 Content,,flerovium,flerovium,,,fCSfXd4K,CLIENT,yes,in-pack,row 175
@@ -621,7 +621,7 @@ Cosmetics & Visuals,Create,Create: Framed,create-framed,15fFZ3f4,modrinth,yioQUG
 Cosmetics & Visuals,Create,Create: Gears n' Kinetics,gears-n-kinetics,gEWECBVL,modrinth,qr9hMBnj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Cosmetics & Visuals,Create,Create: Geology,create-geology,RyBM5Kmd,modrinth,fEowlQGd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Mixed Casing,create-mixed-casing,wMgXLrSd,modrinth,xo79epr6,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
-Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wires,VzdCnMqW,modrinth,CbRqaEft,BOTH,yes,in-pack,row 137; receipt in candidate-trials.md
+Cosmetics & Visuals,Create,Create: Pantographs & Wires,create-pantographs-and-wires,VzdCnMqW,modrinth,CbRqaEft,BOTH,no,removed,user directive 2026-12-18: remove overlap with Train Parts 0.7.0 catenary
 Cosmetics & Visuals,Create,Create: TFMG Community Edition,tfmg-community-edition,hC1xYvnS,modrinth,o8aSx7yp,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Cosmetics & Visuals,Create,Create: Vibrant Vaults,create-vibrant-vaults,hddN8ksR,modrinth,t17qYXjn,BOTH,yes,in-pack,row 133; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Modern Train Parts,create-modern-train-parts,YlOA6mdQ,modrinth,l2cuppxH,BOTH,no,removed,user directive 2026-12-16: train consolidation (pantograph role now in Create Train Parts 0.7.0)

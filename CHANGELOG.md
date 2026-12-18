@@ -1,5 +1,14 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, owner-approved removals):** Removed Create:
+  Pantographs & Wires, Fast Async Backups (WorldBackup 3.0.0), and client-only
+  GLA/Slipstream from the Pakku manifest/lock (579 → 575 projects), updated
+  registry CSVs (pack rows 645 → 641) and removed entries (64 → 68), and rebuilt
+  pair/ZIP (596 server mods). Fresh `Done (53.734s)` / restart `Done (30.962s)`
+  clean boots with no target JAR/log references; Every Compat/Spelunkery/loot/
+  Continuum errors 0, 25 DFC compiles each, no `cache/c2me-dfc`.
+  [Receipt](research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-75 Dawn of Time recipe templates):** Added
   8 locally authored `dawnoftimebuilder:recipe/oak_*` shaped recipe templates
   (`planks_plate`, `planks_edge`, `pergola`, `lattice`, `beam`, `wall`,

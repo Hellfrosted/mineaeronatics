@@ -185,6 +185,8 @@ REMOVED = {
     "createfood-neoforge-1.21.1-3.2.0.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
     "extradelight-2.7.2.jar": "user directive 2026-12-16: perf cut for <=8 GB client heap (food footprint)",
     "backportedspellbooks-0.1.2.jar": "removed 2026-12-16: calls removed VanillaBackport ModItems class (0.1.2 API mismatch; no newer addon file)",
+    "pantographsandwires-neoforge-1.21.1-beta-0.2.3-C6.jar": "user directive 2026-12-18: remove overlap with Train Parts 0.7.0 catenary",
+    "worldbackup-3.0.0.jar": "user directive 2026-12-18: remove until permission-gated/scheduled backup replacement",
 }
 
 REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible after removal
@@ -257,6 +259,34 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         detail="2026-12-14: dropped dangling shim pin (requires removed shipregistry)",
         file="mineaero-shipregistry-shim-1.0.0.jar",
     ),
+    "gla": dict(
+        category="Performance",
+        parent_mod="",
+        name="GLA",
+        slug="gla",
+        project_id="I8Eiesvj",
+        source="modrinth",
+        version_pin="3y0lo8dU",
+        side="CLIENT",
+        in_pack="no",
+        status="removed",
+        detail="user directive 2026-12-18: remove client-only external reference (W-74 rights)",
+        file="gla-1.2.0.jar",
+    ),
+    "slipstream": dict(
+        category="Performance",
+        parent_mod="",
+        name="Slipstream",
+        slug="slipstream",
+        project_id="XDGYMuZ6",
+        source="modrinth",
+        version_pin="cWsuowVF",
+        side="CLIENT",
+        in_pack="no",
+        status="removed",
+        detail="user directive 2026-12-18: remove client-only external reference (W-74 rights)",
+        file="slipstream-1.21.1-neoforge-0.2.0.jar",
+    ),
 }
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
     "electroenergetics-1.21.1-1.1.4.jar": "direct add 2026-12-13",
@@ -293,8 +323,6 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "chalk-chars-1.0.1.jar": "direct add 2026-12-16 (user request)",
     "sootychimneys-neoforge-1.3.5.jar": "direct add 2026-12-16 (user request)",
     "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
-    "gla-1.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
-    "slipstream-1.21.1-neoforge-0.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {
@@ -329,6 +357,7 @@ REMOVED_SLUG = {
     "handcrafted": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
     "moreculling": REMOVED["moreculling-neoforge-1.21.1-1.0.11.jar"],
     "visual-workbench": REMOVED["VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar"],
+    "fastasyncbackups": REMOVED["worldbackup-3.0.0.jar"],
 }
 
 
