@@ -190,7 +190,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   parents fixed; verified clean fresh/restart boots with those log errors at 0.
 - [ ] **W-53 KubeJS `create:wrench_pickup` bad ref** — `create_delete_and_repeat`
   1.3.0 tag references nonexistent `create_delete_and_repeat:copper_coghweel`
-  (drops the whole tag); report upstream and/or add a safe tag fix.
+  (drops the whole tag). An OpenLoader tag `remove` overlay with empty `values`
+  parsed but did not clear the missing-ref error in a fresh boot, so a fix needs
+  upstream or a full merged replacement tag (15 mods contribute entries).
 - [ ] **W-54 IDAS Ice-and-Fire compat data** — 5 chest tables and
   `idas:dread_citadel` spawner reference absent `iceandfire:*` entries; decide
   upstream gating vs override/removal.
