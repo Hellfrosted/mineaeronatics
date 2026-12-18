@@ -1,5 +1,9 @@
 # Changelog
 
+- **Repo tooling (2026-12-18):** Removed the GitHub Actions validation workflow
+  (`.github/workflows/validate.yml`); the local verification fence remains the
+  single gate and is unchanged.
+
 - **Private snapshot (2026-12-18, W-74 mineaero-core license metadata):**
   Changed `mineaero-core` `META-INF/neoforge.mods.toml` from `MIT` to
   `LGPL-3.0-or-later` to match the repository root README/LICENSE (only that

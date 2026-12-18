@@ -1,4 +1,4 @@
-"""The verification fence: one check definition shared by contributors, CI and tests."""
+"""The verification fence: one check definition shared by contributors and tests."""
 import argparse
 import io
 import subprocess
@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# One definition, several surfaces: `python3 tools/check.py` locally, the same
-# command in CI, and `run()` with injected checks in the unit tests.
+# One definition, several surfaces: `python3 tools/check.py` locally and
+# `run()` with injected checks in the unit tests.
 CHECKS = (
     ('ruff', (sys.executable, '-m', 'ruff', 'check', 'tools', 'tests',
               'pakku', 'server-baseline/install.py')),

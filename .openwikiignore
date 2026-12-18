@@ -9,7 +9,6 @@
 !/defaultconfigs/README.md
 !/tools/*.py
 !/tests/*.py
-!/.github/workflows/validate.yml
 !/pakku/full-source/*.json
 !/pakku/full-source/overrides.sha256
 !/overrides/config/generatoraccelerator2/compat.toml

@@ -25,7 +25,7 @@ The [Pakku lock](../pakku/full-source/pakku-lock.json) targets Minecraft 1.21.1 
 <!-- openwiki: broken internal link [../AGENTS.md#build-and-install-a-private-snapshot] heading anchor "build-and-install-a-private-snapshot" does not exist in "../AGENTS.md". Fix the href or restore the target, then delete this comment. -->
 - [Build and install a private snapshot](../AGENTS.md#build-and-install-a-private-snapshot): private `overrides/` references, projected MRPACKs, and the server ZIP built from the server MRPACK.
 <!-- openwiki: broken internal link [../AGENTS.md#contributing] heading anchor "contributing" does not exist in "../AGENTS.md". Fix the href or restore the target, then delete this comment. -->
-- [Contribute and run checks](../AGENTS.md#contributing): from the repo root, run `python3 tools/check.py --self-test` then `python3 tools/check.py`; CI runs the same fence in [validate.yml](../.github/workflows/validate.yml).
+- [Contribute and run checks](../AGENTS.md#contributing): from the repo root, run `python3 tools/check.py --self-test` then `python3 tools/check.py`.
 <!-- openwiki: broken internal link [../AGENTS.md#pack-catalog-and-work-orders] heading anchor "pack-catalog-and-work-orders" does not exist in "../AGENTS.md". Fix the href or restore the target, then delete this comment. -->
 - [Playtest priorities and known issues](../AGENTS.md#pack-catalog-and-work-orders) · [Research and evidence index](../research/README.md) · [Private archive receipts](../docs/release-snapshot.md)
 <!-- openwiki: broken internal link [../research/archive/nov-2026-receipts.md#w9-tailcraft-port-evidence] file "../research/archive/nov-2026-receipts.md" does not exist. Fix the href or restore the target, then delete this comment. -->

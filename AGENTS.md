@@ -53,7 +53,7 @@
 * Review the [Pakku manifest, lock, export exceptions and checksums](pakku/full-source/) together. Keep private inputs, credentials, saves and build outputs out of Git. Put shared ignore rules in [.gitignore](.gitignore), not local excludes; follow [.gitattributes](.gitattributes) for line endings.
 * Test affected client or server behavior in a fresh instance on the agent machine; reserve the workstation for final human playtesting. A clean boot proves almost nothing: gameplay, terrain, multiplayer and performance can still be broken; local rendered joins and command-driven motion are not human flight tests.
 * **Minecraft Modding Tools (`mmt`):** use the source checkout, never published release binaries (releases can lag source). Current agent-machine checkout: `/home/debian/dev/minecraft-modding-tools`; update with `git -C /home/debian/dev/minecraft-modding-tools fetch origin && git -C /home/debian/dev/minecraft-modding-tools pull --ff-only`, then build with `./mmt package` (record the built `build/distributions/mmt.jar` size and checksum). Build with Java 25; CLI use needs JDK 17+ and repo dev tests need Bun 1.4.5. Use `mmt` (`start-check`, `pack-check`, `mixin-check`, `data-check`, `compile`, `fast`, `why`, `perf`, source/loader checks) as a supplementary diagnostic wrapped in [`receipt.py`](#receipt.py); it does not replace fresh client/server tests, gameplay/load checks, or the distribution gate. Its heavy JVM launches must use the runtime gate below. Repo skill `minecraft-modding-tools` (`/skill:minecraft-modding-tools`) carries the invocation workflow and rules.
-* From the repo root, using the Ruff version pinned in [CI](.github/workflows/validate.yml):
+* From the repo root, using Ruff 0.17.5:
 
 ```sh
 python3 tools/check.py --self-test
