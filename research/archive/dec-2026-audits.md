@@ -4076,3 +4076,90 @@ only in known classloading noise (Sophisticated Core's client-only
 dist-cleaner target class name changed, the pre-existing `highlight` path
 warning, and MixinHelper field warnings). `tools/check.py --self-test` and the
 full fence passed before commit.
+
+<!-- added 2026-12-18: W-80 config audit follow-up fixes -->
+
+<a id="config-audit-fixes-2026-12-18"></a>
+## Config audit follow-up fixes — 2026-12-18
+
+Applied the deliberate-config audit dispositions (audit workbook:
+`analysis/config-audit/`). Changes were made to tracked references, the private
+Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
+`pakku/full-source/overrides.sha256`, then the pair/ZIP was rebuilt and booted.
+
+- **Thaumaturge:** `overrides/config/thaumaturge-common.toml`
+  `world.taintedLandsStartingFlux` restored 1.0 → 0.35 (pinned 1.1.1 default
+  per the file's own `# Default:` comment and `javap`; the 1.0 value was the
+  1.1.0 default and leaked through the 1.1.1 update).
+- **Create: Connected:** `overrides/config/create_connected-common.toml`
+  restored the three undocumented genesis toggles to mod defaults:
+  `features.empty_fan_catalyst`, `features.redstone_link_wildcard` and
+  `features.six_way_gearbox` false → true (pinned 1.3.4 `CFeatures` defaults are
+  true). The documented copycat disables (9 features + `feature_categories.copycats`)
+  remain.
+- **spark:** removed the inert `useOsTmpDir` key from
+  `overrides/config/spark/config.json` (pinned 1.10.124 reads only the JVM
+  system property) and added `-Dspark.useOsTmpDir=true` to `USER_JVM_ARGS` in
+  `tools/build-server-zip.py` for dedicated servers. Client instances need the
+  same manual JVM argument if OS-temp spark files are wanted; spark's default
+  temp location applies otherwise.
+- **ModernFix:** replaced the stale 5.27.27 option header in
+  `overrides/config/modernfix-mixins.properties` with the pinned 5.28.0
+  generated file (93 options), retaining the two true overrides
+  (`dynamic_resources`, `faster_item_rendering`).
+- **Removed dead override:** `overrides/config/everycomp-hazardous.toml`
+  contained only pinned 2.11.64 defaults after the Rechiseled purge; removed
+  from tracked overrides, private mirror and `overrides.sha256`.
+- **Documented retained deviations:** Quark `tweaks.Double Door Opening` (+ its
+  two options) stays false because the in-pack Serilum Double Doors mod
+  (research/pack-mods.csv row 295) provides the same behavior; Tectonic
+  `global_terrain.elevation_boost=0.05` (default 0.0) stays as deliberate
+  mountain terrain tuning; KubeJS `auth=""` stays deliberately empty/fail-closed
+  while `enabled=false` because the pinned `WebServerProperties.load()` would
+  otherwise generate and rewrite a random token on every load (if the editor
+  server is enabled, set a chosen token).
+- **Doc/notice corrections:** `licenses/OVERRIDE-NOTICES.md` updated Create:
+  Connected 1.3.3 → 1.3.4 references/source tag and loot-table JAR hash,
+  Sparse Structures removed-spread-factor claim, Tectonic rationale, KubeJS
+  auth rationale, and override counts (`432` overrides, `457` sha entries;
+  `34` direct config files). `research/distribution.md` counts/client-reference
+  row/notice hash updated; `research/power-balance.md#config-audit-2026-12-13`
+  superseded note added; `docs/work-order.md` W-20 title/body corrected and
+  W-80 added; `research/aeronautics-physics.csv` coaxial rotor values corrected
+  to 60.98 / 85.18; `CHANGELOG.md` entry added.
+
+### Verification
+
+- `python3 tools/validate-pack.py`: `export pins and override checksums valid`;
+  private mirror checked with `sha256sum --check --strict` after copying the
+  changed files and removing `everycomp-hazardous.toml`.
+- `tools/check.py --self-test` and the full fence passed (Ruff 0.17.5, export
+  pins/checksums, CSV schemas, Pakku metadata, 70 unit tests).
+- Pair/ZIP rebuilt from private inputs under `tools/heavy-jvm.py`:
+  - `pair/client.mrpack` 38,774,023 bytes — SHA-256
+    `350bc4bd51f12c67cfbf3ff3e7ac4056bee35457b5d31e670335ccca993dd712`
+  - `pair/server.mrpack` 38,746,889 bytes — SHA-256
+    `7f26c440fd9922039cc7d73f366dc0ada8461d48b548557b333087880840fc9c`
+  - `server.zip` 1,674,289,329 bytes — SHA-256
+    `50400d4160ee23851ce5ae413fbc23bbb285ed96c19837b040b02da80ffd79bf`
+    (586 server mods, 1,143 entries, 1,674.3 MB); artifacts retained at
+    `/var/opencode-tmp/cfgfix2-20261218/`.
+- Fresh extracted `server.zip` (isolated test copy, EULA accepted by the
+  agent, Java 21, `-Xmx8G`, host voicechat port 24455 because an unrelated
+  long-running server holds UDP 24454): `Done (84.360s)`, `Saved the game`,
+  clean `Stopping server`, exit 0. Restart boot on the same directory with
+  Java 25: `Done (27.670s)`, saved, clean stop, exit 0; world `level.dat`
+  persisted. Both logs had 0 failed-start, 0 missing mandatory dependencies,
+  0 recipe parse errors, 0 server-tick exceptions, and one `Can't keep up`
+  warning during settle/save (baseline pack logs had 0; no config-related
+  error appeared).
+- Packed configs verified after both boots: `config/thaumaturge-common.toml`,
+  `config/create_connected-common.toml`, `config/spark/config.json`,
+  `config/modernfix-mixins.properties`, `kubejs/config/web_server.json` and
+  `user_jvm_args.txt` are byte-identical between the ZIP and the persisted
+  server copy; `everycomp-hazardous.toml` is absent from the ZIP and generated
+  at the 2.11.64 defaults on boot; `user_jvm_args.txt` contains
+  `-Dspark.useOsTmpDir=true`. Receipt:
+  `/var/opencode-tmp/cfgfix2-20261218/receipt-configfix.md`.
+- Client construction/in-world verification was not run; W-07/W-49 client
+  smoke remains the open check for the client-side config effects.

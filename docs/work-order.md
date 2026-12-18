@@ -108,7 +108,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   verified `UseBASE64Intrinsics = false` on installed Java 21 and 25
   (`/var/opencode-tmp/receipt-w19.md`). Existing extracted servers must be
   updated separately; client-side launch args tracked in W-48.
-- [x] **W-20 Chunksmith tuned throttle values live-load at 6 GB** — 5.1.1
+- [x] **W-20 Chunksmith default throttle values live-load at 6 GB** — 5.1.1
   defaults with LOD disabled passed a bounded 180 s `/cs radius 512`/`/cs
   start` pregen on a fresh 6 GB server: 3,186/4,225 chunks processed (3,137
   newly generated, ~17.4 new cps avg, 21.2 cps final), throttle narrowed
@@ -157,6 +157,8 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   25 DFC compiles each, Tailcraft ready, clean stops. Registry CSVs regenerated
   (794/633 rows). Evidence:
   [batch mod updates](../research/archive/dec-2026-audits.md#batch-mod-updates-2026-12-18).
+
+- [x] **W-80 Config audit follow-up fixes (2026-12-18)** — applied the deliberate-config audit dispositions: restored Thaumaturge `world.taintedLandsStartingFlux` to pinned 1.1.1 default 0.35 (unintended 1.1.0 carry-over) and Create: Connected `empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox` to default true; moved spark `useOsTmpDir` from inert config JSON to the server JVM property `-Dspark.useOsTmpDir=true`; refreshed ModernFix's stale 5.27.27 comment header to the 5.28.0 generated file; removed the all-default `everycomp-hazardous.toml` override; documented the retained Quark double-door disable (Serilum Double Doors in-pack), Tectonic `elevation_boost=0.05` and KubeJS empty `auth` fail-closed choices; corrected Create: Connected/Sparse/Tectonic/KubeJS notices and stale counts/docs. Tracked overrides, private mirror and `overrides.sha256` synced; pair/ZIP rebuilt; fresh and restart dedicated boots clean. Evidence: [config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
 

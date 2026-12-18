@@ -36,7 +36,7 @@
 	#Flux a freshly generated Tainted Lands chunk starts with, as a multiple of its base aura. The tainted nodes and seeds there feed on it. 0 leaves Tainted Lands dormant until flux reaches them.
 	# Default: 0.35
 	# Range: 0.0 ~ 10.0
-	taintedLandsStartingFlux = 1.0
+	taintedLandsStartingFlux = 0.35
 	#Allows deep, exposed Flux Goo to fester into a taint seed.
 	taintFromFlux = true
 	#Allows physical Flux Goo and Gas to slowly turn into Aura Flux below a cap in their chunk, consuming the converted waste.

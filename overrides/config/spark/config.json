@@ -2,6 +2,5 @@
   "_header": "spark configuration file - https://spark.lucko.me/docs/Configuration",
   "backgroundProfiler": false,
   "backgroundProfilerEngine": "java",
-  "disableResponseBroadcast": true,
-  "useOsTmpDir": true
+  "disableResponseBroadcast": true
 }

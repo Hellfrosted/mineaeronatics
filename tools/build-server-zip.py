@@ -99,6 +99,9 @@ USER_JVM_ARGS = """# JVM arguments for the dedicated server.
 -Xmx8G
 # Interim Java4Shell (CVE-2026-114938) mitigation for OpenJDK HotSpot.
 -XX:-UseBASE64Intrinsics
+# spark 1.10.124 reads its temp-dir switch only from this system property, not from
+# config/spark/config.json; keep spark temp files in the OS temp directory.
+-Dspark.useOsTmpDir=true
 """
 
 

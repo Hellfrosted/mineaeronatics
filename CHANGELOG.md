@@ -1,5 +1,7 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-80 config audit follow-up fixes):** restored Thaumaturge `taintedLandsStartingFlux` 1.0 → 0.35 (pinned 1.1.1 default) and Create: Connected `empty_fan_catalyst`/`redstone_link_wildcard`/`six_way_gearbox` to default `true`; removed spark's inert `useOsTmpDir` JSON key and added `-Dspark.useOsTmpDir=true` to the server start JVM args; refreshed ModernFix's stale 5.27.27 header to the 5.28.0 generated file; removed the all-default `everycomp-hazardous.toml` override; documented retained Quark double-door, Tectonic terrain-boost and KubeJS empty-auth dispositions; corrected Create: Connected 1.3.4 / Sparse Structures / Tectonic / KubeJS notices and stale power-balance/W-20/distribution counts. Pair/ZIP rebuilt (client.mrpack 38,774,023 bytes, server.mrpack 38,746,889 bytes, server.zip 1,674,289,329 bytes, 586 mods/1,143 entries; SHA-256 `50400d41…`). Fresh `Done (84.360s)` / restart `Done (27.670s)` dedicated boots: saved, clean stop, exit 0; packaged configs byte-match post-boot files. [Receipt](research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-79 batch mod updates):** Updated 34 pins
   requested from the 2026-12-18 update table: 31 Modrinth release/beta pins
   (including Just Enough Resources 1.6.0.57 → 1.6.0.66 alpha, Jade 15.11.0

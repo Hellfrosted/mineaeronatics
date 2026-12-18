@@ -121,6 +121,8 @@ Performance/server mods checked against upstream guidance; shipped configs live 
   If added later, start from its hosted-pack defaults (modpack-host on server,
   client syncs; see the trial config in the retired intake harness).
 
+2026-12-18 correction (config audit follow-up): this dated snapshot is superseded for three items — spark now ships `overrides/config/spark/config.json` (`backgroundProfiler=false`, `backgroundProfilerEngine=java`, `disableResponseBroadcast=true`; `useOsTmpDir` moved to the server JVM property `-Dspark.useOsTmpDir=true`); ModernFix has only `mixin.perf.dynamic_resources=true` and `mixin.perf.faster_item_rendering=true` overrides (the `ingredient_item_deduplication` line was removed in `1b28abc`); Chunksmith throttle values and `dispatchMaxConcurrent=200` are pinned 5.1.1 defaults with only `worldEnterPregen=false` and `lodEnabled=false` changed. See [config audit follow-up fixes](archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
+
 Power-method config knobs are listed per row in the CSV (`config_knob`); no gameplay
 power values were retuned by this audit — proposals belong in playtest, using the
 scores above to compare before/after.

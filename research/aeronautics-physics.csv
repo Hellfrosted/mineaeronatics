@@ -15,7 +15,7 @@ Thrust,Create Propellers,industrialIronPropellerThrust/Airflow,3.0 / 0.18,same,i
 Thrust,Create Propellers,netheritePropellerThrust/Airflow,4.5 / 0.22,same,impact 10 SU,per-SU 2.51,pinned
 Thrust,Create Propellers,largePropellerThrust 5x5..13x13,8.0 / 15.68 / 25.92 / 38.72 / 54.08,same,thrust * speed; impacts 16..108 SU; airflow capped 0.25 all sizes,per-SU 2.79 at every size (53x raw thrust costs 36x copper SU),"pinned; 54x is paid in SU, not free"
 Thrust,Create Propellers,helicopterRotorThrust 5x5..13x13,7.0 / 13.72 / 22.68 / 33.88 / 47.32,same,as large propellers; impacts 14..94.6 SU,per-SU ~2.79,pinned
-Thrust,Create Propellers,coaxialRotorThrust 5x5..13x13,12.6 / 24.7 / 40.8 / ~57 / ~76 (config),same,counter-rotating pairs; impacts 24..162 SU,per-SU ~2.7-2.8,pinned
+Thrust,Create Propellers,coaxialRotorThrust 5x5..13x13,12.6 / 24.7 / 40.8 / 60.98 / 85.18 (config),same,counter-rotating pairs; impacts 24..162 SU,per-SU ~2.7-2.8,pinned
 Thrust,Create Propellers,ductedFanThrust/Airflow,2.0 / 0.20,same,impact 5 SU,per-SU 3.57 (best small-form factor),pinned
 Thrust,Create Propellers,tailRotorThrust / droneRotorThrust,1.5 / 0.8,same,impacts 4 / 1.5 SU,"control rotors, not lifters",pinned
 Thrust,Sable (core),getScaledThrust formula,-thrust * airflowScaling * airPressure,n/a (code),"airflowScaling = clamp((airflow + v.thrustDir)/airflow, 0, 1); pressure from dimension physics (altitude)",top speed cap = airflow value; thrust fades linearly to it,no knob; documented
