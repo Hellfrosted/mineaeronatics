@@ -330,10 +330,14 @@ upstream items remain watch-only.
 - [ ] **W-47 Tailcraft Sable UDP limitation**: owner decision 2026-12-18:
   TCP-only tunnel is not sufficient; add UDP support to the Tailcraft
   helper/upstream path for Sable game traffic.
-- [ ] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
-  Prism JVM args; owner decision 2026-12-18: add `-XX:-UseBASE64Intrinsics` to
-  the client launch/setup instructions and verify with
-  `-XX:+PrintFlagsFinal -version` (also verify the runtime).
+- [x] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
+  Prism JVM args; added `-XX:-UseBASE64Intrinsics` to the client setup
+  instructions (AGENTS Build and install Prism **Settings → Java → JVM
+  arguments** steps, runtime caveat, and README quick-start link), with the
+  exact `-XX:+PrintFlagsFinal -version` check. Verified installed Java
+  21.0.13.1 and 25.0.5.1 both report `bool UseBASE64Intrinsics = false
+  {product} {command line}`. Evidence:
+  [client CVE flag instructions](../research/archive/dec-2026-audits.md#w48-client-jvm-flag-2026-12-18).
 - [x] **W-49 Rebuild pair/ZIP and fresh + restart dedicated boot on current HEAD**
   — passed at Java 21 with data-pack fixes: fresh `Done (72.076s)`, restart
   `Done (33.153s)`, both clean stop exit 0; fixed log errors 0; hashes and caveats

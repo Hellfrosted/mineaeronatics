@@ -6,7 +6,7 @@ Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration an
 
 Quick starts, by mode:
 
-- **Build and install a snapshot:** [Build and install](AGENTS.md#build-and-install-a-private-snapshot)
+- **Build and install a snapshot:** [Build and install](AGENTS.md#build-and-install-a-private-snapshot) — client Prism instances must add `-XX:-UseBASE64Intrinsics` to the instance JVM arguments and verify it with `-XX:+PrintFlagsFinal -version` (see [runtime notes](AGENTS.md#java-runtimes)).
 - **Change the pack and run checks:** [Contributing](AGENTS.md#contributing)
 
 Then, in order:

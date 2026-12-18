@@ -3228,3 +3228,39 @@ remains under W-07 (workstation-only). Receipt:
   agent machine due to host RAM/OOM limits and the workstation-only client test
   boundary; it remains under W-07 on the user's workstation. No client-side
   claim is made from the dedicated boot alone.
+
+<a id="w48-client-jvm-flag-2026-12-18"></a>
+## Client CVE-2026-114938 JVM flag instructions (W-48, 2026-12-18)
+
+Status: applied the owner decision to add `-XX:-UseBASE64Intrinsics` to the
+client launch/setup instructions and verified the flag state on the supported
+Java runtimes. No pack archive or Prism JVM args file changed (the pack does
+not ship Prism configuration). Receipt: `/var/opencode-tmp/receipt-w48.md`.
+
+### Setup instructions and docs
+
+- `AGENTS.md` **Build and install** / **Runtime and server safety** now tell
+  Prism users to add `-XX:-UseBASE64Intrinsics` to the instance's
+  **Settings → Java → JVM arguments** before first launch (or use a vendor
+  build fixed for CVE-2026-114938), restart the instance, and verify the same
+  Java executable Prism uses (Java 21 or 25) with:
+  `<java> -XX:-UseBASE64Intrinsics -XX:+PrintFlagsFinal -version`, expecting
+  `bool UseBASE64Intrinsics = false {product} {command line}`.
+- `README.md` quick starts links to the setup/runtime notes and repeats the
+  client flag requirement.
+- No new anchors were added; `tests/test_docs.py` pinned anchors remain valid.
+
+### Runtime verification
+
+Receipt `receipt-w48.md` ran the client verification command on both installed
+supported runtimes:
+
+- `java-21-openjdk-amd64`: `openjdk version "21.0.13.1" 2026-11-17` —
+  `bool UseBASE64Intrinsics = false {product} {command line}`.
+- `java-25-openjdk-amd64`: `openjdk version "25.0.5.1" 2026-11-17` —
+  `bool UseBASE64Intrinsics = false {product} {command line}`.
+
+The flag is honored on both runtimes; a CVE-2026-114938-fixed vendor build
+remains an alternative, but users must still verify their actual Prism
+runtime rather than assume the launcher-selected Java. Client gameplay/join
+testing remains W-07 on the workstation.
