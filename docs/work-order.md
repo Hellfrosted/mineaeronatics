@@ -192,7 +192,8 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   validation; resolve exact source mapping and component rights.
 - [ ] **W-39 Copied config/data provenance**: Sparse Structures MIT/CC0,
   Tectonic incomplete MIT notice, Create: Connected comment/loot-table
-  obligations, ServerCore and newer datapacks; update notices and review.
+  obligations, ServerCore, newer datapacks, and the IDAS Ice-and-Fire
+  loot-table/spawner overrides; update notices and review.
 - [ ] **W-40 Embedded JARs**: review patched Alternate Current and every JAR in
   the runnable server ZIP as bundled material; include GLA ARR and Slipstream
   MIT notices in any future distribution review.
@@ -253,9 +254,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   restart dedicated boots had 0 wrench_pickup/copper_coghweel missing-ref or
   KubeJS errors. Evidence:
   [wrench_pickup tag fix](../research/archive/snapshots-2026-12.md#wrench-pickup-tag-fix-2026-12-18).
-- [ ] **W-54 IDAS Ice-and-Fire compat data** — 5 chest tables and
-  `idas:dread_citadel` spawner reference absent `iceandfire:*` entries; decide
-  upstream gating vs override/removal.
+- [x] **W-54 IDAS Ice-and-Fire compat data** — resolved via OpenLoader
+  overrides: five chest loot tables gated by `neoforge:mod_loaded iceandfire`
+  (original entries preserved) and the all-Ice-and-Fire `dread_citadel`
+  spawner list replaced with `{"mobs": []}`; tracked/private mirror and
+  checksums updated. Fresh + restart boots had 0 Ice-and-Fire loot/spawner
+  errors and clean stops. Evidence: [IDAS Ice-and-Fire gating](../research/archive/snapshots-2026-12.md#idas-ice-and-fire-gating-2026-12-18).
 - [x] **W-55 Create: Engineering (`createengenieering`) Curios defects** — fixed
   via filtered OpenLoader overrides: valid Curios 9.6.1 `clipboardslot.json`
   slot, corrected `suit.json` tag item id, and canonical

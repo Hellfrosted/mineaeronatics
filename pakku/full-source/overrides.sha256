@@ -263,6 +263,12 @@ b3208398d00c60104b6f4b5af35b0d077df2808d7164e6e71a1008118d2c94a5  .pakku/overrid
 1629ae2beaf85c17d8065a31fe74c286df82b3c671a2238effc2b055e6bc647b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/corundum_pane.json
 e3a3e084b8634dc971bf6566dd590c3fe8a2c35406fd843271dc9e66354a8f88  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/crystal_lamp.json
 5fe9f3dcb9c93ab4c1dc3331d8a207001d87d6afa9b34d9191899ac2181bca02  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/waxed_corundum.json
+f4f75f6922adbfefa0cb2217d5c483376bb93ae9b63c5ddb0c89e977237c9f1d  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/integrated_structure_spawners/dread_citadel.json
+2049c3907ff4e6dd147d2bef69a256405ccdbb8a393b0d322d0d00572da984f5  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel.json
+52318470a71f89e223c3207ae9c67ffcdf7a0a9864db3577edcc667d84a8a937  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel_library.json
+56a7bbcf6691c729b150029a2ec25bc5c1f44ab90ad6de60891d7ff3b298379c  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/dread_citadel/dread_citadel_throne.json
+7c6255590b57cd736a8bd425f7be3f4bf8e7436229b4b656eed493b03db19090  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/haunted_manor/if_haunted_manor.json
+1013388658dc39c6a5477f8928134c9915c133a02d20fc14ee0d6b82615af1b5  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/justenoughbreeding/recipe/transformation/netherexp/false_carcass.json
 7d5d798be8d3affbfeec8a14141f036e5108205e939f9e2f9870304598669898  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/recipe/dough.json
 c775315319242273c9d70cc6b01761f71ad861c97b0f68f96018cd0f80b2c453  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/moretraffic/recipe/light.json
@@ -271,7 +277,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-e018bce5d94f9147bd7b046ffbe3f4e9016e3d97ae8f73c944955e8968198f7d  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+d819b1ad22d5da16bb9645233fa7926d1b10852d439d28e7a59d1df11c71646d  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
 cbb6bc53cb0a8e5cecca3fc1d73e0b7b79d4f8d0c58b7810f6c258e40d6c45d9  .pakku/overrides/mods/mineaero_core-0.1.2.jar

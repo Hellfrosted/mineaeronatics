@@ -1,7 +1,7 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags)"
+    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS optional data)"
   },
   "filter": {
     "block": [
@@ -280,6 +280,30 @@
       {
         "namespace": "garnished",
         "path": "^recipe/dye_blowing/quark/purple/waxed_corundum\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^integrated_structure_spawners/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel_library\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel_throne\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/haunted_manor/if_haunted_manor\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/labyrinth/if_labyrinth_tomb\\.json$"
       },
       {
         "namespace": "integrated_api",

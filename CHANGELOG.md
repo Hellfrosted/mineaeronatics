@@ -1,5 +1,13 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-54 IDAS optional-compat gating):** Gated
+  IDAS 1.14.0's five Ice-and-Fire chest loot tables behind
+  `neoforge:mod_loaded iceandfire` and replaced the all-Ice-and-Fire
+  `dread_citadel` spawner list with an empty list via `minea-recipe-fixes`;
+  rebuilt pair/ZIP; fresh `Done (58.636s)` and restart `Done (31.606s)` clean
+  boots with 0 Ice-and-Fire loot/spawner parse errors, 25 DFC compiles each,
+  no `cache/c2me-dfc`. [Receipt](research/archive/snapshots-2026-12.md#idas-ice-and-fire-gating-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-16 NTGL listing cache):** Added
   `NtglConfigUtilsMixin` + `ListingCache` to `mineaero-core` 0.1.2 so NTGL
   3.2.0 lists `cc/equipment`/`cc/chassis` JSON once per reload instead of once

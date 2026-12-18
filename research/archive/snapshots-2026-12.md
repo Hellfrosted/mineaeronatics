@@ -2903,3 +2903,97 @@ Built from `/var/opencode-tmp/ntgl-fix-snapshot-20261218/`:
   gun/equipment/chassis interaction); distribution gate remains blocked.
 - Not run: client resource reload/visual/gameplay under W-07; repeat boot
   timing distribution; 6 GB server variant after this fix.
+
+<!-- added 2026-12-18: work order W-54 IDAS Ice-and-Fire optional-compat gating -->
+
+<a id="idas-ice-and-fire-gating-2026-12-18"></a>
+## IDAS Ice-and-Fire optional-compat gating (W-54) — 2026-12-18
+
+Status: five IDAS chest loot tables and the `dread_citadel` spawner list
+gated/neutralised via `minea-recipe-fixes`; private witness mirror and
+`overrides.sha256` updated; pair/ZIP rebuilt; fresh and restart dedicated
+boots passed at Java 21 with zero Ice-and-Fire parse errors. Clears W-54.
+Client/gameplay checks not run; distribution provenance stays under W-39.
+
+### Decision and what changed
+
+- IDAS 1.14.0 ships optional Ice-and-Fire content while the pack does not
+  contain Ice and Fire. Its structure definitions are already gated
+  (`integrated_api:optional_dependency_structure` `required_mods:
+  "iceandfire"` for `dread_citadel`/`sirens_cove`, and
+  `mod_adaptive_structure` `change_pool_mods: "iceandfire"` for
+  `haunted_manor`/`labyrinth`), but vanilla still parses the five chest loot
+  tables unconditionally and Integrated API parses the spawner list
+  unconditionally.
+- Rather than stripping items or removing the optional data, added
+  top-level `"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "iceandfire"}]`
+  to five copies of the original IDAS loot tables (all original entries
+  preserved); NeoForge's `ConditionalOps` skips each table when the mod is
+  absent, and if Ice and Fire is added later the original tables load
+  unchanged:
+  - `data/idas/loot_table/chests/dread_citadel/dread_citadel.json`
+  - `data/idas/loot_table/chests/dread_citadel/dread_citadel_library.json`
+  - `data/idas/loot_table/chests/dread_citadel/dread_citadel_throne.json`
+  - `data/idas/loot_table/chests/haunted_manor/if_haunted_manor.json`
+  - `data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json`
+- Integrated API's `MobSpawnerManager` is a Gson listener with no condition
+  support, so replaced `data/idas/integrated_structure_spawners/dread_citadel.json`
+  with `{"mobs": []}`; the Dread Citadel structure cannot generate without
+  Ice and Fire, and its original spawner list contained only `iceandfire:*`
+  mobs. If Ice and Fire is ever added, revisit this override to restore its
+  spawner mobs.
+- Added six `idas` filter entries to
+  `overrides/openloader/minea-recipe-fixes/pack.mcmeta` (81 → 87 filters)
+  and updated its description; mirrored `pack.mcmeta` and the six data files
+  into `/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/config/openloader/packs/minea-recipe-fixes/`;
+  refreshed seven `overrides.sha256` entries (six under `data/idas/` plus
+  `pack.mcmeta`). `stage-private-inputs.sh` checksum check passed.
+- Override hashes:
+  - `pack.mcmeta`: `d819b1ad22d5da16bb9645233fa7926d1b10852d439d28e7a59d1df11c71646d`
+  - `integrated_structure_spawners/dread_citadel.json`:
+    `f4f75f6922adbfefa0cb2217d5c483376bb93ae9b63c5ddb0c89e977237c9f1d`
+  - `dread_citadel/dread_citadel.json`:
+    `2049c3907ff4e6dd147d2bef69a256405ccdbb8a393b0d322d0d00572da984f5`
+  - `dread_citadel/dread_citadel_library.json`:
+    `52318470a71f89e223c3207ae9c67ffcdf7a0a9864db3577edcc667d84a8a937`
+  - `dread_citadel/dread_citadel_throne.json`:
+    `56a7bbcf6691c729b150029a2ec25bc5c1f44ab90ad6de60891d7ff3b298379c`
+  - `haunted_manor/if_haunted_manor.json`:
+    `7c6255590b57cd736a8bd425f7be3f4bf8e7436229b4b656eed493b03db19090`
+  - `labyrinth/if_labyrinth_tomb.json`:
+    `1013388658dc39c6a5477f8928134c9915c133a02d20fc14ee0d6b82615af1b5`
+
+### Verification
+
+Artifacts (local, outside Git, `/var/opencode-tmp/w54-20261218/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` (48,653,480 bytes) | `5d10c6d0bd6a7580aae60038d53750a9cffbe275564f8da260d74cbc17734eaa` |
+| `pair/server.mrpack` (48,631,051 bytes) | `0257da9ce85a8d6a661b653fdb59cb1227af53cfc142ab6a6985ef5e2f7253af` |
+| `server.zip` (598 server mods, 1026 entries, 1,734,647,919 bytes) | `40820e9ef8bb1f38be7eaf3c91fb8e77276959d1700f7ff7dfa079894b6d3a6a` |
+
+- Built with `tools/build-pakku.sh` (Pakku 1.5.0, Java 25) and
+  `tools/build-server-zip.py` (Java 21); packed ZIP contains all six IDAS
+  files and updated `pack.mcmeta` plus `mineaero_core-0.1.2.jar` from W-16.
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`:
+  launch `05:39:14Z` -> `Done (58.636s)` `05:42:11Z` (177 s), datapack loads
+  18.24 + 10.73 s, ModernFix load 187.369 s; Tailcraft ready, save + stop,
+  exit 0, `stopping=yes`, `chunks_saved=yes`.
+- Restart same world: launch `05:42:52Z` -> `Done (31.606s)` `05:45:24Z`
+  (152 s), datapack loads 17.41 + 11.31 s, ModernFix load 162.637 s; clean stop
+  exit 0, `stopping=yes`, `chunks_saved=yes`.
+- Both boots: 0 `Couldn't parse element ... idas:chests ... iceandfire`
+  lines, 0 `Couldn't parse spawner mob list idas:dread_citadel` /
+  `iceandfire:dread_lich is not a valid entity ID` lines, 0 `idas:chests`
+  parse errors; 25 `Density function compilation finished` lines,
+  `cache/c2me-dfc` absent, no mineaero mixin errors; OpenLoader logged loading
+  `packs/minea-recipe-fixes` in both reload passes. Receipt:
+  `/var/opencode-tmp/receipt-w54.md`.
+- Test-copy-only port workaround: host `amp` server holds UDP 24454; isolated
+  test copy used voicechat port 24455.
+- Limits / follow-ups: client resource reload and gameplay not checked
+  (W-07); IDAS is All Rights Reserved while these are modified data copies in
+  a private snapshot, so distribution provenance remains under W-39 and the
+  distribution gate stays blocked; if Ice and Fire is added later, restore
+  the full `dread_citadel` spawner list and drop/adjust the overrides.
