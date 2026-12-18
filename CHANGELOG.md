@@ -1,5 +1,11 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, C2ME DFC debug dumps suppressed):** Added
+  `C2meGenDumperMixin` to `mineaero-core` 0.1.1 to skip C2ME's unconditional
+  DFC `.class`/`.gv` debug dumps while keeping compilation active; rebuilt
+  pair/ZIP; fresh `Done (51.266s)` and restart `Done (31.923s)` clean boots with
+  25 DFC compiles each and no `cache/c2me-dfc` directory. [Receipt](research/archive/snapshots-2026-12.md#c2me-dfc-dump-suppression-2026-12-18)
+
 - **Private snapshot (2026-12-18, Chunksmith LOD disabled):** Set tracked
   `chunksmith/config.json` `lodEnabled` from `auto` to `false` to stop the
   unused dedicated-server LOD store/extraction (source review W-61). Fresh

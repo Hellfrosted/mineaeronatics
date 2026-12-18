@@ -225,10 +225,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   in fresh boot; no config toggle. File upstream issue/PR for once-per-reload
   application + pre-resolved property/override lookups; no redistributed patch
   (PolyForm Shield).
-- [ ] **W-60 C2ME unconditional DFC debug dumps**: `GenDumper.dumpClass`/`dumpDot`
-  run on every compilation (26 compiles/6.2 MB/78 files, ~2.65 s self); file
-  upstream issue/PR to gate behind a debug option and optionally cache compiled
-  routers. Keep DFC and integrations enabled.
+- [x] **W-60 C2ME unconditional DFC debug dumps** — fixed locally in
+  `mineaero-core` 0.1.1 via `C2meGenDumperMixin` (HEAD-cancels `dumpClass`/
+  `dumpDot`, keeps DFC compilation active); Gradle build + pair/ZIP rebuilt,
+  fresh `Done (51.266s)` / restart `Done (31.923s)` boots each showed 25 DFC
+  compiles and no `cache/c2me-dfc`. Evidence:
+  [C2ME DFC dump suppression](../research/archive/snapshots-2026-12.md#c2me-dfc-dump-suppression-2026-12-18).
 - [x] **W-61 Chunksmith LOD config decision** — applied `"lodEnabled": "false"`
   in tracked config + private mirror + sha; pair/ZIP rebuilt and fresh
   `Done (105.069s)` / restart `Done (38.706s)` boots logged LOD disabled and

@@ -2236,3 +2236,59 @@ Artifacts (local, outside Git, `/var/opencode-tmp/wo5-20261218/`):
 - Not run: live 6 GB pregen throughput comparison (still W-20); if an optional
   LOD consumer is later intended, revisit `lodEnabled` (or keep it enabled with
   `lodFromExploredChunks:false`).
+
+<!-- added 2026-12-18: work order W-60 C2ME DFC debug dump suppression -->
+
+<a id="c2me-dfc-dump-suppression-2026-12-18"></a>
+## C2ME DFC debug dump suppression — 2026-12-18
+
+Status: shipped in embedded mineaero-core 0.1.1; pair/ZIP rebuilt; fresh and
+restart dedicated boots passed at Java 21. Client-side in-world verification
+remains under W-07. Resolves work-order W-60.
+
+### What changed
+
+- Added `mineaero-core/src/main/java/io/mineaero/core/mixin/C2meGenDumperMixin.java`:
+  targeted `@Mixin(targets = "com.ishland.c2me.opts.dfc.common.gen.GenDumper")`
+  HEAD-cancels `dumpClass(Ljava/lang/String;[B)Ljava/nio/file/Path;` (returns
+  null) and `dumpDot(Ljava/lang/String;Ljava/nio/file/Path;Ljava/util/Map;Ljava/util/function/Function;)V`
+  while leaving `GenDumper.<clinit>` and C2ME's DFC compilation active.
+- Registered `C2meGenDumperMixin` in `mineaero_core.mixins.json`; bumped
+  `mineaero-core` version to 0.1.1 in both `gradle.properties` and
+  `META-INF/neoforge.mods.toml`; updated `mineaero-core/README.md`.
+- Replaced `vendor/mineaero-core/mineaero_core-0.1.0.jar` with the Gradle-built
+  `mineaero_core-0.1.1.jar` (9,854 bytes, SHA-256
+  `246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0`,
+  SHA-512 `f1fb3308077cb2f934c4f4487eb4c2a957aa1431cdecee3c0c567cd3bf5a765f6fb96d29eb46b48405c8d2e2fc830fb2d41e05f64a2ca62cf1dc2c5bb3f99384`);
+  updated `pakku/full-source/export-pins.json` embedded sha512/path,
+  `pakku/full-source/overrides.sha256`, private witness mirror, and
+  `licenses/OVERRIDE-NOTICES.md`.
+- Why: C2ME's `BytecodeGen.finalizeCompilation` unconditionally wrote debug
+  `.class`/`.gv` dumps to `./cache/c2me-dfc` (26 compiles/78 files/6.2 MB in
+  the fresh-boot profile, ~2.65 s `dumpDot` self); baseline old jar produced 75
+  files / 6.26 MB.
+
+### Verification
+
+- Gradle build (`mineaero-core`, Java 21, under `tools/heavy-jvm.py`) passed
+  including unit tests; jar metadata confirms `modId = "mineaero_core"`,
+  `version = "0.1.1"` and contains `C2meGenDumperMixin.class`.
+- Rebuilt pair/ZIP under `/var/opencode-tmp/c2me-dfc-pack2-20261218/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` | `45ecb3bd785d9ad34ce6d52be6c881b5e47be4c32b514ce23df5fc7f147fb5d4` |
+| `pair/server.mrpack` | `c80c33da3b9d198951b8a970f51e7ea1d23bf1b6391e7ea4a53b60c3ef4180ed` |
+| `server.zip` (598 server mods, 1016 entries) | `8cb110a25a05280c7ef99e564a4d591bb3fd4f3adde059c4c6b2bc6e3131d0a9` |
+
+- Fresh extracted `server.zip` (isolated test copy, Java 21 `-Xmx8G`, runtime
+  lock held): `Done (51.266s)`, Tailcraft ready, save + stop, exit 0,
+  `stopping=yes`, `chunks_saved=yes`; 25 `Density function compilation
+  finished` lines; `cache/c2me-dfc` absent; no `C2meGenDumperMixin`/mineaero
+  mixin errors.
+- Restart same world: `Done (31.923s)`, save + stop, exit 0, 25 DFC lines,
+  `cache/c2me-dfc` absent, no mixin errors.
+- Test-copy-only port workaround unchanged: host `amp` server holds UDP 24454;
+  isolated test copy used voicechat port 24455.
+- MMT `start-check` passed the source-change test build (before metadata version
+  bump); not rerun after bump. Client-side world load remains untested.

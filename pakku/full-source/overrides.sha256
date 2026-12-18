@@ -171,7 +171,7 @@ a7443647c138621222c10d43ffd8a75a9415da63cdea40a4f020592acaa8409f  .pakku/overrid
 19c74ae71f2f5453d19d325f4b5fc1c023f5aff871a7fb12cfc06c0a04fa005c  .pakku/overrides/mineaeronatics-licenses/Create-Connected-AGPL-3.0.txt
 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  .pakku/overrides/mineaeronatics-licenses/GPL-3.0.txt
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
-d1390275762cb45ecf3412a65ac81c46ef5064abe38876b028463157dce7763a  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+4af79a6a6cdfe2c9a4cafaac293eb5b7264b5a49e919195943f619518fd3f929  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 2dbe7ae34755fa412755a7b9e4c7695735a5b13b5ce71c85dfc916e0c4e6b316  .pakku/overrides/mineaeronatics-licenses/SparseStructures-MIT.txt
 733b3ccfb4321e37c2485aeb6b864196235bd33e0e34f244c9c48d9456edc0da  .pakku/overrides/mineaeronatics-licenses/Tailcraft-BSD-3-Clause.txt
@@ -274,7 +274,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 a61e9a6d2a6130d4d2b1e742a3c8ec08c2288f479914a9277980c63b1b775fd1  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
-4518a31a32109824d3c1328ea1593aa3c9f76b9d8dbe37c798b3df2634a7e736  .pakku/overrides/mods/mineaero_core-0.1.0.jar
+246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0  .pakku/overrides/mods/mineaero_core-0.1.1.jar
 c6695c70817eea09f21e7c8667e03d3c31e19b445d6d92c70ce91adc7eb8c466  .pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar
 690479feb778b02366b4def6f58586dca088b9472065a0a9d373101d66698ccd  .pakku/overrides/config/everycomp-hazardous.toml
 ee4602d6934c0f09f02c5f996cbca55506c4a1ebfaf3502095843af3194e64eb  .pakku/overrides/config/openloader/packs/minea-geology-fixes/CREATE-RECIPE-NOTICE.txt

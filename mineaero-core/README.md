@@ -28,6 +28,21 @@ touched — only structure starts are gated.
 
 Config: `config/mineaero_core-common.toml` (generated on first run).
 
+## C2ME density-function-compiler debug dumps
+
+C2ME's density-function compiler (`com.ishland.c2me.opts.dfc.common.gen.GenDumper`)
+unconditionally writes compiled `.class` files and Graphviz `.gv` dumps to
+`./cache/c2me-dfc` on every world load. `C2meGenDumperMixin` targets that class
+by name and HEAD-cancels `dumpClass` and `dumpDot` while leaving compilation
+active; `GenDumper.<clinit>` still clears the old cache directory once.
+
+Verified 2026-12-18 on fresh and restart dedicated boots of the final 0.1.1
+jar with the pinned C2ME `0.4.0-alpha.0.124`: 25 DFC compilation lines still
+ran each boot, `cache/c2me-dfc` was absent after boot (baseline old jar
+produced 75 files / 6.26 MB), `Done (51.266s)` / restart `Done (31.923s)` and
+clean stops passed. MMT `start-check` passed the source-change test build
+(before the metadata-only version bump).
+
 ## Verification (2026-12-07)
 
 Same seed/area as the worldgen audit control world (frozen pack only,
@@ -38,6 +53,9 @@ the gate is active near origin and terrain is untouched.
 ## Status
 
 Scaffold v0.1.0: gradient gate implemented and verified near-origin.
+**v0.1.1 (2026-12-18):** adds `C2meGenDumperMixin` to suppress C2ME's
+unconditional DFC debug dumps; metadata bumped to 0.1.1 in
+`gradle.properties` and `META-INF/neoforge.mods.toml`.
 **Shipping (2026-12-14):** wired into the embedded pins like the patched
 Alternate Current jar — `export-pins.json` embedded sha512,
 `overrides.sha256` line, jar vendored at `vendor/mineaero-core/`, pack
@@ -48,3 +66,10 @@ Measured 2026-12-15 (seed 20261124): origin 48×48 = 8 starts
 `research/archive/audits-2026-12.md` Phase 2 section.
 Defaults stand as measured; `surface_floor`/`global_density_scale`
 are the tuning knobs if playtest wants a different curve.
+
+### Pin (v0.1.1, 2026-12-18)
+
+`vendor/mineaero-core/mineaero_core-0.1.1.jar` SHA-256
+`246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0`,
+SHA-512
+`f1fb3308077cb2f934c4f4487eb4c2a957aa1431cdecee3c0c567cd3bf5a765f6fb96d29eb46b48405c8d2e2fc830fb2d41e05f64a2ca62cf1dc2c5bb3f99384`.

@@ -4,7 +4,8 @@
   "package": "io.mineaero.core.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "StructurePlacementMixin"
+    "StructurePlacementMixin",
+    "C2meGenDumperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

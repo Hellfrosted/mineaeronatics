@@ -1799,9 +1799,11 @@ MoreCulling/QoL-trio removals and STA 0.7.1.
   Avoidable C2ME cost: `BytecodeGen.finalizeCompilation` unconditionally calls
   `GenDumper.dumpClass`/`dumpDot` on every DFC compilation (`cache/c2me-dfc`;
   26 compiles/6.2 MB/78 files in fresh boot; ~2.65 s self under `dumpDot`).
-  Upstream: gate dumps behind a debug option/system property and optionally
-  cache identical compiled routers. Keep DFC/integrations enabled; no config key
-  disables dumping.
+  Resolved locally 2026-12-18 via `mineaero-core` 0.1.1 `C2meGenDumperMixin`
+  (HEAD-cancels `dumpClass`/`dumpDot`; DFC stays enabled; see
+  [snapshot evidence](snapshots-2026-12.md#c2me-dfc-dump-suppression-2026-12-18)).
+  Optional upstream follow-up remains gating dumps behind a debug option and
+  caching identical compiled routers.
 - **Moonlight Lib 1.21.1-3.9.6 (source `MehVahdJukaar/Moonlight` `1.21` HEAD
   `76f51a83`; no 3.9.6 public tag/commit; hot classes match bytecode):**
   `ResourceLocationMixin` calls `ResourceLocationSanityCheck.validateNamespace`

@@ -4,13 +4,14 @@ license = "MIT"
 
 [[mods]]
 modId = "mineaero_core"
-version = "0.1.0"
+version = "0.1.1"
 displayName = "Mineaero Core"
 authors = "Mineaero"
 description = '''
 Mineaero pack compat core. Gates structure starts by distance from world
 origin (surface gradient + underground dampening) so large structure-mod
-sets spread evenly instead of overwhelming spawn areas.
+sets spread evenly instead of overwhelming spawn areas. Also suppresses
+C2ME density-function-compiler debug dumps while keeping compilation.
 '''
 
 [[dependencies.mineaero_core]]
