@@ -112,6 +112,11 @@ PARENT_OVERRIDE = {  # filename -> parent display name
 }
 # Files removed from the pack after promotion (filename -> reason). Status 'removed'.
 REMOVED = {
+    "CarryOnAeroCompat-1.21.1-1.1.1.jar": "2026-12-17 MMT start-check: dead Vec3.distanceTo target in Carry On 2.2.6.13; crashes on pickup",
+    "moreculling-neoforge-1.21.1-1.0.11.jar": "2026-12-17 user directive after startup hot-path review: unconditional shape-cache pass costs 190s inclusive at launch",
+    "EasyAnvils-v21.1.0-1.21.1-NeoForge.jar": "2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild",
+    "EasyMagic-v21.1.4-1.21.1-NeoForge.jar": "2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild",
+    "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar": "2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild",
     "diorama-0.14.0+neoforge-1.21.1.jar": "2026-12-16 client A/B: Diorama GPU tile baking causes repeated 20-87s freezes",
     "copycats-3.0.11+mc.1.21.1-neoforge.jar": "0.1.5 user directive: copycat-only",
     "copycats-plus-additions-1.5.1-neo.jar": "0.1.5 user directive: copycat-only",
@@ -303,6 +308,10 @@ SLUG_ALIAS = {
     "pricklemc": "prickle",
     "prism": "prism-lib",
     "aeronautics-camera-sync": "aero_cam_sync",
+    "more culling": "moreculling",
+    "visual workbench": "visual-workbench",
+    "easy anvils": "easy-anvils",
+    "easy magic": "easy-magic",
 }
 # Slug-keyed removals for rows with no queue filename (inherited rows absent from queue.jsonl).
 REMOVED_SLUG = {
@@ -311,6 +320,8 @@ REMOVED_SLUG = {
     "create-cablecars": "user directive 2026-12-16: purge Create Cablecars (re-entry heap/tick stall on preliminary workstation pack)",
     "railways-untold": "user directive 2026-12-16: remove until out of beta and open source (first-entry worldgen tick stall)",
     "handcrafted": "user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
+    "moreculling": REMOVED["moreculling-neoforge-1.21.1-1.0.11.jar"],
+    "visual-workbench": REMOVED["VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar"],
 }
 
 

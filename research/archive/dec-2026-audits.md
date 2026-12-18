@@ -1474,7 +1474,7 @@ pinned mod JAR before shipping):
   `Leniency`. Jar contains lowercase `aliases`/`leniency` only; the TOML
   capitalised names sit inside nested tables and are produced by Quark's
   config serialization of map-backed values. **Inconclusive**, not proven dead.
-- `thaumaturge-common.toml` (thaumaturge 1.1.0): `generateMagicalForest`,
+- `thaumaturge-common.toml` (thaumaturge 1.1.1; originally mislabeled 1.1.0): `generateMagicalForest`,
   `generateMagicalForestCaves`, `generateTaintedLands`. Jar has the biome ids
   (`thaumaturge:magical_forest`, `thaumaturge:tainted_lands`) but not the
   literal `generate…` key; likely composed from a biome list.
@@ -1676,3 +1676,87 @@ filename). Which copy JarJar selects is loader logic, not static.
   a client log when the next client session runs.
 - Veil/Sodium declared incompat: watch rendering anomalies; revisit when
   Sable updates Veil.
+
+<!-- added 2026-12-17: work order follow-up dispositions and client-log triage -->
+
+<a id="follow-up-dispositions-and-client-log-triage-2026-12-17"></a>
+## Follow-up dispositions and client-log static triage — 2026-12-17
+
+Static review of the reported audit follow-ups against pinned JARs, captured
+dedicated/client logs, and upstream records (no JVM launched). Local working
+reports: `/var/opencode-tmp/wo-investigations-a.md` and
+`/var/opencode-tmp/wo-investigations-b.md`.
+
+### Config-key inconclusives (W-26)
+
+- `createpropellers-server.toml`: keys valid. `CPPhysics` builds per-enum maps:
+  `toCamel(PropellerType.id()) + "Thrust"` gives `coaxialRotor11x11Thrust`;
+  `PropellerMedium.id() + "PropellerAirEfficiency"` gives
+  `airPropellerAirEfficiency` (pinned `createpropellers-0.4.0.jar`).
+- `quark-common.toml`: keys valid. `PathfinderMapsModule.customs`,
+  `ReacharoundPlacingModule.leniency`, `ToretoiseModule.foods`, and
+  `VariantsConfig.aliases` are serialized capitalized by Zeta's
+  `ConfigObjectMapper` (Quark 4.1-490 + Zeta 1.1-41).
+- `thaumaturge-common.toml`: keys valid in pinned **1.1.1** (audit section above
+  mislabeled it 1.1.0): `ThaumaturgeCommonConfig` defines
+  `generateMagicalForest`, `generateMagicalForestCaves`, `generateTaintedLands`
+  under `[world]`, and `BiomeGenerationCondition` reads them. No config change.
+
+### Known warning dispositions
+
+- **C2ME client-module warning on dedicated (W-22):** harmless expected noise.
+  The nested `c2me_client_uncapvd` module declares `clientSideOnly = true`, a key
+  ignored by NeoForge 21.1.266 (zero `clientSideOnly` references in loader/server
+  jars), and its mixin JSON places client targets in the common `"mixins"` list
+  rather than `"client"`. Dedicated logs missing `OptionInstance`/`Options`/
+  `LevelRenderer` targets, then reaches `Done` and clean stop. Upstream
+  C2ME-neoforge #57 closed not-planned as working-as-intended. No change.
+- **Lithium × ModernFix `getTemperature` (W-23):** harmless. ModernFix 5.28.0,
+  Lithium 0.15.4 and Saturn 0.1.5 all `@Overwrite getTemperature` with the same
+  `getHeightAdjustedTemperature(pos)` implementation; ModernFix applies first and
+  the other identical overwrites are skipped (ModernFix #11/#290, Lithium #698
+  all state harmless). No config change.
+- **OpenLoader Connected catalyst guards (W-24):** 16/16 guarded tables match
+  Create Connected 1.3.4 after removing `neoforge:conditions`; 16 errors without
+  the guard drop to 0 with it. The true-branch item drop still needs Dye Depot or
+  a synthetic registry test and remains open.
+- **Tectonic overlay warning (W-25):** `fabric:overlays` in Tectonic 3.0.28 uses
+  the NeoForge `tectonic:config` condition that Forgified Fabric API cannot parse.
+  Tectonic #377 calls the warning harmless; #482 is an open NeoForge report. Local
+  dedicated boots are clean; no change.
+- **MixinExtras / MixinSquared skew (W-28):** resolved versions confirmed in
+  real logs as MixinExtras **0.5.5** and MixinSquared **0.3.9**; older nested
+  copies are not loaded. No change.
+- **Veil/Sodium incompatibility (W-29):** Sodium 0.8.15 declares Veil
+  `<4.5.3` incompatible and FML does enforce this; the pack passes because
+  `veil_bonk-0.3.4` adds an FML dependency override (`Allowing Sodium load with
+  this Veil version`) plus patches for the old Veil fluid renderer. Sable 2.0.6
+  nests Veil 4.3.2; Sable PR #1724 proposes Veil 4.6.0 (open). Revisit on a
+  Sable release; human rendering check stays in playtest.
+
+### Client-log follow-up triage (W-27)
+
+- **Already resolved:** Sable physics/bouncy override verified in HEAD/private
+  mirror and boots; Backported Spellbooks removal eliminated the VanillaBackport
+  `ModItems` NoClassDefFoundError (0 old-package references in 641 JARs).
+- **Pack-side fixes applied:** Bountiful Fares rice milling, IDA map icons, and
+  invalid advancement parents — see
+  [snapshots record](snapshots-2026-12.md#data-pack-fixes-and-current-head-verification-2026-12-17).
+- **Actionable upstream / optional overrides (not applied):**
+  - `create_delete_and_repeat` 1.3.0 `wrench_pickup` tag typo
+    `copper_coghweel`→`copper_cogwheel` (single missing ref, drops the tag).
+  - Create: Engineering `createengenieering` empty `clipboardslot.json` plus
+    `createengineering` namespace typo in `curios/tags/item/suit.json`.
+  - IDAS Ice-and-Fire chest tables (5) and `dread_citadel` spawner list;
+    Design n' Decor 256 Dye-Depot-coloured loot tables without Dye Depot;
+    Railways 267 optional-mod track loot tables; NotEnoughTrials 339 guarded
+    provider refs (validation-only, runtime skipped); Every Compat 8 missing
+    Dawn of Time recipes; Spelunkery 111 missing `spelunkery:overrides/*`
+    templates (real resource gap); GeckoLib 8 malformed animation JSONs in Born
+    in Chaos/Theurgy/Mowzie's; CBC Going Ballistic optional/stale mappings;
+    Geology 75 uppercase recipe paths (already W-02) and Railways two uppercase
+    dead assets.
+- **Known-deferred / non-reproducible:** TMRV/EMI duplicate-category/plugin
+  noise needs next workstation client log; Epic Fight offline web-server noise
+  has no config toggle; `MC3-Zouzs-Edition` is absent from current inputs (stale
+  workstation resource pack).

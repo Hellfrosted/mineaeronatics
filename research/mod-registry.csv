@@ -243,7 +243,7 @@ Content,,Brewin' And Chewin',brewin-and-chewin,hIu9KJTT,modrinth,MbcR48Ou,BOTH,y
 Content,,Cable Facades,cable-facades,twipgzWx,modrinth,XWCAtdzJ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Caelus API,caelus,,,KsfI4QsR,BOTH,yes,in-pack,row 256
 Content,,Carry On,carry-on,,,PV8oLZ1q,BOTH,yes,in-pack,row 257
-Content,,Carry On + Create Aeronautics Compat,carryon-aeronautics-compat,MpnDZ1Lx,modrinth,z7xbAdje,BOTH,yes,in-pack,row 511; receipt in candidate-trials.md
+Content,,Carry On + Create Aeronautics Compat,carryon-aeronautics-compat,MpnDZ1Lx,modrinth,z7xbAdje,SERVER,no,removed,2026-12-17 MMT start-check: dead Vec3.distanceTo target in Carry On 2.2.6.13; crashes on pickup
 Content,,cc-tweaked,cc-tweaked,,,2jhB1Ii4,BOTH,yes,in-pack,row 17
 Content,,CC: HUD Glasses,cc-hud-glasses,HAKfjoUe,modrinth,BTQbUFYC,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,,Charm of Undying,charm-of-undying,,,bfg1ghkD,BOTH,yes,in-pack,row 258
@@ -295,7 +295,7 @@ Content,,Dragonsteel & Star Alloy [Magical Metallurgy Series],dragonsteel-more-m
 Content,,Dungeon's Delight,dungeons_delight,qPfNr476,modrinth,VivvjN5p,BOTH,yes,in-pack,row 545; receipt in candidate-trials.md
 Content,,Duplicationless,duplicationless,1380105,curseforge,CF 8646414,BOTH,yes,in-pack,row 297; receipt in candidate-trials.md
 Content,,Dynamic Surroundings,dynamicsurroundingsfabric,H7fshfpD,modrinth,zNd5ltFs,BOTH,yes,in-pack,row 299; receipt in candidate-trials.md
-Content,,Easy Anvils,easy-anvils,OZBR5JT5,modrinth,fSQSKhdF,BOTH,yes,in-pack,row 301; receipt in candidate-trials.md
+Content,,Easy Anvils,easy-anvils,OZBR5JT5,modrinth,fSQSKhdF,BOTH,no,removed,2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild
 Content,,Easy Mob Farm,easy-mob-farm,crxsDbEo,modrinth,kD2icdGb,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,,Easy NPC: Core,easy-npc-core,Epm6R3P2,modrinth,a2kHLUMF,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (Wicked Hands dep)
 Content,,Effective,effective,,,—,,no,hold,row 303
@@ -371,7 +371,7 @@ Content,,maps3d_1.2.5-1.21.1-neoforge.jar,maps3d_1.2.5,89,curseforge,,BOTH,yes,i
 Content,,Mod-specific optimizations,mod-specific optimizations,,,—,,no,pending,row 207
 Content,,ModernFix,modernfix,,,Jv6KwKsr,BOTH,yes,in-pack,row 383
 Content,,Moonlight Lib,moonlight,,,jtTn4D6R,BOTH,yes,in-pack,row 384
-Content,,More Culling,moreculling,,,ucyxnpWe,CLIENT,yes,in-pack,row 385
+Content,,More Culling,moreculling,,,ucyxnpWe,,no,removed,2026-12-17 user directive after startup hot-path review: unconditional shape-cache pass costs 190s inclusive at launch
 Content,,More Runes [More Magic Series],more-runes-more-magic-series,LWXVAgkl,modrinth,fv9NdYZJ,BOTH,yes,in-pack,row 591; receipt in candidate-trials.md
 Content,,More Wizards [More Magic Series],more-wizards-more-magic-series,oJkZIwJu,modrinth,5iDYC0gf,BOTH,no,removed,0.1.4 boot: spell_engine 1.8 API removed in kept 1.10.9
 Content,,Mouse Tweaks,mouse-tweaks,,,9I21YYxf,CLIENT,yes,in-pack,row 386
@@ -452,7 +452,7 @@ Content,,vanillabackport-x-farmers-delight-compat,vanillabackport-x-farmers-deli
 Content,,Vein Mining,vein mining,431611,curseforge,CF 5579900,CLIENT,no,hold,row 450
 Content,,vista,vista_tv,zuARv1N7,modrinth,icrUd83q,BOTH,yes,in-pack,row 184; receipt in candidate-trials.md
 Content,,Visual Traveler's Titles,visual traveler's titles,,curseforge,CF 6117616,,no,pending,row 491
-Content,,Visual Workbench,visual-workbench,,,3646RfLS,BOTH,yes,in-pack,row 451
+Content,,Visual Workbench,visual-workbench,,,3646RfLS,,no,removed,2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild
 Content,,vs-hose-connectors,vs-hose-connectors,,,uVHnUc6g,BOTH,yes,in-pack,row 62
 Content,,Wicked Hands,wicked-hands,bxZ5kVBW,modrinth,hrXXjt1t,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,,Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon,winds-spellbooks,nTApwmMc,modrinth,hOrukM8m,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -663,7 +663,7 @@ Quality of Life & Utility,,Create:Treadmill,createtreadmill,N705v2dC,modrinth,vs
 Quality of Life & Utility,,Cubes Without Borders,cubes without borders,ETlrkaYF,modrinth,fmf8ZA2N,CLIENT,no,hold,row 189
 Quality of Life & Utility,,Double Doors,double-doors,JrvR9OHr,modrinth,nX4Yl6BD,BOTH,yes,in-pack,row 295; receipt in candidate-trials.md
 Quality of Life & Utility,,Durability Tooltip,durability-tooltip,smUP7V3r,modrinth,lVrBx0o4,BOTH,yes,in-pack,row 298; receipt in candidate-trials.md
-Quality of Life & Utility,,Easy Magic,easy-magic,9hx3AbJM,modrinth,MxbfrOEv,BOTH,yes,in-pack,row 547; receipt in candidate-trials.md
+Quality of Life & Utility,,Easy Magic,easy-magic,9hx3AbJM,modrinth,MxbfrOEv,BOTH,no,removed,2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild
 Quality of Life & Utility,,Easy Shulker Boxes,easy-shulker-boxes,gA5euN8S,modrinth,OBp8ltOS,BOTH,yes,in-pack,row 302; receipt in candidate-trials.md
 Quality of Life & Utility,,EMI Trades Reborn,emi-trades-reborn,jbECV090,modrinth,VPRhN8yf,BOTH,yes,in-pack,row 200; receipt in candidate-trials.md
 Quality of Life & Utility,,EMI++,emixx,AWMWYMwC,modrinth,AwvnugPB,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)

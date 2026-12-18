@@ -19,10 +19,11 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-03 Measure frame pacing, optional shaders, new terrain generation and
   10–15-player load.** Current client baseline: 16 GB heap verified, 14 GB
   stalls; [startup analysis](../research/archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17)
-  ranks MoreCulling removal and `randomoptimization` toggle as untested levers.
-- [ ] **W-04 Workstation client A/B: remove MoreCulling 1.0.11** (client-only)
-  for launch speed versus in-world FPS; user/product decision, no pack change
-  until measured.
+  drove the MoreCulling/QoL-trio removal (commit `7ce1d32`); a current-HEAD
+  launch re-measure is still open under W-07/W-49.
+- [x] **W-04 Workstation client A/B: remove MoreCulling 1.0.11** (client-only)
+  — decided by user and removed in commit `7ce1d32`; no workstation A/B was run
+  first, so post-removal startup/FPS measurement remains under W-07/W-49.
 - [ ] **W-05 Workstation client A/B: `randomoptimization-common.toml`
   `optimize_pack_lookup=false`** and review its two gameplay defaults
   (`predictable_item_drops`, `fix_boat_fall_damage`) on preference grounds.
@@ -58,12 +59,16 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   3 minutes not yet met. Current-candidate server boot profile is not run.
 - [ ] **W-17 World backup/restore test** off-instance after clean stop; keep old
   server and untouched save for rollback.
-- [ ] **W-18 Fast Async Backups hardening**: it does not schedule backups and
-  exposes backup/retention commands to non-ops; restrict or replace before
-  admitting untrusted players.
-- [ ] **W-19 CVE-2026-114938 runtime mitigation**: use a fixed vendor Java 21/25
-  build or set `-XX:-UseBASE64Intrinsics` in client/HotSpot server
-  `user_jvm_args.txt`; verify with `java @user_jvm_args.txt -XX:+PrintFlagsFinal -version`.
+- [ ] **W-18 Fast Async Backups hardening**: confirmed statically on pinned
+  WorldBackup 3.0.0 — `/backup` and `/backuplimit` have no permission gate,
+  config contains only `backupLimit`, and no scheduler exists (receipt:
+  `/var/opencode-tmp/receipt-w18.md`). Needs owner decision: remove/replace or
+  patch before admitting untrusted players.
+- [x] **W-19 CVE-2026-114938 server mitigation**: the server ZIP template
+  already ships `-XX:-UseBASE64Intrinsics` ([`build-server-zip.py`](../AGENTS.md#build-server-zip.py) line 101);
+  verified `UseBASE64Intrinsics = false` on installed Java 21 and 25
+  (`/var/opencode-tmp/receipt-w19.md`). Existing extracted servers must be
+  updated separately; client-side launch args tracked in W-48.
 - [ ] **W-20 Chunksmith tuned throttle values live-load at 6 GB** (only empty
   world booted at 6 GB/8 GB so far); also review Chunksmith overreach warnings
   and StreamsReflowing fallback from the train smoke run.
@@ -72,39 +77,39 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 
 ## P2 — audits, warnings, config and log follow-ups
 
-- [ ] **W-22 C2ME client-module warning on dedicated server**: exact
-  disposition (upstream report/fix or harmless artifact); AGENTS.md still
-  missing disposition. Subagent investigation in progress.
-- [ ] **W-23 Lithium/ModernFix `getTemperature` overlap**: exact disposition;
-  AGENTS.md still missing disposition. Subagent investigation in progress.
-- [ ] **W-24 OpenLoader Connected catalyst guards**: verify 16 suppressed
-  Connected catalyst errors without Dye Depot and test the present-item drop
-  branch.
-- [ ] **W-25 Tectonic #377 overlay warning** stays informational; document
-  what still explains same-seed terrain variation (if needed).
-- [ ] **W-26 Config-key audit inconclusives** (`createpropellers-server.toml`,
-  `quark-common.toml`, `thaumaturge-common.toml`): prove valid vs stale against
-  pinned JAR/upstream source. Audit: [config-key audit](../research/archive/dec-2026-audits.md#config-key-audit-vs-pinned-jars-2026-12-16-debian-only).
-- [ ] **W-27 Client log follow-up backlog triage**: KubeJS missing
-  `create:wrench_pickup` tags, `dndecor`/`idas` loot errors, `miscnetcompat`/
-  `quarkxnet` unknown loot tables, `*.json_condition.json` filenames in
-  `create_geology`/`railways`, TMRV/EMI duplicate categories and broken recipes,
-  Bountiful Fares rice milling `"primary"`, Curios `clipboardslot`,
-  IntegratedAPI/Every Compat/GeckoLib/Spelunkery/CBCGoingBallistic/Epic Fight/
-  advancements. Backlog: [client log follow-ups](../research/archive/dec-2026-audits.md#client-log-follow-up-backlog-2026-12-16).
-- [ ] **W-28 Confirm resolved MixinExtras / MixinSquared multi-version skew**
-  in a client log when the next client session runs; also track Mezz config,
-  Sable Companion and other nested jarjar version skew from the
-  [per-mod audit](../research/archive/dec-2026-audits.md#per-mod-issue-audit-2026-12-17-debian-only).
-- [ ] **W-29 Veil/Sodium declared incompatibility** (Sodium 0.8.15 vs Sable's
-  nested Veil 4.3.2, unenforced by NeoForge): watch rendering anomalies, revisit
-  when Sable updates Veil; record upstream status if checked.
+- [x] **W-22 C2ME client-module warning on dedicated server** — resolved as
+  harmless expected log noise (nested `clientSideOnly=true` ignored by NeoForge
+  21.1.266; client mixins in common list; upstream #57 closed not-planned WAI).
+  Disposition recorded in [follow-up triage](../research/archive/dec-2026-audits.md#follow-up-dispositions-and-client-log-triage-2026-12-17).
+- [x] **W-23 Lithium/ModernFix `getTemperature` overlap** — resolved harmless:
+  ModernFix 5.28.0 applies the same `getTemperature` overwrite first, Lithium/
+  Saturn identical overwrites skipped; upstream #11/#290/#698 confirm.
+- [ ] **W-24 OpenLoader Connected catalyst guards**: guard verified (16/16
+  tables match Create Connected 1.3.4 after condition removal; error count 0
+  with guard). True-branch catalyst item drop still untested without Dye Depot.
+- [x] **W-25 Tectonic #377 overlap warning** — informational (Tectonic #377;
+  #482 open NeoForge report); local boots clean, no pack change.
+- [x] **W-26 Config-key audit inconclusives** — all three files valid in pinned
+  JARs (`createpropellers-server.toml`, `quark-common.toml`; `thaumaturge` keys
+  valid in pinned 1.1.1); audit label corrected. No config change.
+- [x] **W-27 Client log follow-up backlog triage** — static triage complete and
+  recorded in [follow-up triage](../research/archive/dec-2026-audits.md#follow-up-dispositions-and-client-log-triage-2026-12-17);
+  applied Bountiful Fares/IDA/advancement fixes (W-52), remaining items split
+  into W-53..W-56 and live client checks under W-07.
+- [x] **W-28 Confirm resolved MixinExtras / MixinSquared versions** — confirmed
+  in real logs: MixinExtras 0.5.5, MixinSquared 0.3.9; older nested copies not
+  loaded.
+- [x] **W-29 Veil/Sodium declared incompatibility** — FML enforces it, but
+  Veil Bonk 0.3.4 overrides it and patches old Veil/Sodium rendering; Sable
+  2.0.6 nests Veil 4.3.2 (PR #1724 open for Veil 4.6.0). Revisit in W-57;
+  human rendering check stays in playtest.
 - [ ] **W-30 MMT pack-check notes**: 21,600 fake-player placement errors need
   a real-player repro; 430 shared block names are player-facing confusion notes;
   VanillaBackport `start-check` clash is a forced-target-load artifact.
-- [ ] **W-31 PuzzlesLib + EasyAnvils/EasyMagic/VisualWorkbench model-event
-  startup cost**: decide keep/fix/remove; upstream cache/scope fix would avoid
-  ~29.9 s of unbaked-model passes.
+- [x] **W-31 PuzzlesLib + EasyAnvils/EasyMagic/VisualWorkbench model-event
+  startup cost** — the three ModelEvents QoL mods were removed in commit
+  `7ce1d32`; PuzzlesLib stays for DiagonalFences, EasyShulkerBoxes, FastItemFrames
+  and LeavesBeGone. Validate the removal in W-49.
 - [ ] **W-32 SRTG 1.0.2 hot path**: upstream issue
   `sprezmods/sprezs-realistic-terrain-generator#62` filed and source-verified;
   watch for fix/release decision (keep SRTG worldgen preset vs optimize/unpin).
@@ -112,10 +117,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   Photomancy / Synaxis or remove only if all three dependents go.
 - [ ] **W-34 EMI/TMRV initial reload slowness and AllTheLeaks 90% heap notice**
   in the train smoke run; investigate after startup levers/W-07.
-- [ ] **W-35 Cosmetic/known nonfatal noise dispositions**: RightClickHarvest
-  hello timeout, Epic Fight web-server `ConnectException`, MC3/`fabric:overlays`
-  metadata warnings, TMRV/JEI broken recipes, Simple Voice Chat timeout during
-  watchdog stall, Cosmonautics world-border prompt.
+- [ ] **W-35 Live/remaining nonfatal noise checks**: RightClickHarvest hello
+  timeout, Epic Fight web-server `ConnectException` (no config toggle found),
+  TMRV/JEI broken recipes (needs next workstation client log), Simple Voice Chat
+  timeout during watchdog stall, Cosmonautics world-border prompt. (MC3-Zouzs
+  metadata is not reproducible/absent from current inputs; Tectonic overlay
+  done in W-25.)
 - [ ] **W-36 Chunkgen comparison follow-ups**: repeated/multi-run variance,
   SuperChunk GPU/OpenCL and licensing/terrain parity only if reconsidered;
   current decision is keep C2ME, keep GA2 out, do not adopt SuperChunk.
@@ -160,3 +167,41 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   work only on user request.
 - [ ] **W-47 Tailcraft Sable UDP limitation**: decide whether TCP-only tunnel is
   acceptable for players or needs an upstream/helper change.
+- [ ] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
+  Prism JVM args; verify the client runtime is a fixed vendor Java 21/25 build
+  or add `-XX:-UseBASE64Intrinsics` to the client launch arguments and confirm
+  with `-XX:+PrintFlagsFinal -version`.
+- [x] **W-49 Rebuild pair/ZIP and fresh + restart dedicated boot on current HEAD**
+  — passed at Java 21 with data-pack fixes: fresh `Done (72.076s)`, restart
+  `Done (33.153s)`, both clean stop exit 0; fixed log errors 0; hashes and caveats
+  in [snapshot record](../research/archive/snapshots-2026-12.md#data-pack-fixes-and-current-head-verification-2026-12-17).
+  Client smoke still W-07.
+- [x] **W-50 Sync mod registry/CSV ledgers after removals** — added all five
+  removed jars to `build_mod_registry.py` (`REMOVED` / `REMOVED_SLUG` /
+  `SLUG_ALIAS`) and regenerated `mod-registry.csv` and `pack-mods.csv`;
+  registry shows 63 removed and pack-mods has 645 rows (matches expected).
+- [ ] **W-51 Reconcile 16 pack files not represented by the mod-registry
+  generator** (mostly version bumps and direct/external pins such as
+  `sta-0.7.1.jar`, `toomanyrecipeviewers-0.9.4-mc.21.1.jar`, Thaumaturge,
+  Mecanum Wheels, Aerowarptics); map or pin them in the generator inputs so
+  ledger rows match the current lock.
+- [x] **W-52 Apply clear data-pack fixes in `minea-recipe-fixes`** — Bountiful
+  Fares rice milling schema, 14 IDA map icons lowercased, and five advancement
+  parents fixed; verified clean fresh/restart boots with those log errors at 0.
+- [ ] **W-53 KubeJS `create:wrench_pickup` bad ref** — `create_delete_and_repeat`
+  1.3.0 tag references nonexistent `create_delete_and_repeat:copper_coghweel`
+  (drops the whole tag); report upstream and/or add a safe tag fix.
+- [ ] **W-54 IDAS Ice-and-Fire compat data** — 5 chest tables and
+  `idas:dread_citadel` spawner reference absent `iceandfire:*` entries; decide
+  upstream gating vs override/removal.
+- [ ] **W-55 Create: Engineering (`createengenieering`) Curios defects** — empty
+  `clipboardslot.json` and `createengineering:` namespace typo in `suit.json`
+  tag; report upstream and/or add validated slot/tag overrides.
+- [ ] **W-56 Upstream issue/report batch (or optional overrides if noise
+  matters)**: Design n' Decor 256 Dye-Depot loot tables, Railways 267 optional
+  track loot tables + two uppercase dead assets, NotEnoughTrials 339 guarded
+  provider refs (runtime-safe), Every Compat 8 missing Dawn of Time templates,
+  GeckoLib 8 malformed animations, Spelunkery 111 missing override templates
+  (real resource gap), CBC Going Ballistic 188 stale/optional mappings.
+- [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
+  #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
