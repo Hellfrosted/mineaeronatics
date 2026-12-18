@@ -1,5 +1,18 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-74 embedded-rights notice correction):**
+  Corrected the MagicLib provenance notice to record that the embedded
+  1,730,664-byte JAR (`c5412ed7…`) is a local metadata-only repack from
+  Hendrix-Shen/MagicLib `0.8-patch.17` (`e3415015…`), not the publisher
+  Modrinth `t8Km6ejk` file (1,752,639 bytes, SHA-512 `ef38b9a6…`), with the
+  exact three-entry `malilib-extra` removal; refreshed the current embedded-JAR
+  table in `research/distribution.md`. Synced `OVERRIDE-NOTICES.md` (SHA-256
+  `1c2ec489…`, 25,356 bytes), private witness and `overrides.sha256`. Rebuilt
+  pair/ZIP: client 38,775,896 bytes, server 38,748,764 bytes, server.zip
+  1,673,326,533 bytes (586 mods, 1,144 entries); fresh `Done (65.900s)` /
+  restart `Done (26.715s)` clean boots. No other rights items cleared;
+  distribution gate remains blocked. [Receipt](research/archive/dec-2026-audits.md#w74-embedded-rights-audit-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-76 ledger/lock reconciliation):**
   Removed the four HOLD/rejected mods `ars-nouveau` 5.14.0, `forbidden-arcanus`
   2.6.1, `ender-storage` 2.13.0.191 and `storagedrawers` 13.11.4 from the Pakku

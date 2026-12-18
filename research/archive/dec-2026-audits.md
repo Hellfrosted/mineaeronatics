@@ -3561,3 +3561,124 @@ under `/var/opencode-tmp/w76r-20261218/`).
   no removed-target or loot/Integrated API entries).
 - Fence: `tools/check.py --self-test` and `tools/check.py` passed (70 tests,
   Ruff OK); `git diff --check` clean.
+
+<a id="w14-candidate-release-review-2026-12-18"></a>
+## Candidate release review: Create Aviate, SeedGen Vulkanite, Caves Reflowing (W-14, 2026-12-18)
+
+Status: read-only official-source review completed (subagent-backed, checked
+against Modrinth/CurseForge/GitHub); none of the three is released or
+pin-eligible for Minecraft 1.21.1 NeoForge. Keep all three out; recheck on
+release.
+
+- **Create Aviate:** no official Modrinth/CurseForge/GitHub release. Only a
+  `create_aviate-0.1.0-beta.jar` circulated via Discord; no official URL/hash
+  exists (an unofficial GitHub decompile has no license grant). Its metadata
+  is All Rights Reserved, MC 1.21.1 / NeoForge `[21.1.235,)`, and requires
+  `createdieselgenerators`, `dashpanels`, and `copycats` (all absent from the
+  lock). A 2026-12-18 crash report (`userenxv/create-aeronautics-toolgun#22`)
+  reports a `WingSublevelColliderMixin` failure against Sable Rapier 2.0.6.
+- **SeedGen Vulkanite:** not released; no Modrinth/CurseForge/GitHub project or
+  file found. Author sneak peek 2026-12-08; third-party video lists it as not
+  released (claimed Dec 24) and no official 1.21.1 NeoForge declaration exists.
+  Published SeedGen siblings are ARR betas requiring Distant Horizons or Voxy;
+  the pack has neither (DH removed), so the no-DH LOD path is unverified.
+- **Caves Reflowing:** no public official project/file found on Modrinth,
+  CurseForge, GitHub, or author pages; only referenced as a supported addon in
+  Streams Reflowing changelogs (2.17.5 is in-pack).
+
+
+<a id="upstream-watch-sweep-2026-12-18"></a>
+## Upstream watch sweep (2026-12-18)
+
+Status: read-only live sweep of Modrinth API, GitHub issues/PRs/commits and
+CurseForge metadata for the open upstream-watch items; no reports filed and no
+pack changes. No new released fix changes local dispositions:
+
+- **W-32 SRTG:** issue #62 still open (only our correction comment); latest
+  release/`mc/1.21.1` commit unchanged. Watch only; keep SRTG.
+- **W-43 Manned Cannons:** 2.0.1 still latest; no newer file or upstream fix,
+  no public mod issue tracker. Keep 0.1.5 rollback.
+- **W-57 Sable/Veil:** standalone Veil 4.5.3/4.6.0 released, but Sable 2.0.6
+  still nests Veil 4.3.2 and Sable PR #1724 (Veil 4.6.0) is open/unmerged; wait
+  for merge + release before re-evaluating Veil Bonk.
+- **W-59 Sable `applyAll`:** no matching upstream issue/PR; filing one remains
+  possible (not authorized/filed) or watch only.
+- **W-62 Moonlight/EveryCompat:** both still latest; EveryCompat still
+  `REGEN_ON_EVERY_RELOAD`; no perf fix released.
+- **W-63 LocoNautics:** Modrinth still 0.1.4BETA; indev 0.1.5BETA has partial
+  `ColorVariantPack` changes but still full-scans `listResources`; watch for
+  0.1.5 publication.
+- **W-64 Spell Engine:** 1.10.9 still latest 1.21.1 release; no perf fix.
+- **W-65 YUNG's Better Caves:** 3.1.7 still latest; no perf commits.
+- **W-66 Split the Atom:** CF 10309927 / 0.7.1 still latest; issue #38 is
+  adjacent, not the W-66 hotspots; local profiling remains next step.
+- **W-67 VanillaBackport:** 1.2.2 still latest; no EmissiveModelHandler issue or
+  fix.
+- **W-68 Create Geology:** 6.0.2 still latest; no public source/tracker.
+
+
+<a id="w74-embedded-rights-audit-2026-12-18"></a>
+## Embedded-JAR rights audit and MagicLib notice correction (W-74, 2026-12-18)
+
+Status: read-only embedded-JAR audit completed and the one factual notice
+mismatch it found was corrected; pair/ZIP rebuilt and fresh/restart boots
+passed. W-74 remains open for publication decisions. Receipt:
+`/var/opencode-tmp/receipt-w74n.md`; artifacts under
+`/var/opencode-tmp/w74n-20261218/`.
+
+### Audit dispositions
+
+- **MagicLib:** local JAR 1,730,664 bytes / SHA-256 `c5412ed7…` / SHA-512
+  `a6fba0e6…` is **not** the publisher Modrinth `t8Km6ejk` file (1,752,639
+  bytes / SHA-256 `c8f68db9…` / SHA-512 `ef38b9a6…`). It is a metadata-only
+  repack from Hendrix-Shen/MagicLib tag `0.8-patch.17` / commit
+  `e3415015670294479745f7ae9cc319ba4ddefe2a`: 3 `malilib-extra` entries
+  removed (`magiclib-malilib-extra.mixins.json`,
+  `top/hendrixshen/magiclib/entrypoint/malilib/`, `MagicLibNeoForge.class`),
+  `MANIFEST.MF`/`mods.toml`/`neoforge.mods.toml` updated, all other 1,291
+  common entries byte-identical. Embedded `LICENSE`/`LICENSE_MixinExtras` match
+  `licenses/MagicLib-LGPL-3.0.txt` and `MixinExtras-MIT.txt`. No tracked local
+  repack recipe/source bundle; exact LGPL grant/corresponding-source obligation
+  remains an owner/release decision.
+- **Alternate Current:** 50,554 bytes / `dce99f55…`; differs from upstream
+  50,425-byte `PCNyL6v4` file only in `META-INF/neoforge.mods.toml` (upper
+  bound `[1.21,1.21.1)` → `[1.21,1.21.2)` plus 3 comment lines); 46 other
+  entries identical; MIT text accompanies in `licenses/Alternate-Current-MIT.txt`
+  but is not inside the JAR. Private-dev acceptable; notice packaging decision
+  before publication.
+- **mineaero-core:** 12,918 bytes / `1fce1835…`; metadata
+  `LGPL-3.0-or-later` matches root README/LICENSE; no license entry in JAR;
+  source and root `LICENSE` are local. Metadata/notice reconciled; pre-release
+  license packaging/notice remains a release decision.
+- **Tailcraft:** 35,753,193 bytes / `a31f399f…`; BSD-3-Clause with embedded
+  `META-INF/LICENSE-tailcraft.txt` and 137,401-byte
+  `META-INF/TAILCRAFT-NOTICES.txt` covering Go 1.27.4 + all 30 linked modules
+  across all six native helpers; notices complete (minor author metadata omits
+  Josiah Raymond while LICENSE retains both copyright lines). Private-dev
+  acceptable; standard channel review applies.
+- All four JAR hashes match `export-pins.json`, `overrides.sha256`, the runnable
+  archives and both MRPACK override copies; all 14 `licenses/` files match
+  shipped copies.
+
+### Applied correction and refreshed snapshot
+
+- Corrected the MagicLib paragraph in `licenses/OVERRIDE-NOTICES.md` (now
+  records local repack vs publisher Modrinth mismatch, upstream commit,
+  sha256/sha512 pairs, exact delta and remaining LGPL obligations); file
+  SHA-256 `1c2ec489550cfa1a8f317447ad7eafcd93726de7fdc3815bd40f90dedd27bbd3`,
+  25,356 bytes; synced private witness and `overrides.sha256` line 33;
+  `validate-pack.py` passed.
+- Refreshed the current embedded-JAR table in `research/distribution.md` for
+  Alternate Current, mineaero-core, MagicLib and Tailcraft (new hashes/metadata
+  and status).
+- Rebuilt artifacts: `pair/client.mrpack` 38,775,896 bytes SHA-256
+  `e2d47cec93d50606922bfbca482f25a124bdc2d10ad8fd3d9590d1a034401530`;
+  `pair/server.mrpack` 38,748,764 bytes SHA-256
+  `68748c66de6a006aa377a1636955d0d41fd5e5aab21ffb24f08f1694782656b8`;
+  `server.zip` 1,673,326,533 bytes SHA-256
+  `23b08a8b45f7ea1360ae173f3d583cf244149a8dcd394421b3a11d0c1f193766`
+  (586 mods, 1,144 entries).
+- Fresh boot: `Done (65.900s)` (ModernFix 168.945s), Tailcraft ready, clean
+  stop exit 0. Restart: `Done (26.715s)` (ModernFix 133.881s), Tailcraft ready,
+  clean stop exit 0. 0 loot/Integrated API errors, 25 DFC compiles each, no
+  `cache/c2me-dfc`.

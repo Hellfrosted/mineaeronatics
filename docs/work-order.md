@@ -56,7 +56,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   train mods in gameplay**; only load verification exists.
 - [ ] **W-14 Review Create Aviate, SeedGen Vulkanite and Caves Reflowing** stay
   out until released, exact 1.21.1 NeoForge files pinned, compatibility/load
-  gates pass, and the LOD path is checked (no Distant Horizons).
+  gates pass, and the LOD path is checked (no Distant Horizons). Reviewed
+  2026-12-18: still none released/pin-eligible — Create Aviate has only an ARR
+  Discord beta (no official URL; requires absent createdieselgenerators/
+  dashpanels/copycats) with a reported Sable Rapier mixin crash, SeedGen
+  Vulkanite is unpublished with no 1.21.1 declaration, and Caves Reflowing has
+  no public official project. Keep all three out; recheck on release.
+  Evidence: [W-14 review](../research/archive/dec-2026-audits.md#w14-candidate-release-review-2026-12-18).
 - [ ] **W-15 Long-play 6 GB server heap and 10–15-player memory headroom**;
   zero-player 6 GB fresh boot + 180 s Chunksmith pregen passed (`Done
   (48.902s)`, clean stop, RSS peak 8,168 MB, host MemAvailable min 6,557 MB),
@@ -292,6 +298,12 @@ upstream items remain watch-only.
   ([evidence](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18)).
   Mineaero-core metadata-change evidence:
   [W-74 mineaero-core license](../research/archive/dec-2026-audits.md#w74-mineaero-core-license-2026-12-18).
+  Embedded-JAR rights audit 2026-12-18 corrected the MagicLib notice (local
+  metadata-only repack from upstream commit `e3415015…`, not the publisher
+  Modrinth file) and refreshed the distribution embedded table; MagicLib exact
+  grant/corresponding-source, Alternate Current/mineaero-core license packaging
+  and all publication decisions remain open. Evidence:
+  [embedded-JAR rights audit](../research/archive/dec-2026-audits.md#w74-embedded-rights-audit-2026-12-18).
   Record:
   [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 
@@ -307,6 +319,9 @@ upstream items remain watch-only.
   [Tailcraft tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
 - [ ] **W-43 Manned Cannons 2.0.1** failed boot and remains rolled back to
   0.1.5; retry only on an upstream fix. **Photon Editor** held at 2.1.4.
+  2026-12-18 upstream sweep: 2.0.1 still latest, no newer file/fix; keep
+  0.1.5 rollback. Evidence:
+  [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18).
 - [ ] **W-44 Envelope** deferred for a separate logistics/balance trial;
   Exposure Catalog and Monobank stay excluded per user request.
 - [x] **W-45 Candidate ledger review** — reviewed all 65 unique
@@ -428,7 +443,11 @@ upstream items remain watch-only.
   advisory only; no further local changes unless an upstream fix changes the
   picture (no upstream reports now).
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
-  #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
+  #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then. 2026-12-18
+  sweep: standalone Veil 4.5.3/4.6.0 released, but Sable 2.0.6 still nests
+  Veil 4.3.2 and PR #1724 is open/unmerged; wait for merge + Sable release.
+  Evidence:
+  [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18).
 - [x] **W-58 Review source code for all remaining hotspot mods** from the
   client-launch, server/join and player-present profiles — completed for all
   listed mods with exact pinned revisions/verdicts recorded in the
