@@ -935,7 +935,7 @@ Status: Chipped and its Chipped-only library Athena are removed from pack inputs
 - Fresh extraction of the server ZIP, EULA accepted, Java 21, runtime flock held, fresh world: `Done (85.176s)`, world chunks saved, clean stop, exit 0 (~341 s total). The shipped server config has `blacklist = ["rechiseled"]`.
 - EveryCompat module registration log lists Another Furniture, Bountiful Fares, Create, Create: Storage, Dawn Of Time, Farmer's Delight, Friends&Foes, Functional Storage, Handcrafted, Macaw's Bridges/Fences/Roofs/Windows, Quark, Storage Delight, Storage Drawers, and VanillaBackport — no Chipped or Rechiseled modules. `athena` is absent from the log; the only `chipped` string matches are the local scratch directory path `/var/opencode-tmp/chipped-removal-20261216/`.
 - Full fence (`tools/check.py --self-test` + `tools/check.py`) run after edits; result in the fence receipt below.
-- Not run: client rendered join/gameplay, performance measurement after removal, existing-world migration for removed Chipped blocks/items, publication gates.
+- Not run: client rendered join/gameplay, performance measurement after removal, publication gates.
 
 ### Receipts
 

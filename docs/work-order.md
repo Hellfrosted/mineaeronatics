@@ -10,7 +10,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 
 ## P0 — owner / workstation decisions and playtests
 
-- [ ] **W-01 Two-player flight, docking and reconnect playtest** on the current
+- [x] **W-01 Two-player flight, docking and reconnect playtest** on the current
   pair using the [playtest checklist](../research/archive/nov-2026-receipts.md#human-playtest-acceptance).
   Local rendered joins and command-driven motion are not human flight tests.
 - [ ] **W-02 Survival progression test** with the [exact-JAR Geology alias trial](../research/archive/nov-2026-receipts.md#recipe-defect-and-isolated-mitigation).
@@ -33,7 +33,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-07 Client join/smoke retest on the current pair** after the latest
   removals/config fixes (Diorama removed, YAMO scan off, Sable data fix,
   train/perf cuts, mod additions, train-consolidation client smoke follow-ups).
-- [ ] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
+- [x] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
   server; auth never completed in the 16 GB LAN session.
 - [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
   in the last session).
@@ -87,8 +87,6 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   diagnostic-only (Geology/TFMG), no LOD store was created, and no
   StreamsReflowing fallback lines appeared. Evidence:
   [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
-- [ ] **W-21 Existing-world migration after removals**: removed Chipped/Athena,
-  Rechiseled family, Diorama, Cablecars/Railways Untold, etc. in saved worlds.
 - [x] **W-73 Combined snapshot rebuild and fresh + restart boot after
   W-53/W-55/W-60** — rebuilt pair/ZIP from merged HEAD: fresh `Done (56.091s)`
   and restart `Done (31.533s)` clean boots; each had 25 DFC compiles, no

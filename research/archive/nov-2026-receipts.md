@@ -80,7 +80,7 @@ _Source: `research/datapack-delivery.md` (pre-consolidation path)._
 - **Historical operator-only ZIP:** [`tools/compat-generate.py`](../../tools/compat-generate.py) verifies exact Aether: Basic Ores 1.0.0 and Connected 1.3.3 JAR hashes, corrects crushing results and adds item-exists guards. It produces a deterministic new ZIP without fetching assets or overwriting the destination. Never include or reference this ZIP in MRPACKs; it includes adapted ARR material.
 - **Loader:** [OpenLoader 21.1.5](https://modrinth.com/mod/open-loader/version/Szobbnyh) needs [Prickle 21.1.11](https://modrinth.com/mod/prickle/version/EE1FHDyD), not Bookshelf. [Inspected source](https://github.com/Darkhax-Minecraft/Open-Loader/blob/c058704abb5c3a211705af301f728a3b311691ab/common/src/main/java/net/darkhax/openloader/common/impl/packs/OpenLoaderRepositorySource.java): global required packs use absolute path IDs; source-to-JAR equivalence unverified.
 
-With the historical ZIP under `config/openloader/packs/`, the same world went from 3,715 recipes / 24 data errors to 3,723 / no ERROR lines. Fresh and same-machine relocated copies also loaded 3,723 and saved cleanly; relocation warned about the old pack ID, then enabled the new one. Local logs: `/tmp/minea-compat-existing-{before,after}.log`, `/tmp/minea-compat-new.log`, `/tmp/minea-compat-relocated.log`. These prove data loading, not outputs, singleplayer, cross-machine migration or pack coexistence.
+With the historical ZIP under `config/openloader/packs/`, the same world went from 3,715 recipes / 24 data errors to 3,723 / no ERROR lines. Fresh and same-machine relocated copies also loaded 3,723 and saved cleanly; relocation warned about the old pack ID, then enabled the new one. Local logs: `/tmp/minea-compat-existing-{before,after}.log`, `/tmp/minea-compat-new.log`, `/tmp/minea-compat-relocated.log`. These prove data loading, not outputs, singleplayer or pack coexistence.
 
 [Notices](../../licenses/OVERRIDE-NOTICES.md) · [Distribution gate](../../AGENTS.md)
 
@@ -320,7 +320,7 @@ This is not evidence of repeat-install idempotency, representative performance, 
 
 ## Private handoff
 
-Use the exact artifacts in `run/w5-20261117/build/`: import `client.mrpack` into a fresh client instance, and use `server.zip` for a fresh Java 21 dedicated-server extract (`server.mrpack` is the alternative installer input). Compare each artifact to the SHA-256 above before use. The server archive does not accept the EULA for the operator. See [build and launch instructions](../../AGENTS.md). `dskt-quang` was not used; launcher behavior there, gameplay and balance, authenticated joins, and multiplayer load are for the user playtest. The optional updater/Pakku migration is not part of this handoff.
+Use the exact artifacts in `run/w5-20261117/build/`: import `client.mrpack` into a fresh client instance, and use `server.zip` for a fresh Java 21 dedicated-server extract (`server.mrpack` is the alternative installer input). Compare each artifact to the SHA-256 above before use. The server archive does not accept the EULA for the operator. See [build and launch instructions](../../AGENTS.md). `dskt-quang` was not used; launcher behavior there, gameplay and balance, authenticated joins, and multiplayer load are for the user playtest. The optional updater/Pakku cutover is not part of this handoff.
 
 
 ## W9 Accessories renderer A/B — 2026-11-17

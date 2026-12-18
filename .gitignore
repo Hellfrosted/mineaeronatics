@@ -60,4 +60,5 @@ world_the_end/
 *.pfx
 id_rsa*
 server.key
+research/
 research/evidence/client-multiplayer-session.log
