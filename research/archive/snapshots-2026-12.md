@@ -2741,3 +2741,45 @@ not changed). Boots ran under `tools/heavy-jvm.py` with Java 25 and the template
 - Not covered: client join/gameplay and in-place Prism/server updates; this test
   proves clean-stop off-instance backup and fresh same-build restore only.
 - Fence result recorded with the commit.
+
+<!-- added 2026-12-18: work order W-73 combined snapshot verification -->
+
+<a id="combined-snapshot-verification-2026-12-18"></a>
+## Combined snapshot verification after W-53/W-55/W-60 — 2026-12-18
+
+Status: rebuilt pair/ZIP from merged `main` (includes mineaero-core 0.1.1 C2ME
+DFC dump suppression, `create:wrench_pickup` replacement tag, Create:
+Engineering Curios slot/tag fixes, Chunksmith LOD disabled, and data-pack
+fixes); fresh and restart dedicated boots passed at Java 21. Client-side
+reload/visual checks remain under W-07.
+
+### Artifacts
+
+Built from canonical private witness staged to
+`/var/opencode-tmp/combined-20261218/`:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` | `d1dffe51ec6004641e0a8a94f4b744eb46e7fc2f0916ea8bb4879aaabe97414c` |
+| `pair/server.mrpack` | `5df74e66ceea46ef67fa651e470139a22b1b27233519480d451589e12f682c54` |
+| `server.zip` (598 server mods, 1020 entries) | `02e40cd26ddcc78dd9ba2a936db949c8afbb157870c2376e2073805560225706` |
+
+### Verification
+
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`: `Done
+  (56.091s)`, Tailcraft ready, save + stop, exit 0, `stopping=yes`,
+  `chunks_saved=yes`.
+- Restart same world: `Done (31.533s)`, save + stop, exit 0,
+  `stopping=yes`, `chunks_saved=yes`.
+- Both boots: **25** `Density function compilation finished` lines, **0**
+  `wrench_pickup`/`copper_coghweel` lines, **0** `clipboardslot` lines, **0**
+  `createengineering` typo lines, **0** `rice_from_rice_panicle` lines, **0**
+  `map_decoration_type / null` lines, **0** `Couldn't load advancements`
+  lines; Curios logged `Loaded 27 curio slots`; `cache/c2me-dfc` absent;
+  0 C2meGenDumperMixin/mineaero mixin errors. Packed mods include
+  `mineaero_core-0.1.1.jar`; packed `minea-recipe-fixes` has the wrench filter,
+  merged tag and Curios overrides.
+- Test-copy-only port workaround: host `amp` server holds UDP 24454; isolated
+  test copy used voicechat port 24455.
+- Not run: client resource-reload/visual/gameplay checks; distribution gate
+  remains blocked.

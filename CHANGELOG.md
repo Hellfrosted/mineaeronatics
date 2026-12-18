@@ -1,5 +1,13 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, combined verification):** Rebuilt the pair/ZIP
+  from merged HEAD with C2ME DFC dump suppression (mineaero-core 0.1.1),
+  `create:wrench_pickup` replacement tag, Create: Engineering Curios fixes,
+  Chunksmith LOD disabled and data-pack fixes. Fresh `Done (56.091s)` and restart
+  `Done (31.533s)` clean boots; 25 DFC compiles each, no `cache/c2me-dfc`, zero
+  targeted tag/Curios/recipe/advancement errors, 27 Curio slots.
+  [Receipt](research/archive/snapshots-2026-12.md#combined-snapshot-verification-2026-12-18)
+
 - **Private snapshot (2026-12-18, C2ME DFC debug dumps suppressed):** Added
   `C2meGenDumperMixin` to `mineaero-core` 0.1.1 to skip C2ME's unconditional
   DFC `.class`/`.gv` debug dumps while keeping compilation active; rebuilt

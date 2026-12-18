@@ -85,6 +85,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
 - [ ] **W-21 Existing-world migration after removals**: removed Chipped/Athena,
   Rechiseled family, Diorama, Cablecars/Railways Untold, etc. in saved worlds.
+- [x] **W-73 Combined snapshot rebuild and fresh + restart boot after
+  W-53/W-55/W-60** — rebuilt pair/ZIP from merged HEAD: fresh `Done (56.091s)`
+  and restart `Done (31.533s)` clean boots; each had 25 DFC compiles, no
+  `cache/c2me-dfc`, 27 Curio slots, and 0 wrench/clipboardslot/
+  createengineering/rice/map/advancement error lines. Evidence:
+  [combined snapshot verification](../research/archive/snapshots-2026-12.md#combined-snapshot-verification-2026-12-18).
 
 ## P2 — audits, warnings, config and log follow-ups
 
