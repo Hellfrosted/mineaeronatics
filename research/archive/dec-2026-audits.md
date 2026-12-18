@@ -1,0 +1,1678 @@
+# December 2026 audits and investigations (consolidated 2026-12-17)
+
+Consolidated dated audits and investigations; each section preserves its original source path and heading anchors. Applies only to the inputs and conditions named in that section.
+
+<!-- consolidated from research/server-lag-apt-2026-12-15.md -->
+
+<a id="server-only-view-distance-flapping-apt-vs-ssrd-2026-12-15"></a>
+## Server-only view-distance flapping: APT vs SSRD (2026-12-15)
+
+> Follow-up: the candidate `adaptive_view_distance` disable was applied in commit `1208ad6`; see the later record for the applied config and boot verification. This record covers only the pre-change A/B measurement.
+
+### Question
+
+DD1 observed `ChunkMap: Changing watch distance` flapping throughout server sessions; earlier hypothesis blamed Sable/SSRD (Sable physics range). We isolated server-only boot behavior with **no players connected** on the current pack (Diorama-era server copy, Java 21, `-Xms8G -Xmx8G`, runtime flock held per boot) to separate Adaptive Performance Tweaks (APT) from SSRD.
+
+### Method
+
+- Instance `/var/opencode-tmp/server-lagtest2` copied from the current `diorama-20261215/server-run` (Diorama server, no removed Xaero mods); fresh `world` copy per variant from `/var/opencode-tmp/lagtest2-world-base`.
+- Fixed SSRD config for both variants: `config/ssrd-common.toml` `physicsRenderDistance = 128`, `minPhysicsRenderDistance = 16`, `maxPhysicsRenderDistance = 4096`.
+- Baseline APT config: `config/adaptive_performance_tweaks/view_distance.cfg` `enabled=auto` (and `core.cfg` unchanged).
+- `apt_off` variant: same files, only `view_distance.cfg` `enabled=false`.
+- Each variant: boot to `Done`, then sample 120 s with no players, 10 s RSS/MemAvailable samples, `spark health --memory` at ~20 s and at end, then `save-all flush` and `stop`; logs `/var/opencode-tmp/lagtest-<variant>.out`, results `/var/opencode-tmp/lagtest-<variant>.json`. Scripts `/var/opencode-tmp/lagtest-run.py`, `/var/opencode-tmp/lagtest-all.sh`.
+- An earlier attempt against an older server copy failed at mixin init (`crash_assistant.mixins.json`, old Xaero/CrashAssistant mix); discarded and re-created the instance from the current server-run above.
+- `ssrd_cap` variant was not run: `apt_off` alone removed the post-`Done` flapping, so SSRD range was not the cause under this test.
+
+### Results (120 s after `Done`, zero players)
+
+| variant | APT view_distance | boot to Done | watch changes post-Done | values post-Done | APT load changes | Java RSS mean / max | exit |
+|---|---|---:|---:|---|---:|---:|---:|
+| baseline | `enabled=auto` (log: `Adaptive view distance enabled (range 4-32)`) | 345.1 s | 200 | 8,7,6,5,4 cycling | 2 | 9903 / 9961 MB | 0 |
+| apt_off | `enabled=false` (feature not enabled in log) | 335.1 s | 2 | 8 only | 2 | 10105 / 10139 MB | 0 |
+
+Both logs had 1 `Can't keep up` and 2 APT load-change lines; baseline total watch changes 222 (200 post-Done), apt_off total 24 (2 post-Done). Memory comparison is not a treatment effect: both use ~10 GB RSS; MemAvailable stayed >5.9 GiB after boot on this 19 GiB host.
+
+### Finding
+
+**Adaptive Performance Tweaks' `adaptive_view_distance` is the cause of the continuous 4↔10 watch-distance flapping**, not SSRD or Sable: turning only `adaptive_view_distance` off eliminated the cycling (`watch_changes_post_done` 200 → 2, all remaining changes fixed `to 8` at startup). APT also logs an independent conflict on `adaptive_simulation_distance` (`expected simulation distance to be 6 but found 7 ... Another mod or plugin changes the same setting ... consider feature.adaptive_simulation_distance=false`) and warns that `servercore` overlaps `adaptive_view_distance` and `adaptive_simulation_distance`.
+
+Candidate config change (not applied to the pack in this record): ship `config/adaptive_performance_tweaks/view_distance.cfg` with `enabled=false` (or `feature.adaptive_view_distance=false` equivalent in the same feature config), and consider resolving the simulation-distance overlap with ServerCore. Needs pack decision and a built boot before shipping.
+
+### Untested
+
+- Player-present sessions and client chunk load/frame pacing (DD1/#553) under `apt_off`.
+- Longer than 120 s; repeat runs; `ssrd_cap` interaction; ServerCore/APT overlap resolution; actual in-game view distance behavior when APT is disabled and ServerCore is active.
+- The initial failed attempt's mixin error is unrelated old-instance noise; current server boots normally.
+
+#### Receipt - APT adaptive view distance vs server-only lagtest
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'python3 - <<"PY"
+import json
+for v in ["baseline","apt_off"]:
+    d=json.load(open(f"/var/opencode-tmp/lagtest-{v}.json"))
+    print(v, {k:d.get(k) for k in ["done","boot_seconds","exit","total_seconds","watch_changes_total","watch_changes_post_done","watch_values","apt_load_changes","cant_keep_up","rss_done_mb","rss_max_mb","rss_mean_mb","memavail_min_mb"]})
+PY
+echo "== configs =="; grep -nE "^enabled" /var/opencode-tmp/server-lagtest2/.lagtest-base-config/view_distance.cfg; grep -nE "physicsRenderDistance|minPhysics|maxPhysics" /var/opencode-tmp/server-lagtest2/.lagtest-base-config/ssrd-common.toml; echo "== apt enable lines =="; grep -aE "Adaptive view distance enabled|adaptive_view_distance" /var/opencode-tmp/lagtest-baseline.out | head -3; grep -aE "Adaptive view distance enabled|adaptive_view_distance" /var/opencode-tmp/lagtest-apt_off.out | head -3; echo "== apt fight warning =="; grep -aE "expected .* distance to be" /var/opencode-tmp/lagtest-apt_off.out | tail -2'
+```
+
+Output:
+
+```text
+baseline {'done': True, 'boot_seconds': 345.1, 'exit': 0, 'total_seconds': 474.8, 'watch_changes_total': 222, 'watch_changes_post_done': 200, 'watch_values': {'8': 68, '7': 44, '6': 44, '5': 44, '4': 22}, 'apt_load_changes': 2, 'cant_keep_up': 1, 'rss_done_mb': 9814.52734375, 'rss_max_mb': 9961.2, 'rss_mean_mb': 9903.4, 'memavail_min_mb': 6264.2}
+apt_off {'done': True, 'boot_seconds': 335.1, 'exit': 0, 'total_seconds': 464.8, 'watch_changes_total': 24, 'watch_changes_post_done': 2, 'watch_values': {'8': 24}, 'apt_load_changes': 2, 'cant_keep_up': 1, 'rss_done_mb': 10028.76953125, 'rss_max_mb': 10139.0, 'rss_mean_mb': 10104.6, 'memavail_min_mb': 5990.2}
+== configs ==
+27:enabled=auto
+4:physicsRenderDistance = 128
+8:minPhysicsRenderDistance = 16
+12:maxPhysicsRenderDistance = 4096
+== apt enable lines ==
+[21:33:47] [modloading-worker-0/WARN] [APTweaks/]: Feature 'adaptive_view_distance' remains enabled, but mod 'servercore' may overlap with this functionality.
+[21:38:30] [Server thread/INFO] [Ad.distance/]: Adaptive view distance enabled (range 4-32)
+== apt fight warning ==
+[21:47:17] [Server thread/WARN] [APTweaks/]: Feature 'adaptive_simulation_distance' expected simulation distance to be 6 but found 7. Another mod or plugin changes the same setting and both will fight over it. Consider setting 'feature.adaptive_simulation_distance=false' to let the other one handle it.
+```
+
+
+<!-- consolidated from research/tailcraft-test-plan-2026-12-15.md -->
+
+<a id="tailcraft-test-plan-superseded-completed-2026-12-15"></a>
+## Tailcraft test plan — SUPERSEDED / COMPLETED (2026-12-15)
+
+Status: **superseded by results and integration.** The test matrix below ran as
+far as the Debian-only environment allowed; results and receipts are in
+`research/tailcraft-test-2026-12-15.md`, live tests in commit `2831814`, and
+the user approved integration after review. Tailcraft is now embedded in the
+pack candidate (both sides) from source build
+`/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar`
+(sha256 `c6695c70…c466`, source HEAD `c00a0c7`, upstream RefinedChicken commit
+`31328bf1…`); see the integration record. Remaining untested items are listed
+in the test record (full client GUI join, lower-permission live denial,
+client-without-JAR, LAN-open temporary address; Sable UDP auth is known not to
+traverse Tailcraft's TCP-only tunnel).
+
+### Setup
+- Fresh isolated pair: new dedicated-server directory (from current
+  server lineage, fresh world) + Tailcraft JAR; fresh client instance on
+  the workstation with the same JAR. Test artifacts stay out of Git.
+- Sample processes over time (helper cmdline/cwd/liveness, listening
+  sockets, log mtimes, RAM), not just the mod's own messages.
+- Record everything with `tools/receipt.py` into a dated research record.
+
+### Matrix
+1. **Dedicated server:** Done; helper ready; address in console;
+   `config/tailcraft.json` `address` + `config/tailcraft/server.key`
+   created; stable across restart; normal port still reachable.
+2. **Operator discovery:** `/tailcraft address` + `/tc address` as
+   level-4 op and console; denial at lower permission;
+   `/tailcraft regenerate` + `confirm` (old address invalidated);
+   `"enabled": false` behavior; missing/malformed config handling.
+3. **Client GUI:** join via pasted `tc...` address (list ping + real
+   connection); tunnel helper lifecycle/idle close; failure toast;
+   single-player "Open to LAN" Tailcraft toggle, temporary address +
+   chat [Copy]; address dies on world close; client without the JAR
+   cannot use the address.
+4. **End-to-end:** second client actually connects through the
+   Tailcraft address (not just localhost); Sable UDP authentication
+   result via tunnel; player appears from 127.0.0.1 (IP-ban caveat);
+   online-mode=true + whitelist interaction; reconnect; leaked-address
+   behavior.
+5. **Resources:** helper memory over time; server/client startup and
+   RAM deltas vs the 11 GiB host gate; interaction with Chunksmith LOD
+   and Sable paths.
+6. **Experimentally sourced decisions:** client JAR mandatory?;
+   UDP through tunnel?; address persistence after key copy/move.
+   Preference/product choices stay with the user.
+
+### Known constraints to record honestly
+- Two simultaneous clients on the 34 GB workstation at 14 GB heap each
+  may not fit; sequential second-client connect is the fallback proof.
+- Online-mode test needs a real account session; offline delegate
+  logins cannot prove it — mark untested if blocked.
+- Server boots need the runtime flock + MemAvailable gate (>=11 GiB);
+  client joins run on the workstation via delegate.
+
+
+<!-- consolidated from research/tailcraft-test-2026-12-15.md -->
+
+<a id="tailcraft-isolated-test-2026-12-1516"></a>
+## Tailcraft isolated test — 2026-12-15/16
+
+Status: server/operator/helper-tunnel phase COMPLETE on Debian; client GUI phase COMPLETE on Debian with dev client + minimal Sable/Tailcraft pack client (single-player LAN sharing, server-list ping, TCP tunnel join). Full-pack client join, failure toast, idle-close, and full Sable UDP authentication through the tunnel remain UNTESTED. No pack integration at test time; the user approved integration after reviewing these results (integration record: `research/pack-integration-2026-12-15.md`). Test artifacts live under `/var/opencode-tmp/`.
+
+Plan: `research/tailcraft-test-plan-2026-12-15.md`.
+
+Test environment: Debian VM, Java 21 Debian build 21.0.13.1+2-1-deb13u1, isolated server `/var/opencode-tmp/server-tailcraft` copied from build-035 server lineage (no world copied; world generated fresh), tracked defaults restored for `config/chunksmith/config.json` and `config/ssrd-common.toml`, plus candidate JAR `tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar` (sha256 `f33624e3…55b2`, 45,846,118 bytes; source repo HEAD `c00a0c7`, upstream RefinedChicken/tailcraft `31328bf1…`). No workstation was used.
+
+### Results
+
+#### 1. Dedicated server
+- Boot: `Done` reached on every boot (internal times 46–82s; wall ~5.5–6.7 min with the pack's mod loading). First boot created `config/tailcraft.json` (enabled true, address) and `config/tailcraft/server.key` (421 bytes, mode 600, dir 700). Address printed in console and matches `config/tailcraft.json`. Helper `tailcraft-helper host --target 127.0.0.1:25565 --key-file …/config/tailcraft/server.key` started as child of the Java server, cwd `/var/opencode-tmp/server-tailcraft`, RSS ~27–30 MB, UDP ephemeral sockets (e.g. 0.0.0.0:45052, [::]:50686) for DERP, WireGuard/DERP transport in logs (`derp-302`, `udp=true v6=true`).
+- Helper ready delay after `Done`: 19–23 s across boots (e.g. Done 20:02:39 → ready 20:03:00). Java server RSS ~9.18–9.30 GB (Xmx8G).
+- Persistence: after clean stop/restart, address and `server.key` (sha256 `7d2d798d…`) identical; helper restarted; normal port 25565 TCP connect OK while Tailcraft active; server UDP 25565 and TCP 25566/25575 unchanged.
+- Config edge cases: missing config (first boot) created default enabled file + key. `enabled:false` logged `Tailcraft is disabled in config/tailcraft.json` at mod loading, started no helper, did not register `/tailcraft`/`/tc`, left config untouched, server booted normally. Malformed JSON logged `Tailcraft is disabled: Could not parse … MalformedJsonException`, started no helper, server booted normally, malformed file untouched. Clean stops exited 0 except one `enabled:false` stop logged exit code 127 (anomaly, no crash; shutdown completed).
+- Unrelated existing pack defect seen in logs: TryItOut `SableCompat` attempts to load `net/minecraft/client/multiplayer/ClientLevel` on `DEDICATED_SERVER` in `tickChildren` (RuntimeDistCleaner RuntimeException, tryitout@0.2.1-beta) — not Tailcraft.
+
+#### 2. Operator discovery
+- Console (permission level 4): `/tailcraft address` and `/tc address` both print current address; `/tc` prints full usage; `/tailcraft bogus` gives Brigadier `Incorrect argument for command` with here-marker. `/tailcraft regenerate` alone prints the replacement warning and changes nothing; `/tailcraft regenerate confirm` prints `Creating a new Tailcraft address...`, stops old helper, creates new helper, rotates address and `server.key` (`33f2fb2f…` → `7d2d798d…`).
+- Old address invalidation: helper-level join using new address returns Minecraft status in 0.64 s; join using pre-regenerate address fails after 10.36 s (`dial remote Minecraft port: context deadline exceeded`; local connection reset).
+- Permission: bytecode `TailcraftServer.lambda$register$13` requires `CommandSourceStack.hasPermission(4)` on both root literals (`tailcraft`, `tc`). Live lower-permission denial was not exercised (no player).
+- Disabled/malformed/missing config as above.
+
+#### 3. Client GUI (NOT TESTED)
+- No Minecraft client GUI run on Debian (workstation released; client RAM/render constraints). Pasted `tc...` join, server-list ping from GUI, tunnel helper lifecycle/idle close, failure toast, and single-player Open-to-LAN Tailcraft toggle/temporary address/[Copy]/world-close invalidation remain UNTESTED live.
+- Source-level: mod mixins (`ServerAddressMixin`, `AllowedAddressResolverMixin`, `AddressFieldLengthMixin`) extend address handling for the long `tc…` format; a stock vanilla client cannot resolve that string as a hostname (not live-tested). Helper `join` exposes only a local 127.0.0.1 TCP listener; any local process that can run the helper could use it, but a client without the mod cannot use the address directly.
+
+#### 4. End-to-end network (helper-level TCP tunnel verified; Sable UDP incompatibility found)
+- Two-helper tunnel (host on server, join with `--address <tc…>`): TCP Minecraft status ping through the Tailcraft address succeeded (`{{"isModded":true,"description":"Mineaeronatics","players":{"max":15,"online":0},"version":{"name":"1.21.1","protocol":767}}`, 124 bytes, 0.64 s), confirming real Tailcraft tunnel → server TCP 25565 path. Old address timed out/reset as above.
+- UDP/Sable: helper source (`helper/cmd/tailcraft-helper/main.go`) advertises only `ServedTCPPorts` 25565, only `OnTCP` proxy, join only `DialTCPPort`; join listener is TCP-only (UDP bind on join port succeeds, i.e. nothing UDP listening there). Therefore Sable's separate UDP authentication on port 25565 cannot traverse the Tailcraft tunnel; since the pack's Sable join requires separate UDP auth (previous LAN evidence: `UDP authentication complete`), real client join through Tailcraft is expected to fail at Sable activation even though TCP status/login path works. Not yet confirmed with a full client join (untested).
+- `online-mode=true` + whitelist: current test server is offline-mode; not exercised live. Architecture note: helper proxies raw TCP to `127.0.0.1:25565`, so Minecraft login/whitelist still sees the local proxy (`127.0.0.1`); per-player IP bans would not distinguish players, not live-tested. Reconnect/leak/shared-address behavior: anyone holding the address (plus matching helper/client) can connect by design; not tested with a remote client.
+
+#### 5. Resource/load
+- Helper adds one process ~27–30 MB RSS; ~19–23 s ready delay after server Done; helper cgroup observed under its systemd user unit; server Java ~9.2–9.3 GB RSS. Negligible against the 11 GiB host gate by itself (~0.3%), but no client-side RAM/startup delta measured (client not run) and no no-Tailcraft baseline boot was run in this phase for a precise delta. Interaction with Chunksmith/Sable: helper only binds ephemeral UDP for DERP and does not bind/alter 25565; Sable UDP tunnel gap is the blocking integration issue above.
+
+#### 6. Other decisions experimentally checked
+- Address persists across restart with same `config/tailcraft/server.key`; behavior after copying/moving key file was not tested separately.
+- Regenerate invalidates old address (helper dial timeout) and old config key.
+- Client mod requirement and UDP non-support as above.
+
+### Untested / deferred
+- Full GUI client join via pasted `tc…` address; spawn/F3 settle; server-list GUI ping; failure toast; helper idle close.
+- Single-player "Open to LAN" Tailcraft toggle, temporary address/chat [Copy], address death on world close.
+- Second real client connection through address (remote network path, not just same-host helpers), Sable UDP activation through tunnel with a real client, online-mode + whitelist live behavior, IP-ban behavior, reconnect, shared/leaked address with a remote client.
+- Live lower-permission operator denial (e.g. level 3 player), client without JAR live test, key copy/move persistence, client startup/RAM impact and 11 GiB host-gate interaction with client running.
+- Product decisions (whether to integrate Tailcraft, whether Sable compatibility is acceptable/blocker) left to owner; no pack changes made.
+
+### Artifacts (local, outside Git)
+- `/var/opencode-tmp/server-tailcraft/` (test server, config, logs, worlds)
+- `/var/opencode-tmp/tailcraft-server.boot1.out`, `boot3-restart.out`, `boot4-disabled.out`, `boot5-malformed.out`, `boot6-e2e.out`; earlier killed attempts `attempt1-killed.out`, `boot2-killed.out`
+- `/var/opencode-tmp/tc-join-*.err`, `/var/opencode-tmp/tailcraft-e2e-test.py`, `/var/opencode-tmp/tc-extract/` (extracted JAR classes/helpers)
+- Test server final state stopped cleanly (exit 0), no Tailcraft helper/server processes running.
+
+### Receipts
+
+#### Receipt - Tailcraft candidate JAR identity and provenance
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /home/debian/.t3/projects/tailcraft/run/tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar; stat -c "%s bytes" /home/debian/.t3/projects/tailcraft/run/tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar; git -C /home/debian/.t3/projects/tailcraft rev-parse HEAD; git -C /home/debian/.t3/projects/tailcraft log -1 --format="%h %s"; git -C /home/debian/.t3/projects/tailcraft remote -v; grep -o "RefinedChicken[^)]*\|commit/[0-9a-f]*" /home/debian/.t3/projects/tailcraft/UPSTREAM.md'
+```
+
+Output:
+
+```text
+f33624e3557cbca6b934e2215f11a195439e28a66abb33a1c65f24e279be55b2  /home/debian/.t3/projects/tailcraft/run/tailcraft-0.1.0-neoforge.1.21.1-w9-f33624e3.jar
+45846118 bytes
+c00a0c7354ba0f444f3b4a73eb6d45381babfb52
+c00a0c7 Publish Tailcraft for NeoForge as a standalone mod
+origin	https://github.com/Hellfrosted/tailcraft.git (fetch)
+origin	https://github.com/Hellfrosted/tailcraft.git (push)
+RefinedChicken's Tailcraft](https://github.com/RefinedChicken/tailcraft
+RefinedChicken/tailcraft/commit/31328bf18bc54f8b42b27efbeb6e23624eea9c80
+commit/c561a896f3e48c98bde36b0a810b29f560b074a5
+```
+
+#### Receipt - Tailcraft bundled helper checksums vs checksums.json
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'cd /var/opencode-tmp/tc-extract && sha256sum assets/tailcraft/native/*/tailcraft-helper* && cat assets/tailcraft/native/checksums.json'
+```
+
+Output:
+
+```text
+c4e2c5229e40a8b816ecf7370f1c56eb30fe6c692f4eace8a96edc5dcc62bfcf  assets/tailcraft/native/darwin-amd64/tailcraft-helper
+0a43586fffa7cfae756f2a1b02768d31314d6465688f61b2135ea3bc08fe4293  assets/tailcraft/native/darwin-arm64/tailcraft-helper
+8cc656ace7e2fad2301ff30e00ad6b5dafafb094cf6704c5e40aa6272af75a27  assets/tailcraft/native/linux-amd64/tailcraft-helper
+f4acd49696d59fafb3ce4af5977f9869044de94ad2ad0f674c1727c3da165fad  assets/tailcraft/native/linux-arm64/tailcraft-helper
+a3a53031202040ede8746ae3658e2f47a742823b373cc527deb63ffc37868abd  assets/tailcraft/native/windows-amd64/tailcraft-helper.exe
+b80f27e2a1f83b643a9e57b5906626dc2d1ca7ae1a022c87d8d0a2b933d9932b  assets/tailcraft/native/windows-arm64/tailcraft-helper.exe
+{
+  "darwin-amd64/tailcraft-helper": "c4e2c5229e40a8b816ecf7370f1c56eb30fe6c692f4eace8a96edc5dcc62bfcf",
+  "darwin-arm64/tailcraft-helper": "0a43586fffa7cfae756f2a1b02768d31314d6465688f61b2135ea3bc08fe4293",
+  "linux-amd64/tailcraft-helper": "8cc656ace7e2fad2301ff30e00ad6b5dafafb094cf6704c5e40aa6272af75a27",
+  "linux-arm64/tailcraft-helper": "f4acd49696d59fafb3ce4af5977f9869044de94ad2ad0f674c1727c3da165fad",
+  "windows-amd64/tailcraft-helper.exe": "a3a53031202040ede8746ae3658e2f47a742823b373cc527deb63ffc37868abd",
+  "windows-arm64/tailcraft-helper.exe": "b80f27e2a1f83b643a9e57b5906626dc2d1ca7ae1a022c87d8d0a2b933d9932b"
+}
+```
+
+#### Receipt - Tailcraft helper-level end-to-end TCP tunnel: current address vs old pre-regenerate address, and UDP listener absence
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 /var/opencode-tmp/tailcraft-e2e-test.py
+```
+
+Output:
+
+```text
+[current] join helper ready: 127.0.0.1:43695
+[current] UDP bind on join port: SUCCEEDED (no UDP listener on join port)
+[current] Minecraft status ping: OK bytes=124 body={{"isModded":true,"description":"Mineaeronatics","players":{"max":15,"online":0},"version":{"name":"1.21.1","protocol":767}}
+[current] elapsed=0.64s helper_exit=0
+[old-pregenerate] join helper ready: 127.0.0.1:40681
+[old-pregenerate] UDP bind on join port: SUCCEEDED (no UDP listener on join port)
+[old-pregenerate] Minecraft status ping: FAIL ConnectionResetError: [Errno 104] Connection reset by peer
+[old-pregenerate] elapsed=10.36s helper_exit=0
+```
+
+#### Receipt - Tailcraft server boot1 artifacts, console ready output, and helper process/runtime (sampled on reboot boot6)
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'echo "== config/key =="; stat -c "%a %s %n" /var/opencode-tmp/server-tailcraft/config/tailcraft.json /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key; python3 -c "import json;print(json.load(open(\"/var/opencode-tmp/server-tailcraft/config/tailcraft.json\")))"; sha256sum /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key; echo "== boot1 console ready (19:23:44) =="; grep -aE "Tailcraft is ready|tcpGFwWCCLe1nprGcpcte4y9I69|Anyone with this address" /var/opencode-tmp/tailcraft-server.boot1.out | head -5; echo "== helper process sampled on boot6 =="; H=$(pgrep -f "tailcraft-helper host" | head -1); ps -o pid,ppid,etime,rss,args -p $H; echo "helper cwd: $(readlink /proc/$H/cwd)"; echo "helper cgroup: $(cat /proc/$H/cgroup)"; echo "== server java RSS =="; J=$(pgrep -f "^/usr/lib/jvm/java-21-openjdk-amd64/bin/java" | head -1); ps -o pid,etime,rss,args -p $J | cut -c1-130; echo "== helper host sockets =="; ss -tulpn 2>/dev/null | grep tailcraft-helper; echo "== boot6 ready delay =="; grep -aE "Done \(|Tailcraft is ready" /var/opencode-tmp/tailcraft-server.out | tail -2'
+```
+
+Output:
+
+```text
+== config/key ==
+600 193 /var/opencode-tmp/server-tailcraft/config/tailcraft.json
+600 421 /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key
+{'enabled': True, 'address': 'tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu'}
+7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1  /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key
+== boot1 console ready (19:23:44) ==
+[19:23:44] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[19:23:44] [tailcraft-helper-stdout/INFO] [tailcraft/]: tcpGFwWCCLe1nprGcpcte4y9I69-Tu0LwrG1bVTG6qfhHJImGzMmFrWCBziiwWe3jveyCc3jiay6lmuXvu4eoqF8SVGhbhR2zjM2FxWCDGsbnwesc631WUiSRLEPAzRtVkffOMBH6DCFgZTnu-bWFpGQEu
+[19:23:44] [tailcraft-helper-stdout/INFO] [tailcraft/]: Anyone with this address can reach the server; whitelist and online-mode still
+[19:24:00] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCCLe1nprGcpcte4y9I69-Tu0LwrG1bVTG6qfhHJImGzMmFrWCBziiwWe3jveyCc3jiay6lmuXvu4eoqF8SVGhbhR2zjM2FxWCDGsbnwesc631WUiSRLEPAzRtVkffOMBH6DCFgZTnu-bWFpGQEu
+[19:24:03] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCCLe1nprGcpcte4y9I69-Tu0LwrG1bVTG6qfhHJImGzMmFrWCBziiwWe3jveyCc3jiay6lmuXvu4eoqF8SVGhbhR2zjM2FxWCDGsbnwesc631WUiSRLEPAzRtVkffOMBH6DCFgZTnu-bWFpGQEu
+== helper process sampled on boot6 ==
+    PID    PPID     ELAPSED   RSS COMMAND
+  18706   15187       02:05 29908 /var/opencode-tmp/server-tailcraft/.tailcraft/0.1.0-neoforge.1.21.1/linux-amd64/tailcraft-helper host --target 127.0.0.1:25565 --key-file /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key
+helper cwd: /var/opencode-tmp/server-tailcraft
+helper cgroup: 0::/user.slice/user-1001.slice/user@1001.service/app.slice/tailcraft-server.service
+== server java RSS ==
+    PID     ELAPSED   RSS COMMAND
+  15187       08:20 9296036 /usr/lib/jvm/java-21-openjdk-amd64/bin/java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.
+== helper host sockets ==
+== boot6 ready delay ==
+[20:02:39] [Server thread/INFO] [minecraft/DedicatedServer]: Done (47.972s)! For help, type "help"
+[20:03:00] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+```
+
+#### Receipt - Operator commands: address/tc alias/usage/bogus/regenerate confirmation and address+key rotation (boot1)
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'grep -aE "MinecraftServer\]: (tcp|Tailcraft commands|Incorrect argument|tailcraft bogus|This replaces|Creating a new Tailcraft address)|Tailcraft is ready|Tailcraft is disabled" /var/opencode-tmp/tailcraft-server.boot1.out | cut -c1-230; echo "== key/address rotation observed =="; echo "initial address: tcpGFwWCCLe1nprGcpcte4y9I69...; after regenerate confirm: tcpGFwWCAw_-K8ddoLhWniNU6MD8...; server.key sha256 prefix changed 33f2fb2f06203454 -> 7d2d798d9484e255; second helper pid 2006285 replaced 2005728"'
+```
+
+Output:
+
+```text
+[19:23:44] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[19:24:00] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCCLe1nprGcpcte4y9I69-Tu0LwrG1bVTG6qfhHJImGzMmFrWCBziiwWe3jveyCc3jiay6lmuXvu4eoqF8SVGhbhR2zjM2FxWCDGsbnwesc631WUiSRLEPAzRtVkffOMBH6DCFgZTnu-bWFpGQEu
+[19:24:03] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCCLe1nprGcpcte4y9I69-Tu0LwrG1bVTG6qfhHJImGzMmFrWCBziiwWe3jveyCc3jiay6lmuXvu4eoqF8SVGhbhR2zjM2FxWCDGsbnwesc631WUiSRLEPAzRtVkffOMBH6DCFgZTnu-bWFpGQEu
+[19:24:14] [Server thread/INFO] [minecraft/MinecraftServer]: This replaces the server's Tailcraft address. The current address stops working and every player has to update their saved server. Run /tailcraft regenerate confirm to c
+[19:24:18] [Server thread/INFO] [minecraft/MinecraftServer]: Creating a new Tailcraft address...
+[19:24:18] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[19:24:43] [Server thread/INFO] [minecraft/MinecraftServer]: Tailcraft commands (/tc works as a short form):
+[19:24:45] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu
+[19:24:47] [Server thread/INFO] [minecraft/MinecraftServer]: Incorrect argument for command
+[19:24:47] [Server thread/INFO] [minecraft/MinecraftServer]: tailcraft bogus<--[HERE]
+== key/address rotation observed ==
+initial address: tcpGFwWCCLe1nprGcpcte4y9I69...; after regenerate confirm: tcpGFwWCAw_-K8ddoLhWniNU6MD8...; server.key sha256 prefix changed 33f2fb2f06203454 -> 7d2d798d9484e255; second helper pid 2006285 replaced 2005728
+```
+
+#### Receipt - Restart persistence, disabled config, malformed config, and clean stop behavior
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'echo "== boot3 restart stability =="; grep -aE "Tailcraft is ready" /var/opencode-tmp/tailcraft-server.boot3-restart.out | head -1; grep -aE "MinecraftServer\]: tcpGFwWCAw" /var/opencode-tmp/tailcraft-server.boot3-restart.out | tail -1; sha256sum /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key; echo "== boot4 disabled =="; grep -a "Tailcraft is disabled" /var/opencode-tmp/tailcraft-server.boot4-disabled.out; grep -aE "Done \(|Unknown or incomplete command" /var/opencode-tmp/tailcraft-server.boot4-disabled.out | tail -4; echo "helper count boot4: $(grep -ac "tailcraft-helper-stdout" /var/opencode-tmp/tailcraft-server.boot4-disabled.out)"; echo "== boot5 malformed =="; grep -a "Tailcraft is disabled" /var/opencode-tmp/tailcraft-server.boot5-malformed.out; grep -aE "Done \(" /var/opencode-tmp/tailcraft-server.boot5-malformed.out | tail -1; echo "helper count boot5: $(grep -ac "tailcraft-helper-stdout" /var/opencode-tmp/tailcraft-server.boot5-malformed.out)"; echo "== exit codes =="; grep -ah "TAILCRAFT_SERVER_EXIT" /var/opencode-tmp/tailcraft-server.boot*.out'
+```
+
+Output:
+
+```text
+== boot3 restart stability ==
+[19:42:00] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[19:42:09] [Server thread/INFO] [minecraft/MinecraftServer]: tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu
+7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1  /var/opencode-tmp/server-tailcraft/config/tailcraft/server.key
+== boot4 disabled ==
+[19:43:10] [modloading-worker-0/INFO] [tailcraft/]: Tailcraft is disabled in config/tailcraft.json
+[19:48:05] [Server thread/INFO] [minecraft/DedicatedServer]: Done (48.913s)! For help, type "help"
+[19:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Unknown or incomplete command, see below for error
+[19:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Unknown or incomplete command, see below for error
+[19:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Unknown or incomplete command, see below for error
+helper count boot4: 8
+== boot5 malformed ==
+[19:50:02] [modloading-worker-0/ERROR] [tailcraft/]: Tailcraft is disabled: Could not parse /var/opencode-tmp/server-tailcraft/config/tailcraft.json: com.google.gson.stream.MalformedJsonException: Unterminated string at line 1 column 41 path $.address
+[19:54:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (46.640s)! For help, type "help"
+helper count boot5: 0
+== exit codes ==
+TAILCRAFT_SERVER_EXIT=0 at 2026-12-15T19:24:54-08:00
+TAILCRAFT_SERVER_EXIT=0 at 2026-12-15T19:24:54-08:00
+TAILCRAFT_SERVER_EXIT=0 at 2026-12-15T19:42:19-08:00
+TAILCRAFT_SERVER_EXIT=0 at 2026-12-15T19:42:19-08:00
+TAILCRAFT_SERVER_EXIT=127 at 2026-12-15T19:48:38-08:00
+TAILCRAFT_SERVER_EXIT=0 at 2026-12-15T19:55:31-08:00
+```
+
+#### Receipt - Permission requirement, helper TCP-only forwarding, and live host sockets
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'javap -p -c /var/opencode-tmp/tc-extract/cls/io/github/refinedchicken/tailcraft/server/TailcraftServer.class | sed -n "/lambda\\$register\\$13/,/ireturn/p"; echo "== helper source forwarding lines =="; grep -nE "virtualPort|ServedTCPPorts|OnTCP|DialTCPPort|net.Listen\(\"tcp\"" /home/debian/.t3/projects/tailcraft/helper/cmd/tailcraft-helper/main.go; echo "== live helper sockets (process name truncated) =="; ss -tulpn 2>/dev/null | grep -E "tailcraft-helpe|java.*25565"; echo "== java/helper RSS =="; ps -eo pid,rss,comm | grep -E "java|tailcraft-helpe"'
+```
+
+Output:
+
+```text
+== helper source forwarding lines ==
+27:	virtualPort    = 25565
+109:		ServedTCPPorts: []filter.PortRange{{First: virtualPort, Last: virtualPort}},
+114:	server.OnTCP = func(port uint16) func(net.Conn) {
+115:		if port != virtualPort {
+156:	listener, err := net.Listen("tcp", "127.0.0.1:0")
+199:			tunnel, err := client.DialTCPPort(dialCtx, virtualPort)
+== live helper sockets (process name truncated) ==
+udp   UNCONN 0      0                                     0.0.0.0:45052      0.0.0.0:*    users:(("tailcraft-helpe",pid=18706,fd=9))
+udp   UNCONN 0      0                                        [::]:50686         [::]:*    users:(("tailcraft-helpe",pid=18706,fd=8))
+== java/helper RSS ==
+  15187 9297436 java
+  18706 30120 tailcraft-helpe
+```
+
+#### Receipt - Tailcraft command root requires permission level 4 (bytecode check)
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'javap -p -c /var/opencode-tmp/tc-extract/cls/io/github/refinedchicken/tailcraft/server/TailcraftServer.class | grep -B3 -A2 "hasPermission"'
+```
+
+Output:
+
+```text
+    Code:
+         0: aload_0
+         1: iconst_4
+         2: invokevirtual #258                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+         5: ireturn
+
+--
+    Code:
+         0: aload_0
+         1: iconst_4
+         2: invokevirtual #258                // Method net/minecraft/commands/CommandSourceStack.hasPermission:(I)Z
+         5: ireturn
+```
+
+
+
+### Additional live client GUI, server-list ping and Sable tests (2026-12-16, agent)
+
+#### Environment and builds
+- Current Tailcraft source HEAD `c00a0c7354ba0f444f3b4a73eb6d45381babfb52`; rebuilt JAR `/home/debian/.t3/projects/tailcraft/run/gradle-build/mod/libs/tailcraft-0.1.0-neoforge.1.21.1.jar` SHA-256 `c6695c70817eea09f21e7c8667e03d3c31e19b445d6d92c70ce91adc7eb8c466`. Its `TailcraftServer.class` is byte-identical to the w9 server test JAR (`7a67d73c…`).
+- Dedicated full-pack server copy `/var/opencode-tmp/server-tailcraft-c00a0c7` with the current Tailcraft JAR: `Done (47.167s)`, Tailcraft ready, helper started (`--target 127.0.0.1:25565 --key-file .../config/tailcraft/server.key`); address in `config/tailcraft.json` matched console/log; server Java RSS ~9.2 GB; stopped with SIGTERM after tests (log `/var/opencode-tmp/server-tailcraft-c00a0c7/server-console-tunnel.log`).
+- Minimal pack client built with `mmt pack-check --pack /var/opencode-tmp/tailcraft-sable-client.mrpack --side client --timeout 180 --json`: 2 mods (Sable 2.0.6 + Tailcraft 0.1.0), NeoForge 21.1.266, Minecraft 21.1.1; passed title screen, world, inventory, creative tabs: 14. Result receipt `/home/debian/.mmt/packs/.runs/portable/2026-12-16T05-14-18.591283633Z-c7ade081/result.json`; reusable instance `/home/debian/.mmt/packs/client/d52282d2` (documented local test artifact, not pack content).
+- Dev client driven through mmt agent at `/home/debian/.t3/projects/tailcraft` under `Xvfb :99`; screenshots/GUI assertions via mmt eval; full logs `/tmp/tail-sable-client.log`, `/tmp/tail-client-args.txt`, `/tmp/tail-sable-client` run.
+
+#### Live client GUI results (passed)
+- Fresh single-player world -> Open to LAN screen: `Tailcraft: OFF` toggle present at the mixin position; toggling shows `Tailcraft: ON`; Cancel after toggling reopens with `Tailcraft: OFF` (disarmed); Start LAN World with ON started `tailcraft-helper host --target 127.0.0.1:43959`.
+- Chat announcement contains translated `Tailcraft address:` with green `[Copy]` click/hover component (`COPY_TO_CLIPBOARD`, value equals helper address); helper join from a second helper using that address produced local TCP listener and persisted >3 s; Save and Quit to Title stopped the host helper immediately.
+- Server list: opened Multiplayer -> Add Server; server-address `EditBox` has `maxLength=1024` (patched from vanilla 128) and accepted the 154-character `tcp…` address. Pressing Done created the `OnlineServerEntry`; server-list ping started a `tailcraft-helper join --address tcp…` on the client and reached the server through the Tailcraft TCP tunnel. Entry showed status icon `minecraft:server_list/ping_5`, tooltip `multiplayer.status.ping` args `[4]` (4 ms), and helper logs showed `Accept: TCP ... > ...:25565` / `tcp ok`.
+- Pressing Join Server entered `ConnectScreen`, spawned/reused the client join helper, reached the dedicated server's `ServerConfigurationPacketListenerImpl` (server log showed player `Dev`), then landed on `ModMismatchDisconnectedScreen` because the minimal 2-mod client intentionally lacks the full pack's required mods/channels. This proves pasted Tailcraft address -> TCP tunnel -> dedicated server login path works; the mismatch itself is expected test-client composition, not a Tailcraft failure.
+
+#### Sable / TCP-only gap (partial live evidence; not a full Sable activation test)
+- Same live Sable client connection logs during both ping and Join attempt: `[Server Pinger/Connector ... Sable]: Starting remote client UDP channel future`, `Client UDP channel active`, `Client UDP channel inactive`, `Closed UDP channel!`. Tailcraft helper logs only TCP accepts on virtual port 25565; `tailcraft-helper` still forwards only TCP.
+- Server Sable logs show no `UDP authentication complete` for `Dev`; the Join attempt stopped earlier at `ModMismatchDisconnectedScreen`, so full Sable UDP auth failure through the tunnel is strongly indicated (client UDP channel closes immediately; helper has no UDP forwarding) but not yet isolated on a matching full pack / minimal matching server.
+
+#### Remaining untested
+- Failure toast (`tailcraft.connect.failed`) for malformed/unreachable Tailcraft address in live client GUI.
+- Helper idle-close after 60 s with client remaining on server list; client helper shutdown on game close/long session.
+- Full-pack client join via Tailcraft address (RAM-bound on this 19 GiB host; minimal client hit mod-mismatch before full Sable activation).
+- Matching Sable client + matching Sable server through Tailcraft (to capture exact Sable disconnect text/UI), two real remote players, online-mode + whitelist, IP-ban semantics behind 127.0.0.1 helper, lower-permission `/tailcraft` denial.
+- Product decision on whether TCP-only Tailcraft is acceptable given Sable UDP requirement; no pack changes made.
+
+#### Final dedicated full-pack boot verification (current Tailcraft JAR, 2026-12-15 21:04–21:11)
+
+Dedicated server `/var/opencode-tmp/server-tailcraft-c00a0c7` with current Tailcraft JAR, Java 21, Xmx8G, under the runtime flock: `Done (51.753s)` at 21:10:32 (wall 369 s from start), helper started and logged `Tailcraft is ready.` at 21:10:53 with the address matching `config/tailcraft.json`, `server.key` sha256 `7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1`, TCP 25565 listening, clean stop with all dimensions saving and `TAILCRAFT_SERVER_EXIT=0`. `tailcraft-finalboot.json` flags (`address_console_match:false`, `helper_gone:false`, `tunnel_tcp_status_ok:false`, bogus helper RSS 3.2 MB) are parser bugs in the collection script (regex did not match wrapped console address line; `pgrep -f` matched the outer bash command string), not server behavior; the log lines and config above are authoritative. Log: `/var/opencode-tmp/tailcraft-server.finalboot.out`.
+
+Note on earlier receipt: `boot4-disabled.out` retained earlier boot3 lines from 19:42:00 (its `helper count boot4: 8` counts those pre-disabled lines); the disabled boot itself started no helper (live process check and no helper lines after the `Tailcraft is disabled` line at 19:43:10).
+
+#### Receipt - Tailcraft final dedicated boot
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'echo "== Done/helper/address/stop =="; grep -aE "Done \(|Tailcraft is ready|Tailcraft is disabled" /var/opencode-tmp/tailcraft-server.finalboot.out; grep -aE "MinecraftServer\]: tcpGFwW" /var/opencode-tmp/tailcraft-server.finalboot.out | tail -1; grep -aE "Stopping server|All chunks are saved|TAILCRAFT_SERVER_EXIT" /var/opencode-tmp/tailcraft-server.finalboot.out | tail -5; echo "== config =="; cat /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft.json; echo; sha256sum /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft/server.key; echo "== json flags =="; cat /var/opencode-tmp/tailcraft-finalboot.json'
+```
+
+Output:
+
+```text
+== Done/helper/address/stop ==
+[21:10:32] [Server thread/INFO] [minecraft/DedicatedServer]: Done (51.753s)! For help, type "help"
+[21:10:53] [tailcraft-helper-stdout/INFO] [tailcraft/]: Tailcraft is ready. Players with the Tailcraft mod can join by pasting this
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (corruptedlands): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (fulgor): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (thalassa): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (cornfield): All chunks are saved
+[21:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (outer_lands): All chunks are saved
+== config ==
+{
+  "enabled": true,
+  "address": "tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu"
+}
+
+7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1  /var/opencode-tmp/server-tailcraft-c00a0c7/config/tailcraft/server.key
+== json flags ==
+{
+  "done_at": 369.0,
+  "address_console_match": false,
+  "address": null,
+  "config_address": "tcpGFwWCAw_-K8ddoLhWniNU6MD8UDVJ1NcxKoKZ_FCtpJGdqRL2FrWCAGRsiH7NrGOPf-nXdtD0cofe4rsJiCb9sLuNeRQDHkdmFxWCAeHwr7-heeq-pEZyjOkM5x9CmQeQD-ykEfQe8mPzVdgmFpGQEu",
+  "key_sha256": "7d2d798d9484e255cf34318dbe12d73ce357e5f6eebf327d8662930d162781d1",
+  "helper_pid": 66063,
+  "helper_rss_mb": 3.2,
+  "tunnel_tcp_status_ok": false,
+  "tunnel_err": null,
+  "exit": 0,
+  "total_s": 406.4,
+  "helper_gone": false,
+  "stopping": true,
+  "saved": false,
+  "tailcraft_ready": null
+}
+```
+
+
+<!-- consolidated from research/boot-time-investigation-2026-12-15.md -->
+
+<a id="boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17"></a>
+## Boot-time investigation addendum — startup profile decode and levers (2026-12-16/17)
+
+
+### Profile decode (2026-12-16, Debian only): spark-boot033.pb = Xtf7dzplar
+
+Decoded locally with a small Java program against the pinned spark JAR's own
+shaded protobuf classes (no viewer needed): 14 sample windows, 87 threads,
+launch-to-load-complete 13m19s (build-033, 14336 MB).
+
+Summed per-window CPU by thread (not wall time; blocked threads excluded
+from the ranking below):
+- Render thread ~449 s busy; next real workers: KubeJS ~491 s (includes
+  its own work), modloading-worker pool ~289 s, modloading-sync-worker 73 s.
+
+Render-thread self-time top offenders (ms):
+| ms | frame |
+| ---: | --- |
+| 31,696 | `BlockStateModelLoader#lambda$predicate$12` (model load) |
+| 20,008 | `org.lwjgl.system.JNI#invokePV` (GL calls) |
+| 16,968 | `LithiumDoublePairList#forMergedIndexes` |
+| 13,120 | `DiscreteCubeMerger#forMergedIndexes` |
+| 11,556 | `VoxelShape#get` |
+| 11,304 | `GL32C#glFenceSync` |
+| 9,664 | `ThreadLocal$ThreadLocalMap#getEntryAfterMiss` |
+| 8,656 | `Object2ObjectLinkedOpenHashMap#getAndMoveToLast` |
+| 8,316 | `WindowsNativeDispatcher#CreateFile0` |
+| 7,548 | `LithiumDoublePairList#getArray` |
+| 7,044 | `IdenticalMerger#forMergedIndexes` |
+| 5,952 | `Shapes#createIndexMerger` |
+
+Reading: collision-shape construction (VoxelShape mergers + Lithium
+pair list + Shapes#get) is the single biggest cluster on the render
+thread, roughly 62 s+ summed, on top of ~32 s model loading and ~31 s
+GL/fence work. modloading-sync-worker shows another ~25 s in the same
+Lithium shape path.
+
+Candidate levers for the workstation A/B window (after 05:00 Dec 17;
+client A/B cannot run on Debian):
+1. Lithium shape/collision mixin toggles (check `lithium.properties` keys
+   for the pair-list/merger optimizations) - direct test of the top cluster.
+2. Model-load reduction (BlockStateModelLoader) - overlaps with the
+   earlier top-6 removal experiments.
+3. Render pipeline: fewer distinct block models / BEs (OBE is now sole
+   BE mesher after BBE removal).
+
+Not yet tested: any lever applied. This is a ranked hypothesis list from
+one decoded profile.
+
+### Startup-lever attribution and verdicts (2026-12-17, Debian only)
+
+Deeper decode of the same `spark-boot033.pb` (`Xtf7dzplar`, build-033,
+14336 MB heap; predates the 2026-12-16/17 removals and STA 0.7.1 upgrade)
+with a pure-Python protobuf parser (no JVM; scripts under
+`/var/opencode-tmp/spark_*.py`). "Inclusive" below is summed sampled time
+inside the method's subtree across all 14 windows on that thread; it is
+not wall time, and the render thread was 448.9 s busy during the 13m19s
+launch.
+
+#### What actually drives the shape cluster
+
+- Render thread: `Minecraft.runTick` 426.4 s inclusive; resource-reload
+  pipeline (`SimpleReloadInstance.lambda$new$3`) 363.5 s inclusive.
+- **MoreCulling 1.0.11 startup culling-shape pass**: reload listener
+  `Minecraft.md083e64$moreculling$lambda$moreculling$onBlockRenderManagerInitialized$1$a`
+  is **190.0 s inclusive** (52% of the reload pipeline), concentrated in
+  windows 9-12 (46.6 + 60.0 + 60.0 + 23.4 s).
+  - Inside it: `BlockStateModelLoader` 70.0 s (essentially all of the
+    70.5 s model-load total), `net.minecraft.world.phys.shapes` 41.1 s,
+    `BlockStateBase.initCache` / `mfix$generateCache` 39.4 s (ModernFix
+    lazy blockstate cache generation).
+  - Pinned bytecode (`moreculling-neoforge-1.21.1-1.0.11.jar`):
+    `Minecraft_managersMixin.moreculling$onBlockRenderManagerInitialized`
+    *unconditionally* registers a reload listener calling
+    `moreculling$initShapeCache()` on every `Block.BLOCK_STATE_REGISTRY`
+    state; the mixin class carries no conditional-mixin restriction.
+    `BlockStateBase_cullShapeMixin.moreculling$initShapeCache()` has no
+    config read: for `canOcclude == false` states it calls
+    `BlockRenderDispatcher.getBlockModel(state)` (forcing ModernFix
+    dynamic model loads), and for occluding states it walks all six
+    `getFaceOcclusionShape` directions (forcing blockstate cache gen).
+    `useBlockStateCulling` (`config/moreculling.toml`, currently true)
+    only gates runtime culling in `Block_drawSideMixin`, so setting it
+    false would lose the runtime culling without skipping the startup
+    pass. Upstream `1.21.1-multiloader` still registers the same
+    unconditional listener; 1.0.11 (2026-11-01) is the latest NeoForge
+    1.21.1 release on Modrinth. No other current JAR's `mods.toml`
+    references `moreculling` (641-JAR scan).
+  - Verdict: removing the client-only MoreCulling jar is the only way to
+    eliminate this cost; it trades away MoreCulling's in-world culling
+    (FPS) benefit, so it is a user/product decision and needs a
+    workstation A/B.
+- **SplittheAtom 0.7.0 `refreshFluidCaches` init storm**: the
+  `commonSetup` DeferredWorkQueue task running on the render thread
+  (`SplittheAtom$$Lambda...run` -> `SplittheAtom.lambda$commonSetup$139`
+  -> `Brinelogging.refreshFluidCaches`) is 87.2 s inclusive on the render
+  thread (shapes path 61.3 s) plus 26.9 s on modloading-sync-worker;
+  total ~114 s busy in build-033.
+  - 0.7.0 bytecode: `Brinelogging.refreshFluidCaches()` calls
+    `BlockState.initCache()` on every `isLogged` state.
+  - Current pinned **sta-0.7.1** bytecode replaces that call with
+    `BrineFluidHolder.sta$useBrineFluid()` (only assigns the shadowed
+    `fluidState` field), verified by comparing
+    `/var/opencode-tmp/client-test-029/mods/sta-0.7.0.jar` with
+    `mods/sta-0.7.1.jar` (pin in `export-pins.json`, row 669).
+  - Verdict: already fixed in the current pack; the build-033 profile
+    does not reflect STA 0.7.1. No change needed.
+
+#### Lithium shape/collision toggle lever
+
+Pinned `lithium-neoforge-0.15.4+mc1.21.1.jar` keys live in
+`assets/lithium/lithium-mixin-config-default.properties` (placeholder in
+`config/lithium.properties`). Relevant keys are all default true:
+`mixin.shapes`, `mixin.shapes.shape_merging`,
+`mixin.shapes.specialized_shapes`, `mixin.shapes.precompute_shape_arrays`,
+`mixin.shapes.optimized_matching`, `mixin.shapes.blockstate_cache`,
+`mixin.shapes.lazy_shape_context`, plus `mixin.block.moving_block_shapes`.
+
+- `shapes.shape_merging.ShapesMixin` only injects before
+  `new IndirectMerger` in `Shapes.createIndexMerger(...)` and returns
+  `new LithiumDoublePairList(...)`. Disabling `mixin.shapes.shape_merging`
+  reverts those merges to vanilla `IndirectMerger` (not expected to be
+  faster; still does the same merging), while the other hot frames
+  (`DiscreteCubeMerger`, `IdenticalMerger`, `BitSetDiscreteVoxelShape.join`
+  recursion) are vanilla paths unaffected by the toggle.
+- The other shape keys are themselves optimizations; disabling them does
+  not remove shape construction, it only removes cache/precompute speedups.
+- Verdict: **no Lithium config toggle is a startup-speed lever**; do not
+  disable shape mixins. The way to cut the shape work is to remove its
+  callers (MoreCulling pass first) or block states.
+
+#### Model-load and render-pipeline levers
+
+- Model loading in the profile is mostly a **downstream effect** of the
+  MoreCulling pass (70.0 of 70.5 s `BlockStateModelLoader` time sits inside
+  the MoreCulling listener, because ModernFix dynamic resources lazy-loads
+  models and MoreCulling forces `getBlockModel` for every non-occluding
+  blockstate). Removing mods would still reduce world-join/bake work, but
+  at main-menu launch the MoreCulling lever captures most of this number.
+- Current 641-JAR static asset scan (hash-verified audit set): 19,549
+  blockstates, 94,252 models, 54,852 PNG. Top remaining by
+  blockstates+models: `railways-0.3.0-beta.2+neoforge-mc1.21.1.jar`
+  (1,440 bs / 11,175 models), `trafficcraft-neoforge-1.21.1-beta-1.2.0+4.jar`
+  (1,342 / 5,419), `Design-n-Decor-1.21.1-2.2b.jar` (846 / 3,123),
+  `Quark-4.1-490.jar` (809 / 2,542), `create-1.21.1-6.0.10.jar` (643 /
+  2,684), `garnished-2.1.9.2+1.21.1-neoforged.jar` (707 / 2,606),
+  `mcw-roofs-2.3.2-mc1.21.1neoforge.jar` (605 / 2,683),
+  `dawnoftimebuilder-neoforge-1.21.1-1.6.8.jar` (638 / 2,501),
+  `tfmg-1.21.1-1.3.3a-community.jar` (466 / 2,307),
+  `srtg-1.0.2+1.21.1-neoforge.jar` (162 / 2,453),
+  `createframed-1.21.1-1.8.2.jar` (569 / 2,025),
+  `mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar` (328 / 1,887),
+  `supplementaries-1.21.1-4.1.6-neoforge.jar` (291 / 1,851),
+  `mythicupgrades-neoforge-1.21.1-5.1.1.jar` (232 / 1,880),
+  `another_furniture-neoforge-4.0.3.jar` (177 / 1,629).
+  Removals are product decisions (TrafficCraft is an intentional keep;
+  the previous five-mod cut already removed 39,294 models).
+- Render pipeline / block entities: the launch profile shows almost no
+  BE/mesher cost at main menu (`Minecraft.tick` 19.3 s,
+  `Window.updateDisplay` 14.2 s, Sodium `postRender` 11.3 s, dsurround
+  `timeFrame` 5.6 s); no startup lever evidenced in this profile. World
+  join/meshing is not in this launch capture.
+- Extra unmeasured candidate surfaced by the same profile: Worker-Main
+  path validation is ~50 s+ self across workers (regex
+  `Pattern$BmpCharPropertyGreedy.match` 47 s, `Pattern.lambda$union$0`
+  26.9 s, `ResourceLocation.isValidPath` 19.6 s,
+  `FileUtil.isValidStrictPathSegment` 15.2 s), with stems including
+  `PathPackResources.handler$fnd001$randomoptimization$listResources`.
+  Pinned `randomoptimization-1.8.0-all-1.21.1.jar` has ModConfig option
+  `optimize_pack_lookup` (default true, `randomoptimization-common.toml`)
+  gating its Path/File/SharedZip/Vanilla pack mixins (and automatically
+  toggling overlapping ModernFix/Quick Pack optimizations). Whether
+  `optimize_pack_lookup=false` is faster is untested; needs a workstation
+  A/B before shipping.
+
+#### Workstation A/B plan (after 05:00 PST Dec 17; not run)
+
+Client testing stays on the Windows workstation; no client launch on
+Debian (and heavy JVMs need MemAvailable >= 14 GiB while the AMP server
+holds ~16 GiB RSS). Keep shipped pack unchanged until a measured win.
+
+1. Baseline: current client pair (contains STA 0.7.1 + MoreCulling 1.0.11),
+   fresh instance; record wall time launch-to-title and log markers
+   (Reloading ResourceManager, atlas created, Sound engine started).
+   Optionally enable ModernFix `mixin.feature.spark_profile_launch=true`
+   in the test copy only to re-profile this candidate.
+2. Arm A (MoreCulling removal, client-only test): delete
+   `mods/moreculling-neoforge-1.21.1-1.0.11.jar` from a copy of the
+   instance (no pack/lock change needed to test); same launch measure;
+   verify no MoreCulling in loaded-mod list; separately record in-world
+   FPS change (human playtest) before deciding to ship the removal.
+3. Optional arm B: `randomoptimization-common.toml` with
+   `optimize_pack_lookup=false`; same launch measure (and spark profile
+   if comparing Worker-Main path validation).
+4. Any winning change ships separately with fence green; MoreCulling
+   removal requires the user's FPS-vs-startup call.
+
+Limits: all numbers are from build-033 (pre current removals/STA 0.7.1);
+inclusive sums on one thread's sampled time are not wall time; no lever
+above has been applied or A/B-tested yet.
+
+### Mod codebase review for startup costs (2026-12-17, Debian only)
+
+Bytecode/asset inspection of the pinned JARs in the 641-JAR hash-verified
+audit set plus the build-033 profile and the 2026-12-16 partial client log
+(`/var/opencode-tmp/perf-bench-20261216/baseline-client/logs/latest.log`,
+646 mods, before the five-mod perf cut). No client launch was run here and
+no pack/config change was applied; all client A/B remains on the Windows
+workstation. Build-033 profile numbers predate current removals and
+STA 0.7.1, so the mechanism evidence matters more than the exact totals.
+
+#### Keep, with no change
+
+- **Split the Atom 0.7.1** (`sta-0.7.1.jar`) - keep. Beyond fixing
+  `Brinelogging.refreshFluidCaches` (0.7.0 called `BlockState.initCache()`
+  per logged state; 0.7.1 calls `sta$useBrineFluid()`), 0.7.1 also replaced
+  0.7.0's CPU `NukeNoise.generate()` (parallel `worleyFbm` stream; 19.4 s
+  inclusive on ForkJoinPool workers in build-033) with GPU shader layer
+  generation (`NukeNoise.build`; prewarms 16 layers in
+  `NukeRenderer.render`). `SplittheAtom.onModelBake` is only 0.8 s
+  (wraps tank/pipe models per state). Nuclear/engineering content fits
+  the pack direction.
+- **Lithium 0.15.4** - keep defaults. Mixins are tick/chunk/entity/AI/shape
+  optimizations; `mixin.shapes.shape_merging` only swaps
+  `IndirectMerger` -> `LithiumDoublePairList`. No startup toggle to add.
+- **ModernFix 5.28.0** - keep. `dynamic_resources` + lazy blockstate cache
+  work are deferred by design; MoreCulling's startup pass is what forces
+  those model loads/cache builds at launch. Keep `mixin.perf.dynamic_resources=true`
+  in the tracked properties.
+- **RandomOptimization 1.8.0** - keep defaults. Its `optimize_pack_lookup`
+  builds per-pack indexes and still validates the query path with
+  `FileUtil.decomposePath` (the validation cost in the profile is the
+  per-`listResources` path check, not an extra scan). It cancels overlapping
+  ModernFix/QuickPack/FancyMenu pack-lookup mixins when enabled. Other
+  switches are gameplay/startup helpers: `lazy_dfu` skips
+  `DataFixers.optimize` in client main; `structure_locate_speedup` early-
+  rejects impossible structure chunks; `predictable_item_drops=true`
+  removes drop-scatter randomness; `fix_boat_fall_damage=true` replaces
+  vanilla boat fall handling (Boat Break Fix is not in the pack). Review
+  the two gameplay toggles on preference grounds, not startup.
+- **FerriteCore 7.0.3** - keep. Its blockstate/model map compaction shows
+  4.0-5.8 s in the model path, but it is a major heap saver for the 8 GB
+  client target.
+- **VanillaBackport 1.2.2** - keep. `EmissiveModelHandler.onModelBake`
+  costs 5.5 s self in build-033 (2.4 s in the Dec 16 log); it wraps
+  emissive models, but the backport content is wanted.
+- **KubeJS 2101.7.2-build.381** - keep. The KubeJS thread totals 490.6 s
+  only because it waits on parallel children; self time is 4.4 s.
+  Script/recipe content is pack-core.
+- **Sodium 0.8.15** - keep. Core renderer; the declared Veil <4.5.3
+  incompatibility with Sable's nested Veil 4.3.2 remains unenforced and
+  already documented in the per-mod audit.
+- Minor startup items not worth action now: CRN `ModExtras.init` (4.1 s
+  class init in build-033, not in the current set), spell registry class
+  init (~1 s each), loconautics `ColorVariantPack.listResources` 2.1 s,
+  Moonlight in-memory pack listing 1.1 s. Mixin classloading/transform
+  (`MixinLaunchPluginLegacy.handlesClass` 94.2 s + `processClass` 28.6 s on
+  modloading-worker) is the cost of loading 641 heavily-mixined JARs.
+
+#### Decision / fix candidates (worth keeping only if cost accepted or fixed)
+
+- **MoreCulling 1.0.11 (client-only)** - biggest startup cost (190.0 s
+  inclusive render-thread listener in build-033; forces model loads and
+  cache builds for every blockstate). No config can skip the pass:
+  `useBlockStateCulling` only gates runtime `Block_drawSideMixin` culling
+  and `initShapeCache`/its reload listener are unconditional (pinned
+  bytecode and upstream `1.21.1-multiloader`). Its runtime features
+  (aggressive blockstate culling on vanilla + modded blocks, leaves depth
+  culling, cloud/rain/sign/painting/beacon/item-frame culling) still help
+  low-end FPS, so this is a trade: remove the client-only JAR (no
+  dependents) for launch speed, or keep it and accept the startup pass /
+  seek a lazy-init upstream fix. Workstation A/B + user call; do not set
+  `useBlockStateCulling=false` (loses runtime culling, still pays init).
+- **SRTG / terraintool 1.0.2** (`srtg-1.0.2+1.21.1-neoforge.jar`) - 30.43 s
+  in the Dec 16 `ModifyBakingResult` breakdown. `NeoGroundModel.wrapAll`
+  iterates every block and every possible state, and per state calls
+  `GroundQuads.stands`, which does
+  `BuiltInRegistries.BLOCK.getKey(block).getPath()` plus a Stream over 16
+  suffix strings (`_log`, `_wood`, `_planks`, `_stairs`, `_wall`, ...)
+  for each state. That per-state allocation/string scan across all mods'
+  blockstates is a clear code bug/optimization target (move block-id test
+  outside the state loop or use an O(1) registry lookup); SRTG itself is a
+  worldgen preset referenced by the preset boot test, so keep/unpin is a
+  user/worldgen decision and an upstream bug report is warranted.
+- **PuzzlesLib 21.1.66 + EasyAnvils / EasyMagic / VisualWorkbench** -
+  QoL trio registers `ModelEvents.MODIFY_UNBAKED_MODEL` through PuzzlesLib;
+  `NeoForgeClientEventInvokers.lambda$registerLoadingHandlers$11` rebuilds
+  `getTopLevelModelLocations()` (all blockstate model locations +
+  `MISSING_MODEL_VARIANT` + spyglass model) on every `ModifyBakingResult`
+  post and invokes callbacks for every location. Under ModernFix dynamic
+  baking the Dec 16 log shows four 7.2-7.8 s "Modifying unbaked models
+  took" passes (~29.9 s attributed to visualworkbench); build-033 profile
+  shows 58.1 s inclusive for `getTopLevelModelLocations`. PuzzlesLib is
+  still required by four other QoL mods (DiagonalFences, EasyShulkerBoxes,
+  FastItemFrames, LeavesBeGone). Upstream fix: cache/scope model locations
+  or push targeted hooks; otherwise removing the three ModelEvents QoL
+  mods is a startup win if their utility is not essential.
+- **LDLib2 2.2.51** (dependents: Photon Editor 2.1.4, Sable Photomancy
+  1.0.1, Synaxis 1.6.3) - keep only with its dependents. Its
+  `SpriteSourceListMixin` calls `IRendererResource.onPrepareTextureAtlas`
+  at atlas prep, which initializes `ResourceInstance` and calls
+  `PackAssets.walkJars()` - a recursive scan of every mod file's
+  `assets/<namespace>` tree collecting suffixes (logs "Listed the assets
+  of ... namespaces in the mods' jars in ... ms"). Profile: 19.9 s self in
+  `Resource.getResourceInstance` on Worker-ResourceReload (LDLib2 package
+  21.1 s total). That editor-resource scan runs at startup even if the
+  editor UI is never opened; lazy/cached initialization upstream would
+  remove it. If the three dependents stay, keep; if not, LDLib2 removal is
+  clean.
+
+### Source-verified correction (2026-12-17): SRTG hot path
+
+Checked against upstream source (github.com/sprezmods/sprezs-realistic-
+terrain-generator, commit d935979 = SRTG 1.0.2), not bytecode:
+
+- The entry point is `ModelEvent.ModifyBakingResult` →
+  `blockStateModels().replaceAll(NeoGroundModel::wrap)` in
+  `TerrainToolNeoForgeClient` (no `wrapAll` method exists; the earlier
+  bytecode-derived name was wrong).
+- Per state: `GroundQuads.kind(state)` → `stands(state)` →
+  `BuiltInRegistries.BLOCK.getKey(block).getPath()` +
+  `BUILT.stream().anyMatch(name::endsWith)` with 16 suffixes
+  (`_log, _wood, _stem, _hyphae, _planks, _stairs, _slab, _fence,
+  _fence_gate, _wall, _door, bricks, _wool, _concrete, _tiles,
+  cobblestone`) - the per-state path+16-suffix cost is confirmed exactly.
+- The 30.43s measurement and profile are unchanged. Filed upstream as
+  sprezmods/sprezs-realistic-terrain-generator#62 with the correction
+  comment.
+
+
+<!-- consolidated from research/chunk-generation-comparison-2026-12-16.md -->
+
+<a id="chunk-generation-mod-comparison-superchunk-vs-c2me-vs-generator-accelerator-2-2026-12-16"></a>
+## Chunk-generation mod comparison: SuperChunk vs C2ME vs Generator Accelerator 2 (2026-12-16)
+
+Scope: side-chat request to compare [SuperChunk](https://www.curseforge.com/minecraft/mc-mods/superchunk-extreme-chunk-generation), [C2ME](https://www.curseforge.com/minecraft/mc-mods/c2me) and [Generator Accelerator (GA2)](https://www.curseforge.com/minecraft/mc-mods/generator-accelerator), and adjust pack inputs/configs around the mods accordingly. Read-only against shared pack files while the main Coordinator thread holds uncommitted VMP/CRN/Chipped work. A later controlled fresh-world trial was completed on 2026-12-16; see [controlled chunk-generation trial](research/archive/dec-2026-audits.md#controlled-chunk-generation-trial-c2me-vs-superchunk-vs-ga2-2026-12-16).
+
+### Decision summary
+
+**Keep C2ME `0.4.0-alpha.0.124`; keep GA2 removed; do not add SuperChunk 0.7.0.** Controlled fresh-world trial (`chunkgen-trial-2026-12-16.md`): C2ME boot 296.38 s / generation 29.94 s; SuperChunk 0.7.0 318.65 s / 48.18 s (1.61x slower generation); GA2 2.0.21.259 293.15 s / 45.99 s (1.54x slower); both 316.03 s / 56.82 s (1.90x slower); all four reached `Done`, generated, saved and exited 0.
+
+- **C2ME** is already the pack's chunk-system engine. Its generated defaults are working with the pack: the runtime log proves C2ME auto-disables `vanillaWorldGenOptimizations.useEndBiomeCache` for Biolith 3.0.14 and compiles density functions with Tectonic/Biolith; known warnings are benign/client-only. Prior controlled pack test: 256 fresh chunks in 9.30 s with C2ME vs 14.06 s without (~1.51x); post-load ticks equal, terrain payload parity not established. MIT-in-JAR / MIT-on-GitHub vs Modrinth API LGPL-3.0-only mismatch is a distribution-review item (recorded, not silently reconciled).
+- **GA2** was removed by commit `135362e` (2026-12-15, user directive): external GitHub pin `2.0.21.259`, configs deleted (`overrides/config/generatoraccelerator2/` absent), C2ME unaffected; GPU features are off/not useful on target laptop; PolyForm Shield limits redistribution. It is a worldgen-stage optimizer that coexists with or stands down under C2ME (`takeOver=false`), not a chunk-engine replacement. The two stale in-pack CSV rows were cleaned by main thread on 2026-12-16 (`pack-mods.csv` row dropped; `mod-registry.csv` marked `in_pack=no,status=removed`).
+- **SuperChunk 0.7.0** is a single-mod merge/fork of C2ME + ScalableLux + Lithium + NoisiumForked + VMP + OpenCL GPU kernels. It is a hard replacement, not a stackable accelerator: it refuses to start with standalone C2ME, ScalableLux, Noisium, Moonrise, BetterChunkLoading (and VMP in the tested set), bundles ScalableLux lighting without the `scalablelux` mod id (bypassing Sable's declared incompatibility; pack direction prohibits adding ScalableLux), and contains C2ME/VMP code that the pack's current compatibility/removal work is trying not to re-import. Its GPU path needs OpenCL fp64 (off by default; CPU fallback), and its chunk-saver optimization is forcibly disabled because it would drop NeoForge per-chunk mod data. The controlled fresh-world trial measured it 1.61x slower at generation than C2ME (48.18 s vs 29.94 s; also handled ModernFix/Sable compatibility warnings); adopting it would also require swapping out C2ME, revalidating Sable/Chunksmith/Tectonic/Biolith/Lithium/ModernFix, client/server join, world-save parity, and distributing LGPL source/notice obligations. It is not a drop-in change.
+
+### Comparison
+
+| Dimension | C2ME 0.4.0-alpha.0.124 (installed) | SuperChunk 0.7.0 (not installed) | GA2 2.0.21.259 (removed) |
+| --- | --- | --- | --- |
+| Role | Multithreaded chunk engine/worldgen optimizations | Forked bundle: C2ME + ScalableLux + Lithium + NoisiumForked + VMP + optional OpenCL | Worldgen-stage optimizer (DFC/aquifer/features/surface/light/storage/parallelism); no chunk-engine replacement |
+| Compatibility | Works with pack's Tectonic/Biolith/StreamsReflowing; auto-disables Biolith-incompatible End cache; warns on Java 21 native math + client-only mixins on dedicated | Hard incompatibility declarations against C2ME, ScalableLux, Noisium, Moonrise, BetterChunkLoading; standalone Lithium allowed with stand-down; Sable interaction untested; bundles VMP/ScalableLux code internally | `takeOver=false` keeps foreign mixins; previously logged stand-down under C2ME; removed for low proven value/per scope |
+| Evidence | Controlled fresh-world trial (2026-12-16) 29.94 s generation / 296.38 s boot; prior 9.30 vs 14.06 s fresh 256 chunks (~1.51x); matches current boot log + generated defaults | Controlled fresh-world trial 48.18 s generation / 318.65 s boot (1.61x slower than C2ME), ModernFix/Sable compat warnings; vendor CF/GitHub claims 1362 vs 600.5 separate-mods cps (author benchmark, 0.7.0 claims +10% CPU etc) | Controlled fresh-world trial 45.99 s generation / 293.15 s boot (1.54x slower than C2ME), 44-76 hooks disabled; trials and boot logs in archive; no measured pack performance win recorded; removed by user direction |
+| License | JAR `MIT` + `LICENSE-MIT.txt`; GitHub API MIT; Modrinth API says LGPL-3.0-only (**discrepancy open**) | LGPL-3.0-only declared in mods.toml; no LICENSE/NOTICE found in core JAR; CF says modpack use allowed | PolyForm Shield 1.0.0; private reference, not redistributable |
+| Target hardware | CPU; works on 5-year-old laptop; Java 21 | CPU or optional OpenCL fp64 GPU; GPU off by default; doesn't help non-OpenCL or weak GPUs | CPU; OpenCL/GPU off, biomes off |
+
+### Pack adjustments
+
+1. **C2ME: no config override change.** Keep its generated defaults (`c2me.toml` is generated, not tracked). The runtime logs confirm the pack-specific unsafe integration is automatically disabled (`useEndBiomeCache` due `biolith@3.0.14`) and DFC works with the full current worldgen mod set. Do not add ScalableLux. Keep the C2ME client-module warnings on dedicated as known informational noise; the optional `opts.natives_math` warning is expected on Java 21. Registry metadata follow-up (main thread, 2026-12-16): C2ME CSV rows keep `side=SERVER` because `pakku-lock.json` and both exported mrpack env blocks are server-only; `pakku.json` manifest says `BOTH` (manifest drift, noted). License column records Modrinth API's `LGPL-3.0-only`; `licensing_notes` now records that the deployed JAR declares MIT with `LICENSE-MIT.txt` and GitHub API reports MIT — discrepancy remains open for distribution review.
+2. **GA2: stay absent.** No tracked GA2 config/override remains. Main thread will mark the two research CSV rows `in_pack=no,status=removed` in its removal commit; old archived receipts remain historical records only.
+3. **SuperChunk: do not add.** If the owner later wants to trial it, it must be a fresh isolated pair with C2ME and VMP removed, ScalableLux/Sable lighting explicitly checked, LGPL notice/source mapped, and fresh-world/join/pregen measurements; it cannot ship alongside current C2ME.
+
+### What remains untested
+
+- Fresh-world boot/generation comparison completed in the [controlled chunk-generation trial](research/archive/dec-2026-audits.md#controlled-chunk-generation-trial-c2me-vs-superchunk-vs-ga2-2026-12-16) (one run per arm, 256 chunks, same seed, 616-mod removal-test server copy); still untested there: Sable interaction/multiplayer join, GPU/OpenCL off vs on for SuperChunk, terrain/save equivalence, and long-run/multiplayer TPS. The 2026-12-16 trial is with APT/config changes applied; no post-trial fresh-world benchmark of the final combined removal pair was run by this side chat.
+- No SuperChunk GPU test; no client-join or world-save equivalence test.
+
+### Receipts
+#### Receipt - SuperChunk 0.7.0 exact artifact identity
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar; sha512sum /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar; stat -c '"'"'%s %n'"'"' /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar'
+```
+
+Output:
+
+```text
+675d34658602226a5763c9405f27f6a66b8f3105f6cc15bd677d2005f7dbcc00  /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar
+7f9e1715cf87f86c9e78a5657f62c63277cd421a24371de7319e104feb774718fd89c895e0fcf72d8f92fe2ae0cdf414a4955945e7ec743278d5cd1ead24ceb6  /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar
+7377193 /var/opencode-tmp/superchunk-sidechat/superchunk-0.7.0.jar
+```
+
+#### Receipt - SuperChunk core metadata and incompatibilities
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'C=/var/opencode-tmp/superchunk-sidechat/core/META-INF/jarjar/superchunk-core.jar; unzip -p $C META-INF/neoforge.mods.toml | grep -E '"'"'^(modId|version|license|authors|issueTrackerURL)|incompatible|after:|before:|\[\[dependencies'"'"' -A2 | head -60; echo '"'"'--- license/notice files in core:'"'"'; unzip -l $C | grep -iE '"'"'license|notice'"'"' || echo NONE'
+```
+
+Output:
+
+```text
+license = "LGPL-3.0-only"
+# The upstream project's public issue tracker.
+issueTrackerURL = "https://github.com/TheProKnightGamer/SuperChunk/issues"
+
+[[mods]]
+modId = "superchunk"
+version = "0.7.0"
+displayName = "SuperChunk"
+authors = "TheProKnightGamer (merge of C2ME, ScalableLux, NoisiumForked, Lithium)"
+description = '''
+Unified worldgen + chunk-performance super-mod. A from-source merge of:
+--
+[[dependencies.superchunk]]
+modId = "lithium"
+type = "optional"
+ordering = "BEFORE"
+--
+[[dependencies.superchunk]]
+modId = "radium"
+type = "optional"
+ordering = "BEFORE"
+--
+# "incompatible" stops mod loading with an error screen naming both mods and the reason below.
+# That is the right trade here, because the alternative is not "it works a bit worse" — it is a
+# confusing NPE mid-worldgen whose stack names SuperChunk classes.
+--
+# once it is shown to clash, or declares the bundled mods incompatible itself, instead of being
+# worked around in our code.
+# ---------------------------------------------------------------------------------------------
+--
+[[dependencies.superchunk]]
+modId = "betterchunkloading"
+type = "incompatible"
+versionRange = "*"
+reason = "betterchunkloading breaks superchunks optimized chunk loading."
+ordering = "NONE"
+--
+[[dependencies.superchunk]]
+modId = "scalablelux"
+type = "incompatible"
+versionRange = "*"
+reason = "ScalableLux is already built into SuperChunk; remove the separate ScalableLux jar."
+ordering = "NONE"
+--
+[[dependencies.superchunk]]
+modId = "c2me"
+type = "incompatible"
+versionRange = "*"
+reason = "C2ME is already built into SuperChunk; remove the separate C2ME jar."
+ordering = "NONE"
+--
+[[dependencies.superchunk]]
+modId = "noisium"
+type = "incompatible"
+versionRange = "*"
+reason = "Noisium is already built into SuperChunk; remove the separate Noisium jar."
+ordering = "NONE"
+--
+# declares "c2me" and "starlight" incompatible for that reason, and that check cannot see the copies
+# in here (they load under SuperChunk's mod id). Listed on Moonrise's own declaration: both mods
+--- license/notice files in core:
+NONE
+```
+
+#### Receipt - C2ME installed artifact identity and metadata
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'C=/var/opencode-tmp/server-multi033/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar; sha256sum $C; sha512sum $C; stat -c '"'"'%s %n'"'"' $C; unzip -p $C META-INF/neoforge.mods.toml | grep -E '"'"'^(modId|version|license|authors|issueTrackerURL)|\[\[dependencies|modId|discouraged'"'"' | head -30; echo '"'"'--- license files:'"'"'; unzip -l $C | grep -iE '"'"'license|notice'"'"''
+```
+
+Output:
+
+```text
+a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd  /var/opencode-tmp/server-multi033/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+ad5675893a856663659b4d73285d154615e6c1924fef0f52513e3f07895ba474e3629778087aa8ec0edcfd802c21ee773f6483397bde858ff30a2b62887b208b  /var/opencode-tmp/server-multi033/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+3717706 /var/opencode-tmp/server-multi033/mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+license="MIT"
+issueTrackerURL="https://github.com/RelativityMC/C2ME-neoforge/issues"
+modId="c2me"
+version="0.4.0-alpha.0.124+1.21.1"
+authors="RelativityMC, ishland"
+[[dependencies.c2me]]
+modId = "minecraft"
+versionRange = "[1.21.1,1.21.2)"
+[[dependencies.c2me]]
+modId = "dynview"
+type = "discouraged"
+[[dependencies.c2me]]
+modId = "betterchunkloading"
+type = "discouraged"
+--- license files:
+     1079  1980-01-01 00:00   LICENSE-MIT.txt
+```
+
+#### Receipt - C2ME generated config worker limits and Biolith auto-compat note
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'C=/var/opencode-tmp/server-tailcraft/config/c2me.toml; test -f $C && { head -5 $C; grep -nE '"'"'globalExecutorParallelism|useDensityFunctionCompiler|useEndBiomeCache|lowMemoryMode|biolith|^version'"'"' $C | head -20; } || echo '"'"'no config file'"'"''
+```
+
+Output:
+
+```text
+version = 3
+# ================================================================
+# (Default: 
+#    max(
+#        1,
+1:version = 3
+53:globalExecutorParallelism = "default"
+127:	useDensityFunctionCompiler = "default"
+131:	# Depends on vanillaWorldGenOptimizations.useDensityFunctionCompiler
+144:	# Incompatible with biolith@3.0.14 (*) (defined in c2me) 
+145:	useEndBiomeCache = "default"
+221:	lowMemoryMode = "default"
+```
+
+#### Receipt - C2ME runtime compatibility lines in current pack server boot log
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'L=/var/opencode-tmp/removal-20261216/server.out; grep -nE '"'"'useEndBiomeCache|biolith@3.0.14|c2me.*natives_math|C2ME.*overrid|Compiling density|Compiled density|incompatible Java version'"'"' $L | head -30'
+```
+
+Output:
+
+```text
+1732:		Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.4.0-alpha.0.124+1.21.1 (c2me_opts_natives_math)
+2550:[m[32m[01:51:53.395] [main/INFO] [C2ME Modules Manager/]: Initializing com.ishland.c2me.opts.natives_math.mixin 
+2551:[m[33m[01:51:53.395] [main/WARN] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin due to incompatible Java version, see debug logs for details 
+2552:[m[32m[01:51:53.395] [main/INFO] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin 
+2652:[m[32m[01:51:54.548] [main/INFO] [C2ME Config System/]: Disabling config vanillaWorldGenOptimizations.useEndBiomeCache: Incompatible with biolith@3.0.14 (*) (defined in c2me) 
+```
+
+#### Receipt - GA2 removal commit and absent tracked configs
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'git show --stat --oneline 135362e | head -30; echo '"'"'--- tracked GA2 config files:'"'"'; find overrides defaultconfigs -iname '"'"'*generatoraccelerator*'"'"' -print || true; echo '"'"'--- manifest GA2 projects:'"'"'; grep -in '"'"'generatoraccelerator'"'"' pakku/full-source/pakku.json pakku/full-source/pakku-lock.json pakku/full-source/export-pins.json || echo NONE; echo '"'"'--- stale CSV rows:'"'"'; python3 - <<'"'"'PY'"'"'
+import csv
+for fn in ['"'"'research/pack-mods.csv'"'"','"'"'research/mod-registry.csv'"'"']:
+    for r in csv.DictReader(open(fn,newline='"'"''"'"')):
+        if '"'"'generatoraccelerator'"'"' in r.get('"'"'slug'"'"','"'"''"'"').lower():
+            print(fn, r['"'"'slug'"'"'], r['"'"'side'"'"'], r['"'"'in_pack'"'"'], r['"'"'status'"'"'], r['"'"'detail'"'"'])
+PY'
+```
+
+Output:
+
+```text
+135362e feat(pakku): remove Generator Accelerator 2 (GPU worldgen)
+ overrides/config/generatoraccelerator2/compat.toml |  3 ---
+ overrides/config/generatoraccelerator2/gpu.toml    |  4 ----
+ pakku/full-source/export-pins.json                 | 12 ------------
+ pakku/full-source/overrides.sha256                 |  2 --
+ 4 files changed, 21 deletions(-)
+--- tracked GA2 config files:
+--- manifest GA2 projects:
+NONE
+--- stale CSV rows:
+research/mod-registry.csv generatoraccelerator2-neoforge BOTH no removed user directive 2026-12-15: removed GA2 external pin (commit 135362e); C2ME remains chunk generator
+```
+
+#### Receipt - C2ME prior controlled fresh-region benchmark excerpt
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sed -n '"'"'201,216p'"'"' research/archive/nov-2026-receipts.md'
+```
+
+Output:
+
+```text
+## W2 — C2ME throughput and Create probe (2026-11-17)
+
+_Source: `research/w2-throughput-followup-20261117.md` (pre-consolidation path)._
+
+The [fixed-window A/B](#w2-fixed-window-c2me-benchmark-2026-11-17) measured post-load ticks. This follow-up measures a synthetic fresh region, not player exploration, a pack-wide speedup or a reason to change pins.
+
+## Fresh-region completion
+
+Same hashed strict inputs (731 entries verified before/after); only C2ME differs. Independent copies, seed `2026111702`, empty world each run. Forceload chunk X/Z 128–143, poll all center blocks once per second with `/execute if loaded`, time command flush to `W2_COMPLETE count=256`. Audit requires 256/256 saved `minecraft:full` chunks, sentinel, clean exit and one local Spark profile.
+
+| Treatment | Runs and elapsed seconds | Median | Chunks/s |
+| --- | --- | ---: | ---: |
+| C2ME on | 33: 9.544; 36: 9.300; 37: 8.789 | 9.300 s | 27.53 |
+| C2ME off | 34: 14.559; 35: 14.058; 38: 13.558 | 14.058 s | 18.21 |
+
+About 1.51× for this workload; timing includes scheduling and up to one second of poll granularity. The primary wrapper sampled the wrong PID, invalidating all six CPU readings. Corrected ABBA runs 39–42 measured mean Java CPU 91.325 vs 102.940 s (two noisy samples per side). Same-treatment same-seed block payloads differed in 96/256 and 75/256 chunks with C2ME, 34/256 and 36/256 without it. No terrain parity or causal attribution.
+```
+
+#### Receipt - MMT source pin and jar verified for supplementary diagnostics
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'git -C /home/debian/dev/minecraft-modding-tools rev-parse HEAD; sha256sum /home/debian/dev/minecraft-modding-tools/build/distributions/mmt.jar; java -jar /home/debian/dev/minecraft-modding-tools/build/distributions/mmt.jar why /var/opencode-tmp/removal-20261216/server.out; echo why_exit=$?'
+```
+
+Output:
+
+```text
+168770352795b6fd7a08e3a4dd4f43537b5961e0
+783ae2705ec544d3d1b9ccbb6cb467a454b9d9f6981ffc9590ba898195a94a35  /home/debian/dev/minecraft-modding-tools/build/distributions/mmt.jar
+server.out: java.lang.NoClassDefFoundError: net/minecraft/client/ParticleStatus
+  java at Native Method (java.lang.Class.getDeclaredMethods0), log line 3920
+  | [01:52:12] [modloading-worker-0/WARN] [fzzy_config/]:   Critical Deserialization Error: Exception encountered while deserializing TOML
+  | java.lang.NoClassDefFoundError: net/minecraft/client/ParticleStatus
+  | at Native Method (java.lang.Class.getDeclaredMethods0)
+  also: [01:52:19] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.CachedClassInfo:getDeclaredMethods:194]: [Rhino] Failed to get declared methods for com.lowdragmc.lowdraglib2.editor.resource.IRendererResource: java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecr...
+  also: [01:52:19] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.CachedClassInfo:getDeclaredMethods:194]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/L...
+  also: [01:52:19] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.CachedClassInfo:getDeclaredMethods:204]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities again: java.lang.RuntimeException: Attempted to load class net/minecraft/client/pl...
+why_exit=0
+```
+
+
+<!-- consolidated from research/chunkgen-trial-2026-12-16.md -->
+
+<a id="controlled-chunk-generation-trial-c2me-vs-superchunk-vs-ga2-2026-12-16"></a>
+## Controlled chunk-generation trial: C2ME vs SuperChunk vs GA2 (2026-12-16)
+
+Scope: side-chat exploratory test requested after the written comparison (`research/chunk-generation-comparison-2026-12-16.md`). Test whether replacing C2ME `0.4.0-alpha.0.124` with SuperChunk `0.7.0`, Generator Accelerator 2 `2.0.21.259`, or both actually improves boot time and fresh-world chunk generation on the current pack. Read-only against shared pack inputs; all runs were in isolated copies under `/var/opencode-tmp/chunkgen-trial-20261216/` and no pack files were changed.
+
+### Method
+
+- Four fresh-world dedicated servers on Java 21, NeoForge 21.1.266, same 616-mod base pack (copy from `/var/opencode-tmp/removal-20261216/server-run` used by the main-thread removal test), seed `2026121601`, level `world`, peaceful, no mob spawning, view-distance 8, simulation-distance 6, Tailcraft disabled. Only the chunk-engine mod set differed:
+  - `a-c2me`: C2ME `c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar` (control; C2ME present)
+  - `b-superchunk`: `superchunk-0.7.0.jar` replacing C2ME
+  - `c-ga2`: `generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar` replacing C2ME (pack-era GA2 config, takeOver=false, GPU off)
+  - `d-superchunk-ga2`: both replacing C2ME
+- Each run: wait for `Done`, wait until console answers `/spark tps`, settle 60 s, set gamerules, send `/forceload add 2048 2048 2303 2303` (chunks 128..143, 256 chunks), measure time until server logs `Marked 256 chunks` (command blocks while the 256 chunks are generated) and until an `if loaded` probe reports `CHUNKGEN_ALL_LOADED`; sample Java RSS; stop cleanly with `/stop`.
+- Host runtime gate respected (`MemAvailable >= 11 GiB`, `run/candidate-intake/.runtime.lock` held). Runs were serial in one systemd unit (`chunkgen-trial.service`).
+
+### Results (single run per arm)
+
+| Arm | Boot wall (s) | Done internal (s) | Send→Marked (s) | Marked→all loaded (s) | Generation total (s) | Peak RSS (MB) | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| a-c2me (control) | 296.38 | 68.174 | 29.54 | 0.40 | 29.94 | 10610.8 | 0 |
+| b-superchunk | 318.65 | 83.270 | 46.16 | 2.01 | 48.18 | 10453.3 | 0 |
+| c-ga2 | 293.15 | 61.000 | 34.96 | 11.03 | 45.99 | 10492.5 | 0 |
+| d-superchunk-ga2 | 316.03 | 79.548 | 54.00 | 2.82 | 56.82 | 10517.0 | 0 |
+
+Relative to the C2ME control: SuperChunk generation was **1.61x slower** (+18.24 s), GA2 was **1.54x slower** (+16.05 s), and both together were **1.90x slower** (+26.88 s). Boot wall time was +7..8% for SuperChunk and both, and -1% for GA2; internal Done time was fastest for GA2 (-7.17 s) and slowest for SuperChunk (+15.10 s), but wall boot differences are within ~22 s and host-load noise. Peak RSS differed by <160 MB.
+
+### Findings and interpretation
+
+- **Keep the C2ME stack.** No tested replacement improved either boot or 256-chunk generation in this pack; all replacements were slower at generation, with SuperChunk slower individually and much slower combined with GA2. This contradicts the vendor/desk comparison's performance promise on the real pack.
+- **GA2 was partly standing down under the pack's mod mix:** log `GA2/Compat/: takeover off -> foreign worldgen mixins kept, GA2 hooks may stand down`; 44 (GA2-only) to 76 (with SuperChunk) hook-disabled lines against Tectonic, Lithium, ModernFix, StreamsReflowing, Sable, LeavesBegone, Lootr and others. Removing C2ME did not make GA2 take over because its config has `takeOver=false` and conflicts remain.
+- **SuperChunk booted and generated**, confirming it is not blocked on startup with the C2ME swap, but it logged `SuperChunk-Compat` warnings (ModernFix and Sable `ChunkMapMixin` WrapOperation; noise-fill shortcuts off due ModernFix). No Chunksmith `worldgen overreach` lines appeared in B/D (A had 3, C had 2), but that is a log-side observation, not proof of identical terrain; terrain/save parity is untested.
+- **Stability/TPS:** all four reached Done, generated all 256 chunks, saved and stopped with exit 0. Pre-generation idle TPS were 20; the post-generation 1-minute average TPS dipped to 12.91 (A), 10.97 (B), 11.69 (C), 9.92 (D) as expected from the generation burst; 5-second samples recovered to ~19-20. One run cannot separate steady-state TPS differences from host noise.
+- **No pack input/config change follows from this trial.** C2ME remains the recommendation; GA2 stays absent; SuperChunk is not adopted (performance plus known distribution/ScalableLux/VMP-code concerns from the comparison doc).
+
+### What remains untested
+
+- Repeated runs / statistical variance; this is one run per arm on a shared host.
+- Client join, player-present simulation, Sable/Chunksmith/Tectonic interaction under load, terrain/save parity, multiplayer.
+- SuperChunk GPU/OpenCL path, lighting/ScalableLux parity, and licensing/source-notice closure.
+- Long-running generation throughput beyond a single 256-chunk burst.
+
+### Artifacts
+
+- Trial directory: `/var/opencode-tmp/chunkgen-trial-20261216/` (per-arm `results/<arm>/server.out`, `summary.json`, `commands.log`; `trial.py`, `trial.log`).
+- Holds all four arm server logs and summary JSON. Not committed (local test artifacts).
+
+### Receipts
+#### Receipt - Chunkgen trial arm results, hashes and TPS samples
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 /var/opencode-tmp/chunkgen-trial-20261216/summarize.py
+```
+
+Output:
+
+```text
+ARM SUMMARY
+a-c2me             boot_wall=296.38s done_internal=68.174s gen_send_to_marked=29.54s gen_marked_to_all= 0.40s total_gen=29.94s peak_rss=10610.8MB after_done=10275.6MB after_gen=10522.2MB exit=0 err=None
+b-superchunk       boot_wall=318.65s done_internal=83.270s gen_send_to_marked=46.16s gen_marked_to_all= 2.01s total_gen=48.18s peak_rss=10453.3MB after_done= 9981.9MB after_gen=10305.7MB exit=0 err=None
+c-ga2              boot_wall=293.15s done_internal=61.000s gen_send_to_marked=34.96s gen_marked_to_all=11.03s total_gen=45.99s peak_rss=10492.5MB after_done=10048.2MB after_gen=10378.3MB exit=0 err=None
+d-superchunk-ga2   boot_wall=316.03s done_internal=79.548s gen_send_to_marked=54.00s gen_marked_to_all= 2.82s total_gen=56.82s peak_rss=10517.0MB after_done=10081.4MB after_gen=10405.2MB exit=0 err=None
+
+DELTAS vs a-c2me:
+b-superchunk       boot_wall +22.27s (1.08x) done_internal +15.096s gen_total +18.24s (1.61x) peak_rss_delta -157.5MB
+c-ga2              boot_wall -3.23s (0.99x) done_internal -7.174s gen_total +16.05s (1.54x) peak_rss_delta -118.3MB
+d-superchunk-ga2   boot_wall +19.65s (1.07x) done_internal +11.374s gen_total +26.88s (1.90x) peak_rss_delta -93.8MB
+
+MOD JARS
+a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd     3717706  c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+675d34658602226a5763c9405f27f6a66b8f3105f6cc15bd677d2005f7dbcc00     7377193  superchunk-0.7.0.jar
+b007fd6bad28580b0f9958909997166abb336c995102f77ba3c416863fb1e638     4020858  generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar
+
+SPARK TPS BLOCKS (unique timestamps in log order)
+-- a-c2me (3 unique blocks) --
+  02:45:56 TPS=20.0, 20.0, 20.0, 20.0, 20.0 tick=None
+  02:46:56 TPS=10.38, 13.64, 17.88, 19.54, 19.84 tick=4.0/8.7/148.2/4526.0;  4.0/11.0/108.7/4526.0
+  02:48:00 TPS=19.9, 19.97, 12.91, 17.99, 19.28 tick=5.6/9.0/136.5/2929.9;  4.0/9.9/155.9/29411.7
+-- b-superchunk (3 unique blocks) --
+  02:53:53 TPS=20.0, 20.0, 20.0, 20.0, 20.0 tick=None
+  02:54:53 TPS=19.88, 19.94, 19.84, 19.97, 19.99 tick=4.1/7.2/82.1/139.3;  4.0/10.8/65.7/346.2
+  02:56:14 TPS=19.22, *20.0, 10.97, 17.15, 18.95 tick=5.7/10.2/101.9/226.4;  4.0/10.0/159.1/46585.4
+-- c-ga2 (3 unique blocks) --
+  03:01:42 TPS=20.0, 20.0, 20.0, 20.0, 20.0 tick=None
+  03:02:42 TPS=19.96, 19.98, 19.2, 19.83, 19.94 tick=4.1/8.4/127.1/177.9;  4.1/11.8/113.5/557.3
+  03:04:01 TPS=20.0, *20.0, 11.69, 17.47, 19.08 tick=5.5/9.8/60.1/134.6;  3.8/10.6/175.3/35041.0
+-- d-superchunk-ga2 (3 unique blocks) --
+  03:09:49 TPS=20.0, 20.0, 20.0, 20.0, 20.0 tick=None
+  03:10:49 TPS=9.23, 12.63, 17.57, 19.46, 19.82 tick=4.1/9.6/174.1/5158.0;  4.1/12.5/164.0/5158.0
+  03:12:19 TPS=19.67, 19.83, 9.92, 16.48, 18.67 tick=4.7/8.7/136.9/413.5;  4.1/11.5/162.3/53957.9
+```
+
+#### Receipt - Chunkgen trial log diagnostics (warnings/conflicts/errors)
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 /var/opencode-tmp/chunkgen-trial-20261216/logs_summary.py
+```
+
+Output:
+
+```text
+=== a-c2me ===
+lines 10300
+Can't keep up: 5
+worldgen overreach lines: 3
+GA2 hooks disabled: 0
+GA2 stand down: 0
+SuperChunk compat warn: 0
+C2ME disables: 3
+error/exception lines: 225
+  119x java.util.NoSuchElementException: No value present
+  28x java.lang.IllegalStateException: Missing key in ResourceKey[minecraft:root / minecraft:map_decoration_type]: ResourceKey
+  6x com.google.gson.JsonParseException: java.io.EOFException: End of input at line 1 column 1 path $
+  6x java.io.EOFException: End of input at line 1 column 1 path $
+  4x java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_S
+  4x com.google.gson.JsonParseException: com.google.gson.stream.MalformedJsonException: Unterminated array at line 22 column 
+=== b-superchunk ===
+lines 11926
+Can't keep up: 3
+worldgen overreach lines: 0
+GA2 hooks disabled: 0
+GA2 stand down: 0
+SuperChunk compat warn: 4
+C2ME disables: 0
+error/exception lines: 227
+  119x java.util.NoSuchElementException: No value present
+  28x java.lang.IllegalStateException: Missing key in ResourceKey[minecraft:root / minecraft:map_decoration_type]: ResourceKey
+  6x com.google.gson.JsonParseException: java.io.EOFException: End of input at line 1 column 1 path $
+  6x java.io.EOFException: End of input at line 1 column 1 path $
+  4x java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_S
+  4x com.google.gson.JsonParseException: com.google.gson.stream.MalformedJsonException: Unterminated array at line 22 column 
+=== c-ga2 ===
+lines 12600
+Can't keep up: 4
+worldgen overreach lines: 2
+GA2 hooks disabled: 44
+GA2 stand down: 1
+SuperChunk compat warn: 0
+C2ME disables: 0
+error/exception lines: 236
+  119x java.util.NoSuchElementException: No value present
+  28x java.lang.IllegalStateException: Missing key in ResourceKey[minecraft:root / minecraft:map_decoration_type]: ResourceKey
+  13x java.lang.NullPointerException: Cannot invoke "java.util.List.size()" because "this.stats.locations" is null
+  6x com.google.gson.JsonParseException: java.io.EOFException: End of input at line 1 column 1 path $
+  6x java.io.EOFException: End of input at line 1 column 1 path $
+  4x java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_S
+=== d-superchunk-ga2 ===
+lines 12004
+Can't keep up: 4
+worldgen overreach lines: 0
+GA2 hooks disabled: 76
+GA2 stand down: 1
+SuperChunk compat warn: 4
+C2ME disables: 0
+error/exception lines: 223
+  119x java.util.NoSuchElementException: No value present
+  28x java.lang.IllegalStateException: Missing key in ResourceKey[minecraft:root / minecraft:map_decoration_type]: ResourceKey
+  6x com.google.gson.JsonParseException: java.io.EOFException: End of input at line 1 column 1 path $
+  6x java.io.EOFException: End of input at line 1 column 1 path $
+  4x java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_S
+  4x com.google.gson.JsonParseException: com.google.gson.stream.MalformedJsonException: Unterminated array at line 22 column 
+```
+
+#### Receipt - Chunkgen trial arm mix, script hash and live mod/stand-down evidence
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'T=/var/opencode-tmp/chunkgen-trial-20261216; sha256sum $T/trial.py; for arm in a-c2me b-superchunk c-ga2 d-superchunk-ga2; do echo "-- $arm mods:"; ls $T/arms/$arm/mods | grep -iE "^(c2me-|superchunk-|generatoraccelerator2-)" || echo "  (none)"; done; echo "-- GA2 stand-down:"; grep -m2 "GA2/Compat.*stand down" $T/results/c-ga2/server.out | cut -c1-220; echo "-- SuperChunk compat:"; grep -m2 "SuperChunk-Compat" $T/results/b-superchunk/server.out | cut -c1-220; echo "-- C2ME active:"; grep -m3 "C2ME Modules Manager.*Disabling" $T/results/a-c2me/server.out | cut -c1-220'
+```
+
+Output:
+
+```text
+946d9be85736f32ac80c6c54502aaa3fcdc2b1f76ab5e068e58d01b0043b2f50  /var/opencode-tmp/chunkgen-trial-20261216/trial.py
+-- a-c2me mods:
+c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar
+-- b-superchunk mods:
+superchunk-0.7.0.jar
+-- c-ga2 mods:
+generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar
+-- d-superchunk-ga2 mods:
+generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar
+superchunk-0.7.0.jar
+-- GA2 stand-down:
+[m[33m[02:56:47.561] [main/WARN] [GA2/Compat/]: takeover off -> foreign worldgen mixins kept, GA2 hooks may stand down 
+-- SuperChunk compat:
+[02:49:36] [modloading-sync-worker/WARN] [SuperChunk-Compat/]: [SuperChunk] dev.ryanhcode.sable.mixin.entity.server_entities_tick.ChunkMapMixin has @WrapOperation in getPlayers in net.minecraft.server.level.ChunkMap, cod
+[02:49:36] [modloading-sync-worker/WARN] [SuperChunk-Compat/]: [SuperChunk] dev.ryanhcode.sable.mixin.entity.server_entities_tick.ChunkMapMixin has @WrapOperation in getVisibleChunkIfPresent in net.minecraft.server.level
+-- C2ME active:
+[m[33m[02:40:59.138] [main/WARN] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin due to incompatible Java version, see debug logs for details 
+[m[32m[02:40:59.138] [main/INFO] [C2ME Modules Manager/]: Disabling com.ishland.c2me.opts.natives_math.mixin 
+```
+
+
+<!-- consolidated from research/client-log-followups-2026-12-16.md -->
+
+<a id="client-log-follow-up-backlog-2026-12-16"></a>
+## Client log follow-up backlog — 2026-12-16
+
+Status: **unofficial backlog, not investigated**. Log observations from the previous
+`mineaeronatics-final-smoke` workstation client run (source log on the workstation,
+not copied into Git). Tracked for follow-up; none of these were changed by the train
+consolidation or the current performance-cut work.
+
+### Reported log flags
+
+- **Sable**: `Could not parse sable physics block properties ... Not a JSON object`;
+  TagLoader ERROR `sable:bouncy unreadable`.
+- **KubeJS**: 23 missing tag references for `create:wrench_pickup`.
+- **LootDataType**: 532 unregistered `dndecor:slate_dark_metal_plating` + 527 error lines;
+  `idas` chests referencing Ice and Fire items.
+- **ReloadableServerRegistries**: 339 unknown loot tables in `miscnetcompat/*` and
+  `quarkxnet/*`.
+- **PathPackResources**: 238 invalid `*.json_condition.json` filenames in
+  `create_geology` and `railways`.
+- **TooManyRecipeViewers**: 47 WARN / 9 ERROR duplicate EMI categories, broken recipe,
+  plugin exceptions.
+- **EMI**: 37 WARN / 6 ERROR, plus repeated `ClassNotFoundException:
+  com.blackgear.vanillabackport.common.registries.ModItems`.
+- **RecipeManager**: `bountifulfares:rice_from_rice_panicle_milling` missing `"primary"`.
+- **Curios**: `clipboardslot` unregistered.
+- **IntegratedAPI**: missing banners/spawner, 15 occurrences.
+- **Every Compat**: 16 occurrences.
+- **GeckoLib**: parse errors.
+- **Spelunkery**: 111 occurrences.
+- **CBCGoingBallistic**: 188 unregistered mappings.
+- **Epic Fight**: web-server `ConnectException`.
+- **Advancements**: 7 advancements failed to load.
+
+### Previously discussed causes (still to verify against current inputs)
+
+- **C2ME**: `natives_math` compiled for Java 25 while the runtime is Java 21.
+- **Vista / Iris**: hard incompatibility; Sable's Vista mixin target missing.
+
+Verification for any fix should use a fresh client run and a receipt-backed record; this
+file is only the queue entry.
+
+### Train-candidate smoke run — 2026-12-16 (exact client `a3d01608…e6b4`)
+
+Source: workstation `mineaeronatics-train-smoke` creative world run; full log retained on
+the workstation (`train-smoke\latest-smoke-world.log`), not in Git. Client exited cleanly
+at 13:03:36; no crash/FATAL/OOM. New observations, still uninvestigated:
+
+- **Tick stalls / YAMO**: ModernFix watchdog ERRORs for 42.3s and 40.0s single server
+  ticks; multiple "Can't keep up!" spans (612s/12247 ticks behind, 147s, 35s, 158s, 30s).
+  YAMO started synchronous background structure scan of 15,305 structures; progress was
+  151 (0% updated) at 12:56:41 and 452 (72 updated, 2%) at 13:00:18 — linear projection
+  ~4.8h. Decide whether to keep/reduce YAMO structure scanning.
+- **EMI**: in-world reload 582,807ms (~9m43s), recipe bake 63,304ms; 18 NullPointerException
+  search errors while `EmiSearch.names` unready; `extra_mod_integrations_rechiseled`
+  plugin load failure and vanillabackport `ModItems` NoClassDefFoundError repair-recipe
+  errors.
+- **Memory**: AllTheLeaks 90% heap warning ~2.5 min after world visible; 14,336 MB heap
+  was 87% at splash and hit 90% quickly. `BlockTestLevel` (supplementaries) leak entry.
+- **Cosmonautics/Sable**: first-join prompt recommends limiting world size because Sable
+  is unstable at large coordinates; answer/click target not tested and default left as-is.
+- **Worldgen**: Chunksmith overreach WARNs (create_geology rutile/wolframite veins,
+  tfmg:oil_deposit; up to 48 chunks/60,131 blocks refused in one run); StreamsReflowing
+  5 chunks fell back after 180s preload wait (`generating on`).
+- **Config corrections**: FML rewrote 7 configs as "not correct" on the instance:
+  quark-common.toml, mineaero_core-common.toml, create_connected-common.toml,
+  thaumaturge-common.toml, electroenergetics-server.toml, aeronautics-server.toml,
+  create_fantasizing-server.toml.
+- **Other**: fabric:overlays metadata errors x2; MC3-Zouzs-Edition missing metadata WARN
+  x35; C2ME static binding violation (c2me-opts-worldgen-vanilla `getBuryContribution`
+  PRIVATE @Overwrite); EMI/Sodium `StackBatcher$UnlitFacade$Consumer` unsupported vertex
+  path WARN; LMFT "some tags are a bit cooked"; Epic Fight web-server ConnectException;
+  Simple Voice Chat timeout during 42s watchdog stall; Diorama tile bake averages
+  22.7s/tile at first (later 2.5s/1.5s); 4 advancements failed; EMI/Sable/Vista warnings
+  as above.
+
+### Chunksmith pin 5.1.1 validation (2026-12-16, Debian only)
+
+Request relayed from the RW server thread: bump Chunksmith to 5.1.1 + validate.
+- Pin: already `chunksmith-5.1.1+1.21.1-neoforge.jar` (sha1
+  f1b5757f6cb9af775fa51c94971f5a473fd25fd6) in HEAD (carried by 6fe76ed).
+- Config schema: `javap` of `GsonConfig$ConfigModel` in the pinned
+  5.1.1 JAR has 41 fields; all 40 keys in our tuned
+  `config/chunksmith/config.json` exist; only jar-side `tasks` is absent
+  from ours and default-fills. No dead or guessed keys.
+- Boot: 5.1.1 boots were run today at Xmx8G and Xmx6G (fresh+restart,
+  Done, clean FIFO stop) in the Sable-fix verification (e3b7361), which
+  ships this pin.
+Untested: live-load behavior of the tuned throttle values at 6G (empty
+world only so far).
+
+
+<!-- consolidated from research/config-key-audit-2026-12-16.md -->
+
+<a id="config-key-audit-vs-pinned-jars-2026-12-16-debian-only"></a>
+## Config-key audit vs pinned JARs (2026-12-16, Debian only)
+
+Method (per AGENTS.md Configuration rule: check tracked config keys against the
+pinned mod JAR before shipping):
+
+- Read-only script (kept outside Git at `/var/opencode-tmp/config-key-audit.py`):
+  for every tracked file under `overrides/config/` and
+  `side-overrides/client/config/` with suffix `.toml/.json/.properties`, map it
+  to the owning JAR by **exact declared modId** (first `modId` in each JAR's
+  `neoforge.mods.toml`; config stem with `-client/-server/-common` stripped,
+  normalized), then check each extracted key is present as a string in that
+  JAR's `.class/.json/.toml/.properties` entries.
+- Scope: 44 tracked config files; 37 mapped to a JAR (the rest belong to
+  datapack/config-only content). 75 keys flagged across 3 files.
+
+### Flagged files and dispositions
+
+- `createpropellers-server.toml` (createpropellers 0.4.0): keys such as
+  `airPropellerAirEfficiency`, `coaxialRotor11x11Thrust`. **Not dead**:
+  `javap` of `CPPhysics` shows per-propeller `thrust`/`airflow` maps keyed by
+  the `PropellerType` enum (`COAXIAL_ROTOR_11X11`, ...) and
+  `PropellerMedium` efficiency maps, so keys are composed at runtime and can
+  never appear as literals. Naming matches enum members.
+- `quark-common.toml` (Quark 4.1-490): `Aliases`, `Customs`, `Foods`,
+  `Leniency`. Jar contains lowercase `aliases`/`leniency` only; the TOML
+  capitalised names sit inside nested tables and are produced by Quark's
+  config serialization of map-backed values. **Inconclusive**, not proven dead.
+- `thaumaturge-common.toml` (thaumaturge 1.1.0): `generateMagicalForest`,
+  `generateMagicalForestCaves`, `generateTaintedLands`. Jar has the biome ids
+  (`thaumaturge:magical_forest`, `thaumaturge:tainted_lands`) but not the
+  literal `generate…` key; likely composed from a biome list.
+  **Inconclusive**, not proven dead.
+
+### Limits
+
+- String presence in a JAR proves a key exists somewhere in code; absence does
+  not prove a key is dead when names are runtime-composed. Values/types are
+  not validated at all by this method.
+- A conclusive check per mod needs upstream source or a runtime config load
+  (server boot with the config and a logged config dump). The 3 files above
+  are the only ones worth that effort; no file was changed on this evidence.
+
+
+<!-- consolidated from research/mmt-packcheck-2026-12-16.md -->
+
+<a id="mmt-pack-check-on-current-pack-2026-12-16-debian-only"></a>
+## MMT pack-check on current pack (2026-12-16, Debian only)
+
+### Tool build (source, never release binaries)
+- Source: `/home/debian/dev/minecraft-modding-tools` aligned to `origin/main`
+  at `f3a5b169` ("app: bump Rune to b7b1a11b37 ...").
+- Built with Java 25: `./mmt package` → passed (6.00 s).
+- `build/distributions/mmt.jar`: 5,774,444 bytes, SHA-256
+  `630f895086792742a47675210e6e42d22dfdb09d8ad75152759a87ae9b0ce596`.
+
+### Input pack
+Fresh pair built from HEAD `2fed6d9` with the documented private-input flow
+(`stage-private-inputs.sh` → Pakku 1.5.0 export → `project-exports.py`):
+- `/var/opencode-tmp/build-cur/client.mrpack` `1813cadc857cdf5e443ed8d8bbb8fb6d164d52aaae1ea8d5d365318cec268135`
+- `/var/opencode-tmp/build-cur/server.mrpack` `b414032455872c8b5b0a6ca386b3e4b724f07b6af9aee4b6ede31bfd4ed91627`
+  (byte-identical to the previously verified pair, so HEAD content == that pair)
+- Before staging, the private input root was re-synced from tracked counterparts
+  (47 files were stale/missing, including `Tailcraft-BSD-3-Clause.txt` and the
+  Tailcraft mod JAR `c6695c70…c466` copied from the tailcraft workspace build).
+
+### Command
+```
+systemd-run --user --unit=mmt-packcheck --collect --wait -- bash -c \
+  'python3 tools/heavy-jvm.py -- java -jar .../mmt.jar pack-check \
+     --pack /var/opencode-tmp/build-cur/server.mrpack --memory 8G'
+```
+(run under the 11 GiB gate; unit `mmt-packcheck.service`, 10min 39s,
+CPU 44min 12s, memory peak 13.8G, exit 0. Log:
+`/var/opencode-tmp/mmt-packcheck.log`; MMT receipt
+`/home/debian/.mmt/packs/.runs/portable/2026-12-17T07-03-50.627009753Z-1f1776c4/result.json`.)
+
+### Result: PASSED
+- `pack-check: passed (637 seconds)` — W10 full candidate 0.1.0
+  (modrinth-mrpack, Minecraft 1.21.1, neoforge 21.1.266, 602 files).
+- `New world: opened` → `Same world, second start: opened` (world saved and
+  reopened; no crash, no conflict error, no missing dependency).
+- No error or warning lines; 28 note lines only:
+  - 13 JARs declare narrower Minecraft/loader ranges (e.g.
+    `DungeonsArise [1.21,1.21.1)`, `ballastmod neoforge <21.1.227`) but all
+    were refuted by the loader actually loading them.
+  - 10 pairs of JARs ship the same block/item look/drop files (only one copy
+    used): Quark/FastItemFrames, create/create_mixed_casing (45 files), etc.
+  - 430 block names are shared by blocks from two or more mods (e.g.
+    "acacia drawer" another_furniture vs storagedelight; "accumulator"
+    electroenergetics/sta/tfmg) — player-facing confusion, not a fault.
+  - 21,600 block items "threw an error when a fake player placed them"
+    (real player may differ); 1 block item is in no creative tab.
+
+### Limits
+- pack-check is a fresh throwaway world on its own server, not our runtime
+  config and not gameplay proof; notes above are advisory, not failures.
+- Fake-player placement is not a real player; the 21,600 count needs a real
+  in-world repro before it means anything.
+- MMT is a supplementary diagnostic; `tools/check.py` and fresh boots still
+  own the pack's verification.
+
+### start-check (2026-12-17, server side, current pair)
+
+`start-check --pack .../server.mrpack --side server`: **failed (796 s)**,
+597 passed, 4 failed, 1 clash of 602 jars. Triaged:
+
+- `CarryOnAeroCompat-1.21.1-1.1.1.jar` FAILED: Redirector for
+  `Vec3.distanceTo(Vec3)` in `PickupHandlerMixin` found 0 targets. Verified in
+  the pinned jars: Carry On 2.2.6.13's `PickupHandler` uses
+  `ServerPlayer.distanceToSqr(DDD)` instead. CarryOnAeroCompat 1.1.1 is the
+  newest upstream release, so no fixed version exists. Public crash reports
+  show the same InjectionError crashing on block interaction -> **removed from
+  the pack (user approved)**.
+- `VanillaBackport-neoforge-1.21.1-1.2.2.jar` CLASH (applies with only its
+  required jars): `compat.jer.BiomeHelperMixin` invokes
+  `Minecraft.getInstance()`, a client class absent on the dedicated side.
+  Real server boots do not reproduce any vanillabackport mixin error (checked
+  today's 033/035 logs), so this is a forced-target-load artifact of
+  start-check, not a fault. `Delightful-Backport`, `GeophilicBackported` and
+  `VanillaBackportXNET` failed only because they require VanillaBackport.
+- No `carryonaerocompat`/`jeresources` mixin errors appear in real boots - the
+  Carry On one only shows when `PickupHandler` loads (first pickup).
+
+### mixin-check (Tailcraft, 2026-12-17)
+
+`mixin-check --root /home/debian/.t3/projects/tailcraft`: **passed (28.28 s)**
+- 6 mixins, all applied by Mixin to 6 target classes.
+- Receipt: `/home/debian/.t3/projects/tailcraft/.runs/portable/2026-12-17T08-30-13.909870103Z-6475cc67/result.json`.
+
+### ModPackToolKit static scan (2026-12-17)
+
+- Source `/home/debian/dev/modpack-toolkit` at origin/main `3be114c`; CLI-only
+  build (`CGO_ENABLED=0 go build -tags cli_only`): `build/modpacktoolkit`
+  12,968,450 B, SHA-256
+  `2d1c5aee5e8f697c4ee7b4f51b97ff246744b097dc99dd2d16b12fe4685026c6`,
+  version 0.1.0.
+- `scan /var/opencode-tmp/build-cur/client.mrpack`: exit 0, **651 mods
+  scanned, 0 errors, 1 warning, 4 notes**:
+  - WARN duplicate-file (magiclib_core): same file name listed twice with
+    identical content claim; the archive holds exactly one
+    `overrides/mods/MagicLib-…stable.jar` entry (sha1 34f89852…), so this is
+    a tool-side quirk, not a shipped duplicate.
+  - INFO unreferenced: alternate_current, magiclib_minecraft_api,
+    mineaero_core, tailcraft — standalone/embedded by design.
+- Full report: `/var/opencode-tmp/mpk-scan.md` (+ `.json`).
+
+### data-check (mineaero-core, 2026-12-17)
+
+Unsupported on this loader in MMT `f3a5b169`: "data-check reads the game's
+data on Fabric only for now; this is a neoforge build. mixin-check and
+ui-check work here." Exit 1 is the tool's limitation, not a mod finding.
+mineaero-core receipt:
+`/home/debian/.t3/projects/mineaeronatics/mineaero-core/.runs/portable/2026-12-17T08-38-55.660919810Z-b16c4b31/result.json`.
+
+
+<!-- consolidated from research/mod-issue-audit-2026-12-17.md -->
+
+<a id="per-mod-issue-audit-2026-12-17-debian-only"></a>
+## Per-mod issue audit (2026-12-17, Debian only)
+
+Every one of the 641 mods in the current client pack went through a static
+per-mod scan; findings were verified in four parallel subagent reviews
+against the actual JAR bytes. No JVM was launched for this audit.
+
+### Inputs and artifacts (exact)
+- Mod set: `/var/opencode-tmp/audit-cur/mods` - all 641 JARs of the current
+  client pack, hash-verified (592 matched from the MMT cache + 49 downloaded
+  from their pinned URLs, sha1-checked; 0 failed).
+- Pack pair at time of audit: `/var/opencode-tmp/build-hd/`
+  client `1a31400a…`, server `279b83c6…` (HEAD `84eeba5` lineage).
+- Class index (pack + MC server jar + nested jarjar, one level):
+  `/var/opencode-tmp/audit-cur/class-index.tsv` (169,245 entries).
+- Scanner: `/var/opencode-tmp/audit-cur/scan.py` → `findings-all.jsonl`
+  (270 raw findings; fixed 3 scanner bugs during the run: first-modId-only
+  pack set, missing nested-jar modIds, `[[mods]] #comment` header parsing).
+- Subagent reports: `/var/opencode-tmp/audit-cur/reports/A..D-*.md`.
+
+### What the scan checks
+mods.toml declared MC/loader ranges, required deps absent from the pack,
+declared incompatible/discouraged deps that are present, mixin target
+classes missing from the pack+MC+nested class index, nested jarjar libs,
+duplicate classes across JARs.
+
+### Verified findings
+
+#### Declared incompatibilities (A): 20 → 1 applies
+- 19 are version-scoped out (range excludes the shipped version).
+- 1 applies statically: **Sodium 0.8.15 declares Veil <4.5.3 incompatible**;
+  Sable 2.0.6 nests **Veil 4.3.2** (confirmed loaded at runtime in server log).
+  NeoForge does NOT enforce it (client boots and plays), Sable 2.0.6 is the
+  latest release (no upstream fix to bump to). Watch for rendering bugs;
+  no pin change.
+
+#### Dependencies and mixin targets (B): all non-issues
+- 2 "missing required" deps are provided by nested jarjar libraries.
+- ballastmod declares an old NeoForge range; it boots fine in real runs.
+- All 6 missing mixin targets are from unregistered leftover/dev/example
+  configs (`devenvironment`, `examplemod`, modmenu compat…) whose classes
+  never load. (The one real case earlier was CarryOnAeroCompat, removed in
+  `fdd49dc`.)
+
+#### Nested jarjar libraries (C): 13 libraries at >1 version
+Top risks: MixinSquared (6 versions / 8 JARs, mixin-critical), Mezz config
+(top-level 0.7.4 vs 0.5.12 in TMRV), Sable Companion (17 copies, 3
+versions). One reported case was a false positive (same version, different
+filename). Which copy JarJar selects is loader logic, not static.
+
+#### Duplicate classes across JARs (D): 3,917 paths
+- 2,635 identical content (harmless), 1,282 differ, **zero strict
+  mod-class collisions** - every duplicate is a shared/shaded library or a
+  bundled copy of another mod.
+- Version-skew candidates: TerraBlender 4.1.0.3/4.1.0.8, MixinExtras
+  0.5.0/0.5.5, Mezz config 0.5.12/0.7.4, YACL 3.6.6/3.8.2, Accessories
+  beta.48/54, Fusion 1.2.12/1.3.17, Kotlin 2.1.20/2.4.21, MixinSquared,
+  MixinConstraints, Apollib, Cobalt.
+- Runtime winners read from the real server mod table: **TerraBlender
+  4.1.0-8, Accessories beta.54, Fusion 1.3.17, Apollib 1.2.0** - i.e. the
+  loader resolves skew to the newest copy, which lowers the practical risk.
+
+### Limits
+- Static only: classpath order at runtime, nested depth beyond one level
+  (the 3,917 is a floor), and client-only mixin paths were not re-booted.
+- Notes/warnings here are leads, not gameplay proof.
+
+### Follow-ups worth a work order (not done)
+- MixinExtras / MixinSquared multi-version skew: confirm resolved version in
+  a client log when the next client session runs.
+- Veil/Sodium declared incompat: watch rendering anomalies; revisit when
+  Sable updates Veil.

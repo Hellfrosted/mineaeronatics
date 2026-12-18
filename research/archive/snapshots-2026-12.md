@@ -1,0 +1,2118 @@
+# December 2026 snapshots and verification (consolidated 2026-12-17)
+
+Consolidated dated snapshot records; each section preserves its original source path and heading anchors. Applies only to the inputs and conditions named in that section.
+
+<!-- consolidated from research/apt-distance-config-2026-12-15.md -->
+
+<a id="apt-adaptive-distance-configs-2026-12-15"></a>
+## APT adaptive distance configs — 2026-12-15
+
+Status: shipped in tracked overrides and private inputs; fresh dedicated server boot verified. Player-present behavior not tested.
+
+### What changed
+
+- Added `overrides/config/adaptive_performance_tweaks/view_distance.cfg` and `sim_distance.cfg` (pinned APT 12.10.0 defaults, with `enabled=false` in both). Mirrored the files into the canonical private witness `/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/config/adaptive_performance_tweaks/` and added both SHA-256 lines to `pakku/full-source/overrides.sha256`.
+- **Why:** `research/server-lag-apt-2026-12-15.md` showed APT `adaptive_view_distance` caused continuous 4–10 watch-distance flapping with zero players (200 post-`Done` changes vs 2 with it off). APT also logged a ServerCore simulation-distance conflict (`expected simulation distance to be 6 but found 7`), while ServerCore's tracked config already owns dynamic `VIEW_DISTANCE` and `SIMULATION_DISTANCE`. Disabling both APT distance features leaves ServerCore as the single dynamic owner.
+- No other APT features changed; no ServerCore config changes.
+
+### Verification
+
+- Isolated boot on `/var/opencode-tmp/server-lagtest2` with both APT config files from this change, SSRD baseline unchanged, Java 21 `-Xmx8G`, zero players: `Done`, then 120 s samples, save-all flush, clean stop exit 0. `Changing watch distance` post-`Done`: **2** (all to 8 vs baseline 200 cycling 8,7,6,5,4). No `adaptive_view_distance` / `adaptive_simulation_distance` / `expected simulation distance` warning lines.
+- Final pack built after `7632255` (39 mod updates): `tools/build-pakku.sh` pair + `tools/build-server-zip.py` server ZIP (618 server mods, 1021 entries, 1767.7 MB). Packed configs confirmed `enabled=false` for both; TryItOut 0.3.0-beta present; no Map Atlases. Fresh extracted server boot under runtime lock: `Done (60.211s)`, saved, clean stop, exit 0; no APT distance warning lines.
+- Fence: `tools/check.py --self-test` and `tools/check.py` green.
+- Not tested: player-present sessions and client frame pacing under disabled APT, long sessions, in-game ServerCore dynamic distance behavior, client join. Artifacts under `/var/opencode-tmp/apt-fix-20261215/`.
+
+### Receipts
+
+#### Receipt - APT adaptive view and simulation distance disabled — dedicated boot
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /var/opencode-tmp/apt-fix-20261215/stage/config/adaptive_performance_tweaks/view_distance.cfg /var/opencode-tmp/apt-fix-20261215/stage/config/adaptive_performance_tweaks/sim_distance.cfg /var/opencode-tmp/apt-fix-20261215/boot-both-off.out; cat /var/opencode-tmp/apt-fix-20261215/boot-both-off.json; echo "== Done/save/stop"; grep -aE "Done \(|Saved the game|Stopping server" /var/opencode-tmp/apt-fix-20261215/boot-both-off.out | head -5; echo "== APT distance lines"; grep -aE "Adaptive view distance|adaptive_simulation_distance|adaptive_view_distance|expected simulation distance" /var/opencode-tmp/apt-fix-20261215/boot-both-off.out | head -10 || true; echo "== enabled flags"; grep -nE "^enabled=" /var/opencode-tmp/server-lagtest2/config/adaptive_performance_tweaks/{view_distance,sim_distance}.cfg'
+```
+
+Output:
+
+```text
+a73f7283431a59f1dcab0129ab2caab38e7e021b54e2158716c8d9a846c6f430  /var/opencode-tmp/apt-fix-20261215/stage/config/adaptive_performance_tweaks/view_distance.cfg
+ea13bca91674dd55584569a0b6da3320575c75fc52edd790190e0ef18aadbaf8  /var/opencode-tmp/apt-fix-20261215/stage/config/adaptive_performance_tweaks/sim_distance.cfg
+b68066627cdc52fdd74208d82c46fd18c4a5433b61042c6e602637575b6ce464  /var/opencode-tmp/apt-fix-20261215/boot-both-off.out
+{
+  "done": true,
+  "boot_seconds": 360.1,
+  "rss_done_mb": 9952.3,
+  "samples": [
+    {
+      "t": 0.0,
+      "rss_mb": 9952.3,
+      "memavail_mb": 4565.4
+    },
+    {
+      "t": 10.0,
+      "rss_mb": 9966.7,
+      "memavail_mb": 4517.3
+    },
+    {
+      "t": 20.0,
+      "rss_mb": 9969.8,
+      "memavail_mb": 4509.2
+    },
+    {
+      "t": 30.0,
+      "rss_mb": 10036.6,
+      "memavail_mb": 4445.3
+    },
+    {
+      "t": 40.0,
+      "rss_mb": 10094.2,
+      "memavail_mb": 4374.6
+    },
+    {
+      "t": 50.0,
+      "rss_mb": 10119.1,
+      "memavail_mb": 4484.9
+    },
+    {
+      "t": 60.0,
+      "rss_mb": 10137.3,
+      "memavail_mb": 4354.7
+    },
+    {
+      "t": 70.0,
+      "rss_mb": 10156.0,
+      "memavail_mb": 4192.9
+    },
+    {
+      "t": 80.0,
+      "rss_mb": 10157.1,
+      "memavail_mb": 4183.4
+    },
+    {
+      "t": 90.0,
+      "rss_mb": 10157.0,
+      "memavail_mb": 4300.9
+    },
+    {
+      "t": 100.0,
+      "rss_mb": 10157.3,
+      "memavail_mb": 4302.5
+    },
+    {
+      "t": 110.0,
+      "rss_mb": 10157.8,
+      "memavail_mb": 4341.0
+    }
+  ],
+  "exit": 0,
+  "total_seconds": 488.2,
+  "watch_changes_total": 24,
+  "watch_changes_post_done": 2,
+  "watch_values": {
+    "8": 24
+  },
+  "apt_lines": [
+    "\u001b[m[22:40:56] [modloading-worker-0/INFO] [APTweaks/]: Initializing Adaptive Performance Tweaks (NeoForge) ...",
+    "[22:40:56] [modloading-worker-0/INFO] [APTweaks/]: Add new logger config for APTweaks with level INFO ...",
+    "[22:40:56] [modloading-worker-0/WARN] [APTweaks/]: Warning: The log level for APTweaks is set to ALL. This logs all debug information and may cause performance issues. This is expected in a developer environment or during large-scale troubleshooting. To mitigate this, debug mode has been automatically adjusted to info level. Use /aptweaks debug <module> to re-enable debug mode.",
+    "[22:40:56] [modloading-worker-0/WARN] [APTweaks/]: Feature 'items' remains enabled, but mod 'servercore' may overlap with this functionality.",
+    "[22:40:56] [modloading-worker-0/WARN] [APTweaks/]: Feature 'experience_orbs' auto-disabled: mod 'clumps' already handles this functionality.",
+    "[22:40:56] [modloading-worker-0/INFO] [APTweaks/]: Player login protection enabled (max 60 secs).",
+    "[22:40:56] [modloading-worker-0/WARN] [APTweaks/]: Feature 'spawn' remains enabled, but mod 'servercore' may overlap with this functionality.",
+    "[22:40:56] [modloading-worker-0/INFO] [APTweaks/]: Register Adaptive Performance Tweaks Feature Registry (common) ...",
+    "[22:45:10] [Server thread/INFO] [APTweaks/]: Server starting ...",
+    "[22:46:33] [Server thread/INFO] [APTweaks/]: \u2191 Server load changed from NORMAL (avg. 50.0ms) to VERY_HIGH (avg. 253.6ms)",
+    "[22:46:43] [Server thread/INFO] [APTweaks/]: \u2193 Server load changed from VERY_HIGH (avg. 253.6ms) to VERY_LOW (avg. 10.8ms)",
+    "[22:48:05] [Server thread/INFO] [APTweaks/]: Server stopping ..."
+  ],
+  "sim_warn": [],
+  "rss_max_mb": 10157.8,
+  "rss_mean_mb": 10088.4,
+  "memavail_min_mb": 4183.4
+}== Done/save/stop
+[22:45:58] [Server thread/INFO] [minecraft/DedicatedServer]: Done (49.477s)! For help, type "help"
+[22:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[22:48:05] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+== APT distance lines
+== enabled flags
+/var/opencode-tmp/server-lagtest2/config/adaptive_performance_tweaks/view_distance.cfg:27:enabled=false
+/var/opencode-tmp/server-lagtest2/config/adaptive_performance_tweaks/sim_distance.cfg:25:enabled=false
+```
+
+#### Receipt - APT distance configs final pair build + fresh dedicated boot
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /var/opencode-tmp/apt-fix-20261215/pair/client.mrpack /var/opencode-tmp/apt-fix-20261215/pair/server.mrpack /var/opencode-tmp/apt-fix-20261215/server.zip /var/opencode-tmp/apt-fix-20261215/final-run/boot.log; echo "== zip configs"; unzip -l /var/opencode-tmp/apt-fix-20261215/server.zip | grep -E "adaptive_performance_tweaks|tryitout|map_atlases" || true; echo "== packed configs"; unzip -p /var/opencode-tmp/apt-fix-20261215/server.zip config/adaptive_performance_tweaks/view_distance.cfg | grep "^enabled="; unzip -p /var/opencode-tmp/apt-fix-20261215/server.zip config/adaptive_performance_tweaks/sim_distance.cfg | grep "^enabled="; echo "== boot"; cat /var/opencode-tmp/apt-fix-20261215/final-run/boot.json; grep -aE "Done \(|Saved the game|Stopping server" /var/opencode-tmp/apt-fix-20261215/final-run/boot.log | head -4; echo "== APT distance lines (expected none when disabled)"; grep -aE "Adaptive view distance|adaptive_simulation_distance|adaptive_view_distance|expected simulation distance" /var/opencode-tmp/apt-fix-20261215/final-run/boot.log | head -5 || true'
+```
+
+Output:
+
+```text
+b807b35337cb22321b4e6bd141a571e89f51eb46506a6f001f6dab3708ce00bb  /var/opencode-tmp/apt-fix-20261215/pair/client.mrpack
+0ab9a321a2d3e485360323f58d11ddae6b7d9ec01d3247c14b8ac1e6c44d5e12  /var/opencode-tmp/apt-fix-20261215/pair/server.mrpack
+6c967763b876ae0909b16b6300d0df5aba968207a8f4206ed7831a9985609424  /var/opencode-tmp/apt-fix-20261215/server.zip
+46293143e1611aadccc19a023cb281355de1d4a14800f665817b80fa557ccfbc  /var/opencode-tmp/apt-fix-20261215/final-run/boot.log
+== zip configs
+     2402  1980-01-01 00:00   config/adaptive_performance_tweaks/sim_distance.cfg
+     2399  1980-01-01 00:00   config/adaptive_performance_tweaks/view_distance.cfg
+   496835  1980-01-01 00:00   mods/adaptive_performance_tweaks-neoforge-1.21.1-12.10.0.jar
+   583908  1980-01-01 00:00   mods/tryitout-neoforge-0.3.0-beta.jar
+== packed configs
+enabled=false
+enabled=false
+== boot
+{
+  "done": true,
+  "exit": 0,
+  "secs": 316.3
+}[23:12:18] [Server thread/INFO] [minecraft/DedicatedServer]: Done (60.211s)! For help, type "help"
+[23:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[23:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+== APT distance lines (expected none when disabled)
+```
+
+
+<!-- consolidated from research/diorama-map-2026-12-15.md -->
+
+<a id="diorama-map-replacement-2026-12-15"></a>
+## Diorama map replacement — 2026-12-15
+
+Status: pack inputs, candidate pair, server ZIP, and dedicated-server boot/restart verified on Debian. Client rendered join, human flight/map use, and frame pacing remain untested (workstation/deferred playtest).
+
+### Comparison and choice
+
+Replaced the Xaero map stack (Xaero's Minimap, Xaero's World Map, Create - Xaero's map, Xaero Train Map) with Diorama 0.14.0 for NeoForge 1.21.1. Diorama is MIT, actively maintained, renders Create trains/contraptions/Aeronautics/Sable craft, and adds radar, waypoints import/export, drawing, server waypoints, and an optional web map (off by default in this boot: `web-map` in `config/diorama-server.properties`). IsoMap was a much smaller minimalist map with no Create integration, no releases, and an open snow-side bug. Map Atlases and 3D Maps remain; Diorama does not replace their held atlas item or framed 3D map extras. JourneyMap had already been removed in `c814948`.
+
+Known upstream risk tracked for later playtest: Diorama perf issue #553 (CaveSight frame spikes during fast flight in large packs); #507/#513 Sable lag was fixed before 0.14.0. No gameplay/perf claim is made from this dedicated boot.
+
+### Pack changes
+
+- `pakku/full-source/pakku.json`: removed `xaeros-minimap`, `xaeros-world-map`, `create-xaeros-map`, `xaero-train-map`; added `diorama-map` as `BOTH` with `update_strategy: NONE`.
+- `pakku/full-source/pakku-lock.json`: pinned Diorama Modrinth project `kwpTgbCk`, version `Yy4C9tjR`, file `diorama-0.14.0+neoforge-1.21.1.jar`, size 2,034,910 bytes, SHA-512 `c9467e855560f3c2ceb3630fb254b4fc9828b7c866fb9c4ecf0e9f5fb4e3b230029812edb20ab630b56dcdd0028f54dc26da9f1c076ab2e3836a878339e55f83`; removed the four Xaero lock entries.
+- `research/pack-mods.csv`, `research/mod-registry.csv`: updated with the same pin/removal records. No stale `build_mod_registry.py` regeneration was run (its dry run dropped registry licensing columns).
+- No tracked config, side-override, defaultconfig, embedded JAR, or external-pin changes.
+
+### Build and artifacts
+
+Canonical `tools/build-pakku.sh` exports the Modrinth profile successfully, then exits 1 in Pakku's serverpack profile because many serverpack CDN downloads fail (`FATAL [serverpack profile] Failed to download './build/.cache/serverpack/mods/...'`; local and historical logs show the same Pakku OkHttp timeout behavior). The pack has no `SERVER` projects and no `server-overrides` (`BOTH` 553, `CLIENT` 44). A full Pakku export native and a `--no-server` export native were compared: identical 597 index files and identical contents for all 420 zip entries (only archive timestamps differed). The candidate pair below was produced by `pakku/project-exports.py` from the saved full native export, the same projection step `build-pakku.sh` runs after export.
+
+| Local artifact under `/var/opencode-tmp/diorama-20261215/` | SHA-256 |
+| --- | --- |
+| `native-full.mrpack` (full Pakku export) | `b1ab5fd45b3a8ed495a8da1c980586f42da0decb0e1e62c8fa3a15e58eff321a` |
+| `pair/client.mrpack` | `ee27e88deb67cbb6eaaf6223e75d247272dd5e945cab3f3abae84150b73b4f32` |
+| `pair/server.mrpack` | `02181595e76b2f9bbc8aa520f615eb4528b1d3aab61740b64406a20a4f4537f1` |
+| `server.zip` (built by `tools/build-server-zip.py` with Java 21) | `3a9f798529213b57a3a23e0b7021db70de336b22321a0d3369b8e82825b2d7d2` |
+
+`server.zip`: 619 server mods, 1020 entries, 1759.7 MB. Compared with the earlier build-034 pair, expected semantic deltas are Diorama added, the four Xaero mods removed, and newer-HEAD removals (WorldWeaver, Alex's Caves, etc.).
+
+### Dedicated server boot
+
+Fresh extraction of `server.zip` into `/var/opencode-tmp/diorama-20261215/server-run/`, EULA accepted, Java 21 (`/usr/lib/jvm/java-21-openjdk-amd64/bin/java`), `@user_jvm_args.txt` (Xmx8G), exclusive runtime lock held for each boot. Logs are local (`boot1.log`, `boot2.log`).
+
+- Fresh boot: `Done (62.932s)` (mod loading made wall time 357.1s); `save-all flush`, clean `stop`, exit 0 (total 393.3s). World generated (`world/level.dat`, region files).
+- Restart on same world: `Done (47.265s)` (wall 339.4s; an earlier start cut off at a 300s wait just before Done was killed and then retried); `save-all flush`, clean `stop`, exit 0 (total 375.0s), all dimensions saved.
+- Diorama logged server load OK: `Diorama on the server: players with Diorama see their team (Open Parties and Claims) from any distance`, drawing sharing and visited-land sharing enabled, `Diorama's web map is off`. No crash. Log warnings/errors are the existing baseline mod-mixin/optimizer noise, not a new boot blocker.
+
+### Verification and limits
+
+- Full fence with pinned Ruff 0.17.5 in a temporary uv venv: `check.py --self-test` passed; `check.py` passed (Ruff, export pins/checksums, CSV schemas, Pakku metadata, 56 unit tests).
+- Not run: client construction/rendered join, real two-player flight/map use, Diorama #553 frame-pacing measurement, web map, publication gate. This is a structural/boot verification, not gameplay or distribution clearance.
+
+### Receipts
+
+#### Receipt - Diorama candidate pair/server.zip identity and map-stack contents
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /var/opencode-tmp/diorama-20261215/native-full.mrpack /var/opencode-tmp/diorama-20261215/pair/client.mrpack /var/opencode-tmp/diorama-20261215/pair/server.mrpack /var/opencode-tmp/diorama-20261215/server.zip /var/opencode-tmp/diorama-20261215/server-run/boot1.log /var/opencode-tmp/diorama-20261215/server-run/boot2.log; python3 -c "import zipfile,json; z=zipfile.ZipFile(\"/var/opencode-tmp/diorama-20261215/native-full.mrpack\"); i=json.loads(z.read(\"modrinth.index.json\")); ps=[f[\"path\"] for f in i[\"files\"]]; print(\"native_files\",len(ps),\"diorama\",[p for p in ps if \"diorama\" in p],\"xaero\",[p for p in ps if \"xaero\" in p.lower()]); print(\"native_zip_entries\",len(z.namelist())); n=z.namelist(); print(\"native_overrides\",sum(1 for x in n if x.startswith(\"overrides/\"))); sz=zipfile.ZipFile(\"/var/opencode-tmp/diorama-20261215/server.zip\"); sn=sz.namelist(); print(\"server_zip_entries\",len(sn),\"diorama_mods\",[x for x in sn if \"diorama\" in x.lower()],\"xaero_mods\",[x for x in sn if \"xaero\" in x.lower()])"'
+```
+
+Output:
+
+```text
+b1ab5fd45b3a8ed495a8da1c980586f42da0decb0e1e62c8fa3a15e58eff321a  /var/opencode-tmp/diorama-20261215/native-full.mrpack
+ee27e88deb67cbb6eaaf6223e75d247272dd5e945cab3f3abae84150b73b4f32  /var/opencode-tmp/diorama-20261215/pair/client.mrpack
+02181595e76b2f9bbc8aa520f615eb4528b1d3aab61740b64406a20a4f4537f1  /var/opencode-tmp/diorama-20261215/pair/server.mrpack
+3a9f798529213b57a3a23e0b7021db70de336b22321a0d3369b8e82825b2d7d2  /var/opencode-tmp/diorama-20261215/server.zip
+a9c8af59840167e0c301187780bd753fa607649d33460336413fc676cc39bcec  /var/opencode-tmp/diorama-20261215/server-run/boot1.log
+a7ca5a631f9faf7502eb9abf2feab43041701256489bb48dbe7ba3966be2e69d  /var/opencode-tmp/diorama-20261215/server-run/boot2.log
+native_files 597 diorama ['mods/diorama-0.14.0+neoforge-1.21.1.jar'] xaero []
+native_zip_entries 420
+native_overrides 414
+server_zip_entries 1020 diorama_mods ['mods/diorama-0.14.0+neoforge-1.21.1.jar'] xaero_mods []
+```
+
+#### Receipt - Full verification fence with pinned Ruff 0.17.5
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c '/tmp/fence-venv/bin/python -m ruff --version && /tmp/fence-venv/bin/python tools/check.py --self-test && /tmp/fence-venv/bin/python tools/check.py'
+```
+
+Output:
+
+```text
+ruff 0.17.5
+SELF-TEST passed: failing check refused (exit 7), later checks skipped
+== ruff ==
+All checks passed!
+== export pins and checksums ==
+export pins and override checksums valid
+== csv schemas ==
+CSV schemas valid (5 files)
+== pakku metadata ==
+== unit tests ==
+[stderr]
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 0.512s
+
+OK
+```
+
+#### Receipt - Diorama dedicated boot and restart log checks
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 -c 'import pathlib,re,hashlib; root=pathlib.Path("/var/opencode-tmp/diorama-20261215/server-run");
+for name in ["boot1.log","boot2.log"]:
+ t=(root/name).read_text(errors="replace"); clean=re.sub(r"\x1b\[[0-9;]*m","",t); print(name, hashlib.sha256(t.encode()).hexdigest()); print(" entries", len((root/name).read_bytes()));
+ for pat in ["Done (", "Saved the game", "All chunks are saved", "Stopping server"]:
+  ms=[l for l in clean.splitlines() if pat in l]; assert ms, (name,pat); print(" ",ms[-1][:180]);
+ for pat in ["Diorama 0.14.0", "Diorama on the server", "Diorama\x27s web map is off"]:
+  ms=[l for l in clean.splitlines() if pat in l]; assert ms, (name,pat); print(" ",ms[0][:180]);
+print("world_level_dat", (root/"world/level.dat").stat().st_size, "bytes"); print("regions", len(list((root/"world/region").glob("*.mca"))))'
+```
+
+Output:
+
+```text
+boot1.log a9c8af59840167e0c301187780bd753fa607649d33460336413fc676cc39bcec
+ entries 2615902
+  [20:50:54] [Server thread/INFO] [minecraft/DedicatedServer]: Done (62.932s)! For help, type "help"
+  [20:51:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+  [20:51:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mars): All chunks are saved
+  [20:51:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+  		Diorama 0.14.0+neoforge-1.21.1 (diorama)
+  [20:51:18] [Server thread/INFO] [diorama/]: Diorama on the server: players with Diorama see their team (Open Parties and Claims) from any distance
+  [20:51:18] [Server thread/INFO] [diorama/]: Diorama's web map is off (web-map in config/diorama-server.properties)
+boot2.log a7ca5a631f9faf7502eb9abf2feab43041701256489bb48dbe7ba3966be2e69d
+ entries 1937141
+  [21:02:48] [Server thread/INFO] [minecraft/DedicatedServer]: Done (47.265s)! For help, type "help"
+  [21:03:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+  [21:03:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (outer_lands): All chunks are saved
+  [21:03:20] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+  		Diorama 0.14.0+neoforge-1.21.1 (diorama)
+  [21:03:10] [Server thread/INFO] [diorama/]: Diorama on the server: players with Diorama see their team (Open Parties and Claims) from any distance
+  [21:03:10] [Server thread/INFO] [diorama/]: Diorama's web map is off (web-map in config/diorama-server.properties)
+world_level_dat 17099 bytes
+regions 6
+```
+
+
+<!-- consolidated from research/map-atlases-removal-2026-12-15.md -->
+
+<a id="map-atlases-removal-2026-12-15"></a>
+## Map Atlases removal — 2026-12-15
+
+Status: removed from pack inputs; fresh export, server ZIP, dependency scan, and dedicated boot verified on Debian. Client join/playtest not run.
+
+### What changed
+
+- Removed **Map Atlases [Forge] 1.21-7.0.1** (`map_atlases-1.21-7.0.1-neoforge.jar`, Modrinth project `4hwXMFif`, version `ecuMnNO4`, side BOTH, GPL-3.0-only) from `pakku/full-source/pakku.json`, `pakku/full-source/pakku-lock.json`, `research/pack-mods.csv`, and marked removed in `research/mod-registry.csv`.
+- Pinned JAR metadata (`META-INF/neoforge.mods.toml`) shows its only required dependency besides NeoForge/Minecraft is **Moonlight Lib** (`moonlight`, version `[1.21.1-3.6.10,)`, side BOTH). Lock/SHA-512 matched the pinned artifact `28146573…87861b`.
+- Dependency scan over all lock projects found **zero** projects requiring `map_atlases`. **Moonlight Lib (`moonlight-1.21.1-3.9.6-neoforge.jar`) is required by 8 retained mods** — Supplementaries, Vista TV, Amendments, Every Compat, MmmMmmMmmMmm, Fast Paintings, Spelunkery, and Labels — so it is retained as a shared library, not a Map Atlases-only dependency. No other library was exclusive to Map Atlases.
+- `side-overrides/client/config/immediatelyfast.json` retains `"map_atlas_generation": true`; that is ImmediatelyFast's own per-feature config key, unrelated mod config, and harmless without Map Atlases.
+- No tracked override, recipe, config, side-override, or external-pin changes were needed.
+
+### Verification
+
+- Full Pakku export from the canonical private witness inputs succeeded (`native-full.mrpack`, 596 files, no `map_atlases`, Moonlight present) and `pakku/project-exports.py` produced the client/server pair; `tools/build-server-zip.py` produced a 618-mod server ZIP (1019 entries, 1759.0 MB) with no `map_atlases` and with Moonlight.
+- Fresh extraction of the server ZIP, EULA accepted, Java 21, `-Xmx8G`, runtime flock held: `Done (77.962s)`, `Saved the game`, clean stop, exit 0 (total 417.7 s). No Map Atlases or missing-dependency error; normal existing pack warnings only.
+- Full fence (`tools/check.py --self-test` + `tools/check.py`) run after edits.
+- Artifacts under `/var/opencode-tmp/map-atlases-removal-20261215/` (logs, MRPACK pair, server ZIP, boot script). Not run: client rendered join/gameplay, long-running world with existing Map Atlases items removed, publication gates.
+
+### Receipts
+
+#### Receipt - Map Atlases removal build, dependency scan, and fresh dedicated boot
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'sha256sum /var/opencode-tmp/map-atlases-removal-20261215/native-full.mrpack /var/opencode-tmp/map-atlases-removal-20261215/pair/client.mrpack /var/opencode-tmp/map-atlases-removal-20261215/pair/server.mrpack /var/opencode-tmp/map-atlases-removal-20261215/server.zip /var/opencode-tmp/map-atlases-removal-20261215/server-run/boot1.log; python3 - <<"PY"
+import zipfile,json
+z=zipfile.ZipFile("/var/opencode-tmp/map-atlases-removal-20261215/native-full.mrpack"); idx=json.loads(z.read("modrinth.index.json")); ps=[f["path"] for f in idx["files"]]
+print("native_files",len(ps),"map_atlases",[p for p in ps if "map_atlases" in p.lower() or "map-atlases" in p.lower()],"moonlight",[p for p in ps if "moonlight" in p.lower()])
+sz=zipfile.ZipFile("/var/opencode-tmp/map-atlases-removal-20261215/server.zip"); sn=sz.namelist(); print("server_zip_entries",len(sn),"map_atlases",[x for x in sn if "map_atlases" in x.lower() or "map-atlases" in x.lower()],"moonlight",[x for x in sn if "moonlight" in x.lower()])
+PY
+grep -aE "Done \(|Saved the game|Stopping server|All chunks are saved" /var/opencode-tmp/map-atlases-removal-20261215/server-run/boot1.log | head -3; grep -aE "All chunks are saved" /var/opencode-tmp/map-atlases-removal-20261215/server-run/boot1.log | tail -1; cat /var/opencode-tmp/map-atlases-removal-20261215/server-run/boot1.json'
+```
+
+Output:
+
+```text
+9bc07345f3b2ce36bc9d3e0240858e600c4848be7e6f10aa35c5d6888d2bbc6c  /var/opencode-tmp/map-atlases-removal-20261215/native-full.mrpack
+62a093f83598ad856529e153a9986f6371dc46ec669aeaa2d379a1fca0cb4b8f  /var/opencode-tmp/map-atlases-removal-20261215/pair/client.mrpack
+6abe13d274652163f153e17e55cb3a5db5748a6a8c7d6679a115960ef4a0f1d8  /var/opencode-tmp/map-atlases-removal-20261215/pair/server.mrpack
+40cbdedbac44a9138714913925a2c47761c188b815c9d9c4b8b44d141e6891b6  /var/opencode-tmp/map-atlases-removal-20261215/server.zip
+2112c1456803180f486e5d232b71ab417f0fc5bcc9f372955798e8a7510a9750  /var/opencode-tmp/map-atlases-removal-20261215/server-run/boot1.log
+native_files 596 map_atlases [] moonlight ['mods/moonlight-1.21.1-3.9.6-neoforge.jar']
+server_zip_entries 1019 map_atlases [] moonlight ['mods/moonlight-1.21.1-3.9.6-neoforge.jar']
+[22:28:07] [Server thread/INFO] [minecraft/DedicatedServer]: Done (77.962s)! For help, type "help"
+[22:28:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:28:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (fulgor): All chunks are saved
+[22:28:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (bedrock): All chunks are saved
+{
+  "done": true,
+  "exit": 0,
+  "secs": 417.7
+}
+```
+
+#### Receipt - Map Atlases dependency scan
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 -
+```
+
+Output:
+
+```text
+lock projects with required dep on Map Atlases: []
+lock projects with required dep on Moonlight (8):
+  ('supplementaries', 'BOTH', 'supplementaries-1.21.1-4.1.6-neoforge.jar')
+  ('vista_tv', 'BOTH', 'vista-1.21.1-6.1.0-neoforge.jar')
+  ('amendments', 'BOTH', 'amendments-1.21-2.3.6-neoforge.jar')
+  ('every-compat', 'BOTH', 'everycomp-1.21-2.11.64-neoforge.jar')
+  ('mmmmmmmmmmmm', 'BOTH', 'dummmmmmy-1.21-2.1.2-neoforge.jar')
+  ('fast-paintings', 'BOTH', 'fastpaintings-1.21-1.3.1-neoforge.jar')
+  ('spelunkery', 'BOTH', 'spelunkery-1.21.1-0.4.5-neoforge.jar')
+  ('labels', 'BOTH', 'labels-neoforge-1.21-2.1.1.jar')
+```
+
+
+<!-- consolidated from research/pack-integration-2026-12-15.md -->
+
+<a id="pack-integration-tailcraft-manned-cannons-photon-hold-2026-12-1516"></a>
+## Pack integration — Tailcraft, Manned Cannons, Photon hold (2026-12-15/16)
+
+Status: integrated pair built and dedicated-boot verified; server launch profile captured and analyzed. Client join/gameplay untested.
+No publication approval; distribution gate remains blocked. Local artifacts are
+under `/var/opencode-tmp/`, outside Git.
+
+### Decisions and inputs
+
+- **Photon Editor held at 2.1.4** on the user's instruction while AeroIE's Photon
+  dependency excludes 2.2.x. Verified in `pakku/full-source/pakku-lock.json`:
+  Photon Editor `gzevkJbM` is pinned to `photon-neoforge-1.21.1-2.1.4.jar`
+  (version `BfedmtpL`, sha512 `05a65123…3498a7`), and AeroIE `5A304hpb` is
+  `AeroIE-1.1.0.jar` (`peQmIZcG`). No pack change; no 2.2.x pin exists.
+- **Create: Manned Cannons stays at 0.1.5; 2.0.1 retry reproduced the known
+  failure.** 2.0.1 (Modrinth `6271Jjkt`, sha512 `d48b94f4…bbc`) failed
+  dedicated-server startup: NeoForge enforced its optional dependency range —
+  `Mod manned_cannons only supports openpartiesandclaims 0.32.7 or above, and
+  below 0.33 / Currently, openpartiesandclaims is 0.34.1` — so the server never
+  reached Done. This matches the hold already recorded in commit `7632255`
+  (`- Held Manned Cannons 2.0.1: openpartiesandclaims optional range <0.33 vs
+  installed 0.34.1`). Modrinth shows 2.0.1 is still the latest Manned Cannons
+  release (5 versions total); OPAC 0.32.7 exists only as an older NeoForge
+  1.21.1 build, and scanning all 619 server-mod JARs found no other mod needing
+  >0.32.7/0.33 (only `aeroclaims` optional `[0,)`). Downgrading the pack's
+  claims mod for an optional addon is rejected; the lock was restored to 0.1.5
+  (`gJpN7C6L`, `manned_cannons-0.1.5.jar`, sha512
+  `ee6e229f0c5d7fadb4b98929edabd5c35bc0b057dbae6c234024b76970d3f6b74ae1c11d846fa97fda848f85907cb209803b5cc5f4008a38728c513f928bfe7d`,
+  required `B3pb093D`, `9sJ2Gcnx`, `GWp4jCJj`, 104,198 bytes), restoring HEAD's
+  lock exactly, and the registry CSVs were regenerated. Boot verification of
+  the rolled-back build is below.
+- **Tailcraft integrated** on user approval after reviewing the isolated test
+  record (`research/tailcraft-test-2026-12-15.md`). Embedded JAR on both sides:
+  `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` from private source build
+  `/home/debian/.t3/projects/tailcraft` at HEAD
+  `c00a0c7354ba0f444f3b4a73eb6d45381babfb52` (upstream RefinedChicken/tailcraft
+  `31328bf18bc54f8b42b27efbeb6e23624eea9c80`); sha256
+  `c6695c70817eea09f21e7c8667e03d3c31e19b445d6d92c70ce91adc7eb8c466`, sha512
+  `89cb86ee8d8958af1be407449f27cc1e93a088c39eef4b1b5fe076c47b5c185866800fafde0ccfc00a5b4fabaaae5f33ce940fcd50a0f5d740b0f841f6fa64b5`,
+  45,860,786 bytes. BSD-3-Clause; JAR embeds `META-INF/LICENSE-tailcraft.txt`
+  and `META-INF/TAILCRAFT-NOTICES.txt`. Added `licenses/Tailcraft-BSD-3-Clause.txt`
+  (sha256 `733b3ccf…c0da`), notice entry in `licenses/OVERRIDE-NOTICES.md`
+  (tracked and private), `export-pins.json` embedded sha512, `overrides.sha256`
+  line, private mirror JAR/license, and registry rows in both CSVs. Server
+  auto-creates `config/tailcraft.json` (enabled true) and
+  `config/tailcraft/server.key` on first boot; no per-server address/key is
+  committed. Known limitation from the isolated test: helper tunnels TCP only,
+  so Sable's separate UDP authentication cannot traverse a Tailcraft address.
+  Client GUI join and live lower-permission denial remain untested; isolated
+  single-player/LAN sharing, TCP tunnel ping, restart stability and UDP gap are
+  recorded in the test record.
+- User also requested the queued server boot profile; results are below. No
+  shipped config was changed for profiling (test copy only).
+
+### Builds and hashes
+
+Built from the private witness `/var/opencode-tmp/diorama-20261215/private` with
+`run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar` (rolled-back pair at
+`/var/opencode-tmp/integration-retry-20261215/`); an earlier 2.0.1 pair built in
+`/var/opencode-tmp/integration-20261215/` failed startup as above and is not a
+candidate. Both MRPACK profiles contain `manned_cannons-0.1.5.jar`, the embedded
+Tailcraft JAR and Tailcraft license.
+
+- `client.mrpack` — 660 files, 48,463,019 bytes, sha256
+  `32c201e9453aa4d397619a3b9dab6fe3a8cf34c4e18a4da8e3205d633b1bd9a8`
+- `server.mrpack` — 615 mod files, 48,440,772 bytes, sha256
+  `ce7ee3f4c5634b91cccf6093d9f96857163066bf86fbc418483e917fc1ff2e07`
+- `server.zip` — 619 server mods, 1,023 entries, 1,813,542,316 bytes, sha256
+  `37b65edecf1cdc4f35215bf857836f5d0b6934bd60865f23aeac97d6a6caaebb`
+
+Registry CSVs regenerated (785 registry rows, 667 pack rows); `tools/check.py`
+self-test and full fence passed.
+
+#### Receipts
+
+#### Receipt - Manned Cannons 2.0.1 boot failure
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'grep -nE '"'"'Failed to start|Mod manned_cannons only supports|Currently, openpartiesandclaims'"'"' /var/opencode-tmp/integration-20261215/server.out'
+```
+
+Output:
+
+```text
+2316:[00:07:51] [main/FATAL] [ne.ne.fm.ModLoader/CORE]: Error during pre-loading phase: Mod manned_cannons only supports openpartiesandclaims 0.32.7 or above, and below 0.33
+2317:Currently, openpartiesandclaims is 0.34.1
+2335:	Failure message: Mod manned_cannons only supports openpartiesandclaims 0.32.7 or above, and below 0.33
+2336:		Currently, openpartiesandclaims is 0.34.1
+2394:[00:07:51] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+2396:	- Mod manned_cannons only supports openpartiesandclaims 0.32.7 or above, and below 0.33
+2397:	  Currently, openpartiesandclaims is 0.34.1
+```
+
+
+#### Receipt - integrated pair build after Manned Cannons rollback (Tailcraft + Manned 0.1.5)
+
+- Exit: 0
+
+Command:
+
+```sh
+bash tools/build-pakku.sh /var/opencode-tmp/diorama-20261215/private run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar /var/opencode-tmp/integration-retry-20261215/pair
+```
+
+Output:
+
+```text
+/home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar: OK
+export pins and override checksums valid
+.pakku/client-overrides/config/immediatelyfast.json: OK
+.pakku/client-overrides/config/moreculling.toml: OK
+.pakku/client-overrides/options.txt: OK
+.pakku/overrides/config/chunksmith/config.json: OK
+.pakku/overrides/config/create_connected-common.toml: OK
+.pakku/overrides/config/modernfix-mixins.properties: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_aqua_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_beige_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_coral_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_forest_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_ginger_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_indigo_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_maroon_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_mint_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_navy_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_olive_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_rose_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_slate_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_tan_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_teal_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/dye_depot_verdant_fan_dyeing_catalyst.json: OK
+.pakku/overrides/config/openloader/packs/minea-connected/pack.mcmeta: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/ambush/loot_table/chests/illager_cannon_loot.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/bedouin_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/black_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/black_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/blank_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/blue_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/blue_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/brown_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/brown_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/channel_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/creeper_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/cyan_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/cyan_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/diamond_crossbeams.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/diamond_tent_shovel.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/dreamcatcher_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/eagle_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_bedouin_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_bedouin_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_bedouin_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_bedouin_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_indlu_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_indlu_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_indlu_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_indlu_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_shamiyana_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_shamiyana_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_shamiyana_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_shamiyana_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_tepee_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_tepee_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_tepee_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_tepee_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_yurt2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_yurt_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_yurt_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_yurt_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/giant_yurt_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/golden_crossbeams.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/golden_tent_shovel.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/golem_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/gray_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/gray_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/green_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/green_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/hope_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/indlu_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/iron_tent_shovel.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_bedouin_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_bedouin_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_bedouin_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_indlu_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_indlu_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_indlu_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_shamiyana_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_shamiyana_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_shamiyana_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_tepee_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_tepee_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_tepee_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_yurt2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_yurt_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_yurt_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/large_yurt_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/light_blue_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/light_blue_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/light_gray_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/light_gray_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/lime_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/lime_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/magenta_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/magenta_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/magic_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_bedouin_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_bedouin_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_indlu_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_indlu_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_shamiyana_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_shamiyana_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_tepee_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_tepee_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_yurt_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/medium_yurt_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_bedouin_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_bedouin_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_bedouin_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_bedouin_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_bedouin_layer5.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_indlu_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_indlu_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_indlu_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_indlu_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_indlu_layer5.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_shamiyana_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_shamiyana_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_shamiyana_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_shamiyana_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_shamiyana_layer5.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_tepee_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_tepee_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_tepee_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_tepee_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_tepee_layer5.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt_layer2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt_layer3.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt_layer4.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/mega_yurt_layer5.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/obsidian_crossbeams.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/obsidian_tent_shovel.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/orange_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/orange_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/pink_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/pink_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/purple_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/purple_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/radial_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/rain_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/red_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/red_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/rigid_dirt.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/shamiyana_section2.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/small_bedouin_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/small_indlu_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/small_shamiyana_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/small_tepee_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/small_yurt_layer1.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/space_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/stone_tent_shovel.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/sun_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/triforce_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/wedge_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/white_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/yellow_shamiyana.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/yellow_shamiyana_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/yurt_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/nomadictents/advancement/recipes/zigzag_tepee_wall.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/rocketnautics/recipe/splashing/crushed_raw_titanium.json: OK
+.pakku/overrides/config/openloader/packs/sound-of-steam-texture-alias/haunted_whistle_particle.png: OK
+.pakku/overrides/config/openloader/packs/sound-of-steam-texture-alias/pack.mcmeta: OK
+.pakku/overrides/config/servercore/config.yml: OK
+.pakku/overrides/config/servercore/optimizations.yml: OK
+.pakku/overrides/config/spark/config.json: OK
+.pakku/overrides/config/sparsestructures.json5: OK
+.pakku/overrides/config/tectonic.json: OK
+.pakku/overrides/defaultconfigs/create-server.toml: OK
+.pakku/overrides/defaultconfigs/create_submarine-server.toml: OK
+.pakku/overrides/mineaeronatics-licenses/Create-Connected-AGPL-3.0.txt: OK
+.pakku/overrides/mineaeronatics-licenses/GPL-3.0.txt: OK
+.pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt: OK
+.pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md: OK
+.pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt: OK
+.pakku/overrides/mineaeronatics-licenses/SparseStructures-MIT.txt: OK
+.pakku/overrides/mineaeronatics-licenses/Tailcraft-BSD-3-Clause.txt: OK
+.pakku/overrides/mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar: OK
+.pakku/overrides/mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar: OK
+.pakku/overrides/config/mods_optimizer/mods-database-override.json: OK
+.pakku/overrides/config/create_fantasizing-server.toml: OK
+.pakku/overrides/config/createnuclear-server.toml: OK
+.pakku/overrides/config/electroenergetics-server.toml: OK
+.pakku/overrides/config/thaumaturge-common.toml: OK
+.pakku/overrides/config/sable-common.toml: OK
+.pakku/overrides/config/sable-server.toml: OK
+.pakku/overrides/config/simulated-server.toml: OK
+.pakku/overrides/config/adaptive_performance_tweaks/sim_distance.cfg: OK
+.pakku/overrides/config/adaptive_performance_tweaks/view_distance.cfg: OK
+.pakku/overrides/config/aeronautics-server.toml: OK
+.pakku/overrides/config/createpropellers-server.toml: OK
+.pakku/overrides/config/offroad-server.toml: OK
+.pakku/overrides/config/sablefloaters-common.toml: OK
+.pakku/overrides/config/cablecars-server.toml: OK
+.pakku/overrides/config/sable_beyond/common.json: OK
+.pakku/overrides/config/sable_beyond/dynamic-mass.json: OK
+.pakku/overrides/config/sable_beyond/entity-mass.json: OK
+.pakku/overrides/config/sable_beyond/neoforge-compatibility.json: OK
+.pakku/overrides/config/sable_beyond/other.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aerocables/recipe/ae_cable.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aerocompact/recipe/small_airplane_engine.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_coal_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_copper_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_diamond_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_emerald_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_gold_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_iron_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_lapis_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_redstone_ore.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/bigtires/recipe/motorcycle_wheel_mount.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/cbc_at/recipe/cutting/rocket_pod_breech_cast_mould.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/cbc_at/recipe/cutting/rocket_pod_rail_cast_mould.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/cbc_at/recipe/cutting/twin_autocannon_barrel_cast_mould.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/cbc_at/recipe/munition/rocket/rocket_fuzing.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/cmpackagecouriers/recipe/deploying/jar_plane.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/mixing/dough_block.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/sandpaper_polishing/polished_rose_quartz_block.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/crushed_raw_copper_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/crushed_raw_gold_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/crushed_raw_iron_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/crushed_raw_zinc_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/galosphere/crushed_raw_silver_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_compressed/recipe/splashing/wheat_flour_pile.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_creative_assembly/recipe/creative_thruster.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create_creative_assembly/recipe/creative_vector_thruster.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createdeco/recipe/placard.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createfood/recipe/brewinandchewin/fermenting/vinegar_from_fermenting.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createtreadmill/recipe/maid_motor.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/cherry_cream_soda.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/escargot.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/passion_aloe_nectar.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/pickerelweed_juice.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/pike_with_beetroot.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/abnormals_delight/cooking/slabdish.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/autumnity/cooking/foul_soup.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/culturaldelights/cooking/eggplant_parmesan_block.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/culturaldelights/cooking/poached_eggplants.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/liveroot_beer.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/trollber_chutney.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/meals/aurora_ice_cream.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/misc/meef_wellington.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/farmersdelight/corn_chowder.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/farmersdelight/melon_lime_glazed_chicken.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/neapolitan/cooking/adzuki_curry.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/delightfulcreators/recipe/cooking_fallback/neapolitan/cooking/adzuki_stew.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/dragonsteel/recipe/star_alloy_block.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/dragonsteel/recipe/star_alloy_block_to_ingot.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/dungeonsdelight/recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/blue/framed_glass.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/blue/framed_glass_pane.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/blue/glass_shard.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/blue/shingles.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/blue/stool.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/magenta/framed_glass.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/magenta/framed_glass_pane.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/magenta/glass_shard.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/magenta/shingles.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/magenta/stool.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/corundum.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/corundum_cluster.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/corundum_pane.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/crystal_lamp.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/garnished/recipe/dye_blowing/quark/purple/waxed_corundum.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/justenoughbreeding/recipe/transformation/netherexp/false_carcass.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/recipe/dough.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/moretraffic/recipe/light.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/cooking/iron_nugget_from_iron_scrap.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/cooking/iron_nugget_from_iron_scrap_blasting.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json: OK
+.pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta: OK
+.pakku/overrides/config/mixinhelper.json: OK
+.pakku/overrides/config/mineaero_core-common.toml: OK
+.pakku/overrides/mods/mineaero_core-0.1.0.jar: OK
+.pakku/overrides/mods/tailcraft-0.1.0-neoforge.1.21.1.jar: OK
+
+❯❯❯ [modrinth profile] exported to './build/modrinth/W10 full candidate-0.1.0.mrpack' (45.4 MB) in 2s
+❯❯❯ [serverpack profile] exported to './build/serverpack/W10 full candidate-0.1.0.zip' (1.2 GB) in 2m 10s
+[stderr]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+```
+
+
+#### Receipt - integrated server zip after Manned Cannons rollback
+
+- Exit: 0
+
+Command:
+
+```sh
+python3 tools/build-server-zip.py --source /var/opencode-tmp/integration-retry-20261215/pair/server.mrpack --output /var/opencode-tmp/integration-retry-20261215/server.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+```
+
+Output:
+
+```text
+/var/opencode-tmp/integration-retry-20261215/server.zip: 619 server mods, 1023 entries, 1813.5 MB
+```
+
+
+### Dedicated boot and launch profile results
+
+- Fresh extracted `server.zip` under `/var/opencode-tmp/integration-retry-20261215/server-run2` booted on Java 21 with `-Xmx8G` under the runtime flock: reached `Done` (57.939s), created `config/tailcraft.json` and `config/tailcraft/server.key`, started the helper, and stopped cleanly (exit 0).
+- Spark launch profiler captured with ModernFix launch profiling enabled in the test copy only (not shipped): `/var/opencode-tmp/integration-retry-20261215/server-run2/spark-modernfix/profile-launch-2026-12-16_00.38.37.sparkprofile`.
+- Profile analysis: the largest single mod-associated costs in the fresh-world boot were C2ME/DFC worldgen (`ImprovedNoise.noise` 53.6s + noise mixins 10.1s), Geology/Tectonic terrain sampling (~21s), Mixin class transformation (~45s), Sable block-state property loading (~9s), and resource-path regex/validation (~50s sampled, including RandomOptimization's resource-index scan). Full boot time is dominated by shared classloading/data reload work rather than one mod.
+- Runtime profiles from the earlier pre-APT build showed VMP entity tracking, C2ME chunk-system wait, Sable physics, Better Caves worldgen, Railways Untold, and Chunksmith LOD as the largest mod-associated costs during saturated player-present ticks; APT view-distance flapping was disabled in `1208ad6`.
+- Not run: client join/gameplay after Tailcraft integration; full end-to-end Tailcraft client tests; publication gates.
+
+
+### Workstation single-player smoke (2026-12-16, preliminary client only)
+
+After the main menu (27m47s under workstation paging at 12 GB heap; not representative), the user clicked Create New World and the world reached gameplay on the preliminary `client-with-aero.mrpack` (48,532,047 bytes; predates the final redundancy cleanup and is not the final `client.mrpack`):
+
+- `saves/New World/` created (3 MB); Sable physics pipelines started for all dimensions; player `Crunchmybeloved` joined at `(138.5, 78.0, -87.5)`.
+- ModernFix: "Time from main menu to in-game was 317.042 seconds" and "Total time to load game and open world was 1978.52 seconds" (includes ~4.7 min Create World screen datapack load).
+- No crash report, no OOM, no disconnect at last read (03:49:11Z). Non-fatal: one 42.5 s first-tick/modernfix watchdog warning around EMI recipe plugin reload, Simple Voice Chat reconnects, EMI `ModItems` ClassNotFoundException during repair-recipe registration, Tectonic fabric overlays metadata, Paxi duplicate-pack, LMFT broken tags, Epic Fight webserver ConnectException, missing Ars Nouveau `doc_data.json`.
+- Memory: ~3.06 GB available and ~49.9 GB committed of 31.9 GB physical RAM on the workstation; 14 GB heap not safe with user apps open.
+- Untested: F3 readout, server join, Sable UDP authentication, final client `.mrpack` import/playtest. No GUI automation was used during this world test; Prism and Minecraft were left running on the user's desktop.
+
+#### Follow-up: world first tick stalled (preliminary client)
+
+At 03:58–04:03Z the same preliminary single-player world stalled on its first integrated-server tick (ModernFix watchdog: 708 s growing to 939 s by 04:02:32; "Back to Game" appeared to do nothing). Thread dump: `StreamsReflowing` waiting on structure planning near `(-22, 2658)`; Server thread in `Railways Untold VillageLayoutPredictor.computeLayout` → structure template read → `brewinandchewin` `BnCDataFixer.updateWithFixers`. EMI reload finished after 808 s; player connected, no crash report, log 7.85 MB. This preliminary client predates the final redundancy cleanup, so final-pack reproduction/retest is pending.
+
+#### Follow-up: re-entry heap exhaustion (preliminary client)
+
+After quitting to the menu (04:03:59–04:04:16) and re-entering (~04:14:10), the preliminary client spent 04:15:30–04:16:56 creating Sable physics pipelines, joined 04:18:07, and ModernFix reported 340 s menu→in-game / 2001.5 s total. `jcmd` showed ZGC heap 12288M/12288M used; Metaspace 1.08 GB; AllTheLeaks at 04:20:58 warned 90% memory with IntegratedServer, LocalPlayer, ServerPlayer, 23 ServerLevels, LevelChunk retained. Watchdog 40 s tick (04:20:16); "Can't keep up! Running 201941ms or 4038 ticks behind" (04:22:42); server thread in Cable Cars `GondolaConstraintManager.schedule/restoreGondolas`. No crash report; workstation had 3.17 GB RAM free / 52.3 GB commit. Full second-load behavior on final pack remains untested.
+
+
+<!-- consolidated from research/cablecars-railways-removal-2026-12-16.md -->
+
+<a id="create-cablecars-railways-untold-removal-2026-12-16"></a>
+## Create Cablecars + Railways Untold removal — 2026-12-16
+
+Status: removed from pack inputs; candidate pair rebuilt on top of the seven-mod addition commit `841f690`; fresh dedicated boot, restart persistence, and a workstation client join were tested. **The client join session ended in a server watchdog crash (`HostileSkies` Lookout sub-level + Sable entity collision), so gameplay verification is not clean** — details below. No publication approval; distribution gate remains blocked.
+
+### What changed
+
+- Removed **Railways Untold 1.2.2** (`railwaysuntold-1.21.1-neoforge-1.2.2.jar`, Modrinth `R7r9n6Wu`, version `guWxFvi4`, side BOTH, sha512 `36f7f2f6…e308`, sha1 `a6ca8ffa…07a48`, 1,725,755 bytes) from `pakku/full-source/pakku.json` and `pakku/full-source/pakku-lock.json`.
+- Removed **Create Cablecars 1.1.2** (`cablecars-1.1.2.jar`, CurseForge project `1691619`, CF file `9849211`, side BOTH, sha512 `3b910053…93f8`, sha1 `ccc90e05…0a7`, 2,120,554 bytes) from `pakku/full-source/export-pins.json` external refs.
+- Removed the tracked and private `overrides/config/cablecars-server.toml` and its `.pakku/overrides/config/cablecars-server.toml` mirror line from `pakku/full-source/overrides.sha256`.
+- Updated `research/mod-registry.csv` rows to removed and dropped both rows from `research/pack-mods.csv` (CSV written through Python's CSV writer).
+- Kept Create Steam 'n' Rails (`railways-0.3.0-beta.2+neoforge-mc1.21.1.jar`), which is a separate mod. No retained JAR in the server set declares a dependency on either removed mod (checked all `mods.toml`/`neoforge.mods.toml` and lock dependency lists). This also removes `create_railways_navigator` (already removed earlier) and `railways`-adjacent references remain only for Steam 'n' Rails.
+- Preserved the seven additions from commit `841f690` (Exposure: Polaroid 1.1.6, Scholar 1.2.11, Horseman 1.5.15, Chalk 2.0.6, Chalk: Chars 1.0.1, Sooty Chimneys 1.3.5, Thief 1.2.7).
+
+### Candidate artifacts (2026-12-16)
+
+Built with `tools/build-pakku.sh` from `/var/opencode-tmp/diorama-20261215/private` using the pinned Pakku 1.5.0 JAR; local artifacts are under `/var/opencode-tmp/cable-rail-removal-20261216/` (outside Git).
+
+- Client MRPACK: 48,468,005 bytes, SHA-256 `46b6582d30edc139ba3938e5967192746d84545c1f0e38a8036e6a53e5cb944c`, 658 mod files.
+- Server MRPACK: 48,445,296 bytes, SHA-256 `6664208d38d83cd606776982d482af12f314c57e716ddc37b03622d45aed5ac1`, 612 mod files.
+- Server ZIP: 1,790,850,337 bytes, SHA-256 `7d2eb7cf2d3473d407e6140139ac9b168cdd19474e89cbe3df1027af2ecd1770`.
+- Pair inspection (`pair-check.receipt`): `cablecars` and `railwaysuntold` absent from both `modrinth.index.json` and override entries; Cablecars config absent; Steam 'n' Rails `railways-0.3.0-beta.2+neoforge-mc1.21.1.jar` present; all seven additions present on both sides.
+
+### Verification
+
+#### Dedicated server, fresh world (boot 1)
+
+- Full receipt/log: `/var/opencode-tmp/cable-rail-removal-20261216/timeline.txt`, `server.out` (copied to `boot1-crash.out`), `crash1.txt`.
+- Launch gate `MemAvailable` 12,657,360 kB. `Done (81.855s)` at 12:42:55Z; Tailcraft ready at 12:43:05Z; TCP+UDP 25565/24454 listening; helper RSS ~27 MB. Host had ~3.6 GB available while Java RSS reached ~10.6 GB (inside the 11 GiB gate only at launch).
+- Server loaded the expected mod set (658 client JARs; Cablecars and Railways Untold absent; Steam 'n' Rails and all seven additions present). No Tailcraft or removal-related boot exceptions.
+- `online-mode=false` was used only on the isolated local test copy; production default remains `online-mode=true` in the server ZIP. The test server temporarily had whitelist enabled; the Windows client's offline UUID (`90519b34-…`) did not match the whitelist entry (`ffd60dc0-…`), so the test operator disabled `white-list` for this isolated test (`05:25:13Z`). This is not a pack change.
+- **First registered join succeeded**: client connected over LAN `192.168.0.71:25565` at 05:26:14Z; Login Protection validated after 5 s; Sable `UDP authentication complete` for `/192.168.0.209` at 05:26:28Z; Chunksmith hello arrived with no LOD renderer; SSRD requested 128 chunks; no missing-mod/Sable-UDP failures.
+- One server tick stall at initial join: `Can't keep up! Running 51034ms or 1020 ticks behind` at 05:27:21Z (during initial chunk generation/login).
+- **Live session later ended in a server crash**: server tick stopped ~05:33:15Z; Watchdog reported `A single server tick took 180.00 seconds` and `ServerHangWatchdog detected that a single server tick took 180000000.00 seconds` at 05:36:15Z; process exited 05:36:30Z (not a clean stop). Crash report: `/var/opencode-tmp/cable-rail-removal-20261216/server-run/crash-reports/crash-2026-12-16_05.36.17-server.txt` (copied to `crash1.txt`). Server thread stack: `ServerLevel.tick → ItemEntity.tick → Entity.move → Sable redirect collideRedirect → SubLevelEntityCollision.collide → LocoNautics skipCutBlocks → LevelAccelerator.getBlockState → LevelChunkSection.getBlockState → PalettedContainer.get` (RUNNABLE). Crash snapshot shows a HostileSkies raid sub-level `Lookout` (uuid `a1735f7e-f5ed-4b16-89df-81bbd928f9b0`, center `-66.69,117.91,-338.16`, `bodyValid=true`, added at tick 54001); HostileSkies spawned the Lookout raid at 05:30:02Z. This points to a Sable/LocoNautics/HostileSkies entity-collision stall rather than the removed mods, but was not isolated further; no fix was attempted.
+- Workstation client side (separate agent): menu reached in 765.841 s, 778 mods footer, no Cablecars popup and no FTB/WorldWeaver screens; mod list matched; first join loaded terrain; after respawn at `39.34, 69.88, -360.50` (river biome) F3 showed 31 fps at 99% heap (`14228/14336 MB`, +309 MB/s allocation), no client crash/OOM. Client timed out (`Client disconnected with reason: Timed out`) at 05:35:15Z because the server was already stalled, and got `Connection refused` when it later tried to rejoin the dead server. Second-load (quit-to-title/rejoin) and single-player tests were not completed.
+
+#### Dedicated server, restart (boot 2)
+
+- Receipt/log: `/var/opencode-tmp/cable-rail-removal-20261216/timeline-restart.txt`, `server-restart.out`, `server-restart.exit`.
+- Gate `MemAvailable` 14,230,156 kB. `Done (40.458s)` at 13:46:04Z; Tailcraft ready at 13:46:13Z; clean stop exit 0 at 13:46:22Z; HostileSkies `Saved 0 raid(s)`; no watchdog/crash. Restart persisted world, configs, and Tailcraft helper address/key setup; confirms the crash was tied to the live Lookout/entity collision, not a boot-time failure.
+
+#### Fence
+
+- `python3 tools/validate-pack.py`: export pins and override checksums valid.
+- Fence with Ruff 0.17.5 (`/home/debian/.local/share/mineaeronatics-venv/bin/python tools/check.py --self-test && ... tools/check.py`): passed before the final record edit; rerun after this edit.
+
+### Known limits / follow-ups
+
+- Client join was verified once; second-load/rejoin and single-player were skipped and the session crashed on the server watchdog. Do not call the pair gameplay-clean.
+- The crash is likely an existing Sable + LocoNautics + HostileSkies interaction exposed by a hostile airship spawn; isolate/reproduce separately before relying on long survival sessions. EMI also logged `ClassNotFoundException: com.blackgear.vanillabackport.common.registries.ModItems` while registering repair recipes on the client (non-fatal; unrelated to the removed mods, worth a separate check).
+- Distribution gate remains blocked; these are private candidate inputs only.
+
+
+<!-- consolidated from research/chipped-removal-2026-12-16.md -->
+
+<a id="chipped-purge-athena-removal-and-everycompat-rechiseled-blacklist-2026-12-16"></a>
+## Chipped purge, Athena removal, and EveryCompat Rechiseled blacklist — 2026-12-16
+
+Status: Chipped and its Chipped-only library Athena are removed from pack inputs; EveryCompat is configured to skip Rechiseled modules. Fresh export, server ZIP, dependency scan, and dedicated boot verified on Debian. Client join/playtest not run.
+
+### What changed
+
+- Removed **Chipped 4.0.2** (`chipped-neoforge-1.21.1-4.0.2.jar`, Modrinth project `BAscRYKm`, version `eqVowbGc`, side BOTH) and **Athena 4.0.6** (`athena-neoforge-1.21.1-4.0.6.jar`, Modrinth project `b1ZV3DIJ`, version `dJgL278E`, side BOTH, MIT) from `pakku/full-source/pakku.json`, `pakku/full-source/pakku-lock.json`, and `research/pack-mods.csv`; both are marked removed in `research/mod-registry.csv`.
+- Dependency check found no retained mod requiring Chipped or Athena. Athena is Chipped's connected-textures library and was removed as Chipped-only; Resourceful Lib and other shared libraries remain for their other dependents.
+- Added tracked `overrides/config/everycomp-hazardous.toml` (mirrored to the private `.pakku/overrides/config/everycomp-hazardous.toml`, checksum updated in `pakku/full-source/overrides.sha256`, SHA-256 `be1788a88766237b2dd56cb7534877a3ef0132d90ca42346be53f56d3f86dbc7`). It sets EveryCompat's module blacklist to `["rechiseled"]`; EveryCompat filters modules by the target mod id (`chipped` and `rechiseled`). With Chipped purged from the pack, only Rechiseled needs the blacklist entry.
+- Updated `research/candidate-trials/build_mod_registry.py` and regenerated the tracked mod lists; no hand-written CSV edits.
+
+### Verification
+
+- Canonical Pakku pair export succeeded from the private witness inputs; `tools/build-server-zip.py` produced a 614-mod server ZIP (1019 entries, 1793.3 MB). Neither the pair nor the ZIP contains Chipped or Athena paths.
+- Fresh extraction of the server ZIP, EULA accepted, Java 21, runtime flock held, fresh world: `Done (85.176s)`, world chunks saved, clean stop, exit 0 (~341 s total). The shipped server config has `blacklist = ["rechiseled"]`.
+- EveryCompat module registration log lists Another Furniture, Bountiful Fares, Create, Create: Storage, Dawn Of Time, Farmer's Delight, Friends&Foes, Functional Storage, Handcrafted, Macaw's Bridges/Fences/Roofs/Windows, Quark, Storage Delight, Storage Drawers, and VanillaBackport — no Chipped or Rechiseled modules. `athena` is absent from the log; the only `chipped` string matches are the local scratch directory path `/var/opencode-tmp/chipped-removal-20261216/`.
+- Full fence (`tools/check.py --self-test` + `tools/check.py`) run after edits; result in the fence receipt below.
+- Not run: client rendered join/gameplay, performance measurement after removal, existing-world migration for removed Chipped blocks/items, publication gates.
+
+### Receipts
+
+#### Receipt - Chipped/Athena pair export and server ZIP build
+
+- Exit: 0
+
+Commands:
+
+```sh
+bash tools/build-pakku.sh /var/opencode-tmp/diorama-20261215/private run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar /var/opencode-tmp/chipped-removal-20261216/pair
+python3 tools/build-server-zip.py --source /var/opencode-tmp/chipped-removal-20261216/pair/server.mrpack --output /var/opencode-tmp/chipped-removal-20261216/server.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+```
+
+Key output:
+
+```text
+server.zip: 614 server mods, 1019 entries, 1793.3 MB
+```
+
+#### Receipt - Chipped/Athena removal dedicated boot and artifact verification
+
+- Exit: 0
+
+Commands (abbreviated; full log in local `/var/opencode-tmp/chipped-removal-20261216/receipts.md`):
+
+```sh
+sha256sum /var/opencode-tmp/chipped-removal-20261216/pair/client.mrpack /var/opencode-tmp/chipped-removal-20261216/pair/server.mrpack /var/opencode-tmp/chipped-removal-20261216/server.zip
+```
+
+Output:
+
+```text
+4e0cc3c6bdf381d449a750d17a09f55d639b4f044f5baeba729c18a94ea8e493  /var/opencode-tmp/chipped-removal-20261216/pair/client.mrpack
+9df02e228d93b94e29f23e7457aa845ca7cfa1181582186ea5eae5bddbf48f2d  /var/opencode-tmp/chipped-removal-20261216/pair/server.mrpack
+b69550473c2c3cc6fe3f03917bab32a05a14f56050ceeaf858b7b65556dd2ed3  /var/opencode-tmp/chipped-removal-20261216/server.zip
+server-run mods: no chipped/athena jars
+[02:15:29] [Server thread/INFO] [minecraft/DedicatedServer]: Done (85.176s)! For help, type "help"
+exit=0
+server_zip_entries 1019 chipped_or_athena []
+client.mrpack files 655 chipped_or_athena []
+server.mrpack files 610 chipped_or_athena []
+```
+
+EveryCompat modules logged during that boot:
+
+```text
+Another Furniture @ everycomp
+Bountiful Fares @ everycomp
+Create @ everycomp
+Create: Storage @ fxntstorage
+Dawn Of Time @ everycomp
+Farmer's Delight @ everycomp
+Friends&Foes @ everycomp
+Functional Storage @ everycomp
+Handcrafted @ everycomp
+Macaw's Bridges @ everycomp
+Macaw's Fences and Walls @ everycomp
+Macaw's Roofs @ everycomp
+Macaw's Windows @ everycomp
+Quark @ everycomp
+Storage Delight @ everycomp
+Storage Drawers @ everycomp
+VanillaBackport @ everycomp
+```
+
+#### Receipt - fence after Chipped/Athena edits
+
+- Exit: 0
+
+Command:
+
+```sh
+PATH=/var/opencode-tmp/venv/bin:$PATH python3 tools/check.py --self-test && PATH=/var/opencode-tmp/venv/bin:$PATH python3 tools/check.py
+```
+
+Output:
+
+```text
+SELF-TEST passed: failing check refused (exit 7), later checks skipped
+== ruff ==
+All checks passed!
+== export pins and checksums ==
+export pins and override checksums valid
+== csv schemas ==
+CSV schemas valid (5 files)
+== pakku metadata ==
+== unit tests ==
+[stderr]
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 0.520s
+
+OK
+```
+
+
+<!-- consolidated from research/client-fixes-2026-12-16.md -->
+
+<a id="client-smoke-fixes-configs-backported-spellbooks-2026-12-16"></a>
+## Client smoke fixes — configs + Backported Spellbooks — 2026-12-16
+
+Status: private candidate inputs updated, fenced, built, and fresh-dedicated-boot
+verified. Workstation client smoke retest requested for the exact new client archive;
+results not yet reported. No publication approval; distribution gate remains blocked.
+
+### What changed
+
+#### 1. Backported Spellbooks 0.1.2 removed
+
+The 13:06 workstation smoke log (`mineaeronatics-train-smoke`) showed five EMI
+repair-recipe failures with the same cause:
+
+```text
+java.lang.NoClassDefFoundError: com/blackgear/vanillabackport/common/registries/ModItems
+  at backportedspellbooks@0.1.0/...ModExtendedWeaponTiers.java:22
+  at ...ModExtendedArmorMaterials.java:32
+  at ...emi...VanillaPlugin.addRepair(...)
+```
+
+Installed `VanillaBackport-neoforge-1.21.1-1.2.2.jar` moved the class to
+`com/blackgear/vanillabackport/common/registries/items/ModItems.class`.
+`backportedspellbooks-0.1.2.jar` (CurseForge project 1543731, file 8158731) was
+checked against the CurseForge files API: 0.1.2 (2026-05-28) is still the newest
+file. No retained JAR declares a dependency on `backportedspellbooks` (scanned
+all 600+ server JARs' `mods.toml` metadata; 0 hits).
+
+- Removed the external pin `mods/backportedspellbooks-0.1.2.jar` from
+  `pakku/full-source/export-pins.json`.
+- Added the removal to `research/candidate-trials/build_mod_registry.py` and
+  regenerated `research/mod-registry.csv` / `research/pack-mods.csv`
+  (pack 651 = lock + external refs + embedded; 651 expected rows).
+- Pair check confirms the JAR is absent from both MRPACKs and `server.zip`.
+
+#### 2. Generated configs canonicalized; YAMO structure scan disabled
+
+The client smoke showed FML rewriting seven configs on the workstation instance
+(quark, mineaero_core, create_connected, thaumaturge, electroenergetics,
+aeronautics, create_fantasizing). Replaced tracked overrides with the exact
+canonical files emitted by the pinned JARs during the fresh server boot
+(`/var/opencode-tmp/macos-optional-20261216/server3-run/config`), preserving all
+configured values; old custom balance provenance comments were dropped because
+FML treats them as obsolete file format. Added the two previously-unshipped
+generated files:
+
+- `overrides/config/quark-common.toml` (canonical).
+- `overrides/config/yammo-common.toml` with `lazyDFU = true`,
+  `autoStructureUpgrade = false`, `asyncStructureUpgrade = false`,
+  `displayStructureUpgradeMessage = true`, `fixMemoryIssues = true`,
+  `removeFunctionDatapacks = []`. The `autoStructureUpgrade = false` gate stops
+  YAMO's synchronous "15,305 structures" join scan that coincided with the
+  42.3s/40.0s server tick stalls in the smoke run. With async=false and lazy
+  auto-scan off, the auto structure-scan path is skipped (verified in the pinned
+  1.0.6 JAR: `StructureTemplateCache` defers upgrade to the
+  `autoStructureUpgrade`/`asyncStructureUpgrade` gates; `runScanSync` requires
+  `!asyncStructureUpgrade` but is reached only from a started scan).
+
+Updated `pakku/full-source/overrides.sha256` and synced the private mirror
+`/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/`. Canonical values
+were otherwise unchanged (diff only comments/existing generated keys).
+
+#### 3. Issues resolved by earlier removals / left as known noise
+
+- ExMI Rechiseled plugin failure `NoClassDefFoundError:
+  com/supermartijn642/rechiseled/chiseling/ChiselingRecipes` was an old ExMI
+  integration compiled against a different Rechiseled package. Rechiseled,
+  Rechiseled: Create, Handcrafted, Create: Food, Extra Delight were already
+  removed by the perf-cut snapshot; ExMI skips the integration when Rechiseled
+  is absent. Confirmed absent from the new pair.
+- Expected/non-fatal noise not changed: C2ME `Static binding violation ...
+  getBuryContribution` visibility warning; LMFT "some tags are a bit cooked"
+  (16 missing IDs across mod tags); Epic Fight offline web-server
+  `ConnectException`; Tectonic `fabric:overlays` unknown `tectonic:config`
+  condition; `MC3-Zouzs-Edition-1.0.zip` missing `pack.mcmeta`.
+- Cosmonautics/Sable first-join world-border prompt is a client chat prompt, not
+  config (no server-side world-size config); answer [Yes] in singleplayer or
+  `/worldborder set 40000`. No pack change.
+
+### Candidate artifacts (2026-12-16, log-fixes2)
+
+Built with `tools/build-pakku.sh` from `/var/opencode-tmp/diorama-20261215/private`
+with Pakku 1.5.0 JAR; artifacts outside Git under
+`/var/opencode-tmp/log-fixes2-20261216/`.
+
+- Client MRPACK: 48,465,147 bytes (647 index files, 647 jars; 651 entries incl.
+  non-mod index files), SHA-256
+  `5f948aea07eea45fc8e18f467875ece721e2ca022203f262d3c20e7f4b3ad78a`.
+- Server MRPACK: SHA-256
+  `380ab2450ea221c8f5e35f4ebebfc8a7d39a47151826336771b9bb923147de8c`
+  (599 jars).
+- Server ZIP: 1,737,017,716 bytes, SHA-256
+  `decaf24f7fa5bd33e7f3d4b921f2c9e159e5968cd2ae3b1a209ecb0bc03ff762`
+  (603 server mods, 1012 entries).
+- Pair check (`pair-check.receipt`): removed Backported Spellbooks + six perf-cut
+  mods + seven train-consolidation mods absent; Tailcraft, Loconautics, Train
+  Parts 0.7.0, Steam 'n' Rails, Blocks & Bogies, Train Lights, Rail Grinding
+  present; all 8 config overrides inside both MRPACKs byte-match tracked
+  `overrides/`.
+- Receipts: `build.receipt`, `server-zip.receipt`, `pair-check.receipt`,
+  `fence.receipt`, `fresh-boot.receipt`.
+
+### Verification
+
+#### Fence
+
+- `python3 tools/validate-pack.py`: export pins and override checksums valid;
+  CSV schemas valid (5 files).
+- `/var/opencode-tmp/venv/bin/python tools/check.py --self-test && ... --check`:
+  Ruff, export pins/checksums, Pakku metadata, CSV schemas, 69 unit tests passed.
+
+#### Dedicated server, fresh world
+
+- Receipt/log/state: `fresh-boot.receipt`, `timeline.txt`, `server.out`,
+  `state.txt`, `exit`.
+- Launch 2026-12-16T22:00:28Z (log clock 14:00:28), gate MemAvailable
+  12,086,908 kB (~11.53 GiB); `Done (76.665s)` at 14:05:06 (22:05:07Z);
+  Tailcraft ready at 14:05:16 (22:05:16Z), creating
+  `config/tailcraft.json` (enabled true, 154-char address) and
+  `config/tailcraft/server.key` (421 B, mode 600); save/stop exit 0 at 14:05:24
+  (22:05:24Z). Runtime state: Java RSS 10,129,096 kB; Tailcraft helper RSS 26,964 kB;
+  TCP+UDP 25565 listening.
+- No YAMO structure-scan/upgrade activity in `server.out`; no scanned jar from the
+  removed list. All 8 modified config files in `server-run/config/` are
+  byte-identical to tracked `overrides/config/` after boot.
+- The fresh boot still logs expected `is not correct. Correcting` for the two
+  partial `defaultconfigs/` files (`create-server.toml`,
+  `create_submarine-server.toml`, NeoForge merges the partial defaults) and for
+  three generated-first-boot configs not tracked in overrides
+  (`netherexp-common.toml`, `ntgl-server.toml`,
+  `create_enchantment_industry-server.toml`); none are tracked override
+  rewrites.
+- Existing unrelated error noise matches earlier boots (`MixinHelper` field
+  introspection, `RuntimeDistCleaner` client-class probes, KubeJS/item parse
+  warnings); no watchdog/OOM and no Tailcraft failure. Test copy used
+  `online-mode=false` and `white-list=false`; server ZIP defaults remain
+  `online-mode=true`, `white-list=true`.
+
+#### Dedicated server, restart (also serving LAN join test)
+
+- Receipt/log/state: `restart-boot.receipt`, `timeline-restart.txt`,
+  `server-restart.out`, `restart-state.txt`.
+- Launch 2026-12-16T22:07:29Z (log clock 14:07:29), gate MemAvailable
+  12,479,216 kB; `Done (35.052s)` at 14:10:51 (22:10:51Z); Tailcraft ready at
+  14:11:05 (22:11:05Z); server left running for the workstation LAN join test.
+  Runtime state: Java RSS 10,124,276 kB; helper RSS 26,912 kB; TCP+UDP 25565
+  listening. Tailcraft key hash stable (`7543f601...`), address prefix stable.
+  No YAMO structure scan; no removed jar scanned.
+
+#### Workstation client smoke retest (failed on Diorama freezes + 14 GB heap)
+
+- New client archive served at `http://192.168.0.71:8765/client.mrpack`
+  (48,546,056 B, SHA-256 `5f948aea...`); imported into a fresh Prism instance at
+  14:06:34, 647 top-level jars, Zulu 21.0.13, `-Xmx14336m`. Title screen
+  14:17:45 (10m38s, previously ~28 min); singleplayer New World joined 14:25:25.
+- Fixed: YAMO structure scan absent (grep 0 after join); ExMI Rechiseled plugin
+  failure gone (0 errors); Backported Spellbooks/ModItems repair errors gone (0);
+  EMI in-world reload completed (`Baked 208,964 recipes in 30,809ms`).
+- Blocker 1 (Diorama 0.14.0): 29 "Can't keep up!" warnings; six >20s stalls
+  (23.7s, 24.0s, 41.8s, 64.4s, 87.4s, 31.0s) and baseline 2–4s stalls aligning
+  with Diorama "GPU baked N tiles" batches (25→600 tiles, each 25-tile batch
+  19–30s; mesh 0.73–2.43s/tile, submit-to-pixels 487–2,816ms, Render/GPU
+  kernels ~1–1.5ms; baker thread 3.4–4.7s/tile). F3 0 fps at 14:34:46.
+  Old instance's log had the same correlation (612s/146s/157s/35s stalls with
+  Diorama bakes 25→100 tiles).
+- Blocker 2 (heap): F3 93% 13,446/14,336 MB at 14:32; 99.7% at 14:34 with
+  allocation rate 3,695 MB/s; jcmd ZHeap 14,238/14,336 MB (99.3%), Metaspace
+  ~1.04 GB, OS-used 40 GB, no OOM/crash (ZGC thrashing). AllTheLeaks startup
+  WARN on `CitadelServerData.dataMap` VarHandle/constructor failure.
+- Unverified manually: EMI browser categories (TMRV/JEI category errors logged
+  during in-world reload), Cosmonautics border prompt.
+- Follow-up: A/B using the same instance/world with ONLY
+  `diorama-0.14.0+neoforge-1.21.1.jar` removed plus live `jcmd GC.class_histogram`
+  at 3–5 min. Upstream review: issue #451 "Severe stutters / RAM fully used since
+  installing Diorama" was fixed in 0.12.0/0.13.0 (packed unloaded chunks + bake
+  memory improvements), so 0.14.0 freezing in this large pack is a fresh
+  finding; compare selected fixes after v0.14.0 (PRs #547/#548/#555) — 0.14.0 is
+  the latest Modrinth release. Server/HTTP stopped after the failed join; no LAN
+  test was performed.
+
+### Diorama removal (2026-12-16)
+
+#### Why
+
+- Upstream: the GitHub repository redirects to `SunkenInTime/diorama`; latest
+  Modrinth release is v0.14.0 (2026-12-13); master is ~31 commits ahead with
+  post-release fixes (PR #547 saved-chunk shutdown, #548 GPU Vulkan/sky corner
+  optimization, #555 CaveSight tick cap). Issue #451 ("Severe stutters / RAM fully
+  used since installing Diorama") was closed fixed in 0.12.0/0.13.0, so the
+  v0.14.0 freezes in this pack are a fresh finding. No retained jar's metadata
+  declares a dependency on `diorama` (client/server JAR scan; 0 dependents).
+- Client A/B with only `diorama-0.14.0+neoforge-1.21.1.jar` removed (same
+  `mineaeronatics-retest-1400` instance/world, 646 jars, 14 GB heap): menu 8m24s,
+  joined 15:07:25, observed 9m24s. "Can't keep up" dropped 29 -> 6; no Diorama
+  GPU bake logs; recurring Diorama-correlated 16-20s baseline stalls stopped
+  after 15:10:22 (zero thereafter except the jcmd-induced 6.36s stall at 15:12:00).
+  One 102.282s/2045-tick stall at 15:09:45 remained during EMI/TMRV indexing
+  while the heap was at 100% (no thread dump; likely heap-pressure/ZGC allocation
+  and/or EMI/TMRV sync). Heap after reload: 83% (12,025/14,336 MB) at ~3m30,
+  alloc 214 MB/s, 34 fps, server 17.6/50ms; 81% (11,696/14,336 MB) at ~6m36,
+  alloc 498 MB/s, 58 fps, server 14.8/50ms. `jcmd GC.heap_info`: ZHeap
+  11,740/14,336 MB (81.9%), Metaspace 1,051,228K. `GC.class_histogram`
+  (15:11:46-15:12:03, saved `retest2/class-histogram-nodiorama.txt`, 24.9 MB)
+  shows 7,636,381,584 shallow live bytes (~7.28 GiB after induced GC); top
+  classes: Object[] 1,045.6 MB, BlockState 762.1 MB (3.996M instances), byte[]
+  449.2 MB, int[] 419.2 MB, String 246.0 MB, VoxelShape[] 225.8 MB; module
+  grouping: java.base 3,482 MB, minecraft 2,222.8 MB, fastutil 336.9 MB, ASM
+  209.4 MB, EMI 114.6 MB, FerriteCore 94.1 MB. No new error classes; the
+  pre-existing TMRV/JEI category/plugin errors and Epic Fight offline
+  ConnectException remained. Conclusion: removing Diorama fixes the recurring
+  GPU-bake freezes, but 14 GB still hits a major EMI/TMRV/heap stall; user
+  directed a 16 GB trial next.
+- User directive: get the pack working first (try 16 GB heap), optimize later.
+  Removed Diorama from the pack while the 16 GB workstation trial runs.
+
+#### Pack and artifact changes
+
+- Removed `"diorama-map"` from `pakku/full-source/pakku.json`, removed lock entry
+  `pakku_id 1lLIZ8QR37iheKeL` (Modrinth `kwpTgbCk`, version `Yy4C9tjR`, jar
+  `diorama-0.14.0+neoforge-1.21.1.jar`, side BOTH) from
+  `pakku/full-source/pakku-lock.json`; not in `export-pins.json` or overrides.
+- Added the jar to `REMOVED` in `research/candidate-trials/build_mod_registry.py`
+  and regenerated `research/mod-registry.csv` (791 rows) and
+  `research/pack-mods.csv` (650 rows; expected 650). `validate-pack.py` valid.
+- Built pair with `tools/build-pakku.sh` (receipt `build.receipt`):
+  `/var/opencode-tmp/diorama-removal-20261216/pair/client.mrpack`
+  48,545,608 B SHA-256 `fb08eaa948c97376491a12a0826b7a14f8f0ad49f4c39e0b049def032771cb2e`;
+  `server.mrpack` 48,522,046 B SHA-256
+  `f8f2a970e29c70f970c1b0a7bfc83f85075677ed12cb5e8f9e6e4d02a30b4ad2`.
+  `compare-pack-archives.py` vs the prior `log-fixes2` pair reports only the
+  expected removal of `mods/diorama-0.14.0+neoforge-1.21.1.jar` on both sides
+  (`pair-check.receipt`). Pair inventories: 646 client files, 598 server files.
+- Server ZIP: `/var/opencode-tmp/diorama-removal-20261216/server.zip`
+  1,734,982,652 B SHA-256
+  `455c49e6f245439ab4bd259da7516fbb65b2548c0848273bd6fdf3bc70159030`
+  (602 server mods, 1011 entries; no diorama jar). Build log `server-zip.log`;
+  `build-server-zip.py` exit 0.
+
+#### Dedicated server verification
+
+- Fresh boot receipts/logs: `fresh-boot.receipt`, `build.receipt`,
+  `server-zip.log`, `timeline.txt`, `server.out`, `state.txt`, `exit`.
+  Launch 2026-12-16T23:30:33Z (log clock 15:30:33) under
+  `tools/heavy-jvm.py` with gate MemAvailable 12,021,540 kB; `Done (64.456s)` at
+  15:34:56 (23:34:56Z); Tailcraft ready 15:35:07 (23:35:07Z), creating
+  `config/tailcraft.json` (enabled true, 154-char address) and
+  `config/tailcraft/server.key` (421 B, mode 600); save/stop exit 0 at 15:35:15
+  (23:35:15Z). Runtime: Java RSS 9,971,452 kB; Tailcraft helper RSS 27,600 kB;
+  TCP+UDP 25565 listening. No YAMO structure scan; no diorama mod lines and no
+  jar from the removed list scanned; all 8 modified tracked configs byte-identical
+  after boot. The only config correction warnings are the same expected partial
+  defaultconfigs/generated files (`create-server.toml`,
+  `create_submarine-server.toml`, `netherexp-common.toml`,
+  `ntgl-server.toml`, `create_enchantment_industry-server.toml`); error loggers
+  match earlier boots (`minecraft:root / minecraft:item` 1064, `MixinHelper` 795,
+  `RuntimeDistCleaner` 122, `KubeJS` 48, etc.), no watchdog/OOM/Tailcraft error.
+  Fresh boot used default `online-mode=true` and `white-list=true`.
+- Restart boot receipts/logs: `restart-boot.receipt`, `timeline-restart.txt`,
+  `server-restart.out`, `restart-state.txt`. Test copy then set
+  `online-mode=false` and `white-list=false` for the offline Windows LAN test.
+  Launch 2026-12-16T23:35:56Z with gate MemAvailable 12,308,076 kB;
+  `Done (34.053s)` at 15:39:24 (23:39:25Z); Tailcraft ready 15:39:34
+  (23:39:34Z), key SHA-256 `3415bb79...` and address prefix `tcpGFwWCCyTW5zuIxK95`
+  stable; Java RSS 10,151,000 kB; helper RSS 26,856 kB; TCP+UDP 25565 listening.
+  Server left running on `192.168.0.71:25565` for LAN join verification.
+- Built pair served at `http://192.168.0.71:8765/client.mrpack`
+  (48,545,608 B, SHA-256 `fb08eaa9...`) via `diorama-http` and join server via
+  `diorama-join`.
+
+#### 16 GB workstation trial (resumed by background clicks; UAC still up)
+
+- Workstation directive from user: try 16 GB heap; get the pack working first,
+  optimize later. Same no-Diorama instance/world (`mineaeronatics-retest-1400`,
+  646 jars) with `MinMemAlloc`/`MaxMemAlloc` raised 14336->16384 MB; JVM args
+  unchanged (`-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`).
+- Launch 15:19:14 -> title 15:27:42 (~8m18s); world click 15:29:37 -> joined
+  15:32:05 (2m28s); ModernFix main-menu->in-game 98.9s. `jcmd VM.flags` confirmed
+  max heap 16,384 MB. Workstation UAC dialog ("User Account Control — allow
+  Windows PowerShell 5.1", consent.exe PID 46160, fg hwnd 3541910) appeared on
+  the secure desktop at 15:35:10, triggered by another concurrent bash process
+  running `Start-Process powershell -Verb RunAs -File
+  C:\Users\nguco\AppData\Local\Temp\setup_sshd.ps1` (not the test agent's
+  command; requester PID 5664 killed, consent.exe remains). Agent found cua
+  background clicks still reach Minecraft's window, clicked "Back to Game" at
+  15:48:21, and resumed; UAC was still up at report time (keyboard overlay
+  unavailable, so F3 was not captured; jcmd used instead). World resume
+  15:48:21-15:57:03 (~8m42), graceful WM_CLOSE quit and all dimensions saved at
+  15:57:07; total in-world ~8m27 before the quit pause, 13m11s UAC pause.
+- Full 16 GB run outcome: 8 "Can't keep up" total: seven during EMI/TMRV plugin
+  load (15:31:58 3431ms/68t, 15:32:22 3600ms/72t, 15:32:41 2185ms/43t,
+  15:33:03 3540ms/70t, 15:33:22 3158ms/63t, 15:33:40 2846ms/56t,
+  15:34:03 2184ms/43t) plus one at resume 15:48:25 2014ms/40t (catch-up after
+  forced pause, plus mod Login Protection timeout warning at 15:48:21).
+  ZERO keep-up warnings 15:34:04-15:35:10 and 15:48:25-15:57:03 (~8m20s clean);
+  NO 102s stall (14 GB had 102,282ms/2045t); world ticked normally post-resume
+  (HostileSkies tick 18001, storm events). jcmd heap: 15:35:23
+  12,576/16,384 MB (76.8%), Metaspace 1,038M; 15:50:40 11,588/16,384 (70.7%),
+  Metaspace 1,051M; 15:52:43 13,542/16,384 (82.7%), Metaspace 1,052M;
+  15:53:47 13,270/16,384 (81.0%), Metaspace 1,052M. No OOM/Watchdog/GC-overhead.
+  Free physical RAM 1.1-2.1GB during run; WS ~50GB with AlwaysPreTouch/pagefile.
+  After-join errors: 13, all known TMRV/JEI/EpicFight startup noise
+  15:32:05-15:33:50; zero after 15:33:50. Artifacts in workstation `retest2/`:
+  `latest-16g-inworld.log`, `latest-16g-afterquit.log`, `heap-info-16g-*.txt`,
+  `state_16g_end.png`. Verdict: 16 GB removes the 102s stall and is stable after
+  EMI reload (~8m20s clean, 81% heap); loading still has seven brief 2-3.6s
+  stalls during EMI/TMRV plugin load. Not yet optimized.
+- LAN archive verification: downloaded `http://192.168.0.71:8765/client.mrpack`
+  48,545,608 B, SHA-256 `fb08eaa948c97376491a12a0826b7a14f8f0ad49f4c39e0b049def032771cb2e`
+  matches; 646 files (642 index jars + 4 override jars), all 646 jars
+  byte-identical (SHA-1) to the 16 GB instance mods, Diorama absent, 308
+  override files. TCP 25565 and 8765 open; UDP 25565 to be verified via Sable
+  auth on join. LAN join launched 15:57:57 via
+  `prismlauncher.exe --launch mineaeronatics-retest-1400 --server 192.168.0.71:25565`
+  (javaw PID 47276), with test-only options `pauseOnLostFocus:false`,
+  `skipMultiplayerWarning:true`, `onboardAccessibility:false`.
+- LAN join server-side confirmation (`lan-join.receipt`): joined the game
+  16:06:42; Login Protection logged in 16:06:42 / validated after 3s at
+  16:06:46; Sable `UDP authentication complete with /192.168.0.209:49298, UDP
+  routing to /192.168.0.209:55108` at 16:06:53; client accepted server config
+  16:06:54. Server logged initial join `Can't keep up! Running 2066ms or 41 ticks
+  behind` at 16:06:44 and a 48,955ms/979-tick stall at 16:07:48 during initial
+  spawn/chunk generation; no further keep-up, timeout, or disconnect lines
+  through 16:13:08 (server Java RSS ~10.6 GB, Tailcraft helper RSS 24 MB,
+  TCP+UDP 25565 listening). Server stopped 16:15:04 via SIGTERM after console
+  stdin commands proved nonfunctional in this wrapper: `Crunchmybeloved lost
+  connection: Disconnected` / `left the game` at 16:15:04, systemd unit
+  inactive, ports closed, `world/level.dat` saved 16:15 (`shutdown.receipt`).
+- Workstation client-side LAN report: >6 min in-world via `192.168.0.71:25565`
+  (launch 15:57:57 -> title/connect 16:06:28 = 8m31; ModernFix "Game took
+  512.366s"; in-world ~16:06:55-16:07:00; screenshots at 16:07:50, 16:12:04,
+  16:13:09); Sable client `Client UDP channel active` 16:06:29 and
+  `Received UDP authentication request, sending response over UDP to
+  192.168.0.71/192.168.0.71:25565` 16:06:50.762. Client logs showed zero
+  disconnects/timeouts/Watchdog/OOM/"Can't keep up"; window Responding=True
+  throughout. Post-join EMI/TMRV reload took ~2m02s total (TMRV plugins
+  21,049ms, EMI reload finished 16:08:57), no 102s block observed. `jcmd
+  GC.heap_info`: 16,384M/16,384M (100%, transient during post-join EMI reload)
+  -> 14,398M (87.9%) -> 10,310M (62.9%) -> 10,582M (64.6%) -> 10,488M (64.0%);
+  Metaspace ~0.98-1.00G; free physical RAM dipped to 853MB at 16:09 but client
+  stayed responsive. UAC prompt still blocked F3/keyboard injection, so FPS
+  and frame timing remain untested. Workstation client closed gracefully
+  16:15:01-03 (`taskkill /PID 47276` WM_CLOSE; log `Stopping!` -> `Exiting
+  event polling thread.`), no javaw/Prism processes left, workstation idle.
+- Nonfatal warnings from the LAN client log: Sable startup ERROR `Error while
+  loading physics block properties entry: DataResult.Error['Not a JSON object:
+  [{"selector":"aether:enchanted_gravitite",...` (array where Sable expects an
+  object); RightClickHarvest hello-packet timeout 16:12:16 (~5m25 after join,
+  no kick; initial hello at 16:06:51); Simple Voice Chat authentication never
+  completed (voice UDP port 24454 was not exposed on the test server); known
+  TMRV/JEI broken recipes/Paxi/Epic Fight errors (14 ERROR lines after connect,
+  none after 16:08:14); shader/MC3/patchouli warning noise.
+
+### Known limits
+
+- Working configuration for this candidate: Diorama removed + 16 GB client
+  heap (`-Xmx16384m`) + 16 GB workstation trial and LAN join both stable after
+  the post-join EMI/TMRV reload (heap settles 62-64%; 8m31 startup + ~2m EMI
+  reload; seven 2.2-3.6s load stalls). 14 GB still hit a 102s
+  EMI/TMRV/heap-pressure stall during loading; 16 GB is the verified minimum
+  for this test. Startup remains slow and is the next optimization target.
+- Untested/known limits: F3 FPS/frame timing blocked by the Windows UAC prompt;
+  Simple Voice Chat UDP 24454 not exposed/tested (auth did not complete);
+  Sable physics-properties JSON-array startup error and RightClickHarvest
+  hello timeout are nonfatal follow-ups; initial server join spawn/chunk
+  generation logged one 48.9s stall; server shutdown here used SIGTERM (wrapper
+  stdin unavailable), level.dat saved 16:15, no clean-stop exit marker.
+- Other client log follow-ups in `research/client-log-followups-2026-12-16.md`
+  (Chunksmith/StreamsReflowing worldgen warnings, EMI initial reload slowness,
+  AllTheLeaks 90% heap warning, Diorama tile bake timings) were not changed by
+  this pass.
+- Private candidate only; distribution gate remains blocked.
+
+
+<!-- consolidated from research/macos-client-optional-mods-2026-12-16.md -->
+
+<a id="optional-macos-client-mods-2026-12-16-user-request"></a>
+## Optional macOS client mods — 2026-12-16 (user request)
+
+Status: pins, candidate pair, server ZIP, archive checks, fence, and fresh + restart dedicated boots complete on top of `6c9f7b3` (train consolidation plus client perf cuts). macOS client behavior not testable on this Linux host. No publication approval; distribution gate remains blocked. Local artifacts are under `/var/opencode-tmp/macos-optional-20261216/`, outside Git.
+
+### Decision and pins
+
+User requested adding two Modrinth mods as optional for macOS players: GLA and Slipstream. Both are pinned on the `CLIENT` side only with `update_strategy: NONE` and no required dependencies. The Pakku/Modrinth pack format has no per-file `optional` flag: each file's `env` is `required` or `unsupported` per side. They therefore ship in the client archive (the only way to deliver them through this pack) and are self-gating off macOS; users may delete either JAR if desired. Windows/Linux behavior is inert by code inspection:
+
+- **GLA** is a NeoForge early-window/OpenGL bootstrapper for Apple Silicon macOS 15.4+. `GlaLoader.load()` returns immediately when `os.name` is not Mac or `os.arch` is not `aarch64`, before touching `libgla.dylib`.
+- **Slipstream** replaces frame presentation with the macOS compositor. `GlPresentation`/`GlPresenter` fail closed off macOS; the window/render mixins fall through to vanilla swap/present behavior. It still loads its mixin config on all client platforms.
+
+| Mod | Project ID | Version (version ID) | File | License | Notes |
+| --- | --- | --- | --- | --- | --- |
+| GLA | `I8Eiesvj` | `1.2.0` (`3y0lo8dU`) | `gla-1.2.0.jar` | LicenseRef-All-Rights-Reserved (JAR `fabric.mod.json` also says All Rights Reserved) | Apple Silicon macOS 15.4+; early window/OpenGL layer |
+| Slipstream | `XDGYMuZ6` | `0.2.0` (`cWsuowVF`) | `slipstream-1.21.1-neoforge-0.2.0.jar` | MIT | macOS compositor frame presentation; optional `MTL_HUD_ENABLED` env var; no config |
+
+Exact URLs, SHA-512 and SHA-1 values are in `pakku/full-source/pakku-lock.json`:
+
+- GLA: `https://cdn.modrinth.com/data/I8Eiesvj/versions/3y0lo8dU/gla-1.2.0.jar`, 4,203,582 bytes, sha512 `d13573c33a5aad2d1c8d6bf81cd70c4ecbe1be0e3d7488a284dcd49ec745850c1164e9220550115748b844ff9ce3c2f982d95e564383087de06112f0127e7e75`.
+- Slipstream: `https://cdn.modrinth.com/data/XDGYMuZ6/versions/cWsuowVF/slipstream-1.21.1-neoforge-0.2.0.jar`, 198,846 bytes, sha512 `fccf1d715168c8311b16d4110114ce7f957a22f3a6afa77ab743e7b0735619df423b0f47968003485de766c23f78009b569e73066043c3edd00071331006c215`.
+
+Inputs changed on base `6c9f7b3`: `pakku/full-source/pakku.json`, `pakku/full-source/pakku-lock.json`, `research/candidate-trials/build_mod_registry.py` (direct-add provenance in `DIRECT_FILES`), and the regenerated `research/mod-registry.csv` / `research/pack-mods.csv`. No override or config change.
+
+### Verification
+
+- `python3 tools/validate-pack.py`: `export pins and override checksums valid`.
+- Fence with Ruff 0.17.5 (`/home/debian/.local/share/mineaeronatics-venv/bin/python tools/check.py --self-test && /home/debian/.local/share/mineaeronatics-venv/bin/python tools/check.py`): exit 0; self-test passed, Ruff passed, export pins/checksums valid, CSV schemas valid (5 files), Pakku metadata, 61 unit tests OK. Receipt: `fence.receipt`.
+- Pair build (`JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 bash tools/build-pakku.sh /var/opencode-tmp/macos-optional-20261216/private-clean3 /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar /var/opencode-tmp/macos-optional-20261216/pair3`): exit 0. Private inputs were reconstructed from HEAD `6c9f7b3` `overrides.sha256` (280 paths) in `private-clean3` because the shared private directory was concurrently updated by the perf-cuts side chat. `client.mrpack` 644 mods, 48,461,915 bytes, sha256 `a9c76be67611aae27edccc98b482167702d2edcc18325fd5a5d6b4582bf5acb0`; `server.mrpack` 600 mods, 48,438,353 bytes, sha256 `2f0cb9364ed39b57e967fdbda0d1140c5c914e6878e2a2437247acf66f2bf4de`. Pair contains Train Parts 0.7.0, none of the seven train-consolidation removals, and none of the four perf-cut removals (Rechiseled, Handcrafted, Create Food, ExtraDelight).
+- Server ZIP (`python3 tools/build-server-zip.py --source pair3/server.mrpack --output /var/opencode-tmp/macos-optional-20261216/server3.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java`): 604 server mods, 1011 entries, 1737.1 MB, sha256 `63b1e341c9eb185a0e7de0b5c1f432277a24f740da5e316394ada712278016e5`. Byte-identical to the perf-cuts server ZIP already booted on the base snapshot. ZIP contains neither GLA nor Slipstream.
+- Archive inspection: GLA and Slipstream appear only in `client.mrpack` with `env.client=required`, `env.server=unsupported` and matching sha512 values; `server.mrpack` contains neither JAR.
+- Fresh dedicated boot (launched under `tools/heavy-jvm.py` in a detached `systemd-run --user` unit because earlier attempts were cut short by T3 server restarts; 11,780,056 kB available at launch): `Done (90.138s)` at 21:18:01Z; Tailcraft ready 21:18:13Z; TCP+UDP 25565 listening; `save-all flush` then `stop` exit 0 at 21:18:25Z with all dimensions saved. State check confirmed neither GLA nor Slipstream in server mods, all train/perf removals absent, and Create Train Parts 0.7.0 + Steam 'n' Rails + Loconautics present. Receipt: `fresh3-boot.receipt`.
+- Restart dedicated boot (same `server3-run`, existing world persisted; `tools/heavy-jvm.py` in detached `systemd-run --user` unit; 12,634,392 kB available at launch): `Done (33.516s)` at 21:22:23Z; Tailcraft ready 21:22:33Z; TCP+UDP 25565 listening; world persisted with `world/level.dat`; `save-all flush` then `stop` exit 0 at 21:22:41Z; neither GLA nor Slipstream present. Receipt: `restart3-boot.receipt`.
+
+### Untested / limits
+
+- No macOS client launch or rendering test was possible on this Linux host; GLA/Slipstream macOS behavior and performance are unverified.
+- The byte-identical perf-cuts server ZIP also passed fresh and restart boots on `6c9f7b3`.
+- Publication/distribution gate remains blocked; GLA's All Rights Reserved notice and Slipstream's MIT notice must be included in any future distribution review.
+
+
+<!-- consolidated from research/mod-additions-2026-12-16.md -->
+
+<a id="mod-additions-2026-12-16-user-request"></a>
+## Mod additions — 2026-12-16 (user request)
+
+Status: pair built and fresh dedicated-server boot verified. Client join/GUI/gameplay untested. No publication approval; distribution gate remains blocked. Local artifacts are under `/var/opencode-tmp/mods-add-20261216/`, outside Git.
+
+### Decision and pins
+
+User requested adding these Modrinth mods (all 1.21.1 NeoForge, `BOTH` sides, `update_strategy: NONE`; exact version, URL, sha512 and sha1 in `pakku/full-source/pakku-lock.json`):
+
+| Mod | Project ID | Version | File | License | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Exposure: Polaroid | `WEWiqYkW` | `1.1.6` (`WfVyzdJL`) | `exposure_polaroid-neoforge-1.21.1-1.1.6.jar` | MIT | Requires Exposure (`hB899VmG`), already pinned at 1.9.21 |
+| Scholar | `fX4dIQCo` | `1.2.11` (`HyAU2rtB`) | `scholar-neoforge-1.21.1-1.2.11.jar` | GPL-3.0-only | |
+| Horseman | `qIv5FhAA` | `1.5.15` (`DIRZhymX`) | `horseman-neoforge-1.21.1-1.5.15.jar` | MIT | |
+| Chalk | `YWGP4Y1d` | `2.0.6` (`PQDWhBtq`) | `chalk-neoforge-1.21.1-2.0.6.jar` | MIT | |
+| Chalk: Chars | `YnpOJT0H` | `1.0.1` (`xDozkIFm`) | `chalk-chars-1.0.1.jar` | MIT | Body requires Chalk 2.0+ (installed 2.0.6); Modrinth 1.0.1 metadata has no required dependency entry |
+| Sooty Chimneys | `b3w1XM9H` | `1.3.5` (`prx2oU0O`) | `sootychimneys-neoforge-1.3.5.jar` | MIT | |
+| Thief | `dGtSkt4t` | `1.2.7` (`ktolTeGZ`) | `thief-neoforge-1.21.1-1.2.7.jar` | GPL-3.0-only | |
+
+Not added: Exposure Catalog (user: "no catalog"), Monobank (user: "skip Monobank also"), Envelope (deferred for a separate logistics/balance trial). Existing Exposure (`hB899VmG`, 1.9.21) was already in the pack.
+
+Inputs changed: `pakku/full-source/pakku.json`, `pakku/full-source/pakku-lock.json`, `research/candidate-trials/build_mod_registry.py` (direct-add provenance and parent overrides), and the regenerated `research/mod-registry.csv` / `research/pack-mods.csv`. No override or config change.
+
+### Verification
+
+- `python3 tools/validate-pack.py`: `export pins and override checksums valid`.
+- Fence with Ruff 0.17.5 (`/home/debian/.local/share/mineaeronatics-venv/bin/python tools/check.py --self-test && ... tools/check.py`): self-test passed, Ruff passed, export pins/checksums valid, CSV schemas valid (5 files), 56 unit tests passed.
+- Pair build (`tools/receipt.py --label "seven mod additions pair build"`):
+  `bash tools/build-pakku.sh /var/opencode-tmp/diorama-20261215/private /home/debian/.t3/projects/mineaeronatics/run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar /var/opencode-tmp/mods-add-20261216/pair`
+  - `client.mrpack`: 660 mod files, 48,469,916 bytes, sha256 `10d5b06cb4d29db055e3f1251ca72c75b2da5ddc43197ef570a4942c4adb901e`
+  - `server.mrpack`: 614 mod files, 48,447,207 bytes, sha256 `7ae4625fbec7b4b7f634b35f174131ce0a3b5dd875155f1626ec51c01d693e65`
+  - Both archives contain all seven new JARs with matching sha512 prefixes and no catalog/monobank/envelope files.
+- Server ZIP (`python3 tools/build-server-zip.py --source pair/server.mrpack --output server.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java`): 618 server mods, 1027 entries, 1794.7 MB, sha256 `a29b5e512c0f014831e8e774b635008f9d4695fc8c1286a28ed06c31b9d0255c`.
+- Fresh dedicated boot (`tools/receipt.py --label "seven mod additions fresh dedicated boot" -- bash /var/opencode-tmp/mods-add-20261216/boot.sh`): gate `MemAvailable` 12,625,652 kB; `Done (73.366s)` at `04:32:46`; Tailcraft ready at `04:32:57`; `save-all flush` saved all dimensions; clean stop `SERVER_EXIT=0` at `04:33:08`; exit code 0. All seven mods appeared in the loaded mod list (`chalk`, `chalk_chars`, `exposure_polaroid`, `horseman`, `scholar`, `sootychimneys`, `thief`). `Mods Optimizer` printed a non-fatal "Unable to read manifest" warning for `chalk-chars-1.0.1.jar`; it still loaded and reported its mod id. Existing log noise (Integrations/API, Curios, KleeSlabs, Trying/Out etc.) appeared as before; no boot failure from the new mods.
+
+### Untested / limits
+
+- Client join, menu/creative-tab rendering, recipe/book UI, Chalk/Chars glyph rendering, Thief witness/reputation behavior, and dedicated multiplayer gameplay were not run.
+- Publication/distribution gate remains blocked; these are private candidate inputs only.
+
+
+<!-- consolidated from research/perf-cuts-2026-12-16.md -->
+
+<a id="client-heap-perf-cuts-rechiseled-handcrafted-create-food-extradelight-2026-12-16"></a>
+## Client-heap perf cuts: Rechiseled, Handcrafted, Create: Food, ExtraDelight — 2026-12-16
+
+Status: private candidate inputs updated and verified with fresh and restart dedicated
+server boots. Client 8 GB heap/full-join verification remains untested (workstation
+boundary). No publication approval; distribution gate remains blocked.
+
+### What changed
+
+Per user directive (2026-12-16) to cut client decor/food footprint toward a <=8 GB
+client heap allocation, removed five BOTH-side mods from `pakku/full-source/pakku.json`
+and `pakku/full-source/pakku-lock.json`:
+
+| Mod | JAR (removed) | Modrinth project / version pin | Size | Footprint inside JAR |
+| --- | --- | --- | ---: | --- |
+| Rechiseled | `rechiseled-1.3.0-neoforge-mc1.21.jar` | `B0g2vT6l` / `h8HUQt7K` | 13,882,705 B | 15,451 models, 4,047 blockstates, 719 PNG |
+| Rechiseled: Create | `rechiseledcreate-1.1.1-neoforge-mc1.21.jar` | `E6867niZ` / `VnOezhJR` | 983,177 B | 752 models, 242 blockstates, 201 PNG |
+| Handcrafted | `handcrafted-neoforge-1.21.1-4.0.3.jar` | `pJmCFF0p` / `JfqnpP2Z` | 7,132,842 B | 12,394 models, 267 blockstates, 1,010 PNG |
+| Create: Food | `createfood-neoforge-1.21.1-3.2.0.jar` | `4HnO3el1` / `EiBkEYIv` | 12,645,700 B | 6,750 models, 1,987 blockstates, 2,219 PNG |
+| ExtraDelight | `extradelight-2.7.2.jar` | `yRrY3XII` / `QQ4o8Xu6` | 11,569,224 B | 3,947 models, 843 blockstates, 2,198 recipes, 67 worldgen JSON |
+
+Combined removed footprint: 46,213,648 B jars, 39,294 models, 7,386 blockstates,
+2,757 recipes, 6,186 PNG, 111.3 MB assets, 12.9 MB data (67 worldgen JSON).
+
+Kept:
+- **Display Delight 1.7.0** (Modrinth `display-delight`): its `mods.toml` declares only
+  an optional `farmersdelight` dependency; no hard dependency on ExtraDelight.
+- **Farmer's Delight**, **Create**, **Supermartijn642 Core/Config Lib**, **Fusion**,
+  **Resourceful Lib**, and **Curios** remain for their other dependents.
+- Chipped and Athena were already removed earlier in commit `6b149e7`.
+- TrafficCraft and Create: Pantographs & Wires were **not** touched in this batch per
+  Coordinator coordination (TrafficCraft intentional keep; Pantographs decision pending
+  with the user). The train consolidation batch (`1f5234e`) is separate.
+
+### Overrides and tracked metadata
+
+- Removed `overrides/openloader/minea-recipe-fixes/data/createfood/recipe/brewinandchewin/fermenting/vinegar_from_fermenting.json`
+  and its `createfood` filter entry in `overrides/openloader/minea-recipe-fixes/pack.mcmeta`.
+- Reset `overrides/config/everycomp-hazardous.toml` `[module] blacklist` from
+  `["rechiseled"]` to `[]`.
+- Synced the canonical private mirror `/var/opencode-tmp/diorama-20261215/private/.pakku/`
+  for both overrides and updated `pakku/full-source/overrides.sha256`.
+- Updated `research/candidate-trials/build_mod_registry.py` with the five removals (and
+  keep-visible removed entries in `REMOVED`/`REMOVED_SLUG`/`REMOVED_EXTRA`), then
+  regenerated `research/mod-registry.csv` and `research/pack-mods.csv` (790 registry rows,
+  650 pack rows, expected pack 650). All five show `removed`; Display Delight stays
+  `in-pack`.
+
+### Verification
+
+- `python3 tools/validate-pack.py`: `export pins and override checksums valid`.
+- Fence: `.venv` lacked ruff; ran with `/var/opencode-tmp/venv/bin/python` (Ruff 0.17.5):
+  `tools/check.py --self-test` passed and `tools/check.py` passed (ruff, export pins,
+  CSV schemas, Pakku metadata, 61 unit tests). Receipt: `fence.receipt`.
+- Pair build from `/var/opencode-tmp/diorama-20261215/private` with pinned Pakku 1.5.0:
+  receipts `build.receipt`, `server-zip.receipt` in `/var/opencode-tmp/perf-cuts-20261216/`.
+- Pair contents (`pair-check.receipt`): client MRPACK 646 mod files, server MRPACK 600
+  mod files; zero removed JARs present; `displaydelight-1.7.0.jar` present; server ZIP
+  604 mods (1,011 entries); zero server-ZIP entries matching `createfood`, `rechiseled`,
+  `handcrafted`, `extradelight`; `config/everycomp-hazardous.toml` present.
+- Prompt-less dependency scan (`dep-scan.receipt`): all 604 server-ZIP JARs inspected;
+  602 `mods.toml` parsed with 0 errors (2 have no `mods.toml`: `kotlinforforge-5.13.0-all.jar`,
+  `mezz_config-1.21.1-neoforge-0.7.4-standalone.jar`); **zero retained dependencies** on
+  `rechiseled`, `rechiseledcreate`, `handcrafted`, `createfood`, or `extradelight`
+  (mandatory or optional).
+- Fresh dedicated boot (Java 21, Xmx8G, gate avail 12,758,028 kB, launched
+  2026-12-16T20:18:32Z): `Done (79.217s)` at 20:22:32Z (wall ~4m00s), Tailcraft ready at
+  20:22:46Z, `save-all flush` + `stop`, exit 0 at 20:22:58Z, all chunks saved. Server RSS
+  sample 10,058,272 kB, helper 27,852 kB, TCP/UDP 25565 bound. Receipt:
+  `fresh-boot.receipt`; timeline `timeline.txt`, state `boot-state.txt`, log `server.out`.
+  No removed-mod JARs loaded and Display Delight present.
+  - Non-fatal observations vs pre-cut train boot: 28 pre-existing `IntegratedAPI`
+    `Missing key ... map_decoration_type` errors and ~641 pre-existing `Mixin Helper`
+    field errors remain; one new optional compat mixin class-absence warning for
+    `earth/terrarium/handcrafted/common/blocks/CounterBlock` (harmless, boot clean); the
+    `extra-mod-integrations` JAR-in-JAR metadata still advertises an optional Rechiseled
+    integration but loads without the mod. Pre-existing TryItOut SableCompat
+    `ClientLevel` on DEDICATED_SERVER error remains unrelated.
+- Restart dedicated boot: restart dedicated boot (same world, gate avail 11,751,112 kB, launched
+  2026-12-16T20:28:38Z): `Done (37.706s)` at 20:32:49Z (wall ~4m11s), Tailcraft ready at
+  20:33:00Z, Tailcraft key stable (`key_stable=YES`), TCP `127.0.0.1:25565` OK, TCP+UDP
+  25565 bound, `save-all flush` + `stop`, exit 0 at 20:33:09Z. Server RSS sample
+  9,960,108 kB, helper 26,900 kB. Receipt: `restart-boot.receipt`; timeline
+  `timeline-restart.txt`, state `restart-state.txt`, log `server-restart.out`.
+
+### Artifacts (outside Git)
+
+- Client MRPACK: 48,461,062 B, SHA-256
+  `7020ee67581fabacd1793845be9faf5ef7c58a06ea95f81bca712b8679f6278f`, SHA-512
+  `d23bbca1091a00aa11a50e01b1e3ca8d24499da44bd14d6f70fe21f25ef5dd299a9a7e40ba5685bedb7bed18c7801dbc2a4953d1e9e90da6022f5b1e1ff87068`.
+- Server MRPACK: 48,438,353 B, SHA-256
+  `2f0cb9364ed39b57e967fdbda0d1140c5c914e6878e2a2437247acf66f2bf4de`, SHA-512
+  `3308391a976d2e80abe1085a9bfc797dca655c8d3a9f2a7930386a6f4db08ff0b36d8675752981b489e19ea5ff8e71dc17492f613d831dd1617191916e7fcd54`.
+- Server ZIP: 1,737,143,208 B, SHA-256
+  `63b1e341c9eb185a0e7de0b5c1f432277a24f740da5e316394ada712278016e5`, SHA-512
+  `29bf0dea7e6f10d8439db992bfd03dfb3fbd0fc53eccedfdeee376644aeb1d03a1ac3ffab83cbc32cbf630d5d3d10162b54062d0e9f3d4354e5b374258d6c5b7`.
+- All artifact paths, receipts, logs, and boot scripts are under
+  `/var/opencode-tmp/perf-cuts-20261216/` (not in Git).
+
+### Untested
+
+- Actual 8 GB client heap allocation/join: **not tested here**; this cut is a footprint
+  reduction toward that target, not proof it reaches 8 GB. Full client join remains the
+  workstation/user test.
+- In-game recipe/asset behavior after removing the five mods was not human-playtested.
+- No publication approval; distribution gate remains blocked.
+
+
+<!-- consolidated from research/redundancy-removal-2026-12-16.md -->
+
+<a id="redundant-performance-mods-apt-feature-cleanup-2026-12-16"></a>
+## Redundant performance mods + APT feature cleanup — 2026-12-16
+
+Status: pack inputs, registry, and APT config overrides updated; combined final pair/ZIP built and verified by fresh and restart dedicated boots on 2026-12-16. Client join and GUI gameplay remain untested.
+
+### Approved changes
+
+User approved the recommendations after reviewing overlap evidence:
+
+- **Removed Graphene 2.1.1** (`!!!Graphene-2.1.1-1.21-1.21.1-NeoForge.jar`, Modrinth `rmZ2S4Yi` / `tJWeR9F1`, BOTH). Its particle, entity, and item optimizations overlapped the kept particle stack and pack performance mods; its author directs optimization users to OptiTritium. Kept **AsyncParticles 21.1.4.14**, which adds particle culling with Create/Sable/Polytone/Photon/EpicFight compatibility and had no conflict with the pack.
+- **Removed Particle Core 0.3.3** (`particle_core-0.3.3+1.21+neoforge.jar`, Modrinth `RSeLon5O` / `2QF4NhZD`, BOTH). Kept AsyncParticles as the particle optimizer. Particle Core's configuration was mostly defaults and its useful type-specific reductions were unused.
+- **Removed No See, No Tick 2.0.0** (`noseenotick-2.0.0.jar`, Modrinth `G3Ib70DM` / `jfiXrYaK`, BOTH). ServerCore already owns activation range; No See, No Tick is an older (Aug 2024) overlapping mob-freeze tweak that only activates with at least two nearby players.
+- **Fixed stale Better Block Entities rows** in the mod lists. BBE 1.3.4 was already removed from the pack in commit `4e10f46` in favor of OBE 1.2.16; only stale CSV rows remained. OBE covers the vanilla BE set broadly, and both hook the same renderer/BE dispatcher paths, so keeping both would add double work with no marginal gain.
+- **Disabled four remaining Adaptive Performance Tweaks automatic performance features**: `items`, `spawn`, `experience_orbs`, and `gamerules`. Their configs from the pinned APT 12.10.0 (`enabled=false`) replace the defaults; `sim_distance` and `view_distance` were already disabled. This removes the ServerCore feature overlaps logged at startup and the automatic high-load gamerule changes the pack does not want. Kept `arrows` and the protective features.
+
+### Files changed
+
+- `pakku/full-source/pakku.json` — removed project entries `graphene`, `particle-core`, `no-see-no-tick`.
+- `pakku/full-source/pakku-lock.json` — removed the three lock projects; dropped the stale `RSeLon5O` entry from Fzzy Config's lock `required_dependencies` metadata (no retained JAR declares a Particle Core dependency; Particle Core depends on Fzzy Config, not the reverse).
+- `research/candidate-trials/build_mod_registry.py` — added the four removed jars to `REMOVED` so registry regeneration keeps them marked removed.
+- `research/mod-registry.csv` — regenerated; the four entries are `in_pack=no`, `status=removed`.
+- `research/pack-mods.csv` — regenerated; all four removed entries are absent; pack rows match 588 lock projects + external/embedded expected count (657).
+- `overrides/config/adaptive_performance_tweaks/{items,spawn,experience_orbs,gamerules}.cfg` — tracked APT configs with `enabled=false`.
+- `/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/config/adaptive_performance_tweaks/` — private mirror for the same four files.
+- `pakku/full-source/overrides.sha256` — four matching checksum lines added.
+
+No tracked config, defaultconfig, or override referenced Graphene, Particle Core, No See No Tick, or Better Block Entities. No retained server JAR declared a dependency on any removed modid. Mod list regeneration/validation and override staging were run on the shared tree; the Coordinator thread will rebuild the combined pair/server ZIP and run the combined fresh boot to confirm removal + APT behavior together.
+
+### Verification
+
+#### Receipt - Redundancy removal and APT config verification
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'python3 /var/opencode-tmp/redundancy-20261216/verify.py && python3 tools/validate-pack.py && /var/opencode-tmp/ruffenv/bin/python tools/check.py --self-test && /var/opencode-tmp/ruffenv/bin/python tools/check.py'
+```
+
+Output:
+
+```text
+manifest projects 588 removed present []
+lock projects 588 removed present []
+stale Particle Core dependency refs []
+pack-mods rows for removed []
+registry removed rows [('graphene', 'no', 'removed', 'user directive 2026-12-16: remove Graphene (redundant particle/entity optimizations)'), ('no-see-no-tick', 'no', 'removed', 'user directive 2026-12-16: remove No See, No Tick (ServerCore covers activation range)'), ('particle core', 'no', 'removed', 'user directive 2026-12-16: remove Particle Core (keep AsyncParticles)'), ('bbe', 'no', 'removed', 'user directive 2026-12-16: remove Better Block Entities (keep OBE)')]
+APT configs tracked+private mirrored with enabled=false: 4
+overrides.sha256 has all 4 new APT config entries
+removed jars in baseline scan [('!!!Graphene-2.1.1-1.21-1.21.1-NeoForge.jar', ['graphene']), ('noseenotick-2.0.0.jar', ['noseenotick']), ('particle_core-0.3.3+1.21+neoforge.jar', ['particle_core'])]
+retained jars declaring dependency on removed modids []
+export pins and override checksums valid
+SELF-TEST passed: failing check refused (exit 7), later checks skipped
+== ruff ==
+All checks passed!
+== export pins and checksums ==
+export pins and override checksums valid
+== csv schemas ==
+CSV schemas valid (5 files)
+== pakku metadata ==
+== unit tests ==
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 0.746s
+
+OK
+```
+
+`bash pakku/stage-private-inputs.sh /var/opencode-tmp/diorama-20261215/private <tmp>/source` also completed successfully and staged all six APT config files (`sim_distance`, `view_distance`, plus the four new ones).
+
+### Combined final build and dedicated verification (Coordinator, 2026-12-16)
+
+The shared tree combined this cleanup with the Chipped/Athena removal, VMP/Sable VMP/Create Railways Navigator removal, Tailcraft 0.1.0, the EveryCompat Rechiseled blacklist, and the Aeronautical Explorations client-side external pin fix. `tools/build-pakku.sh` now runs Pakku's Modrinth export with `--no-server`: the native serverpack download is unused (the runnable server ZIP is built from the projected `server.mrpack`), and the manifest has 0 `SERVER` projects, so the exported native index still contained all 588 lock files in the tested build.
+
+- **Pair:** `/var/opencode-tmp/final-removal-20261216/pair/` — `client.mrpack` 48,466,823 bytes, SHA-256 `daabb9eb8502b8a9cd2074bac900b94d6e220b708161080abd48f7b5ba2ccd84` (653 files); `server.mrpack` 48,444,114 bytes, SHA-256 `ab738098fefab0d274401230d58accb483c22b3077e0120ca0ac88bc47b87fdd` (607 files). Both contain embedded `tailcraft-0.1.0-neoforge.1.21.1.jar`, `mineaero_core-0.1.0.jar`, `alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar`, and `MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar`; all 6 APT configs ship with `enabled=false`; `aeronautical_explorations` is present on client and server; removed mods/pins are absent (the retained `railways-0.3.0-beta.2` jar is Create Steam 'n' Rails, not Create Railways Navigator).
+- **Server ZIP:** `/var/opencode-tmp/final-removal-20261216/server.zip` 1.7 GB, SHA-256 `9583611ad4ac51fb788f59d1ed199c0831cb3e9b80df5d95191aefbf269f22cb`; fresh unzip to `server-run`, `online-mode=false` set only in that local test copy (not a shipped config).
+- **Boot 1 (fresh world):** launch 2026-12-16T03:29:26Z, `Done (68.622s)` at 03:33:44Z, `Tailcraft is ready` at 03:33:53Z, clean `save-all flush` + `stop`, exit 0 at 03:34:05Z. Tailcraft created `config/tailcraft.json` (enabled=true, address) and 421-byte `config/tailcraft/server.key` (mode 600); helper RSS ~27 MB; sockets TCP 25565/25566 and UDP 25565/24454 listening; Java RSS ~10.0 GB while running; `Changing watch distance` lines: 0; EveryCompat Chipped/Rechiseled module mentions: 0; no removed-mod dependency errors. The pre-existing TryItOut 0.3.0-beta SableCompat `ClientLevel` classload exception in `tickChildren` remains unrelated.
+- **Boot 2 (restart):** launch 2026-12-16T03:34:38Z, `Done (41.061s)` at 03:38:38Z, Tailcraft ready 03:38:47Z; address and key SHA-256 unchanged (`addr_stable=YES key_stable=YES`); helper restarted, clean stop exit 0 at 03:40:38Z. Again 0 `Changing watch distance` lines and APT logged no items/spawn overlap or gamerule-change messages.
+- **Client status:** not verified on final combined pair. A preliminary workstation menu smoke test on the earlier `client-with-aero.mrpack` reached the main menu cleanly with no FTB/WorldWeaver prompt and Tailcraft/Aeronautical Explorations present, but took ~27m47s under severe host paging (12 GB heap was unsafe with user apps open; 14 GB also unsafe on that 31.9 GB workstation), reached the Create New World screen after a 4.7-minute datapack load, and did not create a world before GUI automation was stopped at the user's request. No final client import, server join, Sable UDP authentication, or F3/gameplay test was performed.
+
+#### Receipt - Combined removal final pair and server ZIP build
+
+- Exit: 0 (canonical `bash tools/build-pakku.sh ...` and `python3 tools/build-server-zip.py ...`; outputs retained under `/var/opencode-tmp/final-removal-20261216/`, local artifacts not committed).
+
+#### Receipt - combined removal boot1
+
+- Exit: 0
+
+Command:
+
+```sh
+bash /var/opencode-tmp/final-removal-20261216/boot1.sh
+```
+
+Output:
+
+```text
+gate avail_kb=14638044
+SERVER_EXIT=0 TC_READY=1
+[03:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mars): All chunks are saved
+```
+
+#### Receipt - combined removal restart boot2
+
+- Exit: 0
+
+Command:
+
+```sh
+bash /var/opencode-tmp/final-removal-20261216/boot2.sh
+```
+
+Output:
+
+```text
+gate avail_kb=14557864
+SERVER2_EXIT=0 TC_READY=1
+persist addr_stable=YES key_stable=YES tc_ready=1
+[03:40:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mars): All chunks are saved
+```
+
+
+<!-- consolidated from research/sable-fix-2026-12-16.md -->
+
+<a id="sable-data-fix-fifo-console-runner-and-log-noise-dispositions-2026-12-16"></a>
+## Sable data fix, FIFO console runner, and log-noise dispositions — 2026-12-16
+
+Status: private candidate inputs updated, fenced, built, and fresh + restart
+dedicated-server verified at both `-Xmx8G` and `-Xmx6G` on Java 25. Zero Sable
+physics-properties or `sable:bouncy` errors. Workstation client 8 GB heap SP
+verification remains deferred (workstation unavailable until 05:00 PST Dec 17);
+no publication approval; distribution gate remains blocked.
+
+### What changed
+
+#### 1. Sable data fix (OpenLoader pack)
+
+`sablephysicscompat-1.3.0.jar` (Modrinth `sZbcIrJb`, latest; no newer release,
+`All Rights Reserved`, no tracker URL) ships two malformed datapack entries for
+Sable 2.0.6:
+
+- `data/sable/physics_block_properties/float.json` is a JSON **array** of 13
+  selectors. Sable 2.0.6 `PhysicsBlockPropertiesDefinitionLoader` expects one
+  JSON **object** per file; the whole entry fails with
+  `Error while loading physics block properties entry: DataResult.Error['Not a
+  JSON object: [{"selector":"aether:enchanted_gravitite",...` and the file is
+  dropped. The array also names `aether:chromatic_aercloud` (nonexistent; the
+  real block is `deep_aether:chromatic_aercloud`), and the compat jar separately
+  ships `float_*.json` tag-based definitions overlapping most of the array
+  entries at equal priority. Because the broken array was never loaded, restoring
+  its 13 entries would be an untested gameplay change (and Sable's equal-priority
+  sort for separately loaded files is not stable).
+- `data/sable/tags/block/bouncy.json` has malformed JSON (trailing comma), logged
+  as `Couldn't read tag list sable:bouncy from sable:tags/block/bouncy.json in
+  data pack mod/sablephysicscompat`.
+
+Fix in `overrides/openloader/minea-sable-fixes/` (same OpenLoader filter pattern
+as the Geology recipe fix; the pack has higher priority than mod data packs once
+filtered):
+
+- `pack.mcmeta` filter hides `^tags/block/bouncy\.json$` and
+  `^physics_block_properties/float\.json$` from namespace `sable`.
+- `data/sable/tags/block/bouncy.json` replaces the hidden tag, preserving
+  Sable 2.0.6's own `minecraft:slime_block` plus the 7 compat entries:
+  `galosphere:stranded_membrane_block`, `the_bumblezone:royal_jelly_block`,
+  `netherexp:magma_cream_block`, `ironfurnaces:million_furnace`,
+  `alexscaves:sundrop`, `moresnifferflowers:corrupted_sludge`,
+  `enderscape:drift_jelly_block` (all `required: false`).
+
+Housekeeping: added the `overrides/openloader/minea-sable-fixes/` →
+`.pakku/overrides/config/openloader/packs/minea-sable-fixes/` mapping in
+`tools/validate-pack.py`, refreshed `pakku/full-source/overrides.sha256`
+(`pack.mcmeta` `3905ebcd55c6f8b04fd3c30f557b4f5a4f18e264ed4192b1a645fd94db5cfe6d`;
+`bouncy.json` `bae9ef5a537c1e3ddfc9f6cead73637231ff61f3a2d78cd38db0a4d24c3714b8`), and synced the private mirror
+`/var/opencode-tmp/diorama-20261215/private/.pakku/overrides/config/openloader/packs/minea-sable-fixes/`.
+`python3 tools/validate-pack.py` reports export pins and override checksums valid.
+
+#### 2. Test-server console stdin (FIFO runner)
+
+The old test wrapper used `< <(tail -f -n0 "$RUN/cmds")`; `tail` block-buffers
+on a pipe, so short console commands (`save-all flush`, `stop`) were never
+delivered to Java and the server had to be SIGTERM'd. Replacement runner
+`/var/opencode-tmp/sable-fix-20261216/run-server.sh` (local test apparatus,
+outside Git) uses `mkfifo` + `exec 3<>"$FIFO"` (holds both ends open so Java
+never sees EOF) and writes commands with `printf ... >&3`. Verified with a stub
+process and on all four real boots below: `save-all flush` then `stop` reached
+the console, `Stopping server` + `All chunks are saved`/`All dimensions are
+saved` appeared, and each process exited 0.
+
+#### 3. Nonfatal log items dispositioned
+
+- **RightClickHarvest 4.7.2** `Server has RightClickHarvest installed, but the
+  hello packet was not received before timeout`: client-side `WARN` logged at
+  most once per session (`RightClickHarvestClient` bytecode: fires when 100
+  client-level ticks elapse with the server channel registered and no
+  `HelloPacket`; delay resets to 100 on disconnect). On the slow workstation
+  join it coincided with multi-minute client stalls; no kick, disconnect, or
+  harvest failure was observed. Left at default `showServerWarning=true`;
+  `config/rightclickharvest.json5` is generated by JamLib and the exact key
+  (`"showServerWarning": false`) can suppress the message if a pack-level
+  suppression is later wanted.
+- **TMRV / JEI / Paxi / Epic Fight**: known nonfatal client startup noise
+  already recorded in `research/client-fixes-2026-12-16.md` — TMRV duplicate
+  EMI categories/broken recipes and JEI optional-mixin target warnings, Paxi
+  unreadable dev `refmap.json` warnings (standard production-jar message), and
+  Epic Fight's offline web-server `ConnectException`. No pack changes.
+- **Tailcraft leftovers**: removed the untracked MMT test runtime directories
+  `.mmt/` and `.runs/` from `/home/debian/.t3/projects/tailcraft` (generated by
+  the Dec 15–16 Tailcraft test runs); that repository is clean again.
+
+### Artifacts (2026-12-17 UTC, local test dirs outside Git)
+
+Pair built with Pakku 1.5.0 JAR (SHA-256
+`4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`) from the
+private mirror:
+
+- `client.mrpack` — 48,546,956 bytes, SHA-256
+  `1813cadc857cdf5e443ed8d8bbb8fb6d164d52aaae1ea8d5d365318cec268135`
+- `server.mrpack` — 48,523,394 bytes, SHA-256
+  `b414032455872c8b5b0a6ca386b3e4b724f07b6af9aee4b6ede31bfd4ed91627`
+- `/var/opencode-tmp/sable-fix-20261216/server.zip` — 1,734,983,960 bytes,
+  SHA-256 `07c3fb4fa86e07913267baab2b64e78d0ac6525fcdf78fcde6189e499a1b3772`
+
+`tools/compare-pack-archives.py` against the previous diorama-removal pair
+reports only the 4 expected extra override entries (Sable fix files on both
+sides). Receipts: `/var/opencode-tmp/sable-fix-20261216/build.receipt`,
+`server-zip.receipt`.
+
+### Dedicated-server boot evidence
+
+All boots: fresh extraction of `server.zip`, EULA accepted in the fresh test
+directory, Java 25.0.5.1, one heavy JVM at a time through
+`tools/heavy-jvm.py` with `MemAvailable >= 14 GiB`, and clean stop via FIFO
+stdin. Logs/receipts under `/var/opencode-tmp/sable-fix-20261216/`.
+
+| Boot | Heap | Launch (UTC) | Done line (server `Done` duration) | Tailcraft ready | Exit |
+| --- | --- | --- | --- | --- | --- |
+| Fresh | 8G | 03:27:31Z | 19:30:51 local (49.348s) | 03:31:01Z | 0 |
+| Restart | 8G | 03:31:25Z | 19:34:43 local (33.121s) | 03:34:52Z | 0 |
+| Fresh | 6G | 03:36:02Z | 19:39:12 local (45.381s) | 03:39:20Z | 0 |
+| Restart | 6G | 03:39:37Z | 19:42:49 local (34.444s) | 03:42:58Z | 0 |
+
+- Every boot loaded `minea-sable-fixes` as a data pack and logged **0**
+  occurrences of `Error while loading physics` / `sable:bouncy` / `Not a JSON
+  object: [{"selector"` (previous baseline logged 2+ Sable errors per boot).
+- No OOM, watchdog, or crash; world saved and reloaded across restarts;
+  Tailcraft started and stopped with each boot.
+- Wall time launch → `Done` was ~191–200 s on fresh boots and ~191–198 s on
+  restarts (`ModernFix` reports `Dedicated server took 200.203 seconds to
+  load`); internal `Done (Xs)` is 33–49 s. So the under-3-minute startup target
+  is not yet met on this host even though 6 GB heap now boots cleanly.
+- `server-run/config/modernfix-mixins.properties` is rewritten by the pinned
+  ModernFix jar on boot (adds newer default keys/comments, preserves the two
+  pack overrides `mixin.perf.dynamic_resources=true` and
+  `mixin.perf.faster_item_rendering=true`).
+
+### Known limits
+
+- Workstation client 8 GB heap single-player/menu/FPS/startup verification is
+  deferred to the workstation window (after 05:00 PST Dec 17); local rendered
+  joins are not human flight tests.
+- 6 GB dedicated heap booted fresh and restart cleanly on an empty world, but
+  long-play memory headroom with 10–15 players is unverified. The server ZIP
+  template still ships `-Xmx8G` pending that decision.
+- Startup wall clock (~200 s) is still slightly above the 3-minute target.
+- Simple Voice Chat setup remains skipped; distribution gate blocked.
+
+
+<!-- consolidated from research/train-consolidation-2026-12-16.md -->
+
+<a id="train-consolidation-2026-12-16"></a>
+## Train consolidation — 2026-12-16
+
+Status: private candidate inputs updated and verified with fresh and restart dedicated
+server boots, plus a workstation client smoke test (title screen, creative world creation,
+clean close). Gameplay/precise train-feature checks remain open. No publication approval;
+distribution gate remains blocked.
+
+### What changed
+
+- Updated **Create Train Parts** from 0.6.1 (`hIS9Wkk7`) to **0.7.0**
+  (`create_train_parts-0.7.0-1.21.1-6.0.10-281.jar`, Modrinth version `KSmAPzBl`,
+  sha512 `9284b4fbd94af348e390a20cc1723b218535961980440889be91c25986048761a425038e5d6979921152c655e585f77044c9a5d58c32847c0bb2d140420e146d`,
+  sha1 `369292fd77f4078ebc15c0a8f1d2e4a5eac9326b`, 1,630,977 bytes, side BOTH) in
+  `pakku/full-source/pakku.json` and `pakku/full-source/pakku-lock.json`.
+- Removed seven train/rail addons from `pakku/full-source/pakku.json` and
+  `pakku/full-source/pakku-lock.json` (Create Dual Gauge Track also removed from the
+  external refs in `pakku/full-source/export-pins.json`):
+  - **Create: Threaded Trains** `createthreadedtrains-neoforge-1.21.1-1.0.0.jar`
+    (Modrinth `ry1hvo4l`; thread-safety/freeze risk).
+  - **Track API** `TrackAPI-1.21.1-neoforge-1.3.jar` (Modrinth `HUL3JKm5`; unused
+    library).
+  - **Create: Immersive Signals** `extended-signals-common-1.9.35-beta-git-70c423f-t2026-10-24T12-12-05.127942200Z-1.21.1.jar`
+    (Modrinth `cxiA1g35`; no content pack installed).
+  - **Modern Train Parts** `moderntrainparts-0.2.5-neoforge-mc1.21.1-cr6.0.10.jar`
+    (Modrinth `l2cuppxH`; pantograph role now covered by Create Train Parts 0.7.0).
+  - **Create Train Utilities (Create Train Doors)** `trainutilities-neoforge-3.1.0.jar`
+    (Modrinth `MeF3ulWd`; overlapping passenger-stock addon).
+  - **Create Dual Gauge Track** `create_dual_guage_track-2.0.1-neoforge-1.21.1.jar`
+    (external pin; CurseForge `CF 9516609`; narrow-gauge niche, ARR notice).
+  - **Create: Parallel Tracks** `create_parallel_tracks-1.0-SNAPSHOT.jar` (Modrinth
+    `AKVCHOkH`; snapshot jar, provenance-thin).
+- Kept **Create**, **Create: Steam 'n' Rails** `railways-0.3.0-beta.2+neoforge-mc1.21.1.jar`,
+  **Create: Loconautics** `loconautics-0.1.4BETA.jar`, **Create Train Parts 0.7.0**,
+  **Create: Blocks & Bogies**, **Create: Train Lights**, and **Create: Rail Grinding**.
+- Updated `research/mod-registry.csv` and `research/pack-mods.csv` through
+  `research/candidate-trials/build_mod_registry.py` (also restored the existing
+  Cablecars/Railways Untold removal entries into the generator so regeneration does not
+  revert them; corrected a nullable slug read for the type checker).
+- Scanned every JAR in the 609-JAR server set (`mods.toml`/`neoforge.mods.toml`
+  dependency blocks): **zero retained dependents** on the seven removed mod ids.
+  `architectury` is still required by 15 remaining mods and `dragonlib` by 2; neither is
+  orphaned by this removal.
+
+### Candidate artifacts (2026-12-16)
+
+Built with `tools/build-pakku.sh` from `/var/opencode-tmp/diorama-20261215/private`
+using the pinned Pakku 1.5.0 JAR; local artifacts are under
+`/var/opencode-tmp/train-consolidation-20261216/` (outside Git).
+
+- Client MRPACK: 48,464,699 bytes, SHA-256
+  `a3d0160863da819c775efaece8fdd238efb6251643721ae1a8db39226e60b6e4`,
+  647 mod files (+4 resource/shader index files; 651 index files total).
+- Server MRPACK: 48,441,990 bytes, SHA-256
+  `ab3be95f2ab15c89860403a1063c34ba588d1f4045d10b3f6b43309eb75d01c7`,
+  605 mod files.
+- Server ZIP: 1,783,359,011 bytes, SHA-256
+  `d75f6ac4e9ed290d2f3f0e1a34bbcff197111cebee203326a3e2a0dd698cfc3b`
+  (609 server mods after embedded overrides, 1017 entries).
+- Receipts: `build.receipt`, `server-zip.receipt`, `pair-check.receipt` in the artifact
+  directory. Pair inspection confirms all seven removed JARs are absent from both
+  MRPACKs; Create Train Parts 0.7.0, Loconautics, Steam 'n' Rails, Blocks & Bogies,
+  Train Lights, Rail Grinding, and Pantographs & Wires are present.
+
+### Verification
+
+#### Dedicated server, fresh world (boot 1)
+
+- Receipt/log/state: `fresh-boot.receipt`, `timeline.txt`, `server.out`,
+  `boot-state.txt`, `server.exit`.
+- Gate `MemAvailable` 12,400,184 kB (≈11.83 GiB) at launch 2026-12-16T19:53:49Z;
+  `Done (68.937s)` at 19:58:40Z; Tailcraft ready at 19:58:51Z; clean save/stop with exit
+  code 0 at 19:59:00Z.
+- Runtime state at ready: Java RSS 10,257,364 kB; Tailcraft helper RSS 27,308 kB;
+  TCP 25565 and UDP 25565 listening. Tailcraft created `config/tailcraft.json` and
+  `config/tailcraft/server.key` (mode 600). No removed-mod references or
+  removal-related boot exceptions in `server.out`.
+- Test server copy used `online-mode=false` for the isolated local run; the built server
+  ZIP default remains `online-mode=true`. All workshop dimensions saved; no watchdog or
+  out-of-memory event.
+
+#### Dedicated server, restart (boot 2)
+
+- Receipt/log/state: `restart-boot.receipt`, `timeline-restart.txt`,
+  `server-restart.out`, `restart-state.txt`, `server-restart.exit`.
+- Gate `MemAvailable` 11,832,336 kB (≈11.28 GiB) at launch 2026-12-16T20:03:57Z;
+  `Done (44.897s)` at 20:08:35Z; Tailcraft ready at 20:08:45Z; clean stop exit 0 at
+  20:08:55Z.
+- Runtime state: Java RSS 10,098,456 kB; Tailcraft helper 27,136 kB; TCP 25565 connect OK;
+  TCP+UDP 25565 listening. Tailcraft server key hash stable
+  (`495c9e90c17969d14139ca50be65b1cf134ad9cd4aaae813ccc67ed3fb424a4b` before and after).
+  World and Tailcraft config persisted; no removed-mod references or boot exceptions.
+
+#### Workstation client smoke test (exact client archive)
+
+- Exact client MRPACK `a3d01608…e6b4` (SHA-256 prefix/suffix) was imported into a fresh
+  Prism instance (`mineaeronatics-train-smoke`) at 14 GB heap. JVM start 12:19:57
+  (Azul Zulu 21.0.13.1); title screen first visually confirmed 12:33:53 (~13m56s after
+  JVM start; 771 mods in footer). Single-player Creative world created, player joined,
+  first world render 12:48:11, clean window-close/save/exit 13:03:36. No crash, FATAL,
+  OOM, or mixin apply failure.
+- Mod presence confirmed in instance: Train Parts 0.7.0, Blocks & Bogies 1.0.8,
+  Loconautics 0.1.4BETA, Rail Grinding 1.2.2, Steam 'n' Rails 0.3.0-beta.2, Train Lights
+  1.2.0. Removed mods absent: Threaded Trains, Track API, Immersive Signals, Modern Train
+  Parts, Train Utilities, Dual Gauge Track, Parallel Tracks. `Create Train Parts` tab
+  registration is confirmed from the jar and items appeared in EMI search; a clean
+  screenshot of the dedicated creative tab was not captured (open gap).
+- New severe-world flags observed during the smoke: YAMO synchronous structure scan of
+  15,305 structures (2% after ~6 min, projected ~4.8 h) coincided with tick stalls and
+  two ~40s ModernFix server watchdog errors; EMI in-world reload took ~9m43s (search NPE
+  while index unready); heap hit 90% warning at 14 GB; Cosmonautics/Sable world-size
+  prompt appeared unanswered; Chunksmith/StreamsReflowing worldgen warnings. Log details
+  are queued in `research/client-log-followups-2026-12-16.md`. No pack inputs changed for
+  these flags.
+
+#### Fence
+
+- `python3 tools/validate-pack.py`: export pins and override checksums valid.
+- Full fence with Ruff 0.17.5 (`/home/debian/.local/share/mineaeronatics-venv/bin/python
+  tools/check.py --self-test && ... tools/check.py`): run and recorded in
+  `fence.receipt` after the final record/changelog edit.
+
+### Known limits / follow-ups
+
+- Client join / single-player gameplay for this exact pair is tracked below
+  (workstation smoke test). Dedicated boots prove startup and persistence, not gameplay.
+- **Create: Pantographs & Wires 1.21.1-beta-0.2.3-C6** (`pantographsandwires-neoforge-1.21.1-beta-0.2.3-C6.jar`,
+  Modrinth `VzdCnMqW`) remains installed. It was discovered after the approved removal
+  list and overlaps Create Train Parts 0.7.0's catenary/pantograph feature; it was not
+  removed because it was outside the approved directive. Decide separately whether to
+  remove it.
+- Train Parts 0.7.0's new catenary/electrification features and the retained train mods
+  have not been exercised in gameplay; only server/client load verification is done.
+- Distribution gate remains blocked; these are private candidate inputs only.
+
+
+<!-- consolidated from research/vmp-railways-removal-2026-12-16.md -->
+
+<a id="vmp-sable-vmp-compatibility-create-railways-navigator-removal-2026-12-16"></a>
+## VMP / Sable VMP Compatibility / Create Railways Navigator removal — 2026-12-16
+
+Status: removed from pack inputs; standalone export/server ZIP/dedicated boot verified in the receipts below, and the final combined pair (including these removals, the Chipped/Athena purge, redundancy cleanup, APT configs, and Tailcraft) passed fresh and restart dedicated boots. See [combined verification](research/archive/snapshots-2026-12.md#redundant-performance-mods-apt-feature-cleanup-2026-12-16). Client join/gameplay untested.
+
+### What changed
+
+- Removed **Very Many Players (NeoForge) 0.2.0+beta.7** (`vmp-neoforge-mc1.21.1-0.2.0+beta.7-neoforge.jar`, Modrinth project `Qm8qDPDy`, version `21419Ub4`, side SERVER, MIT) from `pakku/full-source/pakku.json`, `pakku/full-source/pakku-lock.json`, and `research/pack-mods.csv`; marked removed in `research/mod-registry.csv`.
+- Removed **Sable VMP Compatibility 1.0.0** (`vmp_sable_compat-1.0.0.jar`, Modrinth project `RuZTms4v`, version `UD1oU2dl`, side BOTH, MIT), its companion patch.
+- Removed **Create Railways Navigator 0.10.1-beta** (`createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar`, Modrinth project `Dq3STxps`, version `RE5hZMo7`, side BOTH, LGPL-3.0-or-later).
+- User requested removal after boot/runtime profiling identified VMP entity tracking and Create Railways Navigator route planning as large runtime costs. Dependency scan over the server JAR set showed **zero retained jars depending on any of the three removed modids**. No tracked configs or overrides referenced them.
+- Single-player fix (worktree): `pakku/full-source/export-pins.json` external pin for **Aeronautical Explorations 1.0.3** changed `side` from `SERVER` to `BOTH` so it ships in `client.mrpack` as well as `server.mrpack`; a server-side external pin was the only server mod missing from the client export. `tools/validate-pack.py` passes. (Previously the 15 Pakku-lock `SERVER` projects already shipped in `client.mrpack` because the manifest side is `BOTH`; this was the one true client-export gap.)
+- Kept `research/candidate-trials/build_mod_registry.py` removals (`REMOVED`/`REMOVED_EXTRA`/`REMOVED_SLUG`) so future registry regen preserves the removal history.
+
+### Receipts
+
+#### Receipt - VMP and Create Railways Navigator dependency scan
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'python3 - <<"PY"
+import zipfile, glob, re, tomllib, os
+removed_modids={"vmp","vmp_sable_compat","createrailwaysnavigator"}
+removed_files=[]
+hits=[]
+for f in sorted(glob.glob("/var/opencode-tmp/integration-retry-20261215/server-run2/mods/*.jar")):
+    fn=os.path.basename(f)
+    try:
+        z=zipfile.ZipFile(f)
+    except Exception:
+        continue
+    name=None
+    for n in ("META-INF/neoforge.mods.toml","META-INF/mods.toml"):
+        if n in z.namelist():
+            raw=z.read(n).decode("utf-8","replace")
+            try:
+                data=tomllib.loads(raw)
+            except Exception:
+                continue
+            mods=[m.get("modId") for m in data.get("mods",[])]
+            selfids=set(mods)
+            deps=set()
+            for dep in data.get("dependencies",{}).values():
+                for d in dep:
+                    if isinstance(d,dict) and d.get("modId"): deps.add(d["modId"])
+            if selfids & removed_modids:
+                removed_files.append((fn, sorted(selfids)))
+            elif deps & removed_modids:
+                hits.append((fn, sorted(deps & removed_modids)))
+            break
+print("removed jars scanned:", removed_files)
+print("retained jars depending on removed modids:", hits)
+PY'
+```
+
+Output:
+
+```text
+removed jars scanned: [('createrailwaysnavigator-0.10.1-beta+mc1.21.1-neoforge.jar', ['createrailwaysnavigator']), ('vmp-neoforge-mc1.21.1-0.2.0+beta.7-neoforge.jar', ['vmp']), ('vmp_sable_compat-1.0.0.jar', ['vmp_sable_compat'])]
+retained jars depending on removed modids: []
+```
+
+### Export and server ZIP
+
+Built canonical pair with `bash tools/build-pakku.sh /var/opencode-tmp/diorama-20261215/private run/gm/2026-12-04-promote-trials/pakku-1.5.0.jar /var/opencode-tmp/removal-20261216` and server ZIP with `python3 tools/build-server-zip.py --source /var/opencode-tmp/removal-20261216/server.mrpack --output /var/opencode-tmp/removal-20261216/server.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java`.
+
+#### Receipt - VMP/Railways removal export and server ZIP verification
+
+- Exit: 0
+
+Command:
+
+```sh
+bash -c 'python3 - <<"PY"
+import json,zipfile,hashlib
+root="/var/opencode-tmp/removal-20261216"
+man=json.load(open("pakku/full-source/pakku.json")); lock=json.load(open("pakku/full-source/pakku-lock.json"))
+removed=["very-many-players-neoforge","sable-vmp-compatibility","create-railways-navigator"]
+print("manifest projects",len(man.get("projects",{})),"removed present",[s for s in removed if s in man.get("projects",{})])
+print("lock projects",len(lock.get("projects",[])),"removed present",[p for p in lock.get("projects",[]) if p.get("slug") in removed])
+for fn in ("client.mrpack","server.mrpack","server.zip"):
+    path=root+"/"+fn
+    h=hashlib.sha256(open(path,"rb").read()).hexdigest()
+    z=zipfile.ZipFile(path)
+    bad=[n for n in z.namelist() if any(k in n.lower() for k in ("very-many-players","vmp-","vmp_","sable-vmp","createrailwaysnavigator","create-railways-navigator"))]
+    print(fn, "sha256",h,"entries",len(z.namelist()),"removed_entries",bad)
+PY'
+```
+
+Output:
+
+```text
+manifest projects 593 removed present []
+lock projects 593 removed present []
+client.mrpack sha256 c0ee6810f55361be9f80bcaf5daf5ad127bbfec6c44951d090ccc3ae1f8146b8 entries 304 removed_entries []
+server.mrpack sha256 4d20744f10688c823ac000081c827ae252000d9d581764869b9496153f4b2601 entries 301 removed_entries []
+server.zip sha256 48c9b5f20c9ee0b8fd6c360e7e95ad656432600cf56d75bcd4f699b50d14a0ab entries 1020 removed_entries []
+```

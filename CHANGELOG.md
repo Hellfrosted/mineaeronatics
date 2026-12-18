@@ -8,7 +8,7 @@
   boots at `-Xmx8G` and `-Xmx6G` all reached Done, logged zero Sable
   physics/bouncy errors, saved, and stopped cleanly via the new FIFO stdin
   runner; startup still ~200 s wall. Client 8 GB SP retest deferred.
-  [Receipt](research/sable-fix-2026-12-16.md)
+  [Receipt](research/archive/snapshots-2026-12.md#sable-data-fix-fifo-console-runner-and-log-noise-dispositions-2026-12-16)
 
 - **Private snapshot (2026-12-16, Diorama removal):** Removed Diorama 0.14.0
   (`diorama-map`) after the client A/B removed its recurring GPU-bake freezes (29 ->
@@ -20,20 +20,20 @@
   EMI reload (heap 62-64%; no 102s stall; seven 2.2-3.6s load stalls; startup 8m31
   + ~2m EMI reload). Sable UDP auth passed; F3 FPS blocked by workstation UAC;
   voice UDP 24454/Sable physics-properties and RightClickHarvest timeout are
-  nonfatal follow-ups. [Receipt](research/client-fixes-2026-12-16.md)
+  nonfatal follow-ups. [Receipt](research/archive/snapshots-2026-12.md#client-smoke-fixes-configs-backported-spellbooks-2026-12-16)
 
 - **Private snapshot (2026-12-16, client smoke fixes):** Removed Backported Spellbooks
   0.1.2 (calls the old VanillaBackport `ModItems` class moved in 1.2.2; no newer addon
   file) and canonicalized eight config overrides (added `quark-common.toml` and
   `yammo-common.toml` with `autoStructureUpgrade = false` to stop YAMO's join structure
   scan). Fresh dedicated boot reached `Done (76.665s)`, Tailcraft ready, saved, and
-  exited cleanly with no YAMO scan; client smoke retest pending. [Receipt](research/client-fixes-2026-12-16.md)
+  exited cleanly with no YAMO scan; client smoke retest pending. [Receipt](research/archive/snapshots-2026-12.md#client-smoke-fixes-configs-backported-spellbooks-2026-12-16)
 
 - **Private snapshot (2026-12-16, optional macOS client mods):** Added GLA 1.2.0 and
   Slipstream 0.2.0 as client-only pins for macOS players (Apple Silicon; GLA requires
   macOS 15.4+). Both are inert on Windows/Linux: GLA exits when `os.name` is not Mac
   or arch is not aarch64, and Slipstream's presentation path returns to vanilla GLFW
-  off-macOS. Dedicated-server candidate has neither jar. [Receipt](research/macos-client-optional-mods-2026-12-16.md)
+  off-macOS. Dedicated-server candidate has neither jar. [Receipt](research/archive/snapshots-2026-12.md#optional-macos-client-mods-2026-12-16-user-request)
 
 - **Private snapshot (2026-12-16, client-heap perf cuts):** Removed Rechiseled 1.3.0,
   Rechiseled: Create 1.1.1, Handcrafted 4.0.3, Create: Food 3.2.0, and ExtraDelight
@@ -42,14 +42,14 @@
   EveryCompat's Rechiseled blacklist. Zero retained dependents; fresh (`Done 79.217s`)
   and restart (`Done 37.706s`) dedicated boots reached Done, Tailcraft ready, saved, and
   exited cleanly with TCP+UDP 25565 healthy and stable Tailcraft key. Client 8 GB join
-  remains untested. [Receipt](research/perf-cuts-2026-12-16.md)
+  remains untested. [Receipt](research/archive/snapshots-2026-12.md#client-heap-perf-cuts-rechiseled-handcrafted-create-food-extradelight-2026-12-16)
 
 - **Private snapshot (2026-12-16, train consolidation):** Updated Create Train Parts
   0.6.1 -> 0.7.0 and removed seven overlapping/dependency-heavy train addons
   (Threaded Trains, Track API, Immersive Signals, Modern Train Parts, Train Utilities,
   Dual Gauge Track, Parallel Tracks) per user directive. No retained dependents; fresh
   and restart dedicated boots reached Done, Tailcraft ready, saved, and exited cleanly
-  with zero removed-mod references. Client smoke test pending. [Receipt](research/train-consolidation-2026-12-16.md)
+  with zero removed-mod references. Client smoke test pending. [Receipt](research/archive/snapshots-2026-12.md#train-consolidation-2026-12-16)
 
 Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive receipts](docs/release-snapshot.md)
 
@@ -59,9 +59,9 @@ Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive rec
   the Cablecars server config and external pin; no retained dependents found.
   Built on top of the seven-mod addition snapshot; fresh and restart dedicated boots
   passed with client join over LAN, but the live session hit a server watchdog crash
-  in Sable/LocoNautics/HostileSkies entity collision (gameplay not clean). [Receipt](research/cablecars-railways-removal-2026-12-16.md)
+  in Sable/LocoNautics/HostileSkies entity collision (gameplay not clean). [Receipt](research/archive/snapshots-2026-12.md#create-cablecars-railways-untold-removal-2026-12-16)
 
-- **Private snapshot (2026-12-16, mod additions):** Added Exposure: Polaroid 1.1.6, Scholar 1.2.11, Horseman 1.5.15, Chalk 2.0.6, Chalk: Chars 1.0.1, Sooty Chimneys 1.3.5, and Thief 1.2.7 (Modrinth, both sides). Excluded Exposure Catalog and Monobank per user request; Envelope remains deferred. Fresh dedicated boot reached `Done`, saved, and exited cleanly; client join/GUI untested. [Receipt](research/mod-additions-2026-12-16.md)
+- **Private snapshot (2026-12-16, mod additions):** Added Exposure: Polaroid 1.1.6, Scholar 1.2.11, Horseman 1.5.15, Chalk 2.0.6, Chalk: Chars 1.0.1, Sooty Chimneys 1.3.5, and Thief 1.2.7 (Modrinth, both sides). Excluded Exposure Catalog and Monobank per user request; Envelope remains deferred. Fresh dedicated boot reached `Done`, saved, and exited cleanly; client join/GUI untested. [Receipt](research/archive/snapshots-2026-12.md#mod-additions-2026-12-16-user-request)
 
 - **Private snapshot (2026-12-16, combined removal candidate):** Final combined pair
   removes Very Many Players, Sable VMP Compatibility, Create Railways Navigator, Chipped,
@@ -69,45 +69,45 @@ Versions follow the [Pakku manifest](pakku/full-source/pakku.json). [Archive rec
   Adaptive Performance Tweaks' remaining automatic features; fixes Aeronautical Explorations
   into the client export; and integrates Tailcraft 0.1.0 (TCP-only helper caveat). Fresh and
   restart dedicated boots reached `Done`, Tailcraft ready, saved, and exited cleanly with
-  zero view-distance flapping. Client join/GUI untested. [Receipt](research/redundancy-removal-2026-12-16.md)
+  zero view-distance flapping. Client join/GUI untested. [Receipt](research/archive/snapshots-2026-12.md#redundant-performance-mods-apt-feature-cleanup-2026-12-16)
 
 - **Private snapshot (2026-12-16, redundant performance cleanup):** Removed Graphene,
   Particle Core, and No See, No Tick (user request; kept AsyncParticles and OBE), cleaned
   the stale Better Block Entities list rows, and disabled Adaptive Performance Tweaks'
   automatic items, spawn, experience-orbs, and gamerule features so ServerCore remains
   the single dynamic owner. Dependency scan found no retained dependents; intended for
-  the combined pair build and boot verification. [Receipt](research/redundancy-removal-2026-12-16.md)
+  the combined pair build and boot verification. [Receipt](research/archive/snapshots-2026-12.md#redundant-performance-mods-apt-feature-cleanup-2026-12-16)
 
 - **Private snapshot (2026-12-16, Chipped purge + EveryCompat blacklist):** Removed
   Chipped 4.0.2 and its Chipped-only library Athena 4.0.6 (user request). Added
   EveryCompat's module blacklist for Rechiseled (Chipped is removed from the pack). No
   retained mod requires Chipped or Athena. Fresh dedicated server boot verified clean and
-  EveryCompat logged no Chipped/Rechiseled modules. [Receipt](research/chipped-removal-2026-12-16.md)
+  EveryCompat logged no Chipped/Rechiseled modules. [Receipt](research/archive/snapshots-2026-12.md#chipped-purge-athena-removal-and-everycompat-rechiseled-blacklist-2026-12-16)
 
 - **Private snapshot (2026-12-16, VMP/Railways removal):** Removed Very Many Players
   (NeoForge), Sable VMP Compatibility, and Create Railways Navigator (user request).
   Dependency scan over the remaining server JARs found no retained dependents.
-  [Receipt](research/vmp-railways-removal-2026-12-16.md)
+  [Receipt](research/archive/snapshots-2026-12.md#vmp-sable-vmp-compatibility-create-railways-navigator-removal-2026-12-16)
 
 - **Private snapshot (2026-12-15, Tailcraft integration + holds):** Integrated Tailcraft
   0.1.0 from the pinned source build (client/server; config auto-creates per server).
   Known limit: the helper forwards TCP only, so Sable's UDP authentication does not work
   through the Tailcraft address. Manned Cannons 2.0.1 failed boot and was rolled back to
   0.1.5; Photon Editor held at 2.1.4. Server launch profile collected and analyzed.
-  [Receipt](research/pack-integration-2026-12-15.md)
+  [Receipt](research/archive/snapshots-2026-12.md#pack-integration-tailcraft-manned-cannons-photon-hold-2026-12-1516)
 
-- **Private snapshot (2026-12-15, APT distance fix):** Disabled Adaptive Performance Tweaks' dynamic view and simulation distance features; ServerCore remains the single dynamic owner. Server-only boot showed view-distance flapping eliminated (200 → 2 post-Done changes) and the simulation-distance overlap warning gone. Fresh dedicated server boot verified clean. [Receipt](research/apt-distance-config-2026-12-15.md)
+- **Private snapshot (2026-12-15, APT distance fix):** Disabled Adaptive Performance Tweaks' dynamic view and simulation distance features; ServerCore remains the single dynamic owner. Server-only boot showed view-distance flapping eliminated (200 → 2 post-Done changes) and the simulation-distance overlap warning gone. Fresh dedicated server boot verified clean. [Receipt](research/archive/snapshots-2026-12.md#apt-adaptive-distance-configs-2026-12-15)
 
 - **Private snapshot (2026-12-15, map cleanup):** Removed Map Atlases 1.21-7.0.1 (user request).
   Its only hard dependency, Moonlight Lib, is retained because eight other mods require it; no
   other library was exclusive to Map Atlases. Fresh dedicated server boot verified clean after
-  removal. [Receipt](research/map-atlases-removal-2026-12-15.md)
+  removal. [Receipt](research/archive/snapshots-2026-12.md#map-atlases-removal-2026-12-15)
 
 - **Private snapshot (2026-12-15):** Replaced the Xaero map stack (Xaero's Minimap,
   Xaero's World Map, Create - Xaero's map, Xaero Train Map) with Diorama 0.14.0 on both
   sides (MIT). 3D Maps remains. Fresh and restarted dedicated server boots
   reached `Done`, saved, and stopped cleanly; client join, gameplay, frame pacing, and
-  publication gates remain untested. [Receipt](research/diorama-map-2026-12-15.md)
+  publication gates remain untested. [Receipt](research/archive/snapshots-2026-12.md#diorama-map-replacement-2026-12-15)
 
 - **0.1.5 (private, 2026-12-13):** Removed Create Aeronautics Lift Patch and every mod whose
   sole purpose is adding Copycats blocks or patching them: Copycats+, Simulated Copycats,

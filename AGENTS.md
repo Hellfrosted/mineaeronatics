@@ -100,6 +100,8 @@ To clear: build via [Build and install](#build-and-install-a-private-snapshot) t
 <a id="configuration"></a>
 ## Work orders, known issues and configuration
 
+Canonical open-work checklist: [docs/work-order.md](docs/work-order.md). Add new items there when discovered and tick them with dated evidence when done.
+
 1. Run the authenticated two-player flight, docking and reconnect checks in the [playtest checklist](research/archive/nov-2026-receipts.md#human-playtest-acceptance), starting from the current pair ([0.1.4/0.1.5 receipt](research/promotions.md#trial-promotion-2026-12-13-014)). Local rendered joins and command-driven motion are not human flight tests.
 2. Test survival progression separately with the [exact-JAR Geology alias trial](research/archive/nov-2026-receipts.md#recipe-defect-and-isolated-mitigation). Stock Geology 6.0.2 skips 75 uppercase recipe paths; four restored actions do not prove full progression ([pin history](research/archive/nov-2026-receipts.md#w3-geology-and-tfmg-pin-history)).
 3. Measure frame pacing, optional shaders, new terrain generation and 10–15-player load. [Chunk workload evidence](research/archive/nov-2026-receipts.md#stock-dedicated-chunk-workload) does not establish a GA2 speedup or stall-free flight.

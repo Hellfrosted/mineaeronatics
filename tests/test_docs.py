@@ -11,6 +11,7 @@ LIVING = (
     "README.md",
     "CHANGELOG.md",
     "docs/release-snapshot.md",
+    "docs/work-order.md",
     "research/README.md",
     "defaultconfigs/README.md",
     "side-overrides/README.md",
@@ -69,6 +70,14 @@ PINNED = {
     "README.md": ["mineaeronatics"],
     "CHANGELOG.md": ["changelog"],
     "docs/release-snapshot.md": ["first-frozen-010", "private-archive-receipts"],
+    "docs/work-order.md": [
+        "canonical-work-order-checklist",
+        "p0-owner-workstation-decisions-and-playtests",
+        "p1-pack-correctness-gameplay-risks-runtime",
+        "p2-audits-warnings-config-and-log-follow-ups",
+        "p3-distribution-release-gate-blocked",
+        "p4-deferred-productcandidate-items",
+    ],
     "research/README.md": ["research-and-test-evidence"],
 }
 PUBLIC_TOOLS = frozenset(
