@@ -1,5 +1,16 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-75 Spelunkery override restoration):**
+  Restored 111 missing Spelunkery 0.4.5 `spelunkery:overrides/*` source files
+  (43 loot, 42 Create recipe, 26 worldgen; copied byte-identical from the
+  pinned JAR) into `minea-recipe-fixes`; updated the copied-override notice to
+  LGPLv3 provenance. Rebuilt pair/ZIP; fresh `Done (73.753s)` / restart `Done
+  (30.967s)` clean boots with Spelunkery warnings/failures 111 → 0, loot
+  errors 0, Continuum recipe errors 0, 25 DFC compiles each, no
+  `cache/c2me-dfc`. Remaining Every Compat/GeckoLib/CBC Going Ballistic/
+  Railways items stay open upstream/advisory in W-75.
+  [Receipt](research/archive/dec-2026-audits.md#w75-spelunkery-overrides-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-75 stray mod-data fixes):** Filtered four
   stray broken loot tables (`arcon`, `beyonddimensions`, `create_continuum`
   and a corrected `createtreadmill` replacement) and repaired two malformed

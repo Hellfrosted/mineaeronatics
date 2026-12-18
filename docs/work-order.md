@@ -300,16 +300,20 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   errors 1054 → 8. Remaining upstream/advisory notes and 4 stray broken tables
   split to W-75. Evidence:
   [optional loot overrides and W-56 triage](../research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18).
-- [ ] **W-75 Remaining W-56 upstream/advisory data issues** — the 4 stray
-  broken loot tables and 2 malformed Create: Continuum recipes were resolved
-  locally in 2026-12-18 overrides (fresh/restart loot errors 8 → 0, Continuum
-  recipe errors 8 → 0). Remaining upstream/advisory items: Every Compat 8
-  missing Dawn of Time recipe templates, Spelunkery 111 `spelunkery:overrides/*`
-  failures, GeckoLib malformed animations (Born in Chaos/Theurgy/Mowzie's),
+- [ ] **W-75 Remaining W-56 upstream/advisory data issues** — locally resolved
+  the 4 stray broken loot tables and 2 malformed Create: Continuum recipes
+  (loot errors 8 → 0, Continuum recipe errors 8 → 0) and restored Spelunkery
+  0.4.5's 111 missing `spelunkery:overrides/*` source files from its pinned
+  JAR data (Spelunkery warnings 111 → 0; Moonlight generated pack 8.553 ms
+  fresh / 8.926 ms restart; upstream #419/#423 remain open). Remaining
+  upstream/advisory items: Every Compat 8 missing Dawn of Time recipe
+  templates, GeckoLib malformed animations (Born in Chaos/Theurgy/Mowzie's),
   CBC Going Ballistic 395 log lines/boot, Railways two uppercase dead assets;
   NotEnoughTrials guarded provider refs remain runtime-safe with 0 log errors.
   Evidence:
-  [stray mod-data overrides and W-75 notes](../research/archive/dec-2026-audits.md#w75-stray-mod-data-fixes-2026-12-18).
+  [stray mod-data overrides](../research/archive/dec-2026-audits.md#w75-stray-mod-data-fixes-2026-12-18)
+  and
+  [Spelunkery override-source restoration](../research/archive/dec-2026-audits.md#w75-spelunkery-overrides-2026-12-18).
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
 - [x] **W-58 Review source code for all remaining hotspot mods** from the

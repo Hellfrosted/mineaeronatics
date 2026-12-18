@@ -2371,3 +2371,84 @@ NotEnoughTrials remains runtime-safe. Receipt:
   Every Compat template errors 8; Spelunkery override failures 111; CBC Going
   Ballistic lines 395. These remain open upstream/advisory items; no further
   pack change applied.
+
+
+<!-- added 2026-12-18: W-75 Spelunkery override-source restoration -->
+
+<a id="w75-spelunkery-overrides-2026-12-18"></a>
+## Spelunkery override-source restoration (W-75, 2026-12-18)
+
+Status: resolved Spelunkery 0.4.5's 111 `spelunkery:overrides/*` warnings by
+restoring the missing override-source files from the mod's own pinned JAR data
+resources into `minea-recipe-fixes`; fresh/restart dedicated boots now log
+**0** Spelunkery override failures and Moonlight reports successful
+`spelunkery:generated_pack` generation. Upstream issues
+[#419](https://github.com/Silversmith-Mods/Spelunkery/issues/419) (open;
+still reproduced on 0.4.5) and
+[#423](https://github.com/Silversmith-Mods/Spelunkery/issues/423) (open,
+Create recipe compatibility) remain upstream; this local data restoration
+avoids both on the pinned jar. Receipt: `/var/opencode-tmp/receipt-w75b.md`.
+
+### Root cause and local fix
+
+- Pinned `spelunkery-1.21.1-0.4.5-neoforge.jar` has zero entries matching
+  `data/spelunkery/overrides/`, while `ModLootOverrides` in the same JAR reads
+  `spelunkery:overrides/...` sources and copies them to target namespaces via
+  Moonlight (`ResourceSink.addJson`). Every lookup therefore threw
+  `NoSuchElementException: No value present`, producing 111 WARN lines per
+  boot in the current pack (127 in the fuller upstream report with more
+  optional mods installed). The JAR's own direct data resources (43 loot
+  tables, 42 Create recipes, 26 worldgen feature files) contain the intended
+  JSON payloads.
+- Added 111 byte-identical copies under
+  `overrides/openloader/minea-recipe-fixes/data/spelunkery/overrides/` at the
+  exact source paths `ModLootOverrides` requests, mapped from the pinned JAR:
+  - `overrides/recipe/{crushing,splashing}/*.json` copied from
+    `data/create/recipes/{crushing,splashing}/*.json` in the 0.4.5 JAR
+    (plural `recipes`); Moonlight's `ResType.RECIPES` emits `recipe/%s.json`
+    (singular), so the dynamic pack supplies Create recipes at the correct
+    1.21.1 path.
+  - `overrides/loot_table/*.json` and `overrides/loot_table/create/*.json`
+    copied from the matching `data/<namespace>/loot_table/blocks/*.json`.
+  - `overrides/worldgen/{configured_feature,placed_feature}/*.json` (and
+    `configured_feature/create/zinc_ore.json`) copied from the matching
+    `data/<namespace>/worldgen/...` resources.
+  - No JSON content was edited; total copied payload 151,043 bytes
+    (43 loot, 42 recipe, 26 worldgen files). The private witness mirror and
+    `pakku/full-source/overrides.sha256` (332 → 446 entries) were synced.
+- Updated `licenses/OVERRIDE-NOTICES.md` (now 21,671 bytes, SHA-256
+  `5dec44b468c978421463036cebd01c09718c89dc5c39127a8acfbc0e90694574`) and its
+  private `mineaeronatics-licenses` mirror: current tracked override count
+  310 → 424 (342 in `minea-recipe-fixes`), and added a Spelunkery notice
+  (JAR metadata `LGPLv3`, Modrinth `LGPL-3.0-only`, upstream LICENSE at
+  `3e7ad9f` links to preserved [LGPL-3.0.txt](../../licenses/LGPL-3.0.txt)).
+  Private inclusion only; reuse/distribution review remains under W-74 and
+  the distribution gate stays blocked.
+- Rebuilt artifact set `/var/opencode-tmp/w75b-20261218/`:
+  - `pair/client.mrpack` 48,873,765 bytes SHA-256
+    `4359bff6fce643e60596f6ab645104dac5c2ff8d8fa6105b7a8c77d45feb09a6`
+  - `pair/server.mrpack` 48,851,336 bytes SHA-256
+    `0828602034cdace20c2b08285ffc74c9c264ec566e2ef0bf74623a8eda3080b2`
+  - `server.zip` 1,734,865,804 bytes (598 server mods, 1,146 entries,
+    including all 111 `data/spelunkery/overrides/*.json` files) SHA-256
+    `aa5a8706f706882c383ef1339a66419846c10f09406504f86631b46a30789e03`
+
+### Verification
+
+- Fresh extracted test copy: launch `2026-12-18T07:06:04Z` -> `Done
+  (73.753s)` at `07:09:11Z`; restart: `07:09:28Z` -> `Done (30.967s)` at
+  `07:11:56Z`; both clean stop exit 0 (`stopping=yes`, `chunks_saved=yes`),
+  Tailcraft ready, 25 DFC compiles each, no `cache/c2me-dfc`.
+- Fresh log metrics before → after this change: Spelunkery override failures
+  **111 → 0**, Spelunkery ERROR/WARN lines **111 → 0**; loot parse errors 0;
+  Create: Continuum recipe errors 0. Restart also has 0 Spelunkery failures
+  and 0 Spelunkery ERROR/WARN lines.
+- Both fresh and restart logs contain `Regenerating Dynamic SERVER_DATA
+  Resources Provider [spelunkery:generated_pack]` followed by `Generated
+  runtime SERVER_DATA for pack spelunkery:generated_pack` (8.553 ms fresh,
+  8.926 ms restart), confirming the 111 restored sources were processed without
+  warnings.
+- Remaining W-75 counts on fresh boot: NotEnoughTrials ERROR/WARN 0; Every
+  Compat Dawn of Time recipe-template errors 8; CBC Going Ballistic lines 395;
+  GeckoLib client-animation and Railways uppercase dead-asset notes unchanged
+  (advisory/upstream candidates).
