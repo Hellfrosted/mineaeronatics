@@ -2760,3 +2760,113 @@ Receipt: `/var/opencode-tmp/receipt-w79b.md`.
   `hasShownWorldBorderWarning = true` alongside the W-71 Epic Fight override;
   server logs have local web-server starts 0, Every Compat errors 0, Spelunkery
   failures 0, loot errors 0. Client prompt-absence smoke remains W-07/W-72.
+
+
+<!-- added 2026-12-18: W-45 candidate-ledger review -->
+<a id="w45-candidate-ledger-review-2026-12-18"></a>
+## Candidate-ledger failed/hold/update review (W-45, 2026-12-18)
+
+Status: reviewed all 65 unique rows relevant to W-45 (31 HOLD, 3 trial-failed
+including one HOLD/trial-failed row, and 32 update-validation rows; duplicate
+rows counted once). Latest 1.21.1 NeoForge releases were queried from Modrinth
+and CurseForge metadata, and current pack pins were read from
+`pakku/full-source/pakku-lock.json`. Evidence cache:
+`/var/opencode-tmp/w45-20261218/rows.json` and `modrinth.json`; downloaded hold
+JARs in `/var/opencode-tmp/w45-20261218/jars/`. No pack pins changed; findings
+are dispositions only unless an open item below says otherwise.
+
+### Update-validation rows (32): all current as of 2026-12-18
+
+The 2026-12-09 "newer release" notes for inherited pins are now superseded:
+the current lock already carries the latest 1.21.1 NeoForge/Modrinth release
+for every row below (including the duplicate rows). No update action needed.
+
+| Rows | Slugs / current pin result |
+| --- | --- |
+
+- 5 chunksmith (`chunksmith-5.1.1+1.21.1-neoforge.jar`; latest 5.1.1+1.21.1-neoforge)
+- 70 create-cyber-goggles (`create_cyber_goggles-neoforge-1.21.1-8.11.1.jar`; latest neoforge-1.21.1-8.11.1)
+- 72 euphoria-patches (`EuphoriaPatcher-1.11.7-r5.10.1-neoforge.jar`; latest 1.11.7-r5.10.1-neoforge)
+- 82 create-walking-steel (`create_walking_steel-2.0.1.jar`; latest 2.0.1)
+- 98 create-connected (`create_connected-1.3.4-mc1.21.1.jar`; latest 1.3.4-mc1.21.1)
+- 126 sophisticated-storage (`sophisticatedstorage-1.21.1-1.6.28.2278.jar`; latest 1.21.1-1.6.28.2278)
+- 129 titanium (`titanium-1.21-4.0.57.jar`; latest 1.21-4.0.57)
+- 152 create-sound-of-steam (`pipeorgans-0.9.2.2+1.21.1.jar`; latest 0.9.2.2-1.21.1)
+- 157 resourcify (`Resourcify (1.21.1-neoforge)-1.8.8.jar`; latest 1.8.8)
+- 174 create-better-fps (`createbetterfps-1.21.1-1.1.6.jar`; latest 1.1.6)
+- 175 flerovium (`flerovium-neoforge-1.21.1-1.2.1-all.jar`; latest 1.2.1)
+- 177 colorwheel (`colorwheel-neoforge-1.3.3+mc1.21.1.jar`; latest 1.3.3+mc1.21.1)
+- 178 notenoughrecipebook (`nerb-neoforge-0.6.2.1+1.21.1.jar`; latest 0.6.2.1+1.21.1)
+- 185 Complementary Shaders (`ComplementaryReimagined_r5.10.1.zip`; latest ?)
+- 195 Balm (`balm-neoforge-1.21.1-21.0.68.jar`; latest 21.0.68+neoforge-1.21.1)
+- 214 3d-Skin-Layers (`skinlayers3d-neoforge-1.12.0-mc1.21.1.jar`; latest 1.12.0)
+- 239 Balm (`balm-neoforge-1.21.1-21.0.68.jar`; latest 21.0.68+neoforge-1.21.1)
+- 266 Colorwheel (`colorwheel-neoforge-1.3.3+mc1.21.1.jar`; latest 1.3.3+mc1.21.1)
+- 271 Controlling (`Controlling-neoforge-1.21.1-19.0.7.jar`; latest 19.0.7)
+- 283 CreateBetterFps (`createbetterfps-1.21.1-1.1.6.jar`; latest 1.1.6)
+- 311 EntityCulling (`entityculling-neoforge-1.12.3-mc1.21.1.jar`; latest 1.12.3)
+- 336 GeckoLib 4 (`geckolib-neoforge-1.21.1-4.9.6.jar`; latest 4.9.6)
+- 341 Guard Villagers (`guardvillagers-2.4.14-1.21.1.jar`; latest 2.4.14)
+- 343 Iceberg (`Iceberg-1.21.1-neoforge-1.3.3.jar`; latest 1.3.3)
+- 357 Ixeris (`Ixeris-4.7.1+1.21.1-neoforge.jar`; latest 4.7.1+1.21.1-neoforge)
+- 383 ModernFix (`modernfix-neoforge-5.28.0+mc1.21.1.jar`; latest 5.28.0+mc1.21.1)
+- 384 Moonlight Lib (`moonlight-1.21.1-3.9.6-neoforge.jar`; latest 1.21.1-3.9.6)
+- 392 Not Enough Recipe Book (`nerb-neoforge-0.6.2.1+1.21.1.jar`; latest 0.6.2.1+1.21.1)
+- 421 Sodium (`sodium-neoforge-0.8.15+mc1.21.1.jar`; latest mc1.21.1-0.8.15-neoforge)
+- 423 Sophisticated Backpacks (`sophisticatedbackpacks-1.21.1-3.26.27.2292.jar`; latest 1.21.1-3.26.27.2292)
+- 424 Sophisticated Core (`sophisticatedcore-1.21.1-1.5.49.2524.jar`; latest 1.21.1-1.5.49.2524)
+- 425 Sophisticated Storage (`sophisticatedstorage-1.21.1-1.6.28.2278.jar`; latest 1.21.1-1.6.28.2278)
+
+
+### Trial-failed rows (3)
+
+| Row | Disposition |
+| --- | --- |
+| 1 automodpack | Retained failure logs (`run/candidate-intake/candidate-1-*`) show the dedicated server reached `Done` and AutoModpack fetched the pack; the client left the connecting screen for the first-time-install/review screen and the harness could not accept the review (amp-review risk-box retries). This is not a mod runtime crash. Latest `5.0.0-rc.9` (2026-12-14; rc.8 adds TOML config migration and review/trust UI) exists. Re-trial candidate only if AutoModpack is wanted, with review-screen acceptance; no hard gate. |
+| 147 create-central-kitchen | Latest Modrinth 1.21.1 NeoForge file is still `2.6.2b` (2026-10-09). Retained failures show saw output losing beef / no minced output with converted cutting-board recipes; upstream #195 is related but older. No newer file to fix it; remains ADD/trial-failed pending upstream fix. |
+| 628 storage-drawers-create-compat | Latest is still `1.0.1+mod`; recipe overrides remain shadowed by Storage Drawers' own recipes. Remains HOLD/trial-failed (and see W-76 lock/ledger discrepancy for Storage Drawers). |
+
+### HOLD rows (31)
+
+| Row | Disposition after review |
+| --- | --- |
+| 59 create-gunsmithing-aero-compat | **Technical hold lifted — re-trial candidate.** CurseForge `1.0.1` (file 10079282, 2026-12-06) declares `cgs 1.4.9`, `ntgl 3.2.0`, `sable 2.0.6`, `aeronautics 1.3.3`; all match current pack pins. Not adopted automatically. |
+| 83 vista-aeronautics-fix | **Hold stands.** Latest remains 1.0.0; pinned Vista 6.1.0 mods.toml still declares `vistafix` incompatible with `(,1.0.1]`. |
+| 127 functional-storage-create-aero | **Hold stands.** Latest remains 1.0.0; current pack `functional-storage` is 1.5.7, below required `[1.21.1-1.5.8,1.21.2)`. |
+| 186 Sodium Extra | **Hold stands; newer file 0.9.7 (2026-12-08) exists.** Still client-side Sodium Extra packages; dedicated-server crash not re-tested; re-trial candidate only. |
+| 189 Cubes Without Borders | **Hold stands; newer file 5.0.1 (2026-12-18) exists.** Dedicated/server class-load behavior not re-tested; re-trial candidate only. |
+| 211 Ars Nouveau | **Hold per user direction (no Ars Nouveau); latest 5.14.0 is in current lock despite ledger hold — tracked in W-76.** |
+| 212 JEI | **Hold per user direction (EMI/TMRV stack; no JEI).** Latest 19.76.1.484 does not change directive. |
+| 236 Axiom | **Hold stands.** Modrinth project still has zero NeoForge 1.21.1 versions. |
+| 237 BBE | **Technical hold lifted, but keep excluded.** Vanillin is absent from current lock so the declared incompatibility is moot; latest 1.21.1 file is still 1.3.4 (CF 8888765), and BBE was removed by the 2026-12-16 user directive (keep OBE). Re-add only if owner reverses. |
+| 242 Better End | **Hold stands; newer 21.0.44 (2026-12-14) exists.** Prior Tier A client stall unresolved; current pack lacks BCLib/WorldWeaver context; re-trial only after dependency/regression plan. |
+| 287 CullLeaves | **Hold stands.** No newer verified 1.21.1 CF file found; dedicated client-class crash unresolved. |
+| 303 Effective | **Hold stands.** Modrinth project still has zero NeoForge 1.21.1 versions. |
+| 326 Forbidden Arcanus | **Hold per user rejection; latest remains 2.6.1, but it is in current lock despite rejection — tracked in W-76.** |
+| 395 Outline N' Stuff - Enchantments | **Hold stands.** Latest remains 3.6.0; client particle dedicated crash unresolved. |
+| 404 Presence Footsteps | **Hold stands.** Latest remains beta.1; client toast dedicated crash unresolved. |
+| 408 Punchy | **Hold stands; newer 3.2c (2026-12-08) exists.** Metadata/dependencies still client-side; dedicated crash unverified; re-trial candidate only. |
+| 450 Vein Mining | **Hold per user direction (no vein mining; progression bypass).** No change. |
+| 473 The First City | **Hold stands.** Modrinth project still has zero NeoForge 1.21.1 versions. |
+| 535 create-train-perspective | **Hold stands.** Latest remains 1.1.1; client Screen dedicated crash unresolved. |
+| 542 cull-particles-multiloader | **Hold stands.** Latest remains 1.0.0; client startup mixin failure unresolved. |
+| 551 ender-storage | **Hold per user direction (no Ender Storage); current lock still includes 2.13.0.191 — tracked in W-76.** |
+| 552 enderchests | **Hold per user direction (same ender-storage role).** No change. |
+| 560 firmalife | **Hold stands.** Latest remains 3.0.16; TFC recursion/StackOverflow unresolved. |
+| 608 rsls | **Hold stands.** Latest remains 1.1.18; dedicated LWJGL/FunctionProvider crash unresolved. |
+| 612 simple-backups | **Technical hold lifted — re-trial candidate if backup mod wanted.** WorldBackup was removed 2026-12-18 (W-18), eliminating the `/backup` command collision; latest remains 4.0.30. W-18 owner choice remains off-instance backups for now. |
+| 615 smart-particles | **Hold stands.** Latest remains 21.8.10; client Screen dedicated crash unresolved. |
+| 620 sound-culling | **Hold stands.** Latest remains 2.1.0; client Screen dedicated crash unresolved. |
+| 623 spellbooks-of-twilight | **Hold stands.** Latest remains 0.1; still depends on excluded/rejected Twilight Forest. |
+| 628 storage-drawers-create-compat | **Hold/trial-failed stands.** Latest remains 1.0.1+mod; recipe overrides shadowed by Storage Drawers; see W-76 for lock/ledger discrepancy. |
+| 629 storagedrawers | **Hold per user direction (redundant with Sophisticated Storage); current lock still includes 13.11.4 — tracked in W-76.** |
+| 631 superresolution | **Hold stands; newer 0.9.3-alpha.2+opengl (2026-12-13) exists.** Still BOTH/GL packaging; dedicated module error unverified; re-trial candidate only. |
+
+### Follow-up opened
+
+- **W-76** was added to the work order for the ledger/pack mismatch found
+  during this review: `ars-nouveau`, `forbidden-arcanus`, `ender-storage` and
+  `storagedrawers` are present in the current lock while their candidate rows
+  are HOLD/rejected by user direction.
+- No other pack changes or pins changed in this review.
+

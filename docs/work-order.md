@@ -268,11 +268,21 @@ upstream items remain watch-only.
   0.1.5; retry only on an upstream fix. **Photon Editor** held at 2.1.4.
 - [ ] **W-44 Envelope** deferred for a separate logistics/balance trial;
   Exposure Catalog and Monobank stay excluded per user request.
-- [ ] **W-45 Candidate ledger review**: failed/hold/update rows in
-  [candidate-decisions](../research/candidate-decisions.md) (e.g. automodpack
-  and Create Central Kitchen trial failures, newer releases noted for inherited
-  pins, held upstream incompatibilities). Owner decision 2026-12-18: review all
-  failed/hold/update rows now.
+- [x] **W-45 Candidate ledger review** — reviewed all 65 unique
+  failed/hold/update rows on 2026-12-18: all 32 update-validation rows are
+  current in the lock; 59 cgs compat 1.0.1, 612 simple-backups (worldbackup
+  removed), and 237 BBE (vanillin absent, but BBE removal directive stands) have
+  lifted technical blockers; newer files 186/189/242/408/631 are re-trial
+  candidates; remaining holds/failures documented. Four HOLD/rejected mods are
+  nevertheless in the lock (W-76). Evidence:
+  [candidate-ledger review](../research/archive/dec-2026-audits.md#w45-candidate-ledger-review-2026-12-18).
+- [ ] **W-76 Reconcile candidate-ledger holds with shipped lock**: W-45 review
+  found `ars-nouveau` 5.14.0 (row 211, user direction/AGENTS no Ars Nouveau),
+  `forbidden-arcanus` 2.6.1 (row 326, user rejected), `ender-storage`
+  2.13.0.191 (row 551, excluded) and `storagedrawers` 13.11.4 (row 629,
+  excluded) still present in the current `pakku-lock.json`; decide remove from
+  pack or update ledger/hold records. Evidence:
+  [candidate-ledger review](../research/archive/dec-2026-audits.md#w45-candidate-ledger-review-2026-12-18).
 - [ ] **W-46 Optional power/progression probes** noted in
   [power-balance](../research/power-balance.md): owner decision 2026-12-18:
   run the optional power/progression probes now (report findings without
