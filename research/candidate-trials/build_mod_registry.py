@@ -75,7 +75,7 @@ CAT_OVERRIDE = {
     "alltheleaks-1.1.16-1.21.1-neoforge.jar": "Performance",
     "generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar": "Performance",
     "createsky-0.1.2.jar": "World Generation",
-    "mineaero-shipregistry-shim-1.0.0.jar": "Compatibility & Patches",
+    "mineaero_core-0.1.0.jar": "World Generation",
     "ftb-library-neoforge-2101.1.41.jar": "Libraries & Core",
 }
 # Main mods that are never subcategorized under another mod: slug -> display name.
@@ -105,7 +105,6 @@ PARENT_OVERRIDE = {  # filename -> parent display name
     "planetary_expansion-1.0.5.1.jar": "Create Aeronautics",
     "ponderjs-neoforge-1.21.1-2.4.0.jar": "KubeJS",
     "kubejstweaks-1.0.7.jar": "KubeJS",
-    "mineaero-shipregistry-shim-1.0.0.jar": "Create Aeronautics",
     "create-easy-schematics-1.0.0.jar": "",
     "exposure_polaroid-neoforge-1.21.1-1.1.6.jar": "Exposure",
     "chalk-chars-1.0.1.jar": "Chalk",
@@ -244,6 +243,20 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         detail="user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)",
         file="rechiseled-1.3.0-neoforge-mc1.21.jar",
     ),
+    "mineaero-shipregistry-shim": dict(
+        category="Compatibility & Patches",
+        parent_mod="Create Aeronautics",
+        name="mineaero-shipregistry-shim-1.0.0.jar",
+        slug="mineaero-shipregistry-shim",
+        project_id="",
+        source="local",
+        version_pin="",
+        side="BOTH",
+        in_pack="no",
+        status="removed",
+        detail="2026-12-14: dropped dangling shim pin (requires removed shipregistry)",
+        file="mineaero-shipregistry-shim-1.0.0.jar",
+    ),
 }
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
     "electroenergetics-1.21.1-1.1.4.jar": "direct add 2026-12-13",
@@ -282,12 +295,6 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
     "gla-1.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
     "slipstream-1.21.1-neoforge-0.2.0.jar": "direct add 2026-12-16 (user request: optional macOS client)",
-}
-EMBEDDED = {
-    "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar",
-    "mods/mineaero-shipregistry-shim-1.0.0.jar",
-    "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar",
-    "mods/tailcraft-0.1.0-neoforge.1.21.1.jar",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {
@@ -389,6 +396,31 @@ def side_from_reported(s):
     if ok(c) and ok(sv):
         return "BOTH"
     return "CLIENT" if ok(c) else ("SERVER" if ok(sv) else "")
+
+
+def export_pin(ref):
+    """Derive current source/version pin from an export-pins.json external ref URL."""
+    url = ref["downloads"][0]
+    parsed = urllib.parse.urlparse(url)
+    host = parsed.netloc
+    parts = [urllib.parse.unquote(p) for p in parsed.path.strip("/").split("/")]
+    if "forgecdn.net" in host and "files" in parts:
+        i = parts.index("files")
+        if i + 2 < len(parts):
+            return "curseforge", "CF " + parts[i + 1] + parts[i + 2].zfill(3)
+    if "github.com" in host and "download" in parts:
+        i = parts.index("download")
+        if i + 1 < len(parts):
+            return "github", "GH " + parts[i + 1]
+    if "modrinth.com" in host and "versions" in parts:
+        i = parts.index("versions")
+        if i + 1 < len(parts):
+            return "modrinth", parts[i + 1]
+    if "github.com" in host:
+        return "github", ""
+    if "maven" in host:
+        return "maven", ""
+    return "curseforge", ""
 
 
 def category_of(rec, mr):
@@ -516,6 +548,7 @@ def main():
     # Modrinth metadata for every MR project id we know
     mr_ids = {pid for pid in by_id if pid and not pid.startswith("__")}
     mr_ids |= {p["id"]["modrinth"] for p in lock["projects"]}
+    mr_ids |= {d["project_id"] for d in REMOVED_EXTRA.values() if d.get("project_id")}
     mr = fetch_projects(sorted(mr_ids))
 
     def attach_mr(r):
@@ -557,33 +590,33 @@ def main():
 
     def by_stem(fn):
         stem = fn_stem(fn)
-        hits = [v for k, v in by_file.items() if fn_stem(k) == stem]
-        return hits[0] if len(hits) == 1 else None
+        hits = {id(v): v for k, v in by_file.items() if fn_stem(k) == stem}
+        return next(iter(hits.values())) if len(hits) == 1 else None
 
     # overlay export pins (external + embedded)
     for ref in exp["external_refs"]:
         fn = Path(ref["path"]).name
+        src, pin = export_pin(ref)
         r = by_file.get(fn.lower()) or by_stem(fn)
         if r is None:
-            host = ref["downloads"][0]
-            src = (
-                "github" if "github.com" in host else ("maven" if "maven" in host else "curseforge")
-            )
             r = rec()
             r.update(
                 name=fn,
                 slug=re.sub(r"-\d.*$", "", fn),
-                file=fn,
                 source=src,
                 project_id=ref["downloads"][0].split("/")[-2] if src == "curseforge" else "",
-                version_pin="",
                 side=ref["side"],
             )
             r["status"] = "in-pack"
             r["detail"] = "external pin (export-pins.json)"
             if fn in DIRECT_FILES:
                 r["detail"] = DIRECT_FILES[fn] + "; external pin"
-            by_file[fn.lower()] = r
+        if src:
+            r["source"] = src
+        r["file"] = fn
+        if pin:
+            r["version_pin"] = pin
+        by_file[fn.lower()] = r
         r["in_pack"] = "yes"
         r["side"] = ref["side"]
         if r["status"] in ("trial-passed", "pending", "inherited", ""):
@@ -591,23 +624,28 @@ def main():
         if fn in DIRECT_FILES and r["status"] == "in-pack" and "direct add" not in r["detail"]:
             r["detail"] = (r["detail"] + "; " if r["detail"] else "") + DIRECT_FILES[fn]
         attach_mr(r)
-    for path in EMBEDDED:
+    for path in exp["embedded"]:
         fn = Path(path).name
         r = by_file.get(fn.lower()) or by_stem(fn)
         if r is None and fn.startswith("alternate_current"):
             r = by_slug.get(compact("alternate-current"))
         if r is None and fn.startswith("tailcraft-"):
             r = rec()
-            r.update(name="Tailcraft", slug="tailcraft", file=fn, source="local", side="BOTH")
+            r.update(name="Tailcraft", slug="tailcraft", source="local", side="BOTH")
             r["status"] = "in-pack"
             r["detail"] = "embedded JAR (export-pins.json); local source build"
-            by_file[fn.lower()] = r
+        elif r is None and fn.startswith("mineaero_core-"):
+            r = rec()
+            r.update(name="mineaero-core", slug="mineaero-core", source="local", side="BOTH")
+            r["status"] = "in-pack"
+            r["detail"] = "embedded JAR (export-pins.json); local source build"
         elif r is None:
             r = rec()
-            r.update(name=fn, file=fn, source="local", side="BOTH")
+            r.update(name=fn, source="local", side="BOTH")
             r["status"] = "in-pack"
             r["detail"] = "embedded JAR (export-pins.json)"
-            by_file[fn.lower()] = r
+        r["file"] = fn
+        by_file[fn.lower()] = r
         r["in_pack"] = "yes"
         if r["status"] in ("trial-passed", "pending", ""):
             r["status"] = "in-pack"
@@ -625,7 +663,8 @@ def main():
             r = rec()
             r.update(data)
             by_slug[compact(slug)] = r
-            by_id[r["project_id"]] = r
+            if r["project_id"]:
+                by_id[r["project_id"]] = r
             by_file[r["file"].lower()] = r
 
     # removed overrides
@@ -692,7 +731,10 @@ def main():
     pack_files |= {Path(r["path"]).name.lower() for r in exp["external_refs"]}
     pack_files |= {Path(p).name.lower() for p in exp["embedded"]}
     have_files = {(r.get("file") or "").lower() for r in rows.values() if r["in_pack"] == "yes"}
-    print("pack files not represented:", sorted(pack_files - have_files))
+    missing = sorted(pack_files - have_files)
+    extra = sorted(have_files - pack_files)
+    print("pack files not represented:", missing)
+    print("pack rows not in pack files:", extra)
     expected = len(lock["projects"]) + len(exp["external_refs"]) + len(exp["embedded"])
     print(f"registry rows: {len(out)}  pack rows: {len(pack)}  expected pack: {expected}")
     from collections import Counter
@@ -700,6 +742,8 @@ def main():
     print("categories:", Counter(r["category"] for r in out))
     print("pack categories:", Counter(r["category"] for r in pack))
     print("statuses:", Counter(r["status"] for r in out))
+    assert not missing, f"pack files not represented: {missing}"
+    assert not extra, f"pack rows not in pack files: {extra}"
     assert len(pack) == expected, f"pack count mismatch {len(pack)} != {expected}"
     with open(RESEARCH / "mod-registry.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fields)

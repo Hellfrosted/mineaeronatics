@@ -188,11 +188,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   removed jars to `build_mod_registry.py` (`REMOVED` / `REMOVED_SLUG` /
   `SLUG_ALIAS`) and regenerated `mod-registry.csv` and `pack-mods.csv`;
   registry shows 63 removed and pack-mods has 645 rows (matches expected).
-- [ ] **W-51 Reconcile 16 pack files not represented by the mod-registry
-  generator** (mostly version bumps and direct/external pins such as
-  `sta-0.7.1.jar`, `toomanyrecipeviewers-0.9.4-mc.21.1.jar`, Thaumaturge,
-  Mecanum Wheels, Aerowarptics); map or pin them in the generator inputs so
-  ledger rows match the current lock.
+- [x] **W-51 Reconcile 16 pack files not represented by the mod-registry
+  generator** — generator now derives external pins/files from
+  `export-pins.json` URLs, drives embedded rows from the current embedded pins
+  (adds `mineaero-core`, retires the dropped shipregistry shim), and asserts no
+  missing or phantom pack rows; regenerated CSVs show 792 registry rows and
+  645 pack rows matching the 645 expected pack files. Evidence and the 16-file
+  pin map: [W-51 reconciliation](../research/archive/dec-2026-audits.md#w-51-mod-registry-reconciliation-2026-12-17).
 - [x] **W-52 Apply clear data-pack fixes in `minea-recipe-fixes`** — Bountiful
   Fares rice milling schema, 14 IDA map icons lowercased, and five advancement
   parents fixed; verified clean fresh/restart boots with those log errors at 0.

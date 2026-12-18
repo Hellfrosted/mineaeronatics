@@ -1917,3 +1917,64 @@ MoreCulling/QoL-trio removals and STA 0.7.1.
 - **Geology:** the earlier "~21 s Geology/Tectonic" combines ~13.5 s Geology
   custom sampler self + ~11 s wrapped vanilla noise under Geology; Tectonic's
   Java cost is <0.5 s, with its density data costing via C2ME DFC.
+
+## W-51 mod-registry reconciliation — 2026-12-17
+
+Reconciled the 16 pack files the generator reported as `pack_files - have_files`
+after the 39-mod 2026-12-15 update and embedded-pin changes. All sixteen now map
+to a single current pack row with no phantom pack rows.
+
+Generator changes in `research/candidate-trials/build_mod_registry.py`:
+
+- External overlay derives current `source`/`version_pin` from each
+  `export-pins.json` download URL (`CF <folder><3-digit file>` for
+  edge.forgecdn.net, `GH <tag>` for GitHub releases, version id for Modrinth
+  CDN), and updates the matched row's `file` and pin instead of keeping the
+  old queue/manifest file and pin.
+- Embedded overlay iterates `export-pins.json` `embedded` directly (removing
+  the stale hardcoded `EMBEDDED` set), updates the matched `file`, adds
+  `mineaero-core` (World Generation, local embedded source build), and moves
+  the dropped `mineaero-shipregistry-shim` to removed history in
+  `REMOVED_EXTRA`.
+- `by_stem` deduplicates row objects, and the Modrinth metadata fetch includes
+  `REMOVED_EXTRA` project ids so historical removal rows keep their categories.
+- Regeneration now asserts both `pack files not represented` and
+  `pack rows not in pack files` are empty.
+
+The sixteen reconciled files and their current pins:
+
+| Pack file | Registry row | Pin |
+| --- | --- | --- |
+| `aerowarptics-1.4.0.jar` | create-aerowarptics (row 49) | CF 9953657 |
+| `alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` | Alternate Current (row 222) | embedded (row pin PCNyL6v4) |
+| `boids-1.21.1-NeoForge-2.0.0.jar` | Boids (row 252) | CF 9966272 |
+| `casters_gauntlet-1.21.1-1.3.0.jar` | thaumaturge-casters-gauntlet (row 112) | CF 9817629 |
+| `cbcaeronauticsmissiles-0.2.1.jar` | create-simulated-missiles-create-aeronautics (row 46) | CF 10098316 |
+| `ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar` | Extreme Sound Muffler (row 193) | CF 10188149 |
+| `MecanumWheels-1.21.1-1.0.2.jar` | aeronautics-mecanumwheels (row 119) | CF 9373137 |
+| `mineaero_core-0.1.0.jar` | mineaero-core (new) | embedded local build |
+| `SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar` | skylands-neoforge-port (row 80) | CF 10218974 |
+| `sta-0.7.1.jar` | Create: Split the Atom (row 669) | CF 10309927 |
+| `thaumaturge-1.21.1-NeoForge-1.1.1.jar` | thaumaturge (row 110) | CF 9815157 |
+| `thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar` | thaumaturge-additions (row 115) | GH v1.2.5-NeoForge-1.21.1 |
+| `ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar` | thaumaturge-optimization (row 116) | CF 10342544 |
+| `thaumic_aeronautics-1.21.1-1.1.0.jar` | thaumic-aeronautics (row 109) | CF 10156669 |
+| `toomanyrecipeviewers-0.9.4-mc.21.1.jar` | TooManyRecipeViewers (row 179) | CF 9600357 |
+| `VanillaBackportXNET-1.21-v2.0.jar` | vanilla-backport-x-not-enough-trials (row 169) | CF 9930873 |
+
+Regeneration from repo root with the venv Python printed:
+`pack files not represented: []`, `pack rows not in pack files: []`,
+`registry rows: 792  pack rows: 645  expected pack: 645` (statuses include 64
+removed; pack categories 284 Content / 123 QoL / 71 World Generation / 64
+Cosmetics & Visuals / 55 Libraries & Core / 42 Performance / 4 Compatibility &
+Patches / 2 Server & Admin). Existing external pins whose rows had blank or
+older pins (for example `thaumaturge_tinkerer`, `thaumic-bases-unofficial`,
+`Thaumaturge Tweaks`, `create_engines`, `srtg`) also gain their current
+`export-pins.json` pin/source in the same regeneration.
+
+Verification: regeneration succeeds with both assertions; `ruff`,
+`tools/validate-csvs.py`, `tools/audit-pakku.py --inventory`, and the 69-test
+unit suite pass. The full `tools/check.py` stops at `export pins and checksums`
+on a pre-existing CRLF-vs-LF checksum mismatch for two unrelated
+`minea-recipe-fixes` advancement files (`give_quest_trader_trade.json`,
+`wander_add_map.json`) from commit `444597f`; those were not changed here.
