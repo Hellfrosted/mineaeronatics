@@ -304,3 +304,22 @@ STA 0.7.1, so the mechanism evidence matters more than the exact totals.
   editor UI is never opened; lazy/cached initialization upstream would
   remove it. If the three dependents stay, keep; if not, LDLib2 removal is
   clean.
+
+## Source-verified correction (2026-12-17): SRTG hot path
+
+Checked against upstream source (github.com/sprezmods/sprezs-realistic-
+terrain-generator, commit d935979 = SRTG 1.0.2), not bytecode:
+
+- The entry point is `ModelEvent.ModifyBakingResult` →
+  `blockStateModels().replaceAll(NeoGroundModel::wrap)` in
+  `TerrainToolNeoForgeClient` (no `wrapAll` method exists; the earlier
+  bytecode-derived name was wrong).
+- Per state: `GroundQuads.kind(state)` → `stands(state)` →
+  `BuiltInRegistries.BLOCK.getKey(block).getPath()` +
+  `BUILT.stream().anyMatch(name::endsWith)` with 16 suffixes
+  (`_log, _wood, _stem, _hyphae, _planks, _stairs, _slab, _fence,
+  _fence_gate, _wall, _door, bricks, _wool, _concrete, _tiles,
+  cobblestone`) - the per-state path+16-suffix cost is confirmed exactly.
+- The 30.43s measurement and profile are unchanged. Filed upstream as
+  sprezmods/sprezs-realistic-terrain-generator#62 with the correction
+  comment.
