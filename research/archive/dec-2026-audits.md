@@ -3397,3 +3397,69 @@ activation in a Minecraft client remains W-42/W-07 workstation work. Receipt:
 - Live Minecraft client Sable UDP authentication, keepalive and snapshot
   traffic through the tunnel still require the W-42/W-07 workstation client
   test; helper-level verification does not establish in-game Sable behavior.
+
+<a id="w74-mineaero-core-license-2026-12-18"></a>
+## mineaero-core metadata changed to LGPL-3.0 (W-74, 2026-12-18)
+
+Status: applied the owner-approved W-74 decision to change the embedded
+`mineaero-core` module license metadata to match the repository root license.
+Only `META-INF/neoforge.mods.toml` changed in the rebuilt JAR; embedded pin,
+private/vendor copies, notices and pack archives were updated and fresh/restart
+dedicated boots passed. W-74 remains open for the other rights items; the
+distribution gate stays blocked. Receipt: `/var/opencode-tmp/receipt-w74core.md`;
+artifacts under `/var/opencode-tmp/w74core-20261218/`.
+
+### Metadata and pin changes
+
+- Changed `mineaero-core/src/main/resources/META-INF/neoforge.mods.toml` from
+  `license = "MIT"` to `license = "LGPL-3.0-or-later"` (matching the repository
+  root README's `LGPL-3.0-or-later` / `LICENSE` text). Rebuilt with
+  `./gradlew build` (Java 21, ModDevGradle; tests passed): new
+  `mineaero_core-0.1.2.jar` is 12,918 bytes, SHA-256
+  `1fce18350ca62894e3a0137f6bc902f1a3e4b7d7a9dbf17888e51af5dbfb4e11`,
+  SHA-512 `88f0d6ffbb3911383c20376b79665a90f9749d9e3257c544cbc2ac7b0709e3bfaaf3293b9e7fc1c2a7c7dde54856ae2340b8dae5979fd31e31f682dce5218d27`.
+  Comparing all JAR entries against the previous `cbb6bc53…` JAR found only
+  `META-INF/neoforge.mods.toml` differing.
+- Replaced `vendor/mineaero-core/mineaero_core-0.1.2.jar` and the private
+  witness `.pakku/overrides/mods/mineaero_core-0.1.2.jar` with the rebuilt JAR;
+  updated `pakku/full-source/export-pins.json` embedded SHA-512 and
+  `pakku/full-source/overrides.sha256` line 292.
+- Updated `licenses/OVERRIDE-NOTICES.md` mineaero-core entry (new hashes,
+  `LGPL-3.0-or-later` reconciliation, note that the JAR has no separate
+  license-named entry and the repository root license is preserved as
+  `LGPL-3.0.txt`); file SHA-256
+  `751983f028bb903ee6c80dbaeefb1cd1659c48af50ef17583994b52594aa80f7`
+  (24,496 bytes), synced to the private witness and its `overrides.sha256`
+  line. Updated `mineaero-core/README.md` license status and v0.1.2 pin.
+- `validate-pack.py` passed.
+
+### Rebuilt artifacts
+
+- `pair/client.mrpack` — 38,776,369 bytes, SHA-256
+  `98468f19165479028ef03961da6601eb7840739d05bf6fb46a977cf283f6b944`,
+  634 files; override core JAR SHA-256 `1fce1835…`.
+- `pair/server.mrpack` — 38,749,237 bytes, SHA-256
+  `fee4004fd7adce3679e167bd28b7647182a18d21662b642ff7eb348d1982f1c8`,
+  587 files; override core JAR SHA-256 `1fce1835…`.
+- `server.zip` — 1,699,626,229 bytes, SHA-256
+  `eb627328659dcfc57f89290e1a1534e06884367863c7ff43a098176fad1f2230`,
+  591 mods (1,149 entries); `mods/mineaero_core-0.1.2.jar` SHA-256
+  `1fce1835…` and `mineaeronatics-licenses/OVERRIDE-NOTICES.md` SHA-256
+  `751983f0…`.
+
+### Boot verification
+
+- Fresh extracted server ZIP under shared heavy-JVM lock (Java 25, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `13:33:04Z` → Done `13:35:33Z`
+  (`Done (48.572s)`, ModernFix 159.706s); Tailcraft ready `13:35:41Z`; clean
+  stop exit 0 at `13:35:49Z` (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `13:36:31Z` → Done `13:38:42Z` (`Done (27.784s)`,
+  ModernFix 141.16s); Tailcraft ready `13:38:51Z`; clean stop exit 0 at
+  `13:39:06Z` (`stopping=yes`, `chunks_saved=yes`).
+- Extracted `srv/mods/mineaero_core-0.1.2.jar` SHA-256 `1fce1835…` and
+  metadata `license = "LGPL-3.0-or-later"`. Both logs: Mineaero Core loaded 4
+  mentions, mandatory dependency errors 0, Every Compat recipe-template errors
+  0, Spelunkery override failures 0, loot-table parse errors 0, Continuum recipe
+  errors 0, 25 DFC compiles each, `cache/c2me-dfc` absent.
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed (70 tests,
+  Ruff OK); `git diff --check` clean.

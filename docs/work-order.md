@@ -276,17 +276,23 @@ upstream items remain watch-only.
   Sparse Structures/Tectonic/Create: Connected/ServerCore notice questions;
   copied override namespaces with ARR/custom/unspecified terms (IDAS,
   delightfulcreators, create_compressed, netherexp, cbc_at, sable,
-  create_geology, etc.); embedded mineaero-core MIT-vs-LGPL reconciliation,
-  MagicLib repack/LGPL obligations, Alternate Current patch and Tailcraft
-  notices; client-only GLA (ARR) and Slipstream (MIT placeholder); and 598
-  bundled server JARs (2 missing license metadata, 172 restrictive/ARR
+  create_geology, etc.); embedded mineaero-core license metadata resolved
+  2026-12-18 (`LGPL-3.0-or-later`, matching the repository root
+  README/LICENSE), MagicLib repack/LGPL obligations, Alternate Current patch
+  and Tailcraft notices; client-only GLA (ARR) and Slipstream (MIT placeholder);
+  and 598 bundled server JARs (2 missing license metadata, 172 restrictive/ARR
   labels, 254 nested JAR entries with 71 lacking metadata/license) plus
   `libraries/`. Distribution gate remains blocked until resolved. Owner
   decisions 2026-12-18: keep copied ARR/custom/unspecified overrides
   private-only until permissions; change `mineaero-core` metadata to LGPL-3.0
-  to match the repository root license; publish via platform modpack references
-  only, not a bundled public server ZIP; GLA and Slipstream removed 2026-12-18
-  ([evidence](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18)). Record:
+  to match the repository root license (done: `LGPL-3.0-or-later` metadata,
+  embedded JAR/pin/notices updated; W-74 remains open for the other rights
+  items); publish via platform modpack references only, not a bundled public
+  server ZIP; GLA and Slipstream removed 2026-12-18
+  ([evidence](../research/archive/dec-2026-audits.md#w76-owner-removals-2026-12-18)).
+  Mineaero-core metadata-change evidence:
+  [W-74 mineaero-core license](../research/archive/dec-2026-audits.md#w74-mineaero-core-license-2026-12-18).
+  Record:
   [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 
 ## P4 — deferred product/candidate items

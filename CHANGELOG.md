@@ -1,5 +1,19 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-74 mineaero-core license metadata):**
+  Changed `mineaero-core` `META-INF/neoforge.mods.toml` from `MIT` to
+  `LGPL-3.0-or-later` to match the repository root README/LICENSE (only that
+  metadata entry changed in the rebuilt JAR: 12,918 bytes, SHA-256
+  `1fce1835…`, SHA-512 `88f0d6ff…`). Updated the vendor/private-witness JAR,
+  embedded export pin, `overrides.sha256` and `OVERRIDE-NOTICES.md` (SHA-256
+  `751983f0…`), and `mineaero-core/README.md` pin/license notes. Rebuilt
+  pair/ZIP: client MRPACK 38,776,369 bytes, server MRPACK 38,749,237 bytes,
+  server ZIP 1,699,626,229 bytes (591 mods, 1,149 entries). Fresh
+  `Done (48.572s)` / restart `Done (27.784s)` clean boots; extracted core JAR
+  reports `license = "LGPL-3.0-or-later"`, Tailcraft ready, 0 dependency/data
+  errors, 25 DFC compiles each, no `cache/c2me-dfc`. Distribution gate stays
+  blocked for other W-74 rights items. [Receipt](research/archive/dec-2026-audits.md#w74-mineaero-core-license-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-47 Tailcraft UDP embedding):** Rebuilt
   Tailcraft 0.1.0 from `be680945b9a825c5acdefc5869bfa8228302623a` with the
   UDP-capable helper for Sable traffic (host UDP forwarding, join loopback

@@ -76,6 +76,10 @@ unconditional DFC debug dumps; metadata bumped to 0.1.1 in
 **v0.1.2 (2026-12-18):** adds `NtglConfigUtilsMixin` +
 `ListingCache` for NTGL 3.2.0's per-item/per-entity-type pack walks
 (upstream issue #22); metadata bumped to 0.1.2.
+**License (2026-12-18, W-74):** `META-INF/neoforge.mods.toml` changed from
+`MIT` to `LGPL-3.0-or-later`, matching the repository root
+README/`LICENSE`; the embedded JAR was rebuilt with only that metadata entry
+changed and its pin/notices refreshed.
 **Shipping (2026-12-14):** wired into the embedded pins like the patched
 Alternate Current jar — `export-pins.json` embedded sha512,
 `overrides.sha256` line, jar vendored at `vendor/mineaero-core/`, pack
@@ -87,9 +91,9 @@ Measured 2026-12-15 (seed 20261124): origin 48×48 = 8 starts
 Defaults stand as measured; `surface_floor`/`global_density_scale`
 are the tuning knobs if playtest wants a different curve.
 
-### Pin (v0.1.1, 2026-12-18)
+### Pin (v0.1.2, 2026-12-18)
 
-`vendor/mineaero-core/mineaero_core-0.1.1.jar` SHA-256
-`246f503c9277359d46d48bbb9e914bdd6a7d8176a9740b3a8536d25719c59aa0`,
+`vendor/mineaero-core/mineaero_core-0.1.2.jar` (12,918 bytes) SHA-256
+`1fce18350ca62894e3a0137f6bc902f1a3e4b7d7a9dbf17888e51af5dbfb4e11`,
 SHA-512
-`f1fb3308077cb2f934c4f4487eb4c2a957aa1431cdecee3c0c567cd3bf5a765f6fb96d29eb46b48405c8d2e2fc830fb2d41e05f64a2ca62cf1dc2c5bb3f99384`.
+`88f0d6ffbb3911383c20376b79665a90f9749d9e3257c544cbc2ac7b0709e3bfaaf3293b9e7fc1c2a7c7dde54856ae2340b8dae5979fd31e31f682dce5218d27`.
