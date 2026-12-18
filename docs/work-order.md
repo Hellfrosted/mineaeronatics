@@ -53,8 +53,12 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-14 Review Create Aviate, SeedGen Vulkanite and Caves Reflowing** stay
   out until released, exact 1.21.1 NeoForge files pinned, compatibility/load
   gates pass, and the LOD path is checked (no Distant Horizons).
-- [ ] **W-15 Long-play 6 GB server heap and 10–15-player memory headroom**; the
-  server ZIP template still ships `-Xmx8G` until measured.
+- [ ] **W-15 Long-play 6 GB server heap and 10–15-player memory headroom**;
+  zero-player 6 GB fresh boot + 180 s Chunksmith pregen passed (`Done
+  (48.902s)`, clean stop, RSS peak 8,168 MB, host MemAvailable min 6,557 MB),
+  but heap reached 90–92% with the AllTheLeaks 90% memory notice and four
+  `Can't keep up!` warnings. Long play and 10–15 players remain unmeasured, so
+  the server ZIP template still ships `-Xmx8G`. Evidence: [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
 - [ ] **W-16 Server startup wall clock** ~191–200 s fresh/restart; target under
   3 minutes not yet met. Current-candidate server boot profile is not run.
 - [ ] **W-17 World backup/restore test** off-instance after clean stop; keep old
@@ -69,11 +73,14 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   verified `UseBASE64Intrinsics = false` on installed Java 21 and 25
   (`/var/opencode-tmp/receipt-w19.md`). Existing extracted servers must be
   updated separately; client-side launch args tracked in W-48.
-- [ ] **W-20 Chunksmith tuned throttle values live-load at 6 GB** (only empty
-  world booted at 6 GB/8 GB so far); review confirmed throttle values are 5.1.1
-  defaults and overreach warnings are diagnostic-only (vanilla far-chunk write
-  refusals from Geology); see W-61 for the LOD config finding and keep the
-  StreamsReflowing fallback check.
+- [x] **W-20 Chunksmith tuned throttle values live-load at 6 GB** — 5.1.1
+  defaults with LOD disabled passed a bounded 180 s `/cs radius 512`/`/cs
+  start` pregen on a fresh 6 GB server: 3,186/4,225 chunks processed (3,137
+  newly generated, ~17.4 new cps avg, 21.2 cps final), throttle narrowed
+  dispatch 200→97–98/200 without auto-pause; overreach warnings were
+  diagnostic-only (Geology/TFMG), no LOD store was created, and no
+  StreamsReflowing fallback lines appeared. Evidence:
+  [W-15/W-20 6 GB test](../research/archive/snapshots-2026-12.md#w15-w20-6gb-boot-pregen-2026-12-18).
 - [ ] **W-21 Existing-world migration after removals**: removed Chipped/Athena,
   Rechiseled family, Diorama, Cablecars/Railways Untold, etc. in saved worlds.
 
@@ -268,7 +275,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   in tracked config + private mirror + sha; pair/ZIP rebuilt and fresh
   `Done (105.069s)` / restart `Done (38.706s)` boots logged LOD disabled and
   exited cleanly. Evidence: [Chunksmith LOD disabled](../research/archive/snapshots-2026-12.md#chunksmith-lod-disabled-2026-12-18).
-  Live 6 GB pregen comparison remains W-20.
+  Live 6 GB pregen comparison recorded under W-15/W-20.
 - [ ] **W-62 Moonlight + EveryCompat upstream performance bundle**: gate/cache
   `ResourceLocationSanityCheck.validateNamespace` (~2.7 s self), replace regex
   `PathSearchTrie.splitPath` and slow `FastSearchPathPackResources.getResource`

@@ -2350,3 +2350,234 @@ Artifacts (local, outside Git, `/var/opencode-tmp/w53-20261218/`):
 - Test-copy-only port workaround: host `amp` server holds UDP 24454; isolated test copy used `voicechat` port 24455 (pack config untouched).
 - Fence (`/var/opencode-tmp/ruffenv/bin/python tools/check.py --self-test` then `... tools/check.py`, Ruff 0.17.5): self-test passed; Ruff, export pins/checksums, CSV schemas, Pakku metadata, and 69 unit tests OK.
 - Not run: client resource-reload/visual checks; gameplay untouched.
+
+<!-- added 2026-12-18: work order W-15/W-20 6 GB boot and bounded pregen -->
+
+<a id="w15-w20-6gb-boot-pregen-2026-12-18"></a>
+## W-15/W-20 6 GB boot and bounded Chunksmith pregen — 2026-12-18
+
+Status: fresh boot, bounded live pregen and clean stop verified at 6 GB with
+Chunksmith LOD disabled. Clears W-20's live-load check; W-15 remains open
+because long play and 10–15-player headroom were not simulated, heap reached
+90–92% after the pregen with an AllTheLeaks 90% notice, and the server ZIP
+template still ships `-Xmx8G`.
+
+### Snapshot and test setup
+
+- Tested snapshot: the verified W-61 build in `/var/opencode-tmp/wo5-20261218/`,
+  built from `8151c51` inputs. At test start branch HEAD `998922b` differed only
+  in `docs/work-order.md`, and `pakku/full-source/{pakku.json,pakku-lock.json,export-pins.json}`
+  plus Chunksmith config SHA-256 all matched the wo5 staged inputs (receipt
+  below). Later main commits W-53/W-60 are outside this test snapshot.
+- Reused artifacts (unchanged from W-61): `pair/client.mrpack` SHA-256
+  `2f143f865015512196dbda4d520bc7dd45ca2a3c551283d2a35fd56100c09b56`;
+  `pair/server.mrpack` `c54f80e3b89f649db3bb38d36889edc66ab170198406e3f23783432493d6c62c`;
+  `server.zip` `0bd4b94f8e5a1021af93f8eb007f897d5881430cdc00f8758dbcd881024b5201`;
+  packed `config/chunksmith/config.json` SHA-256
+  `8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1`
+  (`"lodEnabled": "false"`, throttle values 5.1.1 defaults unchanged).
+- Test copy `/var/opencode-tmp/w20-20261218/server/`: fresh extraction of
+  `server.zip`, EULA accepted, Java 25, `user_jvm_args.txt` with `-Xms6G`,
+  `-Xmx6G`, `-XX:-UseBASE64Intrinsics`; `server-port=25565`; test-copy-only
+  `voicechat` port `24455` (host `amp` holds UDP 24454; pack config untouched).
+  Launched through `tools/heavy-jvm.py` with canonical shared lock
+  `/home/debian/.t3/projects/mineaeronatics/run/candidate-intake/.runtime.lock`
+  from a detached user unit after waiting behind other worktree boots.
+- Chunksmith 5.1.1 syntax verified from the pinned JAR and local source: the
+  default selection is `minecraft:overworld`, shape `square`, center `0,0`,
+  radius `500`, pattern `region`; `/cs radius 512` sets both radii; `/cs start`
+  starts the current selection; progress/status/debug/pause/cancel are
+  `/cs progress`, `/cs status`, `/cs debug`, `/cs pause`, `/cs cancel` and
+  `/cs confirm`.
+
+### Timeline (UTC, 2026-12-18)
+
+- `03:13:13Z` launch (`MemAvailable` 16,258,516 kB).
+- `03:16:43Z` fresh `Done (48.902s)` (boot wall 211 s); `03:16:53Z` Tailcraft
+  ready; `03:16:55Z` Chunksmith logged `LOD generation off (lodEnabled=false set
+  explicitly in the config)` and `LOD is disabled; not serving LODs`; voicechat
+  server started at port `24455`.
+- `03:17:05Z` `/cs status`: `Chunksmith 5.1.1`, `Pre-generation: nothing
+  running.`, `LOD: not available on this platform`. `/cs selection` at
+  `03:17:06Z` confirmed overworld/square/0,0/radius 500; `/cs radius 512` at
+  `03:17:08Z`; `/cs debug` baseline at `03:17:07Z`: `heap=5115MB of 6144MB
+  (83 pct)`, `Dispatch: no generation task running`, auto-pause enabled.
+- `03:17:10Z` `/cs start`: `Task started in minecraft:overworld for the square
+  region centered at 0, 0 with radius 512.` Selection is 65×65 = 4,225 chunks;
+  pre-scan found 49 already-generated chunks in 26 ms (skipped without loading).
+- `03:17:10Z–03:20:10Z` bounded pregen (180 s cap): processed 3,186 chunks
+  (75.41%), 49 skipped, 3,137 newly generated; overall average 17.7 processed
+  cps / 17.4 new cps; reported rates ramped from 0.4 cps to 18–31 cps, final
+  `Rate: 21.2 cps`, ETA `0:00:48` at cap.
+- `03:20:11Z` `/cs pause`; `03:20:14Z` `/cs cancel`; `03:20:16Z` `/cs confirm`
+  logged `Cancelling all tasks.`; `03:20:21Z` `Task stopped for
+  minecraft:overworld.`; post-status at `03:20:26Z` showed nothing running.
+- `03:20:29Z` FIFO `save-all flush`, then `stop`; `Saved the game`, `Stopping
+  server`, every dimension `All chunks are saved`; exit 0 at `03:20:37Z` (total
+  wall 444 s); 15 overworld region files, 56 MB region / 62 MB world.
+
+### Memory and throttle observations
+
+- RSS / host MemAvailable sampled every 5 s (`memory.csv`): post-boot RSS
+  7,912–7,929 MB (host available 8,069–8,083 MB); pregen RSS 7,964–8,158 MB,
+  mean 8,058.7 MB (host available min 7,665 MB, mean 7,940.7 MB); post-pregen
+  peak RSS 8,168 MB (host available min 6,557 MB before process exit); whole-run
+  RSS mean 7,446.7 MB; no `OutOfMemory` entries. Host MemAvailable is
+  host-wide (includes the unrelated amp server and agents), not server-only
+  headroom.
+- Heap reported by `/cs debug`: boot 5,115/6,144 MB (83%); pregen samples up to
+  5,549/6,144 MB (90%) at `19:18:37` and 5,422 MB (88%) at `19:20:09`;
+  post-pregen `19:20:28` 5,630/6,144 MB (92%). At `19:20:29Z` AllTheLeaks
+  logged `You reached 90% memory usage...` (one `BlockTestLevel` object; 2,092
+  `LevelChunk` entries) before save; no crash. This tight headroom is why W-15
+  stays open and the server ZIP template keeps `-Xmx8G`.
+- Throttle (defaults: `ioThrottle=true`, `throttleTargetMspt=150`,
+  `throttleMaxChunkMillis=750`, `throttleMaxQueuedWrites=800`,
+  `throttleMaxAddedChunks=0`, `throttleMaxHeapPercent=85`,
+  `throttleTickBudgetMillis=25`, `throttlePlayerReserveMillis=20`,
+  `throttleCeilingMillis=150`, `autoPauseOnOverload=true`,
+  `autoPauseGraceSeconds=120`, `dispatchMaxConcurrent=200`,
+  `pregenSettle=true`): width started 200/200 with 199/200 dips and recoveries.
+  At `19:18:29` (80 s in) tick budget showed `baseline=50.0ms ourCost=34.0ms
+  allowance=68.0ms target=118.0ms`; at `19:18:30` width dropped `199→98`
+  (`I/O throttle rate set to 98/200`), `knownGood=98`. Width held 97–98/200
+  through the cap (last debug `inFlight=98 width=98 of 200 knownGood=98
+  rendererQueue=0`); 18 throttle-rate events total; post-pause drain set
+  47/200 at `03:20:12Z`. Auto-pause stayed `enabled=true autoPaused=false
+  repeats=0` with 0 `AUTO-PAUSED` log lines. Four `Can't keep up!` warnings
+  occurred: 2,367 ms/47 ticks at `03:16:58Z`; 7,612 ms/152 ticks at
+  `03:18:29Z`; 2,134 ms/42 ticks at `03:19:17Z`; 2,575 ms/51 ticks at
+  `03:20:32Z` during save.
+- Chunksmith `worldgen overreach` warnings were diagnostic-only: two at boot
+  (`tfmg:oil_deposit` 23 blocks; `create_geology:rutile_vein` 2,963 blocks) and
+  one during pregen (`create_geology:rutile_vein` 30 blocks at `19:20:20Z`);
+  plus the start info line for overreach diagnostics. No other Chunksmith
+  warnings; no `AUTO_PAUSED`.
+
+### LOD-off, StreamsReflowing and error checks
+
+- No LOD store/index: both boot logs show LOD disabled/not serving; `/cs
+  status` reports `LOD: not available on this platform`; no backchannel bind or
+  LOD lines; filesystem scan of `server/world` finds no `chunksmith`, `lod` or
+  `cslod` store directory/file (only `config/chunksmith/config.json` and the
+  cancelled task state `config/chunksmith/tasks/minecraft/overworld.properties`).
+- StreamsReflowing: 0 `fell back` / `preload wait` / `generating on` lines in
+  this boot/pregen; only pre-existing biome mob-category warnings for
+  `quark:stoneling` and `quark:toretoise` (unrelated).
+- Existing fixed errors remain 0: `rice_from_rice_panicle` 0,
+  `map_decoration_type` 0, `Couldn't load advancements` 0; baseline items
+  remain (`idas:dread_citadel` 2, `clipboardslot` 6, `wrench_pickup` 5 on this
+  pre-W-53 wo5 snapshot); `Failed to start` 0.
+- Evidence artifact hashes under `/var/opencode-tmp/w20-20261218/`: `server.out`
+  `0204d0fd2e93d876066a204c0c187db4eaa18947bd8a0062cfe7ac33d71a7551`;
+  `timeline.txt` `fe8d8b4b5b63847667ba3bad84233fce017ab047efba3ae69e041f94a7cf6fa6`;
+  `memory.csv` `d15e539d17093dd73358344fc67e06043f690816175e655720095d27ebb3ff88`;
+  `server/config/chunksmith/config.json` `8609a7b2…`;
+  `server/config/voicechat/voicechat-server.properties`
+  `daa9114bc769651b572073ada1baf9f20ac5752f3bcc503c28733e4abdf3fcf7`;
+  `server/world/level.dat`
+  `513d5d594c4bf52f23dcf2c0ab2408495cfbc62648cb7aa3b6f1411c4f30a52a`.
+  Two earlier attempts under `failed-run1/` and `failed-run2/` were discarded
+  after host contention and session restarts interrupted boot; only this
+  completed clean run is evidence.
+- Limits: zero players, bounded pregen stopped at 75.4% by the 180 s cap, no
+  client join, no long-play or 10–15-player simulation; W-15 remains open.
+
+### Receipts
+
+### Receipt - W-15/W-20 input and artifact identity (W-61 wo5 build; branch inputs 8151c51/998922b)
+
+- Exit: 0
+- Recorded: 2026-12-18T03:23:13Z
+- Working directory: /home/debian/.t3/worktrees/projects/work-order-w20-6gb-0c6534924145331d/mineaeronatics
+- Platform: Linux-7.3.4+deb13-amd64-x86_64-with-glibc2.41
+- Python: 3.13.5
+- Git: 3c03ee84d33ac855d8181bf0e97034e3ec3ea4ad (clean)
+
+Command:
+
+```sh
+bash /var/opencode-tmp/w20-20261218/identity_check.sh
+```
+
+Output:
+
+```text
+bfbf84d970f18fc4dc8f3b5cdefbb7236e255e637821c759c6616f86c383acff  pakku/full-source/pakku.json
+ed235b11cb8e3fdaf40ef61540837a53853f425b934a5cf5e59b2123d397b9cc  pakku/full-source/pakku-lock.json
+9421b18100a97ed0ee0fc73c3bea6d1427b16547d9853447d7ed55bb69a7fb70  pakku/full-source/export-pins.json
+8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1  overrides/config/chunksmith/config.json
+bfbf84d970f18fc4dc8f3b5cdefbb7236e255e637821c759c6616f86c383acff  /var/opencode-tmp/wo5-20261218/source/pakku.json
+ed235b11cb8e3fdaf40ef61540837a53853f425b934a5cf5e59b2123d397b9cc  /var/opencode-tmp/wo5-20261218/source/pakku-lock.json
+9421b18100a97ed0ee0fc73c3bea6d1427b16547d9853447d7ed55bb69a7fb70  /var/opencode-tmp/wo5-20261218/source/export-pins.json
+8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1  /var/opencode-tmp/wo5-20261218/source/.pakku/overrides/config/chunksmith/config.json
+2f143f865015512196dbda4d520bc7dd45ca2a3c551283d2a35fd56100c09b56  /var/opencode-tmp/wo5-20261218/pair/client.mrpack
+c54f80e3b89f649db3bb38d36889edc66ab170198406e3f23783432493d6c62c  /var/opencode-tmp/wo5-20261218/pair/server.mrpack
+0bd4b94f8e5a1021af93f8eb007f897d5881430cdc00f8758dbcd881024b5201  /var/opencode-tmp/wo5-20261218/server.zip
+8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1  -
+docs/work-order.md
+tests/test_validate_pack.py
+tools/validate-pack.py
+```
+
+### Receipt - W-15/W-20 6 GB fresh boot, bounded pregen, memory, LOD absence and warnings
+
+- Exit: 0
+- Recorded: 2026-12-18T03:23:16Z
+- Working directory: /home/debian/.t3/worktrees/projects/work-order-w20-6gb-0c6534924145331d/mineaeronatics
+- Platform: Linux-7.3.4+deb13-amd64-x86_64-with-glibc2.41
+- Python: 3.13.5
+- Git: 3c03ee84d33ac855d8181bf0e97034e3ec3ea4ad (clean)
+
+Command:
+
+```sh
+python3 /var/opencode-tmp/w20-20261218/summarize.py
+```
+
+Output:
+
+```text
+0bd4b94f8e5a1021af93f8eb007f897d5881430cdc00f8758dbcd881024b5201 /var/opencode-tmp/wo5-20261218/server.zip
+2f143f865015512196dbda4d520bc7dd45ca2a3c551283d2a35fd56100c09b56 /var/opencode-tmp/wo5-20261218/pair/client.mrpack
+c54f80e3b89f649db3bb38d36889edc66ab170198406e3f23783432493d6c62c /var/opencode-tmp/wo5-20261218/pair/server.mrpack
+8609a7b2c463e66bcbf0dc1181650211230405f7e63028d9d7eaa1ca93d8e4f1 /var/opencode-tmp/w20-20261218/server/config/chunksmith/config.json
+0204d0fd2e93d876066a204c0c187db4eaa18947bd8a0062cfe7ac33d71a7551 /var/opencode-tmp/w20-20261218/server.out
+fe8d8b4b5b63847667ba3bad84233fce017ab047efba3ae69e041f94a7cf6fa6 /var/opencode-tmp/w20-20261218/timeline.txt
+d15e539d17093dd73358344fc67e06043f690816175e655720095d27ebb3ff88 /var/opencode-tmp/w20-20261218/memory.csv
+---
+LOG [19:16:43] [Server thread/INFO] [minecraft/DedicatedServer]: Done (48.902s)! For help, type "help"
+LOG [19:16:55] [Server thread/INFO] [Chunksmith/]: Chunksmith: LOD generation off (lodEnabled=false set explicitly in the config)
+LOG [19:16:55] [Server thread/INFO] [Chunksmith/]: Chunksmith: LOD is disabled; not serving LODs
+LOG [19:16:55] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat] Voice chat server started at port 24455
+LOG [19:17:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Task started in minecraft:overworld for the square region centered at 0, 0 with radius 512.
+LOG [19:20:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Task paused for minecraft:overworld.
+LOG [19:20:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Cancelling all tasks.
+LOG [19:20:21] [Chunksmith-minecraft:overworld Thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Task stopped for minecraft:overworld.
+LOG [19:20:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+LOG [19:20:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+PROGRESS first ('19:17:20', 2, 0.05, 0.4, 0, 2) last ('19:20:10', 3186, 75.41, 21.2, 49, 3137) avg_processed_cps 17.7 avg_new_cps 17.4 max_reported 31.2
+THROTTLE events 18
+THROTTLE [19:18:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] I/O throttle rate set to 98/200
+THROTTLE [19:19:20] [Chunksmith-minecraft:overworld Thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] I/O throttle rate set to 98/200
+THROTTLE [19:19:42] [Chunksmith-minecraft:overworld Thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] I/O throttle rate set to 98/200
+DISPATCH first [19:17:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Dispatch: inFlight=200 width=200 of 200 (ceiling) knownGood=none yet rendererQueue=0 on=dedicated
+DISPATCH last [19:20:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Chunksmith] Dispatch: inFlight=98 width=98 of 200 (ceiling) knownGood=98 rendererQueue=0 on=dedicated
+AUTOPAUSE autoPaused_true 0 AUTO_PAUSED_lines 0
+COUNT "Can't keep up" 4
+COUNT 'java.lang.OutOfMemory' 0
+COUNT 'You reached 90% memory usage' 1
+COUNT 'worldgen overreach:' 3
+COUNT 'Failed to start' 0
+CHECK 'rice_from_rice_panicle' 0
+CHECK 'map_decoration_type' 0
+CHECK "Couldn't load advancements" 0
+STREAMS_FALLBACK 0
+MEM all_rss_max 8168.0 mean 7446.7 min_host_avail 6557.0
+MEM post_boot n 3 rss_min 7912.0 rss_max 7929.0 rss_mean 7920.7 avail_min 8069.0
+MEM pregen n 38 rss_min 7964.0 rss_max 8158.0 rss_mean 8058.7 avail_min 7665.0
+MEM post_pregen n 3 rss_min 8165.0 rss_max 8168.0 rss_mean 8167.0 avail_min 6557.0
+LOD_WORLD_DIRS []
+TASK_FILES ['server/config/chunksmith/config.json', 'server/config/chunksmith/tasks/minecraft/overworld.properties']
+WORLD_REGION 15
+```
