@@ -192,11 +192,16 @@ upstream items remain watch-only.
   config verified, dedicated boots clean; client smoke still pending to observe
   the skipped request. Evidence:
   [Epic Fight client config](../research/archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18).
-- [ ] **W-72 Cosmonautics world-border prompt pre-limit/suppress**: owner
-  decision 2026-12-18: investigate a pack-side way to pre-limit or suppress
-  the prompt; then exercise `[Yes]`/`[No]` on a fresh client join and verify
-  singleplayer border behavior and non-op `no_permission`.
-  Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
+- [ ] **W-72 Cosmonautics world-border prompt suppressed**: owner decision
+  2026-12-18: suppress the prompt pack-side. Applied
+  `side-overrides/client/config/rocketnautics-client.toml` from the pinned
+  Cosmonautics 26.12.310 generated client schema with only
+  `hasShownWorldBorderWarning = true`; archived client config verified and
+  dedicated boots clean. This suppresses the one-time prompt (so `[Yes]`/`[No]`
+  is not offered; world border is unchanged); client smoke still needs to
+  confirm prompt absence. Evidence:
+  [Cosmonautics border-prompt suppression](../research/archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18)
+  and [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
 - [x] **W-36 Chunkgen comparison follow-ups** — owner decision 2026-12-18:
   confirmed keep C2ME, keep GA2 out, do not adopt SuperChunk; no further
   variance/GPU comparison runs unless reconsidered

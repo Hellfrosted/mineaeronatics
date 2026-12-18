@@ -1,5 +1,16 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-72 Cosmonautics prompt suppression):**
+  Added `side-overrides/client/config/rocketnautics-client.toml` from the pinned
+  Cosmonautics 26.12.310 generated client config with only
+  `hasShownWorldBorderWarning = true` to suppress the first-join world-border
+  prompt; synced private mirror/`overrides.sha256` (458 entries) and updated
+  `licenses/OVERRIDE-NOTICES.md` (24,449 bytes; 4 client-side refs). Rebuilt
+  pair/ZIP; fresh `Done (47.227s)` / restart `Done (30.660s)` clean boots, 0
+  Every Compat/Spelunkery/loot errors, 25 DFC compiles each, no
+  `cache/c2me-dfc`; client prompt-absence smoke pending.
+  [Receipt](research/archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-71 Epic Fight client config):** Added
   `side-overrides/client/config/epicfight-client.toml` from the pinned Epic
   Fight 21.17.3.1 generated client config with only

@@ -2715,3 +2715,48 @@ the next client smoke (W-07/W-71). Receipt:
   errors 0, Spelunkery failures 0, loot errors 0 (KubeJS disabled config also
   remains in the same snapshot). Client construction/visual smoke still pending
   because this config is client-only.
+
+
+<!-- added 2026-12-18: Cosmonautics world-border prompt suppressed -->
+<a id="cosmonautics-border-prompt-2026-12-18"></a>
+## Cosmonautics world-border prompt suppressed (W-72, 2026-12-18)
+
+Status: applied the owner decision to suppress the one-time Cosmonautics
+first-join world-border prompt via the pinned client config flag
+`hasShownWorldBorderWarning = true`; all other generated defaults unchanged.
+No server-side world-border change is made. Rebuilt pair/ZIP and fresh/restart
+dedicated boots passed; client smoke still needs to confirm the prompt is absent.
+Receipt: `/var/opencode-tmp/receipt-w79b.md`.
+
+### What changed and verification
+
+- Added `side-overrides/client/config/rocketnautics-client.toml` (SHA-256
+  `f91e4c3bd5bddd202be7fdd86218b94df8748106105956ecdfeed956557a4262`,
+  39 lines) copied from the generated pinned
+  `cosmonautics-26.12.310.jar` (`RocketConfig$Client`) config, identical in two
+  earlier isolated client runs, with only
+  `hasShownWorldBorderWarning = false` → `true` (suppresses
+  `RocketNauticsClientEvents.showWorldBorderWarning` on first join). Synced to
+  the private witness `.pakku/client-overrides/config/rocketnautics-client.toml`.
+- Updated `pakku/full-source/overrides.sha256` (457 → 458 entries) and
+  `licenses/OVERRIDE-NOTICES.md` (24,449 bytes, SHA-256
+  `2ad1b4da2bdddef2420611fdde576d81deb68c3aec0c8754849b8a2f45d01ada`;
+  tracked override tree 433 files plus 4 shipped client-side references),
+  synced to the private `mineaeronatics-licenses` mirror. Pinned JAR metadata
+  declares `GNU GPL v3` and embeds `META-INF/LICENSE.txt`/`META-INF/NOTICE.txt`;
+  W-74 rights review remains open.
+- Rebuilt artifact set `/var/opencode-tmp/w79b-20261218/`:
+  - `pair/client.mrpack` 48,885,232 bytes SHA-256
+    `a7a0344f2ff5d9ec97e14968c0bd1698faa8ea4bb9ab695ea68ebd3f86145fb5`
+  - `pair/server.mrpack` 48,858,959 bytes SHA-256
+    `5e634fcc04587eca8fadf993738026bbc8f168f47c9cf49531af105085839537`
+  - `server.zip` 1,732,826,810 bytes (596 server mods, 1,154 entries) SHA-256
+    `87e03b5509fb52d73499726cd17d9706503f0a66eb1d977ed101d4ee86804f69`
+- Fresh/restart extracted test copy: launch `2026-12-18T10:35:20Z` -> Done
+  `10:38:02Z` (`Done (47.227s)`); restart `10:38:19Z` -> Done `10:40:51Z`
+  (`Done (30.660s)`); both clean stop exit 0, Tailcraft ready, 25 DFC compiles
+  each, no `cache/c2me-dfc`.
+- Client MRPACK contains `overrides/config/rocketnautics-client.toml` with
+  `hasShownWorldBorderWarning = true` alongside the W-71 Epic Fight override;
+  server logs have local web-server starts 0, Every Compat errors 0, Spelunkery
+  failures 0, loot errors 0. Client prompt-absence smoke remains W-07/W-72.
