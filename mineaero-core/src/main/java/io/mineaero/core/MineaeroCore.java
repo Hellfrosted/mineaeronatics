@@ -12,7 +12,12 @@ public final class MineaeroCore {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public MineaeroCore(ModContainer container) {
+        // spark 1.10.124 reads its temp-dir switch only from the JVM system property
+        // `spark.useOsTmpDir`, not from config/spark/config.json. Mod construction runs
+        // before spark's FMLClientSetupEvent / ServerAboutToStartEvent platform init, so
+        // setting it here ships the OS-temp behavior to client and server JVMs alike.
+        System.setProperty("spark.useOsTmpDir", "true");
         container.registerConfig(ModConfig.Type.COMMON, MineaeroConfig.SPEC);
-        LOGGER.info("Mineaero Core loaded (structure distance gradient scaffold)");
+        LOGGER.info("Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold)");
     }
 }

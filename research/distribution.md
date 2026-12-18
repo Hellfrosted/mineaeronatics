@@ -246,7 +246,11 @@ Source: side-chat grilling concluded 2026-12-15 (user-confirmed spec).
 
 - Shipped `config/spark/config.json` (both packs):
   `backgroundProfiler: false`, `backgroundProfilerEngine: "java"`,
-  `disableResponseBroadcast: true`, `useOsTmpDir: true`.
+  `disableResponseBroadcast: true`.
+  Spark 1.10.124 reads its temp-dir switch only from the JVM system property
+  `spark.useOsTmpDir` (not config JSON); the property is set on both sides by
+  `mineaero-core` 0.1.3 at mod construction and in the dedicated-server
+  `user_jvm_args.txt` (`-Dspark.useOsTmpDir=true`).
   Interval (10ms) and lucko.me endpoints stay at spark defaults.
 - **Manual profiles must always add `--force-java-sampler`**
   (client: `/sparkc profiler start --force-java-sampler`;
@@ -513,8 +517,8 @@ Update (2026-12-18, after W-56/W-69/W-71/W-72/W-75): the tracked override invent
 now **432** files under `overrides/` (350 in `mineaero-recipe-fixes`, including
 the W-75 Spelunkery 111 override-source copies and 8 Dawn of Time recipe
 templates, plus `kubejs/config/web_server.json`) and `overrides.sha256` has
-457 entries. `licenses/OVERRIDE-NOTICES.md` updated (25,909 bytes, SHA-256
-`e22f89dfa0804ca9d257d2367594cc69cd1a92a71039c781ded80dd51359f8e6`) with the
+457 entries. `licenses/OVERRIDE-NOTICES.md` updated (26,639 bytes, SHA-256
+`604da389c29f68d813aebc1ee4b1e78cd1a45d282a82085420ebb449a3878296`) with the
 Spelunkery LGPLv3, Dawn of Time MIT, KubeJS config-derived, Epic Fight client
 config and Cosmonautics client config notices, and
 `licenses/Dawn-of-Time-MIT.txt` (SHA-256 `92d4bdc5…`) was added and synced to
@@ -524,7 +528,7 @@ mod-data, Spelunkery and Dawn of Time records](archive/dec-2026-audits.md#w75-da
 and [KubeJS web server / Epic Fight client config records](archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18) and [Cosmonautics border-prompt suppression](archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18).
 Distribution gate remains **blocked**; rights review stays W-74.
 
-Update (2026-12-18, W-80 config audit follow-up fixes): removed the all-default `everycomp-hazardous.toml` override and updated the Create: Connected 1.3.4 / Sparse Structures / Tectonic / KubeJS notices; the counts and notice hash above are current for this snapshot. No rights clearance changed; distribution gate remains **blocked**; rights review stays W-74. See [config audit follow-up fixes](archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
+Update (2026-12-18, W-80 config audit follow-up fixes + owner follow-up): removed the all-default `everycomp-hazardous.toml` override, rebuilt `mineaero-core` 0.1.3 to set `spark.useOsTmpDir=true` for client+server, and updated the Create: Connected 1.3.4 / Sparse Structures / Tectonic / KubeJS notices; the counts and notice hash above are current for this snapshot. `mineaero-core` embedded JAR row updated to 0.1.3 above. No rights clearance changed; distribution gate remains **blocked**; rights review stays W-74. See [config audit follow-up fixes](archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 Update (2026-12-18, W-77 Reggadium client trial): added one **CLIENT-only
 CurseForge external reference**, `mods/reggadium-neoforge-1.21.1-1.3-beta.jar`
@@ -550,7 +554,7 @@ block-entity render bounds client-side; client rendering behavior remains W-07.
 | Artifact | Bytes / SHA-256 | Source / license | Notice and status |
 | --- | --- | --- | --- |
 | `mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` | 50,554 / `dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4` | Alternate Current 1.9.0 NeoForge patch; MIT; only `META-INF/neoforge.mods.toml` upper bound changed `[1.21,1.21.1)` -> `[1.21,1.21.2)` plus 3 comment lines | `Alternate-Current-MIT.txt` preserved from upstream; JAR has no license entry; private development only |
-| `mods/mineaero_core-0.1.2.jar` | 12,918 / `1fce18350ca62894e3a0137f6bc902f1a3e4b7d7a9dbf17888e51af5dbfb4e11` | Local repo module 0.1.2; metadata declares `LGPL-3.0-or-later` matching root README/LICENSE (W-74, 2026-12-18); no license entry in JAR | `LGPL-3.0.txt` preserved; private development only |
+| `mods/mineaero_core-0.1.3.jar` | 12,998 / `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281` | Local repo module 0.1.3; metadata declares `LGPL-3.0-or-later` matching root README/LICENSE (W-74, 2026-12-18); no license entry in JAR | `LGPL-3.0.txt` preserved; private development only |
 | `mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` | 1,730,664 / `c5412ed7f0d5e918455359aa250cee4978db14024030997ad3a96b00214ca002` | Local metadata-only repack from Hendrix-Shen/MagicLib `0.8-patch.17` (`e3415015…`), not publisher Modrinth `t8Km6ejk` (1,752,639 / SHA-512 `ef38b9a6…`); LGPL-3 metadata, `malilib-extra` dropped | `MagicLib-LGPL-3.0.txt` + `MixinExtras-MIT.txt` extracted verbatim; notice corrected 2026-12-18; corresponding-source/notice obligations open |
 | `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` | 35,753,193 / `a31f399f136c56ae4512e17983b8dedea5db829829a63f782ce52e46d2ff6f4c` | Private Tailcraft source build at `be680945…` (UDP-capable helper); BSD-3-Clause; embedded LICENSE and Go notices | `Tailcraft-BSD-3-Clause.txt`; notices complete; rights/channel review open |
 

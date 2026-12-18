@@ -34,6 +34,8 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-07 Client join/smoke retest on the current pair** after the latest
   removals/config fixes (Diorama removed, YAMO scan off, Sable data fix,
   train/perf cuts, mod additions, train-consolidation client smoke follow-ups).
+  Owner confirmation 2026-12-18: keep `side-overrides/client/options.txt` `guiScale:3` (include for clients);
+  verify it actually applies on the next client launch.
 - [x] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
   server; auth never completed in the 16 GB LAN session.
 - [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
@@ -158,7 +160,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   (794/633 rows). Evidence:
   [batch mod updates](../research/archive/dec-2026-audits.md#batch-mod-updates-2026-12-18).
 
-- [x] **W-80 Config audit follow-up fixes (2026-12-18)** — applied the deliberate-config audit dispositions: restored Thaumaturge `world.taintedLandsStartingFlux` to pinned 1.1.1 default 0.35 (unintended 1.1.0 carry-over); kept Create: Connected `empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox` disabled per owner direction; moved spark `useOsTmpDir` from inert config JSON to the server JVM property `-Dspark.useOsTmpDir=true`; refreshed ModernFix's stale 5.27.27 comment header to the 5.28.0 generated file; removed the all-default `everycomp-hazardous.toml` override; documented the retained Quark double-door disable (Serilum Double Doors in-pack), Tectonic `elevation_boost=0.05` and KubeJS empty `auth` fail-closed choices; corrected Create: Connected/Sparse/Tectonic/KubeJS notices and stale counts/docs. Tracked overrides, private mirror and `overrides.sha256` synced; pair/ZIP rebuilt; fresh and restart dedicated boots clean. Evidence: [config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
+- [x] **W-80 Config audit follow-up fixes (2026-12-18)** — applied the deliberate-config audit dispositions: restored Thaumaturge `world.taintedLandsStartingFlux` to pinned 1.1.1 default 0.35 (unintended 1.1.0 carry-over); kept Create: Connected `empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox` disabled per owner direction; moved spark `useOsTmpDir` from inert config JSON to the JVM system property `spark.useOsTmpDir=true`: `-Dspark.useOsTmpDir=true` in server `user_jvm_args.txt` and set during mod construction by `mineaero-core` 0.1.3 (ships to client+server JVMs); recorded owner confirmations for `side-overrides/client/options.txt` `guiScale:3` and ModernFix `faster_item_rendering=true`; refreshed ModernFix's stale 5.27.27 comment header to the 5.28.0 generated file; removed the all-default `everycomp-hazardous.toml` override; documented the retained Quark double-door disable (Serilum Double Doors in-pack), Tectonic `elevation_boost=0.05` and KubeJS empty `auth` fail-closed choices; corrected Create: Connected/Sparse/Tectonic/KubeJS notices and stale counts/docs. Tracked overrides, private mirror and `overrides.sha256` synced; pair/ZIP rebuilt; fresh and restart dedicated boots clean. Evidence: [config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 - [x] **W-81 Arcon beta recipe fix + Manned Cannons retry (2026-12-18)** —
   retried Manned Cannons 2.0.1 on the final pack: the pre-load NeoForge
@@ -290,6 +292,8 @@ upstream items remain watch-only.
   confirmed keep C2ME, keep GA2 out, do not adopt SuperChunk; no further
   variance/GPU comparison runs unless reconsidered
   ([owner decision record](../research/archive/dec-2026-audits.md#owner-decisions-2026-12-18)).
+
+- [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)
 
@@ -561,8 +565,8 @@ upstream items remain watch-only.
   fresh boot; report via publisher form (fixed-seed terrain parity required),
   keep W-02 uppercase recipe issue tracked separately.
 - [ ] **W-69 Small source-review decisions**: owner decisions 2026-12-18:
-  keep ModernFix's current `faster_item_rendering` setting and verify visually
-  in the next client smoke (disable if items look flat/invisible); KubeJS local
+  keep ModernFix's `faster_item_rendering=true` setting (owner confirmed 2026-12-18: have this on; no further
+  visual gate); KubeJS local
   web server disabled via tracked + private `kubejs/config/web_server.json`
   override (`enabled=false`, preserved through fresh/restart boot; client smoke
   pending); Sodium config rewrite investigated: pinned 0.8.15

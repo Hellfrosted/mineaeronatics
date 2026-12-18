@@ -73,6 +73,9 @@ Scaffold v0.1.0: gradient gate implemented and verified near-origin.
 **v0.1.1 (2026-12-18):** adds `C2meGenDumperMixin` to suppress C2ME's
 unconditional DFC debug dumps; metadata bumped to 0.1.1 in
 `gradle.properties` and `META-INF/neoforge.mods.toml`.
+**v0.1.3 (2026-12-18):** sets `spark.useOsTmpDir=true` during mod construction so spark
+1.10.124 uses the OS temp directory on both client and server JVMs (no launcher
+JVM args needed); all other behavior unchanged.
 **v0.1.2 (2026-12-18):** adds `NtglConfigUtilsMixin` +
 `ListingCache` for NTGL 3.2.0's per-item/per-entity-type pack walks
 (upstream issue #22); metadata bumped to 0.1.2.
@@ -91,9 +94,9 @@ Measured 2026-12-15 (seed 20261124): origin 48×48 = 8 starts
 Defaults stand as measured; `surface_floor`/`global_density_scale`
 are the tuning knobs if playtest wants a different curve.
 
-### Pin (v0.1.2, 2026-12-18)
+### Pin (v0.1.3, 2026-12-18)
 
-`vendor/mineaero-core/mineaero_core-0.1.2.jar` (12,918 bytes) SHA-256
-`1fce18350ca62894e3a0137f6bc902f1a3e4b7d7a9dbf17888e51af5dbfb4e11`,
+`vendor/mineaero-core/mineaero_core-0.1.3.jar` (12,998 bytes) SHA-256
+`224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`,
 SHA-512
-`88f0d6ffbb3911383c20376b79665a90f9749d9e3257c544cbc2ac7b0709e3bfaaf3293b9e7fc1c2a7c7dde54856ae2340b8dae5979fd31e31f682dce5218d27`.
+`cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`.

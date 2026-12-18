@@ -4101,10 +4101,18 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
   documented copycat disables (9 features + `feature_categories.copycats`) remain.
 - **spark:** removed the inert `useOsTmpDir` key from
   `overrides/config/spark/config.json` (pinned 1.10.124 reads only the JVM
-  system property) and added `-Dspark.useOsTmpDir=true` to `USER_JVM_ARGS` in
-  `tools/build-server-zip.py` for dedicated servers. Client instances need the
-  same manual JVM argument if OS-temp spark files are wanted; spark's default
-  temp location applies otherwise.
+  system property). Added `-Dspark.useOsTmpDir=true` to `USER_JVM_ARGS` in
+  `tools/build-server-zip.py` for dedicated servers, and bumped `mineaero-core`
+  to **0.1.3** (`MineaeroCore` constructor) to call
+  `System.setProperty("spark.useOsTmpDir", "true")` during mod construction so
+  the property also ships to client JVMs without launcher args (mod
+  construction runs before spark's `FMLClientSetupEvent` /
+  `ServerAboutToStartEvent` platform init). A KubeJS startup-script attempt was
+  rejected because KubeJS's class filter blocks `java.lang.System`; the
+  first-party core mod is the supported pack-side route. Embedded JAR pin,
+  vendor/private copies, `export-pins.json`, `overrides.sha256`, notice and
+  `mineaero-core/README.md` updated for 0.1.3 (SHA-256
+  `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`).
 - **ModernFix:** replaced the stale 5.27.27 option header in
   `overrides/config/modernfix-mixins.properties` with the pinned 5.28.0
   generated file (93 options), retaining the two true overrides
@@ -4120,6 +4128,7 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
   while `enabled=false` because the pinned `WebServerProperties.load()` would
   otherwise generate and rewrite a random token on every load (if the editor
   server is enabled, set a chosen token).
+- **Owner confirmations (2026-12-18 follow-up):** keep `side-overrides/client/options.txt` `guiScale:3` for clients; keep ModernFix `mixin.perf.faster_item_rendering=true` on.
 - **Doc/notice corrections:** `licenses/OVERRIDE-NOTICES.md` updated Create:
   Connected 1.3.3 → 1.3.4 references/source tag and loot-table JAR hash,
   Sparse Structures removed-spread-factor claim, Tectonic rationale, KubeJS
@@ -4138,33 +4147,40 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
 - `tools/check.py --self-test` and the full fence passed (Ruff 0.17.5, export
   pins/checksums, CSV schemas, Pakku metadata, 70 unit tests).
 - Pair/ZIP rebuilt from private inputs under `tools/heavy-jvm.py`:
-  - `pair/client.mrpack` 38,774,026 bytes — SHA-256
-    `9d9b8b9059a451e8933d694237ba30dbbd605d16ebbdacc417204fe3adedca43`
-  - `pair/server.mrpack` 38,746,892 bytes — SHA-256
-    `d0768b1b207ef1389b007baf4002397fdf5864b83e3077e58137cf86076678f8`
-  - `server.zip` 1,674,289,332 bytes — SHA-256
-    `91869c37b55e1ad36421e943c554572a04f8353f81942ef929a93e120256e608`
-    (586 server mods, 1,143 entries, 1,674.3 MB); artifacts retained at
-    `/var/opencode-tmp/cfgfix3-20261218/`.
+  - `pair/client.mrpack` 38,776,364 bytes — SHA-256
+    `6d3b5a4112e47228fbdcddef3475f1e7f45e999d1b59d84fa986f1c01858d3c8`
+  - `pair/server.mrpack` 38,749,230 bytes — SHA-256
+    `ad901b9aba2e9faa6af29efef88c09276320371340d6458f633bc2539afba137`
+  - `server.zip` 1,680,178,081 bytes — SHA-256
+    `9e00548ebd5d12d6e9bcd52c8d48f5d397e1dfb4b81a4dac6be2500423b6dd0f`
+    (586 server mods, 1,144 entries, 1,680.2 MB); artifacts retained at
+    `/var/opencode-tmp/cfgfix5-20261218/`.
 - Fresh extracted `server.zip` (isolated test copy, EULA accepted by the
   agent, Java 21, `-Xmx8G`, host voicechat port 24455 because an unrelated
-  long-running server holds UDP 24454): `Done (61.433s)`, `Saved the game`,
+  long-running server holds UDP 24454): `Done (87.031s)`, `Saved the game`,
   clean `Stopping server`, exit 0. Restart boot on the same directory with
-  Java 25: `Done (33.584s)`, saved, clean stop, exit 0; world `level.dat`
-  persisted. Both logs had 0 failed-start, 0 missing mandatory dependencies,
-  0 recipe parse errors, 0 server-tick exceptions, and one `Can't keep up`
-  warning during settle/save (baseline pack logs had 0; no config-related
-  error appeared).
+  Java 25: `Done (29.667s)`, saved, clean stop, exit 0; world `level.dat`
+  persisted. A first restart attempt while another dedicated-server boot ran
+  concurrently failed at mod construction with an EveryCompat
+  `ConcurrentModificationException` (`forAllModules`); an immediate retry on
+  the same directory passed cleanly (tracked as W-82, no config link). Both
+  final logs had 0 failed-start, 0 missing mandatory dependencies, 0 recipe
+  parse errors, 0 server-tick exceptions, one `Can't keep up` warning during
+  settle/save, and the `mineaero_core` log line
+  `Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold)`.
 - Packed configs verified after both boots: `config/thaumaturge-common.toml`,
   `config/create_connected-common.toml` (`empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox`, `copycats` all `false`), `config/spark/config.json`,
-  `config/modernfix-mixins.properties`, `kubejs/config/web_server.json` and
-  `user_jvm_args.txt` are byte-identical between the ZIP and the persisted
-  server copy; `everycomp-hazardous.toml` is absent from the ZIP and generated
-  at the 2.11.64 defaults on boot; `user_jvm_args.txt` contains
-  `-Dspark.useOsTmpDir=true`. Receipt:
-  `/var/opencode-tmp/cfgfix3-20261218/receipt-configfix.md`.
+  `config/modernfix-mixins.properties`, `kubejs/config/web_server.json`,
+  `mods/mineaero_core-0.1.3.jar` and `user_jvm_args.txt` are byte-identical
+  between the ZIP and the persisted server copy; `everycomp-hazardous.toml` is
+  absent from the ZIP and generated at the 2.11.64 defaults on boot; the
+  failed KubeJS startup-script attempt is absent from the ZIP;
+  `user_jvm_args.txt` contains `-Dspark.useOsTmpDir=true`. Receipt:
+  `/var/opencode-tmp/cfgfix5-20261218/receipt-configfix.md`.
 - Client construction/in-world verification was not run; W-07/W-49 client
-  smoke remains the open check for the client-side config effects.
+  smoke remains the open check for the client-side config effects (owner
+  confirmations recorded above for `options.txt` `guiScale:3` and ModernFix
+  `faster_item_rendering=true`).
 
 <!-- added 2026-12-18: W-81 Arcon beta recipe fix + Manned Cannons retry -->
 

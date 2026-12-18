@@ -77,6 +77,7 @@ CAT_OVERRIDE = {
     "generatoraccelerator2-neoforge-1.21.1-2.0.21.259.jar": "Performance",
     "createsky-0.1.2.jar": "World Generation",
     "mineaero_core-0.1.2.jar": "World Generation",
+    "mineaero_core-0.1.3.jar": "World Generation",
     "ftb-library-neoforge-2101.1.41.jar": "Libraries & Core",
     "reggadium-neoforge-1.21.1-1.3-beta.jar": "Performance",
 }
