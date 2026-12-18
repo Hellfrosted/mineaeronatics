@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-71 Epic Fight client config):** Added
+  `side-overrides/client/config/epicfight-client.toml` from the pinned Epic
+  Fight 21.17.3.1 generated client config with only
+  `[ingame] enable_cosmetics = false`; synced private mirror/`overrides.sha256`
+  (457 entries) and updated `licenses/OVERRIDE-NOTICES.md` (23,914 bytes; 3
+  client-side refs). Rebuilt pair/ZIP; fresh `Done (44.564s)` / restart `Done
+  (31.153s)` clean boots, no client request observable server-side, 0 Every
+  Compat/Spelunkery/loot errors, 25 DFC compiles each, no `cache/c2me-dfc`;
+  client smoke verification pending. [Receipt](research/archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-69 KubeJS web server override):** Added
   `kubejs/config/web_server.json` with `enabled: false` to shared overrides,
   synced private mirror/`overrides.sha256` (456 entries) and updated

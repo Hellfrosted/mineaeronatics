@@ -186,8 +186,12 @@ upstream items remain watch-only.
 - [ ] **W-71 Optional client noise configs (verification)**: owner decision
   2026-12-18: ship `ingame.enable_cosmetics = false` in client
   `epicfight-client.toml` (stops offline web-server `ConnectException`, loses
-  patron cosmetics only); keep RightClickHarvest's default server warning;
-  verify Epic Fight config in the next client smoke.
+  patron cosmetics only); keep RightClickHarvest's default server warning.
+  Applied 2026-12-18 via `side-overrides/client/config/epicfight-client.toml`
+  (95-line generated schema with only `enable_cosmetics` changed); archived
+  config verified, dedicated boots clean; client smoke still pending to observe
+  the skipped request. Evidence:
+  [Epic Fight client config](../research/archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18).
 - [ ] **W-72 Cosmonautics world-border prompt pre-limit/suppress**: owner
   decision 2026-12-18: investigate a pack-side way to pre-limit or suppress
   the prompt; then exercise `[Yes]`/`[No]` on a fresh client join and verify

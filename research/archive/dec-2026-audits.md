@@ -2667,3 +2667,51 @@ web-server startup check remains for the next client smoke. Receipt:
   errors 0; dedicated `serverBeforeStart` only starts the KubeJS web server when
   `enabled` and a non-empty `public_address` are set, so client-side startup
   remains the definitive smoke check.
+
+
+<!-- added 2026-12-18: Epic Fight client config for W-71 -->
+<a id="epic-fight-client-config-2026-12-18"></a>
+## Epic Fight client config: disable offline cosmetics request (W-71, 2026-12-18)
+
+Status: applied the owner decision to ship Epic Fight's client config with
+`ingame.enable_cosmetics = false`, using the exact generated 95-line schema
+from the pinned Epic Fight 21.17.3.1 client (the only diff from the generated
+default file is that one boolean). Rebuilt pair/ZIP and fresh/restart dedicated
+boots passed; the actual skipped `https://epic-fight.com` request still needs
+the next client smoke (W-07/W-71). Receipt:
+`/var/opencode-tmp/receipt-w78b.md`.
+
+### What changed and verification
+
+- Added `side-overrides/client/config/epicfight-client.toml` (SHA-256
+  `3083e89d8dced302adf86181fb457a034cf1e96018515c82a049cb3f578a2afc`,
+  95 lines) copied from the generated pinned
+  `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar` client config with
+  `enable_cosmetics = true` → `false`; the generated client file was identical
+  in two earlier isolated client runs (`perf-bench-20261216/baseline-client`
+  and `client-test-029`) and keys match the pinned `ClientConfig` bytecode
+  (`ingame.enable_cosmetics`). Synced to the private witness
+  `.pakku/client-overrides/config/epicfight-client.toml`.
+- Updated `pakku/full-source/overrides.sha256` (456 → 457 entries) and
+  `licenses/OVERRIDE-NOTICES.md` (23,914 bytes, SHA-256
+  `1e371d3dbca025cad427ff3c97d2e69be665fcb3d5eb797577d4f4b1a0fd7b97`;
+  tracked override tree still 433 files plus 3 shipped client-side references),
+  synced to the private `mineaeronatics-licenses` mirror. JAR metadata:
+  `Code: GPL-3.0; Assets: All Rights Reserved`; W-74 rights review remains open.
+- Rebuilt artifact set `/var/opencode-tmp/w78b-20261218/`:
+  - `pair/client.mrpack` 48,882,892 bytes SHA-256
+    `0367ec16fe38a3e12917a2480376196ec2bd1ac208c8a6951ef17d3ac3d3c605`
+  - `pair/server.mrpack` 48,858,424 bytes SHA-256
+    `037fdf06088562a26a8cf24ffdeb4fb57c9eac7cf8ccea6adad863e3ce5dda23`
+  - `server.zip` 1,732,826,275 bytes (596 server mods, 1,154 entries) SHA-256
+    `70eadcbb7cd6b0c3a7d456a7382dd96ed720b97beffa3ad2fe4f4a120dc48db4`
+- Fresh/restart extracted test copy: launch `2026-12-18T09:37:19Z` -> Done
+  `09:40:05Z` (`Done (44.564s)`); restart `09:40:23Z` -> Done `09:42:51Z`
+  (`Done (31.153s)`); both clean stop exit 0, Tailcraft ready, 25 DFC compiles
+  each, no `cache/c2me-dfc`.
+- Archived client MRPACK includes
+  `overrides/config/epicfight-client.toml` with the `enable_cosmetics = false`
+  line; server logs have `Started the local web server` 0, Every Compat recipe
+  errors 0, Spelunkery failures 0, loot errors 0 (KubeJS disabled config also
+  remains in the same snapshot). Client construction/visual smoke still pending
+  because this config is client-only.
