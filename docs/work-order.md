@@ -190,17 +190,36 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   shader-free variant.
 - [ ] **W-38 TMRV Updated 0.9.4**: CurseForge CDN fails Modrinth upload
   validation; resolve exact source mapping and component rights.
-- [ ] **W-39 Copied config/data provenance**: Sparse Structures MIT/CC0,
-  Tectonic incomplete MIT notice, Create: Connected comment/loot-table
-  obligations, ServerCore, newer datapacks, and the IDAS Ice-and-Fire
-  loot-table/spawner overrides; update notices and review.
-- [ ] **W-40 Embedded JARs**: review patched Alternate Current and every JAR in
-  the runnable server ZIP as bundled material; include GLA ARR and Slipstream
-  MIT notices in any future distribution review.
+- [x] **W-39 Copied config/data provenance inventory (2026-12-18)** — current
+  override tree inventoried (310 tracked overrides plus side/default refs):
+  notices updated for Create: Connected, Sparse Structures, Tectonic,
+  ServerCore, IDAS, Sable, Sound of Steam alias, Create/Create Geology
+  recipes, embedded Alternate Current/MagicLib, and client GLA/Slipstream;
+  restrictive/unresolved terms recorded. Remaining rights decisions split to
+  W-74. Evidence: [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
+- [x] **W-40 Embedded and bundled JAR inventory (2026-12-18)** — reviewed
+  patched Alternate Current plus the 3 other embedded JARs; added preserved
+  notices for Alternate Current (MIT), MagicLib (LGPL-3 + MixinExtras MIT),
+  Sable (PolyForm Shield), GLA (ARR) and Slipstream (MIT placeholder), and
+  inventoried all 598 server-ZIP mod JARs (including 14 client-only jars) and
+  254 nested JAR entries. Remaining rights decisions split to W-74. Evidence:
+  [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 - [ ] **W-41 Release-gate verification for a designated snapshot**: build twice,
   compare with [`compare-pack-archives.py`](../AGENTS.md#compare-pack-archives.py), record SHA-256/SHA-512, inspect
   files/sides/hashes/notices, clean install, startup + join, then gameplay/load
   gates and human channel decision. Current gate remains **blocked**.
+- [ ] **W-74 Copied-data and bundled-JAR rights decisions before publication**:
+  owner/channel review of the 2026-12-18 provenance inventory: unresolved
+  Sparse Structures/Tectonic/Create: Connected/ServerCore notice questions;
+  copied override namespaces with ARR/custom/unspecified terms (IDAS,
+  delightfulcreators, create_compressed, netherexp, cbc_at, sable,
+  create_geology, etc.); embedded mineaero-core MIT-vs-LGPL reconciliation,
+  MagicLib repack/LGPL obligations, Alternate Current patch and Tailcraft
+  notices; client-only GLA (ARR) and Slipstream (MIT placeholder); and 598
+  bundled server JARs (2 missing license metadata, 172 restrictive/ARR
+  labels, 254 nested JAR entries with 71 lacking metadata/license) plus
+  `libraries/`. Distribution gate remains blocked until resolved. Record:
+  [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).
 
 ## P4 — deferred product/candidate items
 

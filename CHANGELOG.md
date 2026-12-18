@@ -1,5 +1,15 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-39/W-40 provenance notices):** Updated
+  `licenses/OVERRIDE-NOTICES.md` and added preserved texts for Alternate
+  Current (MIT), MagicLib (LGPL-3 + MixinExtras MIT), Sable (PolyForm Shield),
+  GLA (ARR), Slipstream (MIT placeholder) and LGPL-3.0; inventoried 310
+  copied overrides and all 598 server-ZIP mod JARs (+254 nested JAR entries)
+  with exact hashes. Rebuilt pair/ZIP; fresh `Done (52.264s)` and restart
+  `Done (31.765s)` clean boots, 25 DFC compiles each, no `cache/c2me-dfc`.
+  Rights decisions remain W-74; distribution gate blocked.
+  [Receipt](research/distribution.md#current-snapshot-provenance-inventory-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-54 IDAS optional-compat gating):** Gated
   IDAS 1.14.0's five Ice-and-Fire chest loot tables behind
   `neoforge:mod_loaded iceandfire` and replaced the all-Ice-and-Fire
