@@ -1,5 +1,13 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-56 optional loot filter):** Added two
+  exact OpenLoader filters for 256 Design n' Decor Dye-Depot-colored loot
+  tables and 267 Railways optional-mod track tables; rebuilt pair/ZIP; fresh
+  `Done (47.749s)` and restart `Done (31.772s)` clean boots with `dndecor` /
+  `railways` loot errors 512/534 → 0 (total loot errors 1054 → 8), 25 DFC
+  compiles each, no `cache/c2me-dfc`. Remaining W-56 notes split to W-75.
+  [Receipt](research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-39/W-40 provenance notices):** Updated
   `licenses/OVERRIDE-NOTICES.md` and added preserved texts for Alternate
   Current (MIT), MagicLib (LGPL-3 + MixinExtras MIT), Sable (PolyForm Shield),

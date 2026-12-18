@@ -2219,3 +2219,89 @@ as dependents of that isolated run. Real dedicated boots load VanillaBackport
 model-registry startup cost remains separately tracked in W-67; no change.
 
 Receipt: `/var/opencode-tmp/receipt-w30.md`.
+
+
+<!-- added 2026-12-18: W-56 optional loot overrides and remaining upstream notes -->
+
+<a id="optional-loot-overrides-w56-2026-12-18"></a>
+## Optional loot-table overrides and W-56 triage (2026-12-18)
+
+Status: applied OpenLoader filter overrides for the two loudest W-56 data-noise
+sources (Design n' Decor 256 Dye-Depot-colored tables; Railways 267
+optional-mod track tables); fresh/restart dedicated boots now report 0 errors
+for both. Remaining W-56 items are triaged as upstream-report candidates or
+advisory notes and split to W-75; no pack change applied for them. Receipt:
+`/var/opencode-tmp/receipt-w56.md`.
+
+### What changed and verification
+
+- `overrides/openloader/minea-recipe-fixes/pack.mcmeta`: 87 → 89 filter
+  entries (SHA-256 `133f6ae56645e302ecde69ba86a59e6e6795d1de80e438391d407fae83178bb2`),
+  mirrored to the private witness and `overrides.sha256`. Added exact regex
+  filters (validated against the pinned JAR loot-table lists: matches exactly
+  256/846 dndecor and 267/1438 railways tables, zero valid tables matched):
+  - dndecor: `^loot_table/blocks/(?:(?:solid_)?(?:amber|aqua|beige|coral|forest|ginger|indigo|maroon|mint|navy|olive|rose|slate|tan|teal|verdant)_.*)\\.json$`
+    — these reference `dndecor` Dye-Depot-colored items that are not
+    registered without Dye Depot.
+  - railways: `^loot_table/blocks/track_(?:byg|tfc|natures_spirit|biomesoplenty|twilightforest|blue_skies|create_dd|hexcasting)_.*\\.json$`
+    — 267 optional-mod track tables (84 byg, 60 tfc, 36 natures_spirit, 30
+    biomesoplenty, 24 twilightforest, 18 blue_skies, 12 create_dd, 3
+    hexcasting) whose tracks are not registered when those optional mods are
+    absent.
+- No replacement files were needed because the corresponding blocks/items are
+  absent in the current pack; if Dye Depot or any listed optional wood mod is
+  added, remove/adjust the corresponding filter entries and revisit the
+  loot-table compatibility.
+- Rebuilt artifact set `/var/opencode-tmp/w56-20261218/`:
+  - `pair/client.mrpack` 48,684,222 bytes SHA-256
+    `e4b959fe63f5c2bbe1bc4f6f8d11352e9fca8ebfe0030927342fc8dd936bf4b1`
+  - `pair/server.mrpack` 48,661,793 bytes SHA-256
+    `8f4bcae314f1c18af061a2e7917f7084e6e668017d7b793ec6184ce979eb4f8a`
+  - `server.zip` 1,734,678,541 bytes (598 mods, 1032 entries) SHA-256
+    `c8dde94a66257d2883e8325f33aaddc3d72e448d773980f0eb7c52a330c161f3`
+- Fresh extracted test copy: launch `2026-12-18T06:27:31Z` -> `Done (47.749s)`
+  at `06:30:18Z`; restart: `06:30:40Z` -> `Done (31.772s)` at `06:33:12Z`;
+  both clean stop exit 0, `stopping=yes`, `chunks_saved=yes`, 25 DFC compiles
+  each, no `cache/c2me-dfc`.
+- Loot parse errors per fresh log: before filter **1054**
+  (`dndecor` 512, `railways` 534, plus 4 other tables ×2 reloads); after
+  filter **8** (`dndecor` 0, `railways` 0; restart also 8), consisting only
+  of the four unrelated tables below.
+
+### Remaining W-56 triage (split to W-75)
+
+- **NotEnoughTrials 339 guarded provider refs:** 0 runtime ERROR/WARN lines in
+  both current fresh/restart logs; validation-only guarded references skipped
+  at runtime. No pack action.
+- **Every Compat 8 missing Dawn of Time recipe templates:** 8 ERROR lines per
+  boot (`oak_beam`, `oak_lattice`, `oak_pergola`, `oak_planks_edge`,
+  `oak_planks_plate`, `oak_support_beam`, `oak_support_slab`, `oak_wall`;
+  `NoSuchElementException: No value present`). The pinned Dawn of Time 1.6.8
+  JAR contains none of those recipe files; upstream report candidate, no safe
+  local override.
+- **Spelunkery 111 `spelunkery:overrides/*` failures:** 111 WARN lines per
+  boot (`Failure adding generated resources ... NoSuchElementException`). The
+  pinned Spelunkery 0.4.5 JAR contains zero entries matching `overrides`, so
+  this is a real resource/code gap in the mod (Moonlight dynamic provider);
+  upstream report candidate.
+- **GeckoLib malformed animations:** client-side assets; static scan of Born
+  in Chaos 1.7.6 animations found `"-"` vector values in `babyskeleton`,
+  `babyskeletondeamon`, `boneimp` and `scarletpersecutor`; Theurgy/Mowzie's
+  simple scan found no `"-"`. Prior client-trial evidence recorded 8 total; no
+  dedicated-server log impact and no local override without editing assets;
+  upstream report candidate.
+- **CBC Going Ballistic optional/stale mappings:** 395 log lines per boot
+  (188 item mapping missing item, 178 mapping missing entity, 10 propellant
+  missing item, 4+4 parse errors, plus loaded-count lines; no config toggle in
+  `cbc_going_ballistic-common.toml`). Advisory/upstream report candidate.
+- **Railways two uppercase dead assets:** exact pinned-JAR paths
+  `assets/railways/models/block/bogey/wide/scotch_yoke/Broad_Gauge_L_0-2-0.bbmodel`
+  and `assets/byg/textures/block/track/TODO.txt`; no runtime error; upstream
+  cleanup candidate.
+- **Four stray broken loot tables remaining (`8` error lines per boot, 2 per
+  table across reloads):** `createtreadmill:blocks/treadmill` (unknown
+  `createtreadmill:treadmill_item`), `arcon:blocks/rangefinder` (unknown
+  `arcon:rangefinder`), `create_continuum:blocks/pale_oak_window_pane`
+  (unknown `create_continuum:deleted_mod_element`) and
+  `beyonddimensions:blocks/mana_pool_pathway` (unknown item). Tracked for
+  upstream/optional override follow-up in W-75.

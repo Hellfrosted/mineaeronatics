@@ -1,7 +1,7 @@
 {
   "pack": {
     "pack_format": 48,
-    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS optional data)"
+    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS/Dye Depot/optional-track data)"
   },
   "filter": {
     "block": [
@@ -202,6 +202,10 @@
         "path": "^recipe/cooking_fallback/neapolitan/cooking/adzuki_stew\\.json$"
       },
       {
+        "namespace": "dndecor",
+        "path": "^loot_table/blocks/(?:(?:solid_)?(?:amber|aqua|beige|coral|forest|ginger|indigo|maroon|mint|navy|olive|rose|slate|tan|teal|verdant)_.*)\\.json$"
+      },
+      {
         "namespace": "dragonsteel",
         "path": "^recipe/star_alloy_block\\.json$"
       },
@@ -352,6 +356,10 @@
       {
         "namespace": "netherexp",
         "path": "^recipe/warphopper_fur_paper\\.json$"
+      },
+      {
+        "namespace": "railways",
+        "path": "^loot_table/blocks/track_(?:byg|tfc|natures_spirit|biomesoplenty|twilightforest|blue_skies|create_dd|hexcasting)_.*\\.json$"
       }
     ]
   }

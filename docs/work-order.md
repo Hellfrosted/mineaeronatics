@@ -292,12 +292,23 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   `data/curios/tags/item/suit.json`; fresh/restart boots clean with 27 Curios
   slots, zero clipboardslot errors, runtime tag/item probe matches and exit 0
   ([evidence](../research/archive/snapshots-2026-12.md#create-engineering-curios-fixes-2026-12-18)).
-- [ ] **W-56 Upstream issue/report batch (or optional overrides if noise
-  matters)**: Design n' Decor 256 Dye-Depot loot tables, Railways 267 optional
-  track loot tables + two uppercase dead assets, NotEnoughTrials 339 guarded
-  provider refs (runtime-safe), Every Compat 8 missing Dawn of Time templates,
-  GeckoLib 8 malformed animations, Spelunkery 111 missing override templates
-  (real resource gap), CBC Going Ballistic 188 stale/optional mappings.
+- [x] **W-56 Optional loot-table override batch**: filtered the 256 Design n'
+  Decor Dye-Depot-colored loot tables and 267 Railways optional-mod track
+  loot tables in `minea-recipe-fixes`/`pack.mcmeta` (87→89 filters); rebuilt
+  pair/ZIP and verified fresh `Done (47.749s)` / restart `Done (31.772s)`
+  clean boots with `dndecor`/`railways` loot errors 512/534 → 0 and total loot
+  errors 1054 → 8. Remaining upstream/advisory notes and 4 stray broken tables
+  split to W-75. Evidence:
+  [optional loot overrides and W-56 triage](../research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18).
+- [ ] **W-75 Remaining W-56 upstream/advisory data issues**: Every Compat 8
+  missing Dawn of Time recipe templates, Spelunkery 111 `spelunkery:overrides/*`
+  failures, GeckoLib malformed animations (Born in Chaos/Theurgy/Mowzie's),
+  CBC Going Ballistic stale/optional mapping noise, Railways two uppercase dead
+  assets, plus the 4 stray broken loot tables (`createtreadmill`, `arcon`,
+  `create_continuum`, `beyonddimensions`, 8 error lines per boot); NotEnoughTrials
+  guarded provider refs are runtime-safe with 0 log errors. Decide upstream
+  reports vs optional filters later; evidence:
+  [optional loot overrides and W-56 triage](../research/archive/dec-2026-audits.md#optional-loot-overrides-w56-2026-12-18).
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then.
 - [x] **W-58 Review source code for all remaining hotspot mods** from the
