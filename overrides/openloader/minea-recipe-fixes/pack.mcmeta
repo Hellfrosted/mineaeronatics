@@ -74,6 +74,10 @@
         "path": "^recipe/deploying/jar_plane\\.json$"
       },
       {
+        "namespace": "create",
+        "path": "^tags/block/wrench_pickup\\.json$"
+      },
+      {
         "namespace": "create_compressed",
         "path": "^recipe/mixing/dough_block\\.json$"
       },

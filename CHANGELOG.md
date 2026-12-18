@@ -6,6 +6,15 @@
   pair/ZIP; fresh `Done (51.266s)` and restart `Done (31.923s)` clean boots with
   25 DFC compiles each and no `cache/c2me-dfc` directory. [Receipt](research/archive/snapshots-2026-12.md#c2me-dfc-dump-suppression-2026-12-18)
 
+- **Private snapshot (2026-12-18, W-53 `create:wrench_pickup` tag fix):**
+  Filtered all mod `create:wrench_pickup` block-tag resources in the
+  `minea-recipe-fixes` OpenLoader pack and shipped a merged 938-value replacement
+  (`replace: true`, 15 contributors minus
+  `create_delete_and_repeat:copper_coghweel`). Fresh `Done (55.424s)` and
+  restart `Done (35.706s)` dedicated boots at Java 21 both logged 0
+  wrench_pickup/copper_coghweel missing-ref or KubeJS errors and exited 0.
+  [Receipt](research/archive/snapshots-2026-12.md#wrench-pickup-tag-fix-2026-12-18)
+
 - **Private snapshot (2026-12-18, Chunksmith LOD disabled):** Set tracked
   `chunksmith/config.json` `lodEnabled` from `auto` to `false` to stop the
   unused dedicated-server LOD store/extraction (source review W-61). Fresh

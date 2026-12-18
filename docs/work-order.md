@@ -227,11 +227,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [x] **W-52 Apply clear data-pack fixes in `minea-recipe-fixes`** — Bountiful
   Fares rice milling schema, 14 IDA map icons lowercased, and five advancement
   parents fixed; verified clean fresh/restart boots with those log errors at 0.
-- [ ] **W-53 KubeJS `create:wrench_pickup` bad ref** — `create_delete_and_repeat`
-  1.3.0 tag references nonexistent `create_delete_and_repeat:copper_coghweel`
-  (drops the whole tag). An OpenLoader tag `remove` overlay with empty `values`
-  parsed but did not clear the missing-ref error in a fresh boot, so a fix needs
-  upstream or a full merged replacement tag (15 mods contribute entries).
+- [x] **W-53 KubeJS `create:wrench_pickup` bad ref** — filtered all mod
+  `data/create/tags/block/wrench_pickup.json` resources in `minea-recipe-fixes`
+  and shipped the merged 938-value replacement tag (`replace: true`, 15
+  contributors minus `create_delete_and_repeat:copper_coghweel`); fresh and
+  restart dedicated boots had 0 wrench_pickup/copper_coghweel missing-ref or
+  KubeJS errors. Evidence:
+  [wrench_pickup tag fix](../research/archive/snapshots-2026-12.md#wrench-pickup-tag-fix-2026-12-18).
 - [ ] **W-54 IDAS Ice-and-Fire compat data** — 5 chest tables and
   `idas:dread_citadel` spawner reference absent `iceandfire:*` entries; decide
   upstream gating vs override/removal.

@@ -2292,3 +2292,61 @@ remains under W-07. Resolves work-order W-60.
   isolated test copy used voicechat port 24455.
 - MMT `start-check` passed the source-change test build (before metadata version
   bump); not rerun after bump. Client-side world load remains untested.
+
+<!-- added 2026-12-18: work order W-53 create:wrench_pickup tag fix -->
+
+<a id="wrench-pickup-tag-fix-2026-12-18"></a>
+## create:wrench_pickup tag fix — 2026-12-18
+
+Status: tracked OpenLoader pack, private witness mirror, and `overrides.sha256`
+updated; pair/ZIP rebuilt; fresh and restart dedicated boots passed at Java 21.
+Clears W-53.
+
+### What changed
+
+- `overrides/openloader/minea-recipe-fixes/pack.mcmeta`: added filter entry
+  `{"namespace": "create", "path": "^tags/block/wrench_pickup\\.json$"}` (78 → 79
+  block filters). The OpenLoader pack filter hides every mod-provided
+  `data/create/tags/block/wrench_pickup.json` resource before the replacement
+  tag is layered in, matching the working `minea-sable-fixes` bouncy-tag
+  pattern; the earlier tag `remove` overlay with empty `values` did not clear
+  the missing-reference error.
+- Added `overrides/openloader/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json`
+  (`replace: true`, 938 values), the exact union of current server-pack JAR
+  contributors minus `create_delete_and_repeat:copper_coghweel`. Derived from
+  the current `server.zip`/lock inputs (not removed audit JARs). 15 contributors:
+  CA Ship Front Decorations (7), Design n' Decor (7), AeroWarpics (16), Create
+  6.0.10 (23), Create More Girder (1), Create BB (31), Create Compressed (5),
+  Create: Delete and Repeat (7 raw, 6 after dropping the typo), Create
+  Fantasizing (11), Create More Envelopes (4), Create Wings Plus (4),
+  FXN TStorage (7), Planetary Expansion (11), Railways (800), TFMG (5). Kept
+  the six `required: false` entry objects and five tag references
+  (`#minecraft:buttons`, `#minecraft:pressure_plates`, `#minecraft:rails`,
+  `#fxntstorage:storage_box`, `#fxntstorage:simple_storage_box`).
+- Mirrored both changes into the isolated private copy
+  `/var/opencode-tmp/w53-20261218/private` (canonical
+  `/var/opencode-tmp/diorama-20261215/private` untouched) and refreshed
+  `pakku/full-source/overrides.sha256`. Also corrected two pre-existing
+  LF/CRLF hashes (`give_quest_trader_trade.json`, `wander_add_map.json`, whose
+  private copies were CRLF while Git stores LF) so tracked files, private copy,
+  and checksums agree and `validate-pack.py` passes.
+
+### Verification
+
+Artifacts (local, outside Git, `/var/opencode-tmp/w53-20261218/`):
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pair/client.mrpack` | `f3637910c0320abd1f6d13fc6c136600f0c23098285af258849fd07e1bba78e4` |
+| `pair/server.mrpack` | `2bb535080fdc8cbe0dc7907e2f3d81ec432620499e520cbfb9fe45382c40d362` |
+| `server.zip` (598 server mods, 1017 entries) | `f4bf91985c98c03a3e663847604c91628316bed71d6e828d543211dc9bbf96f8` |
+| merged wrench tag | `138bc01d0505530d6388f34d5db970a5ce86ed473264454157f4e7ac154f66f4` |
+| `pack.mcmeta` | `475a32c0686a72d57e5e8d1a2be3c194f035d4e8a8563505a6e6d8ab513fe1cd` |
+
+- Built with `bash tools/build-pakku.sh /var/opencode-tmp/w53-20261218/private <pakku-1.5.0.jar> /var/opencode-tmp/w53-20261218/pair` (Pakku 1.5.0 JAR checksum verified, Java 25) and `python3 tools/build-server-zip.py --source .../pair/server.mrpack --output .../server.zip --java /usr/lib/jvm/java-21-openjdk-amd64/bin/java`. Packed server ZIP contains the new filter entry and 938-value replacement tag.
+- Fresh extracted `server.zip`, isolated test copy, Java 21 `-Xmx8G`, under `tools/heavy-jvm.py`: launch `02:22:29Z` (`MemAvailable` 15,973,840 kB), `Done (55.424s)` at `02:27:17Z`, Tailcraft ready `02:27:27Z`, `save-all flush` + `stop`, exit 0 at `02:27:37Z`, `stopping=yes`, `chunks_saved=yes`.
+- Restart same world (shared runtime lock): launch `03:09:30Z` (`MemAvailable` 16,254,708 kB), `Done (35.706s)` at `03:12:55Z`, Tailcraft ready `03:13:05Z`, `save-all flush` + `stop`, exit 0 at `03:13:13Z`, `stopping=yes`, `chunks_saved=yes`.
+- Fresh and restart logs both contain 0 lines matching `wrench_pickup` or `copper_coghweel`: 0 `Load My F***ing Tags` wrench warnings, 0 `KubeJS` `Couldn't load tag create:wrench_pickup` errors, and 0 `Not all defined tags ... create:wrench_pickup` entries (tag loads; the remaining block line lists only `cataclysm:*`, `create_geology:iron_host`, and `netherexp:fossil_ore_convertible`). Total KubeJS ERROR lines dropped from 48 on the prior W-61 build to 46 on both boots (the two wrench_pickup errors removed; remaining lines are unrelated missing tags). Both boots loaded the `minea-recipe-fixes` OpenLoader data pack and logged the expected test-copy state (`voicechat` port 24455, Chunksmith LOD disabled).
+- Test-copy-only port workaround: host `amp` server holds UDP 24454; isolated test copy used `voicechat` port 24455 (pack config untouched).
+- Fence (`/var/opencode-tmp/ruffenv/bin/python tools/check.py --self-test` then `... tools/check.py`, Ruff 0.17.5): self-test passed; Ruff, export pins/checksums, CSV schemas, Pakku metadata, and 69 unit tests OK.
+- Not run: client resource-reload/visual checks; gameplay untouched.
