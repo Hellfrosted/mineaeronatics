@@ -160,6 +160,19 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 
 - [x] **W-80 Config audit follow-up fixes (2026-12-18)** — applied the deliberate-config audit dispositions: restored Thaumaturge `world.taintedLandsStartingFlux` to pinned 1.1.1 default 0.35 (unintended 1.1.0 carry-over); kept Create: Connected `empty_fan_catalyst`, `redstone_link_wildcard`, `six_way_gearbox` disabled per owner direction; moved spark `useOsTmpDir` from inert config JSON to the server JVM property `-Dspark.useOsTmpDir=true`; refreshed ModernFix's stale 5.27.27 comment header to the 5.28.0 generated file; removed the all-default `everycomp-hazardous.toml` override; documented the retained Quark double-door disable (Serilum Double Doors in-pack), Tectonic `elevation_boost=0.05` and KubeJS empty `auth` fail-closed choices; corrected Create: Connected/Sparse/Tectonic/KubeJS notices and stale counts/docs. Tracked overrides, private mirror and `overrides.sha256` synced; pair/ZIP rebuilt; fresh and restart dedicated boots clean. Evidence: [config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
+- [x] **W-81 Arcon beta recipe fix + Manned Cannons retry (2026-12-18)** —
+  retried Manned Cannons 2.0.1 on the final pack: the pre-load NeoForge
+  dependency failure reproduced (optional `openpartiesandclaims` `[0.32.7,0.33)`
+  vs installed 0.34.1), so it stays at 0.1.5 (W-43). Root-caused Create:
+  Armored Constructs 1.05-prerelease-2.19's 16 failing `arcon:material`
+  recipes to AlmostUnified 1.4.2's `unifyInputItem` deleting the required
+  `item` key from that custom ingredient; added a pinned-schema
+  `config/almostunified/unification/materials.json` override listing the 16
+  recipe IDs in `ignored_recipe_ids`, re-enabled the beta, rebuilt pair/ZIP
+  and passed fresh/restart dedicated boots with zero arcon recipe errors.
+  Evidence:
+  [Arcon/Manned audit](../research/archive/dec-2026-audits.md#w81-arcon-au-2026-12-18).
+
 ## P2 — audits, warnings, config and log follow-ups
 
 Owner decision (2026-12-18): do not file external upstream reports now;
@@ -366,9 +379,11 @@ upstream items remain watch-only.
   [Tailcraft tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
 - [ ] **W-43 Manned Cannons 2.0.1** failed boot and remains rolled back to
   0.1.5; retry only on an upstream fix. **Photon Editor** held at 2.1.4.
-  2026-12-18 upstream sweep: 2.0.1 still latest, no newer file/fix; keep
-  0.1.5 rollback. Evidence:
-  [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18).
+  2026-12-18 upstream sweep: 2.0.1 still latest, no newer file/fix; retry on
+  the current pack reproduced the same pre-load `openpartiesandclaims` range
+  failure against 0.34.1, so keep 0.1.5. Evidence:
+  [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18);
+  [Arcon/Manned audit](../research/archive/dec-2026-audits.md#w81-arcon-au-2026-12-18).
 - [ ] **W-44 Envelope** deferred for a separate logistics/balance trial;
   Exposure Catalog and Monobank stay excluded per user request.
 - [x] **W-45 Candidate ledger review** — reviewed all 65 unique

@@ -4165,3 +4165,103 @@ Pakku mirror (`/var/opencode-tmp/diorama-20261215/private`) and
   `/var/opencode-tmp/cfgfix3-20261218/receipt-configfix.md`.
 - Client construction/in-world verification was not run; W-07/W-49 client
   smoke remains the open check for the client-side config effects.
+
+<!-- added 2026-12-18: W-81 Arcon beta recipe fix + Manned Cannons retry -->
+
+<a id="w81-arcon-au-2026-12-18"></a>
+## Arcon beta recipe fix and Manned Cannons retry — 2026-12-18
+
+Status: root cause identified and a pack-side recipe-ignore workaround verified;
+Create: Armored Constructs 1.05-prerelease-2.19 re-enabled with the override,
+and the Manned Cannons 2.0.1 retry reconfirmed the existing pre-load failure.
+Local evidence is under `/var/opencode-tmp/w11/` (outside Git).
+
+### Manned Cannons 2.0.1 retry (W-43)
+
+Freshly extracted final pack copy (`modupd-final-20261218/server.zip`),
+`manned_cannons-0.1.5.jar` replaced by the exact Modrinth 2.0.1 JAR
+(404,395 bytes, SHA-512
+`d48b94f4e5b0fd33b36180e7c66db9094bbdd9e21a2d8a0340b91cfb93981bf9494f651541be99c3672b3e1b11683b991d3c7f680e5166884fd128c06af03bbc`).
+Dedicated boot failed pre-load in 15.0 s:
+
+```text
+Mod ID: 'openpartiesandclaims', Requested by: 'manned_cannons', Expected range: '[0.32.7,0.33)', Actual version: '0.34.1'
+Error during pre-loading phase: Mod manned_cannons only supports openpartiesandclaims 0.32.7 or above, and below 0.33
+Currently, openpartiesandclaims is 0.34.1
+```
+
+Log: `/var/opencode-tmp/w11/manned-boot.log`; summary
+`/var/opencode-tmp/w11/manned-boot.summary`. Static check of 2.0.1's
+`OpenPartyDiplomacy` shows it calls `ServerConfig.partiesEnabled`,
+`OpenPACServerAPI.get`, `OpenPACServerAPI.getPartyManager`,
+`IPartyManagerAPI.getPartyByMember`, `IServerPartyAPI.getId` and
+`IServerPartyAPI.isAlly`, all present in installed OPAC 0.34.1; the blocker is
+the loader-enforced optional version range, not a missing API. No metadata
+patch or OPAC downgrade was applied, so the pack stays on Manned Cannons 0.1.5.
+
+### Create: Armored Constructs beta recipe failures
+
+The beta JAR (`arcon-1.05-prerelease-2.19.jar`, 7,647,013 bytes, SHA-512
+`b8d9eeccb2528d490e14afa66871762394242c1bebd5034456ee6e166d71327a73751911b9efc4c65e737ab0272d2850750db455bf21137b1a0da408ee8a73ee`)
+registers a custom ingredient type `arcon:material` through
+`MaterialCompatibilityRegistry.register` (`DeferredRegister` on
+`NeoForgeRegistries.Keys.INGREDIENT_TYPES`). Its `MaterialIngredient.CODEC`
+requires the `item` key; the ingredient JSON also carries `tag` and
+`processing`. Of the 58 Arcon recipes using `arcon:material`, only 16 failed,
+and they are exactly the 16 listed by AlmostUnified as unified recipes that
+threw exceptions.
+
+Root cause in pinned AlmostUnified 1.21.1-1.4.2:
+`UnificationHelperImpl.handleCustomIngredientUnification` returns `null` for an
+unregistered custom type, so the generic input path runs `unifyInputItem`. For
+an item in a unified tag it removes the `item` key and writes the unified `tag`
+(`JsonObject.remove("item")`); that is valid for vanilla tag ingredients but
+invalid for `arcon:material`, whose codec then reports
+`No key item in MapLike[...]`. For Create processing recipes the parser's
+first fluid-ingredient branch also reports
+`Unknown registry key ... fluid_ingredient_type: arcon:material`. The affected
+recipes use Arcon nickel/tungsten/aluminum/coke items that are unified with
+other mods; single-provider Arcon materials are untouched.
+
+Workaround: `config/almostunified/unification/materials.json` keeps the
+generated schema/defaults and lists the 16 recipe IDs in `ignored_recipe_ids`.
+`UnificationConfig.shouldIncludeRecipeId` full-matches those patterns and
+returns false, so `RecipeTransformer.unifyRecipe` skips that config and leaves
+the original recipe JSON (with both `item` and `tag`) intact. Verified on a
+temp server copy with the beta JAR plus this config only:
+
+- Fresh boot: `Loaded 35168 recipes` (vs 35152 in the failed-beta boot; +16
+  restored), 0 `Parsing error loading recipe arcon:...` lines, no AlmostUnified
+  `threw exceptions` list, `Done (63.879s)`, saved, clean stop, exit 0.
+- Restart boot (Java 25): `Loaded 35169 recipes`, 0 arcon parse errors,
+  `Done (29.221s)`, saved, clean stop, exit 0. The override file persisted
+  unchanged after both boots.
+
+Logs: `/var/opencode-tmp/w11/arcon-au-fresh.log`,
+`/var/opencode-tmp/w11/arcon-au-restart.log`; summaries with the same stem.
+The override is shipped in the tracked override tree, private mirror and
+`overrides.sha256`, and the lock project is pinned to the beta.
+
+### Final snapshot verification
+
+The re-enabled beta, override, lock pin and registry CSV rows were built from
+the private mirror (`/var/opencode-tmp/w11/private`) under `tools/heavy-jvm.py`:
+
+- `client.mrpack` — 38,776,284 bytes, SHA-256
+  `2c67edcfc17b3c9c3ec8227cbbfefb6f39c7ded8d83df3e04574d6cb5465bc1b`
+- `server.mrpack` — 38,749,150 bytes, SHA-256
+  `5a873081769e8db2c87ce35026340b6d168f927e4a9ccf72d7f6903b736c9891`
+- `server.zip` — 1,680,178,001 bytes, SHA-256
+  `f4e7a5ab11f1c654ff7e58ebca2884be8ffecc3f95c4e52f6a619e7c00fda2d9`
+  (586 server mods, 1,144 entries); artifacts under `/var/opencode-tmp/w11/`.
+
+Fresh extracted `server.zip` dedicated boot (Java 21, eula accepted for the
+local test copy, voicechat port 24458): `Loaded 35168 recipes`,
+`Done (49.028s)`, Tailcraft ready, saved, clean stop, exit 0; 0 recipe parse
+errors, 0 arcon errors, 0 failed-start/mandatory-dependency errors. Restart
+boot on the same directory (Java 25): `Loaded 35169 recipes`,
+`Done (29.595s)`, Tailcraft ready, saved, clean stop, exit 0; 0 recipe parse
+errors. Logs `/var/opencode-tmp/w11/final-fresh.log` and
+`/var/opencode-tmp/w11/final-restart.log`; config persisted with all 16
+ignored recipe IDs. `tools/check.py --self-test` and the full fence passed
+before commit.

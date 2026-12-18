@@ -8804,20 +8804,20 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "arcon-1.0.0.jar",
+          "file_name": "arcon-1.05-prerelease-2.19.jar",
           "mc_versions": [
             "1.21.1"
           ],
           "loaders": [
             "neoforge"
           ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/3kX39rX0/versions/qLUonIb7/arcon-1.0.0.jar",
-          "id": "qLUonIb7",
+          "release_type": "beta",
+          "url": "https://cdn.modrinth.com/data/3kX39rX0/versions/E76fDgHn/arcon-1.05-prerelease-2.19.jar",
+          "id": "eCdzEZf1",
           "parent_id": "3kX39rX0",
           "hashes": {
-            "sha512": "81075936a5b68d37563be4b3e186d8148f499f2137eb30fca3bce3d28642ae9b7082aafa48dce2ab028c517c164643f9898cf227e87b1f78ec63b714409cdf3f",
-            "sha1": "db7447e81bda71f4c16113c9bfa4e861165af66c"
+            "sha512": "b8d9eeccb2528d490e14afa66871762394242c1bebd5034456ee6e166d71327a73751911b9efc4c65e737ab0272d2850750db455bf21137b1a0da408ee8a73ee",
+            "sha1": "82cc7c24ce199a4fd074b12bd8d23932bdd08f40"
           },
           "required_dependencies": [
             "LNytGWDc",
@@ -8825,8 +8825,8 @@
             "GWp4jCJj",
             "B3pb093D"
           ],
-          "size": 1760582,
-          "date_published": "2026-06-30T13:13:50.315447Z"
+          "size": 7647013,
+          "date_published": "2026-11-26T15:12:26.859197Z"
         }
       ]
     },
