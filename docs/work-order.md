@@ -249,11 +249,17 @@ upstream items remain watch-only.
 
 ## P3 — distribution / release gate (blocked)
 
-- [ ] **W-37 Complementary shader ZIP**: do not upload; verify exact file,
-  credit and platform terms; obtain exact-channel clarification or review a
-  shader-free variant. Owner decision 2026-12-18: target CurseForge/Modrinth
-  reference-only hosting with visible credit and shader disabled by default;
-  do not offer off-platform sharing or upload the ZIP without clarification.
+- [x] **W-37 Complementary shader ZIP**: do not upload; verified exact file,
+  credit and platform terms 2026-12-18: pinned r5.10.1 ZIP (`fokAwHpM`,
+  567,666 bytes) SHA-512 matches the lock/CDN, embedded License Agreement 1.8
+  matches upstream, client MRPACK references Modrinth CDN without bundling the
+  ZIP, shader is disabled by default (no `shaderPack` selection shipped), and
+  README now carries visible credit + author responsibility acknowledgement.
+  License 1.2 permits Modrinth/CurseForge existing-system reference hosting
+  only (no direct upload/modification); CurseForge listings must use its own
+  system and no off-platform sharing/ZIP upload occurs without clarification.
+  Publication gate remains blocked separately (W-41/W-74). Evidence:
+  [W-37 shader review](../research/archive/dec-2026-audits.md#w37-complementary-shader-review-2026-12-18).
 - [ ] **W-38 TMRV Updated 0.9.4**: CurseForge CDN fails Modrinth upload
   validation; resolve exact source mapping and component rights. Owner
   decision 2026-12-18: keep the pinned 0.9.4 file private while resolving exact
@@ -302,7 +308,9 @@ upstream items remain watch-only.
   metadata-only repack from upstream commit `e3415015…`, not the publisher
   Modrinth file) and refreshed the distribution embedded table; MagicLib exact
   grant/corresponding-source, Alternate Current/mineaero-core license packaging
-  and all publication decisions remain open. Evidence:
+  and all publication decisions remain open. Explicit owner packet:
+  [W-74 owner decision packet](../research/archive/dec-2026-audits.md#w74-owner-decision-packet-2026-12-18).
+  Evidence:
   [embedded-JAR rights audit](../research/archive/dec-2026-audits.md#w74-embedded-rights-audit-2026-12-18).
   Record:
   [current-snapshot provenance inventory](../research/distribution.md#current-snapshot-provenance-inventory-2026-12-18).

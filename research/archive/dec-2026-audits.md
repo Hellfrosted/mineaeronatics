@@ -3682,3 +3682,82 @@ passed. W-74 remains open for publication decisions. Receipt:
   stop exit 0. Restart: `Done (26.715s)` (ModernFix 133.881s), Tailcraft ready,
   clean stop exit 0. 0 loot/Integrated API errors, 25 DFC compiles each, no
   `cache/c2me-dfc`.
+
+<a id="w37-complementary-shader-review-2026-12-18"></a>
+## Complementary shader reference review (W-37, 2026-12-18)
+
+Status: local verification and credit/default-off work completed for the
+optionally referenced Complementary Shaders resource. No shader ZIP is bundled
+or uploaded; publication gate remains blocked separately (W-41/W-74). Receipt:
+`/var/opencode-tmp/receipt-w37.md`; downloaded inspection copy under
+`/var/opencode-tmp/w37-20261218/`.
+
+### Exact file and license terms
+
+- Locked client reference: Modrinth `HVnmMxH1` (`complementary-reimagined`),
+  version `fokAwHpM` / `ComplementaryReimagined_r5.10.1.zip`, 567,666 bytes,
+  SHA-1 `7fc947d1e7032616e39d6adf8a7c5e6fc171b807`, SHA-512
+  `0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e`
+  (URL `https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip`).
+  Downloaded bytes match SHA-512/SHA-1/size (SHA-256
+  `f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928`).
+- Embedded `License.txt` is **Complementary License Agreement 1.8**, matching
+  the upstream [License.txt](https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/License.txt)
+  after line-ending normalization. Clause 1.2 allows adding the unmodified pack
+  to a modpack via **Modrinth or CurseForge's existing systems**, with no direct
+  file upload; visible credit is required if enabled by default, and the pack
+  author acknowledges responsibility for problems (both now in README).
+  Clause 3.3 limits this license to the exact version carrying it. Anything not
+  granted is All Rights Reserved (clause 2.2).
+
+### Pack state and verification
+
+- Client MRPACK references `shaderpacks/ComplementaryReimagined_r5.10.1.zip`
+  as an external download with `client: required`, `server: unsupported` and
+  the same hashes/size; no shader ZIP or `shaderPacks` override is included in
+  either MRPACK or the server ZIP. Server ZIP contains no Complementary paths.
+- Shader is disabled by default: `side-overrides/client/options.txt` contains
+  only `guiScale:3` (no `shaderPack` selection), no `config/iris.properties` is
+  shipped, and the pinned Iris 1.8.14-beta.1 generated default in the baseline
+  client is `enableShaders=true` with `shaderPack=` empty (no pack selected).
+- Added visible credit and responsibility acknowledgement to `README.md`
+  (Complementary Development / EminGT, r5.10.1, license 1.8 link, reference-only
+  Modrinth system, disabled by default, CurseForge must use its own existing
+  system, no direct ZIP upload/off-platform sharing).
+- Owner decision 2026-12-18 met: target Modrinth/CurseForge reference-only
+  hosting, visible credit, shader disabled by default, no off-platform sharing
+  or upload without clarification. A shader-free variant is not required unless
+  channel terms change.
+
+<a id="w74-owner-decision-packet-2026-12-18"></a>
+## Owner decision packet — W-74 publication rights (2026-12-18)
+
+Status: consolidated from the embedded-JAR audit and current provenance
+inventory for owner decisions; no new permissions or upstream contacts were
+made. Distribution gate remains blocked.
+
+1. **MagicLib repack:** local `c5412ed7…` metadata-only repack from upstream
+   `e3415015…` (license metadata `LGPL-3`; Modrinth project `LGPL-3.0-only`).
+   Options: (a) keep private-only; or (b) publish with a tracked repack
+   recipe + corresponding-source bundle and resolved LGPL grant/notice
+   obligations. Current state is private-only.
+2. **Alternate Current / mineaero-core notice packaging:** both are
+   private-development source/patch builds whose license texts ship in
+   `mineaeronatics-licenses/` but not inside their JARs. Confirm that the
+   selected channel preserves that directory with the pack, or require
+   embedding the license texts in the JARs before publication.
+3. **Copied override namespaces:** IDAS, delightfulcreators,
+   create_compressed, netherexp, cbc_at, sable, create_geology and other
+   restrictive/unspecified copies remain private-only per owner decision.
+   Either obtain permissions/acceptable arrangements before publication, or
+   remove/replace those namespace copies; no upstream report/request is
+   authorized yet.
+4. **Channel/listings:** owner target remains Modrinth first (W-41) with
+   platform modpack references only, not a bundled public server ZIP. Confirm
+   the exact listing description/credit text (including the W-37 Complementary
+   shader credit and disabled-by-default statement) for the chosen channel;
+   Tailcraft notices are complete (optional author metadata alignment only).
+5. **Shader/platform boundary:** Complementary r5.10.1 is reference-only via
+   Modrinth, unmodified, disabled by default and credited in README; a future
+   CurseForge listing must use CurseForge's existing system, and no
+   off-platform ZIP sharing occurs without clarification.

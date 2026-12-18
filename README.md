@@ -4,6 +4,8 @@
 
 Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration and logistics. Intended Minecraft runtimes: Java 21 and Java 25 ([runtime notes](AGENTS.md#java-runtimes)). Client testing uses a 16 GB heap; 14 GB still stalls during EMI/TMRV reload ([receipt](research/archive/snapshots-2026-12.md#client-smoke-fixes-configs-backported-spellbooks-2026-12-16)).
 
+Optional client shader: [Complementary Shaders - Reimagined](https://modrinth.com/shader/complementary-reimagined) r5.10.1 by Complementary Development (EminGT) is referenced only through Modrinth's existing system — it is not bundled, rehosted, or modified — and is disabled by default under Complementary License Agreement 1.8 (https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/License.txt). The pack author acknowledges responsibility for any problems that may arise from using it in this pack. CurseForge distributions must add it through CurseForge's existing system; do not upload or share the shader ZIP directly.
+
 Quick starts, by mode:
 
 - **Build and install a snapshot:** [Build and install](AGENTS.md#build-and-install-a-private-snapshot) — client Prism instances must add `-XX:-UseBASE64Intrinsics` to the instance JVM arguments and verify it with `-XX:+PrintFlagsFinal -version` (see [runtime notes](AGENTS.md#java-runtimes)).
