@@ -51,6 +51,10 @@
       },
       {
         "namespace": "beyonddimensions",
+        "path": "^loot_table/blocks/ars_source_pathway\\.json$"
+      },
+      {
+        "namespace": "beyonddimensions",
         "path": "^loot_table/blocks/mana_pool_pathway\\.json$"
       },
       {
@@ -311,7 +315,23 @@
       },
       {
         "namespace": "idas",
+        "path": "^integrated_structure_spawners/archmages_tower\\.json$"
+      },
+      {
+        "namespace": "idas",
         "path": "^integrated_structure_spawners/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower_library\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower_treasure\\.json$"
       },
       {
         "namespace": "idas",
@@ -324,6 +344,14 @@
       {
         "namespace": "idas",
         "path": "^loot_table/chests/dread_citadel/dread_citadel_throne\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/enchantingtower/enchantingtower_basic_ars\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/enchantingtower/enchantingtower_top_ars\\.json$"
       },
       {
         "namespace": "idas",

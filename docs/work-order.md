@@ -314,16 +314,23 @@ upstream items remain watch-only.
   current in the lock; 59 cgs compat 1.0.1, 612 simple-backups (worldbackup
   removed), and 237 BBE (vanillin absent, but BBE removal directive stands) have
   lifted technical blockers; newer files 186/189/242/408/631 are re-trial
-  candidates; remaining holds/failures documented. Four HOLD/rejected mods are
-  nevertheless in the lock (W-76). Evidence:
+  candidates; remaining holds/failures documented. Four HOLD/rejected mods were
+  in the lock at that time and were reconciled/removed by W-76. Evidence:
   [candidate-ledger review](../research/archive/dec-2026-audits.md#w45-candidate-ledger-review-2026-12-18).
-- [ ] **W-76 Reconcile candidate-ledger holds with shipped lock**: W-45 review
-  found `ars-nouveau` 5.14.0 (row 211, user direction/AGENTS no Ars Nouveau),
-  `forbidden-arcanus` 2.6.1 (row 326, user rejected), `ender-storage`
-  2.13.0.191 (row 551, excluded) and `storagedrawers` 13.11.4 (row 629,
-  excluded) still present in the current `pakku-lock.json`; decide remove from
-  pack or update ledger/hold records. Evidence:
-  [candidate-ledger review](../research/archive/dec-2026-audits.md#w45-candidate-ledger-review-2026-12-18).
+- [x] **W-76 Reconcile candidate-ledger holds with shipped lock** — removed
+  `ars-nouveau` 5.14.0 (row 211, no Ars Nouveau per AGENTS/user direction),
+  `forbidden-arcanus` 2.6.1 (row 326, rejected), `ender-storage` 2.13.0.191
+  (row 551, excluded) and `storagedrawers` 13.11.4 (row 629, excluded) from
+  `pakku.json`/lock (571 → 566 projects), plus Ender Storage's exclusive
+  `codechicken-lib` dependency; cleaned the stale `valhelsia-core` lock
+  reference and kept Valhelsia Core (row 448 ADD/trial-passed). Regenerated
+  CSVs (pack 638 → 633, removed 73 → 78). Added 7 `minea-recipe-fixes`
+  filters (95 → 102) to hide Ars-dependent IDAS archmages-tower loot/spawner
+  data and Beyond Dimensions' `ars_source_pathway` loot table; synced checksums
+  and notices. Rebuilt pair/ZIP (629/582 files; ZIP 586 mods/1,144 entries) and
+  passed fresh `Done (50.422s)` / restart `Done (26.792s)` clean boots with 0
+  target/loot/Integrated API/dependency errors and 25 DFC compiles each.
+  Evidence: [W-76 reconciliation](../research/archive/dec-2026-audits.md#w76-ledger-lock-reconciliation-2026-12-18).
 - [ ] **W-46 Optional power/progression probes** noted in
   [power-balance](../research/power-balance.md): static JAR probe pass completed
   2026-12-18 without changes — AeroEngine alloy/engine chain is netherite +

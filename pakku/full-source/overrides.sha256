@@ -30,7 +30,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-751983f028bb903ee6c80dbaeefb1cd1659c48af50ef17583994b52594aa80f7  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+39012f1af9b32053694361db186ccfcc29c466f477a7d091fca4fe8d1b46de85  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1  .pakku/overrides/mineaeronatics-licenses/Slipstream-MIT.txt
@@ -286,7 +286,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-13c8d585f6b32c59fe5fa7d871cfdcc64da99ed784daffb4a3d3753a9e491965  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+9d836d40c00dbb9e3c1a92d44f2865376962485899f86dd04a3041d4babb1244  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
 1fce18350ca62894e3a0137f6bc902f1a3e4b7d7a9dbf17888e51af5dbfb4e11  .pakku/overrides/mods/mineaero_core-0.1.2.jar

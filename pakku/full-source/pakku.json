@@ -975,10 +975,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ars-nouveau": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "ai-improvements": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1172,10 +1168,6 @@
       "update_strategy": "NONE"
     },
     "fastleafdecay": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "forbidden-arcanus": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1747,14 +1739,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ender-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "codechicken-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "epic-fight": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -2032,10 +2016,6 @@
       "update_strategy": "NONE"
     },
     "storage-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "storagedrawers": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

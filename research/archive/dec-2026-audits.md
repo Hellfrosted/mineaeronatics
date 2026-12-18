@@ -3463,3 +3463,101 @@ artifacts under `/var/opencode-tmp/w74core-20261218/`.
   errors 0, 25 DFC compiles each, `cache/c2me-dfc` absent.
 - Fence: `tools/check.py --self-test` and `tools/check.py` passed (70 tests,
   Ruff OK); `git diff --check` clean.
+
+<a id="w76-ledger-lock-reconciliation-2026-12-18"></a>
+## Candidate-ledger holds reconciled with shipped lock (W-76, 2026-12-18)
+
+Status: removed the four HOLD/rejected mods from the pack and cleaned their
+exclusive dependency/data fallout; rebuilt pair/ZIP and fresh/restart dedicated
+boots passed. Receipt: `/var/opencode-tmp/receipt-w76r.md`; verified artifacts
+under `/var/opencode-tmp/w76r2-20261218/` (first-boot logs with unfiltered data
+under `/var/opencode-tmp/w76r-20261218/`).
+
+### Why the four mods remained and decision
+
+- Both `pakku/full-source/pakku.json` and `pakku-lock.json` still pinned all four
+  at the start of W-76; no previous removal had been applied after the ledger
+  dispositions were recorded. `research/candidate-decisions.md` rows:
+  - 211 Ars Nouveau — HOLD: user direction "no Ars Nouveau in pack" (also
+    AGENTS.md "do not add ... Ars Nouveau").
+  - 326 Forbidden Arcanus — HOLD: rejected by user 2026-12-07.
+  - 551 Ender Storage — HOLD: excluded by user 2026-12-06 (logistics bypass),
+    reconfirmed later.
+  - 629 Storage Drawers — HOLD: excluded/reconfirmed 2026-12-06 (redundant
+    with frozen Sophisticated Storage).
+- `research/candidate-trials/build_mod_registry.py` overlays every lock project
+  as `in-pack`, which masked the HOLD/rejected rows in the CSVs and prevented
+  the ledger mismatch from showing earlier; W-45 surfaced it.
+- Actual JAR metadata scan across the current mod set found **no mod requiring
+  any of the four removed mods** (reverse required/optional dependency lists
+  empty). Lock metadata was inconsistent: `forbidden-arcanus` required
+  `valhelsia-core` (actual JAR match) while `valhelsia-core` also wrongly
+  listed `forbidden-arcanus` (its JAR requires only NeoForge/Minecraft), and
+  `ender-storage` required `codechicken-lib`. `valhelsia-core` is kept because
+  row 448 is an accepted ADD/trial-passed candidate; `codechicken-lib` has no
+  candidate row and only Ender Storage required it, so it was removed as an
+  exclusive dependency. No other mod/class/data/config references to
+  CodeChickenLib were found; `aeronauticscompat` reported
+  `storagedrawers=false` at boot and optional integrations stayed inert.
+
+### Pack, ledger and data-pack changes
+
+- Removed from `pakku.json` and `pakku-lock.json` (571 → 566 projects):
+  `ars-nouveau` 5.14.0, `forbidden-arcanus` 2.6.1, `ender-storage`
+  2.13.0.191, `storagedrawers` 13.11.4, and `codechicken-lib` 4.6.1.529.
+  Removed stale removed-project IDs from lock `required_dependencies`
+  (`valhelsia-core` `["MdlnLS7Q"]` → `[]`); no removed ID remains in the lock.
+- Updated `build_mod_registry.py`: `REMOVED` filename entries and
+  `REMOVED_SLUG` entries for the four ledger rows, plus `REMOVED_EXTRA` for
+  `codechicken-lib`; regenerated `mod-registry.csv` (794 rows; `removed`
+  73 → 78) and `pack-mods.csv` (pack rows 638 → 633; no removed targets;
+  `valhelsia-core` remains in-pack).
+- Removing Ars Nouveau exposed unconditionally shipped Ars-dependent data on the
+  first boot (`w76r`): 12 loot-table parse errors (5 IDAS Ars chest tables and
+  Beyond Dimensions `beyonddimensions:blocks/ars_source_pathway`, loaded in two
+  worker passes) and 2 Integrated API errors parsing spawner
+  `idas:archmages_tower` (`ars_nouveau:wilden_hunter is not a valid entity
+  ID!`). Added 7 filters to `overrides/openloader/minea-recipe-fixes/pack.mcmeta`
+  (95 → 102 filters; SHA-256
+  `9d836d40c00dbb9e3c1a92d44f2865376962485899f86dd04a3041d4babb1244`):
+  IDAS `integrated_structure_spawners/archmages_tower`, IDAS archmages-tower
+  chest tables ×3, IDAS enchanting-tower `*_ars` tables ×2, and Beyond
+  Dimensions `loot_table/blocks/ars_source_pathway`. Synced the private witness
+  `pack.mcmeta` and its `overrides.sha256` line; updated
+  `licenses/OVERRIDE-NOTICES.md` filter count/W-76 note (SHA-256
+  `39012f1af9b32053694361db186ccfcc29c466f477a7d091fca4fe8d1b46de85`,
+  24,689 bytes), synced private copy and checksum. `validate-pack.py` passed.
+
+### Rebuilt artifacts
+
+- `pair/client.mrpack` — 38,775,229 bytes, SHA-256
+  `7f2a0b937741aa12f04e9e06dd2b316b2fcf6331133c4e7be334ed9469812a13`,
+  629 files (634 → 629 after five mods removed); no removed targets.
+- `pair/server.mrpack` — 38,748,097 bytes, SHA-256
+  `16b0538dba9205328296c7305c2bcc8171352cdc3abc953c743dfac00dd2a367`,
+  582 files; no removed targets.
+- `server.zip` — 1,673,325,866 bytes, SHA-256
+  `ff023749a093a31d1da9adbfe808664ee74b893a8a2a6dd7d5c12e3da18740aa`,
+  586 mods (1,144 entries); removed targets absent; only Valhelsia Core remains
+  among the examined slugs.
+
+### Verification
+
+- Fresh extracted server ZIP under shared heavy-JVM lock (Java 25, `-Xmx8G`,
+  test-copy voicechat port 24455): launch `14:20:14Z` → Done `14:22:39Z`
+  (`Done (50.422s)`, ModernFix 154.888s); Tailcraft ready `14:22:47Z`; clean
+  stop exit 0 at `14:22:55Z` (`stopping=yes`, `chunks_saved=yes`).
+- Restart same copy: launch `14:23:29Z` → Done `14:25:29Z` (`Done (26.792s)`,
+  ModernFix 130.336s); Tailcraft ready `14:25:37Z`; clean stop exit 0 at
+  `14:25:54Z` (`stopping=yes`, `chunks_saved=yes`).
+- Both post-filter logs: removed-mod names absent (0 lines for
+  ars/forbidden/ender/drawers/codechicken); the 4 remaining target-regex lines
+  are kept Valhelsia Core load lines (3) and the `AeronauticsCompat` detection
+  line `storagedrawers=false` (1). Mandatory dependency errors 0, loot-table
+  parse errors 0, Integrated API errors 0,
+  Every Compat recipe-template errors 0, Spelunkery override failures 0,
+  Continuum recipe errors 0, 25 DFC compiles each, `cache/c2me-dfc` absent.
+  Total ERROR/FATAL line count 965 in both boots (vs 973 in the W-74 baseline;
+  no removed-target or loot/Integrated API entries).
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed (70 tests,
+  Ruff OK); `git diff --check` clean.

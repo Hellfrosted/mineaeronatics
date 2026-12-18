@@ -9730,44 +9730,6 @@
       ]
     },
     {
-      "pakku_id": "uRSiYKFnQbNvxBG0",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ars-nouveau"
-      },
-      "name": {
-        "modrinth": "Ars Nouveau"
-      },
-      "id": {
-        "modrinth": "TKB6INcv"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "ars_nouveau-1.21.1-5.14.0.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/TKB6INcv/versions/QdnXYimH/ars_nouveau-1.21.1-5.14.0.jar",
-          "id": "Qo4NCWYf",
-          "parent_id": "TKB6INcv",
-          "hashes": {
-            "sha512": "b0b378a1178cd339f0278cce2352a950300738510efb3070b9c91cd3df420948fd35f7c6a0dfec5937cb1f39680bf744b1936928054e130cb99ec670c73bf62a",
-            "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d"
-          },
-          "required_dependencies": [],
-          "size": 19964709,
-          "date_published": "2026-11-30T02:07:28.637811Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "iebG1fTLd0Cr9NWw",
       "type": "MOD",
       "side": "BOTH",
@@ -11760,45 +11722,6 @@
       ]
     },
     {
-      "pakku_id": "9tpWMCxRgpIuBr2F",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "forbidden-arcanus"
-      },
-      "name": {
-        "modrinth": "Forbidden and Arcanus "
-      },
-      "id": {
-        "modrinth": "MdlnLS7Q"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "forbidden_arcanus-2.6.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/MdlnLS7Q/versions/fNjxgZPH/forbidden_arcanus-2.6.1.jar",
-          "id": "fNjxgZPH",
-          "parent_id": "MdlnLS7Q",
-          "hashes": {
-            "sha512": "012a1d5c779a0173a5c76ea79f429486753f040dfe59739bc45fd0817182d705a80110032f024757f0ac51a9bd10c546a11a730899aa9adbf7251a5040472724",
-            "sha1": "1de105be68b88de87a5e6749f320c790d550c120"
-          },
-          "required_dependencies": [
-            "HsdNFinx"
-          ],
-          "size": 3402083,
-          "date_published": "2025-08-11T18:54:38.052203Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "T1FeoGTbGEO5Fm5N",
       "type": "MOD",
       "side": "BOTH",
@@ -11829,9 +11752,7 @@
             "sha512": "787de5659b46ddb188e2960582cb236255e8e4c2dc6d3bfdd033ab1c00bbf61351a38a4f8a9d47035e03f662c982a952c676e6474e6ad9d3dc5815a3c0df2d95",
             "sha1": "018cfbf150953b9f23923e6d6c760f102583b28f"
           },
-          "required_dependencies": [
-            "MdlnLS7Q"
-          ],
+          "required_dependencies": [],
           "size": 181220,
           "date_published": "2024-10-26T12:13:07.393778Z"
         }
@@ -17452,82 +17373,6 @@
       ]
     },
     {
-      "pakku_id": "y59PShz4FwAH534k",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ender-storage"
-      },
-      "name": {
-        "modrinth": "Ender Storage"
-      },
-      "id": {
-        "modrinth": "BbrHg80P"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "EnderStorage-1.21.1-2.13.0.191.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/BbrHg80P/versions/iDxzdaLT/EnderStorage-1.21.1-2.13.0.191.jar",
-          "id": "iDxzdaLT",
-          "parent_id": "BbrHg80P",
-          "hashes": {
-            "sha512": "4a65d6c2d098e4db61237ff83b68f7d03d5dcd16572c6c12d159c9c1f2f49c7abcc1792432b0bd88589549cec8a4705b292492fbe1913b624537c2e4fbc968f2",
-            "sha1": "5b5fc717242a9eb2d8b4a5e57ea1a38446722864"
-          },
-          "required_dependencies": [
-            "2gq0ALnz"
-          ],
-          "size": 264089,
-          "date_published": "2025-02-05T01:18:37.802729Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "r1l4goGovOo53nK3",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "codechicken-lib"
-      },
-      "name": {
-        "modrinth": "CodeChicken Lib"
-      },
-      "id": {
-        "modrinth": "2gq0ALnz"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "CodeChickenLib-1.21.1-4.6.1.529.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/2gq0ALnz/versions/vLDGhjNJ/CodeChickenLib-1.21.1-4.6.1.529.jar",
-          "id": "vLDGhjNJ",
-          "parent_id": "2gq0ALnz",
-          "hashes": {
-            "sha512": "acc300da463672a4091e0f48266df4a5b0704bc23e044e71ca47c3d56390d09eef3690baad8f8744d657bac8d5e02a2b4a2bb77ed0478dba9ad9b8c35901645f",
-            "sha1": "354d850ca72568b88d67e3c903efced7e62dc90f"
-          },
-          "required_dependencies": [],
-          "size": 1538382,
-          "date_published": "2026-07-23T05:19:19.117706Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "wQ9CuI1i6HooO63D",
       "type": "MOD",
       "side": "BOTH",
@@ -20228,44 +20073,6 @@
           "required_dependencies": [],
           "size": 837755,
           "date_published": "2026-09-18T00:50:01.856325Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "rMKpHbwrUpIRWGSx",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "storagedrawers"
-      },
-      "name": {
-        "modrinth": "Storage Drawers"
-      },
-      "id": {
-        "modrinth": "guitPqEi"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "StorageDrawers-neoforge-1.21.1-13.11.4.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/guitPqEi/versions/px0CCB06/StorageDrawers-neoforge-1.21.1-13.11.4.jar",
-          "id": "px0CCB06",
-          "parent_id": "guitPqEi",
-          "hashes": {
-            "sha512": "df97b8b5053a902264a236a71e7585b78d9d48a0bce585033aa8b169896d775f6fda462cfc77431af79cc596ab356eb9642e0c69a205a46b02d4d6f7ab3e74e9",
-            "sha1": "b8e11e3d1fd63fd1a0d9277ec3f966c7e5cff385"
-          },
-          "required_dependencies": [],
-          "size": 1131420,
-          "date_published": "2025-09-14T09:40:24.506275Z"
         }
       ]
     },

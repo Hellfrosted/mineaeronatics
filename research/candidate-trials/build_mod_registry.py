@@ -195,6 +195,10 @@ REMOVED = {
     "worldbackup-3.0.0.jar": "user directive 2026-12-18: remove until permission-gated/scheduled backup replacement",
     "AeroIE-1.1.0.jar": "user directive 2026-12-18: remove LDLib2 dependency closure (W-33)",
     "synaxis-1.6.3.jar": "user directive 2026-12-18: remove LDLib2 dependency closure (W-33)",
+    "ars_nouveau-1.21.1-5.13.5.jar": "user direction 2026-12-18: remove Ars Nouveau per AGENTS (W-76)",
+    "forbidden_arcanus-2.6.1.jar": "user rejection 2026-12-07: remove Forbidden Arcanus (W-76)",
+    "EnderStorage-1.21.1-2.13.0.191.jar": "user direction 2026-12-18: remove Ender Storage logistics bypass (W-76)",
+    "StorageDrawers-neoforge-1.21.1-13.11.4.jar": "user direction 2026-12-18: remove Storage Drawers (redundant with Sophisticated Storage, W-76)",
 }
 
 REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible after removal
@@ -337,6 +341,20 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         detail="user directive 2026-12-18: remove LDLib2 dependency closure (W-33)",
         file="sable-photomancy-1.0.1.jar",
     ),
+    "codechicken-lib": dict(
+        category="Libraries & Core",
+        parent_mod="",
+        name="CodeChicken Lib",
+        slug="codechicken-lib",
+        project_id="2gq0ALnz",
+        source="modrinth",
+        version_pin="vLDGhjNJ",
+        side="BOTH",
+        in_pack="no",
+        status="removed",
+        detail="dependent of Ender Storage removal (W-76)",
+        file="CodeChickenLib-1.21.1-4.6.1.529.jar",
+    ),
 }
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
     "electroenergetics-1.21.1-1.1.4.jar": "direct add 2026-12-13",
@@ -410,6 +428,10 @@ REMOVED_SLUG = {
     "moreculling": REMOVED["moreculling-neoforge-1.21.1-1.0.11.jar"],
     "visual-workbench": REMOVED["VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar"],
     "fastasyncbackups": REMOVED["worldbackup-3.0.0.jar"],
+    "ars-nouveau": REMOVED["ars_nouveau-1.21.1-5.13.5.jar"],
+    "forbidden-arcanus": REMOVED["forbidden_arcanus-2.6.1.jar"],
+    "ender-storage": REMOVED["EnderStorage-1.21.1-2.13.0.191.jar"],
+    "storagedrawers": REMOVED["StorageDrawers-neoforge-1.21.1-13.11.4.jar"],
 }
 
 

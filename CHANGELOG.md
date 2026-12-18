@@ -1,5 +1,21 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-76 ledger/lock reconciliation):**
+  Removed the four HOLD/rejected mods `ars-nouveau` 5.14.0, `forbidden-arcanus`
+  2.6.1, `ender-storage` 2.13.0.191 and `storagedrawers` 13.11.4 from the Pakku
+  manifest/lock (571 → 566 projects), plus Ender Storage's exclusive dependency
+  `codechicken-lib`; cleaned stale `valhelsia-core` lock metadata while keeping
+  its accepted row 448. Updated registry CSVs (pack rows 638 → 633; removed
+  73 → 78) and added 7 filter entries (95 → 102) to `minea-recipe-fixes/pack.mcmeta`
+  hiding Ars-dependent IDAS archmages-tower loot/spawner data and Beyond
+  Dimensions' `ars_source_pathway` loot table to eliminate new boot parse
+  errors, syncing checksums and `OVERRIDE-NOTICES.md` (SHA-256 `39012f1a…`).
+  Rebuilt pair/ZIP: client MRPACK 38,775,229 bytes / 629 files, server MRPACK
+  38,748,097 bytes / 582 files, server ZIP 1,673,325,866 bytes / 586 mods
+  (1,144 entries). Fresh `Done (50.422s)` / restart `Done (26.792s)` clean
+  boots with 0 target/loot/Integrated API/mandatory dependency errors and
+  25 DFC compiles each. [Receipt](research/archive/dec-2026-audits.md#w76-ledger-lock-reconciliation-2026-12-18)
+
 - **Repo tooling (2026-12-18):** Removed the GitHub Actions validation workflow
   (`.github/workflows/validate.yml`); the local verification fence remains the
   single gate and is unchanged.
