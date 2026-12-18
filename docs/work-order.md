@@ -127,9 +127,13 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   Veil Bonk 0.3.4 overrides it and patches old Veil/Sodium rendering; Sable
   2.0.6 nests Veil 4.3.2 (PR #1724 open for Veil 4.6.0). Revisit in W-57;
   human rendering check stays in playtest.
-- [ ] **W-30 MMT pack-check notes**: 21,600 fake-player placement errors need
-  a real-player repro; 430 shared block names are player-facing confusion notes;
-  VanillaBackport `start-check` clash is a forced-target-load artifact.
+- [x] **W-30 MMT pack-check notes** — triaged from saved MMT receipts and
+  current logs: all 21,600 placement errors were one `CarryOnAeroCompat` 1.1.1
+  injection failure (removed in `fdd49dc`); current 598-mod snapshot has no
+  `CarryOnAeroCompat` and 0 mixin/injection errors in fresh/restart logs. The
+  430 shared names are advisory player-facing confusion notes; VanillaBackport
+  start-check clash is a forced-target-load artifact. Evidence:
+  [MMT pack-check notes triage](../research/archive/dec-2026-audits.md#mmt-packcheck-placement-triage-w30-2026-12-18).
 - [x] **W-31 PuzzlesLib + EasyAnvils/EasyMagic/VisualWorkbench model-event
   startup cost** — the three ModelEvents QoL mods were removed in commit
   `7ce1d32`; PuzzlesLib stays for DiagonalFences, EasyShulkerBoxes, FastItemFrames

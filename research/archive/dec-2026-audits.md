@@ -2151,3 +2151,71 @@ changed; Dye Depot remains outside the pack.
   tool-based drops use the same loot table path. No pack rebuild or config
   change was needed. If Dye Depot is ever considered as a pack addition, review
   its conflicting metadata/license text and gameplay/balance independently.
+
+
+<!-- added 2026-12-18: W-30 MMT pack-check notes triage -->
+
+<a id="mmt-packcheck-placement-triage-w30-2026-12-18"></a>
+## MMT pack-check notes triage (W-30) — 2026-12-18
+
+Status: triaged from the saved MMT receipts and current-snapshot logs; no pack
+change needed. Clears W-30.
+
+### 21,600 fake-player placement errors were one removed mod
+
+- Old MMT pack-check `2026-12-17T07-03-50.627009753Z-1f1776c4` ran the
+  pre-removal 602-file "W10 full candidate" and included
+  `CarryOnAeroCompat-1.21.1-1.1.1.jar` plus Carry On 2.2.6.13. Its
+  `probe-place.json` shows 21,600 block items attempted, 1 hidden, 0 placed,
+  21,600 failed, 0 landed; every failed entry has the identical first error
+  line:
+  `org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered`.
+- The matching `8-server-place.log` contains **21,600** `MixinTransformerError`
+  entries and **21,600** occurrences of the root cause:
+  `Critical injection failure: Redirector CarryOnAeroCompat$distanceTo(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/server/level/ServerPlayer;)D in carryonaerocompat.mixins.json:PickupHandlerMixin from mod carryonaerocompat failed injection check, (0/1) succeeded. Scanned 0 target(s). No refMap loaded.`
+- Trigger path: MMT's `Placement.place` invokes
+  `ServerPlayerGameMode.useItemOn` -> `CommonHooks.onRightClickBlock` ->
+  Carry On `CommonEvents.onBlockClick` line 82, which loads `PickupHandler`;
+  CarryOnAeroCompat 1.1.1's broken redirector fails injection there before any
+  block placement can happen. This is the same defect already diagnosed by MMT
+  `start-check` and removed in commit `fdd49dc`
+  (`CarryOnAeroCompat-1.21.1-1.1.1.jar` is absent from `pakku.json`,
+  `pakku-lock.json` and export pins).
+- Current snapshot `/var/opencode-tmp/w39-20261218/server.zip` (598 mod JARs;
+  SHA-256 `4abff681a7d3bf016c08bd0aff09ca0a4e19c2fa0069a56b4846f6e3fa103985`)
+  contains Carry On 2.2.6.13 and no `CarryOnAeroCompat`; both current
+  fresh/restart logs have **0** `MixinTransformerError`, **0**
+  `InjectionError`, **0** `CarryOnAeroCompat` and **0** VanillaBackport mixin
+  errors. No real-player block placement defect is implied; the 21,600 count
+  was stale pre-removal MMT output, not 21,600 faulty block items. A future
+  full MMT pack-check rerun on the current snapshot would only refresh the
+  probe notes.
+- MMT source checkout `/home/debian/dev/minecraft-modding-tools` is at
+  `d2beb41d` (latest `origin/main`; source-built `mmt.jar` 5,774,444 bytes,
+  SHA-256 `363d61fadf05840cf2ccb068e4a0cb0b8126822ccdd9d4bbd261bc9696c217dd`).
+
+### 430 shared block names (advisory)
+
+The old MMT note lists 430 display names shared by blocks with different
+registry IDs across mods: examples `acacia drawer` (`another_furniture` vs
+`storagedelight`), `acacia shelf` (`another_furniture` vs `minecraft`),
+`acacia shutter` (`another_furniture` vs `mcwwindows`), `accumulator`
+(`electroenergetics` vs `sta` vs `tfmg`), `air intake` (`create_engines` vs
+`tfmg`) and `altar` (`aether` vs `graveyard`). These are player-facing naming
+confusions, not duplicate registry IDs, load failures or missing dependencies;
+no pack change. The separate 1-block `not-checked` note (no creative tab or
+debug block) is likewise advisory.
+
+### VanillaBackport start-check clash (forced-target-load artifact)
+
+Old MMT `start-check` `2026-12-17T08-14-54.203207336Z-bcc400cb` failed
+VanillaBackport 1.2.2 only when started with its required jars alone:
+`vanillabackport.mixins.json:compat.jer.BiomeHelperMixin` calls
+`Minecraft.getInstance()` (client class absent on dedicated), and
+Delightful-Backport / GeophilicBackported / VanillaBackportXNET failed only
+as dependents of that isolated run. Real dedicated boots load VanillaBackport
+1.2.2 alongside its dependents without mixin errors (current logs: 0
+`VanillaBackport` mixin/exception lines), confirming the artifact. Its
+model-registry startup cost remains separately tracked in W-67; no change.
+
+Receipt: `/var/opencode-tmp/receipt-w30.md`.
