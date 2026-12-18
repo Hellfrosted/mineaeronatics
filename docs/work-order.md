@@ -47,6 +47,16 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-11 Isolate/reproduce the HostileSkies Lookout + Sable/LocoNautics
   entity-collision watchdog stall** from the 2026-12-16 LAN session; do not call
   that pair gameplay-clean. See [known limits](../research/archive/snapshots-2026-12.md#create-cablecars-railways-untold-removal-2026-12-16).
+  Static audit 2026-12-18: pinned Sable 2.0.6 `SubLevelEntityCollision.collide`
+  line 270 is the four-substep block walk over the previous/current pose union;
+  its guard only skips volumes over 500^3 and leaves motion unresolved; open
+  upstream Sable PR #1685 documents the oversized-collision motion bug and
+  related open reports #1629/#1272/#1375; no released fix (2.0.6 still latest),
+  LocoNautics wrapper is a per-block cut check (not proven cause), and no
+  local Sable patch/upstream contact is authorized. Live raid/ItemEntity
+  reproduction and any owner-gated `enableRaidSpawns`/`enableExplosions`
+  decision remain open. Evidence:
+  [Sable collision audit](../research/archive/dec-2026-audits.md#w11-sable-collision-upstream-audit-2026-12-18).
 - [x] **W-12 Remove Create: Pantographs & Wires 1.21.1-beta-0.2.3-C6**
   (overlaps Train Parts 0.7.0 catenary) — removed from `pakku.json` and
   `pakku-lock.json` on 2026-12-18; rebuilt artifacts/boots have 596 server mods

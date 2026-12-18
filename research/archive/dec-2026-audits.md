@@ -3930,3 +3930,63 @@ initialization. Receipt: `/var/opencode-tmp/receipt-w69-sodium.md`.
 - Decision: do not ship a `sodium-options.json` override; keep Sodium's own
   defaults. The rewrite is a file-formatting/mtime nit, not a reason to pin
   an override that the mod itself rewrites at startup.
+
+<a id="w11-sable-collision-upstream-audit-2026-12-18"></a>
+## W-11 Sable collision stall source/upstream audit — 2026-12-18
+
+Status: static isolation/upstream review complete; live raid reproduction
+remains open. No pack/config change made. Receipt:
+`/var/opencode-tmp/receipt-w11-upstream.md`.
+
+### What the crash stack and bytecode show
+
+- The 2026-12-16 watchdog crash (`crash1.txt`) has the Server thread RUNNABLE
+  inside `SubLevelEntityCollision.collide(SubLevelEntityCollision.java:270)`
+  inside Sable 2.0.6 (`sable-neoforge-1.21.1-2.0.6.jar`, SHA-256
+  `9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2`), called
+  from `ItemEntity.tick -> Entity.move -> sable$collideRedirect`. Line 270 is
+  the per-block `LevelAccelerator.getBlockState` call in the four-substep
+  collision loop over `BlockPos.betweenClosed(localBounds min/max)`.
+- The pinned Sable bytecode guards only `localBounds.volume() > 500^3`
+  (`125,000,000` blocks), logging `Enormous local sub-level collision bounds,
+  quitting.` and continuing without resolving the existing motion. That guard
+  is far above the size of any normal collision pass, so a pose-jump union
+  under the threshold can still walk millions of block positions four times
+  per entity per tick.
+- LocoNautics 0.1.4BETA wraps every `getBlockState` call in this loop with
+  `SubLevelEntityCollisionCutMixin` -> `PortalCutLookup.hidden` ->
+  `PortalColliders.hiddenAt`. When `PortalColliders.APPLIED` is empty,
+  `hiddenAt` returns immediately (a cheap map-empty check); it becomes a
+  per-block loop over cuts only when a portal cut is applied. It is not
+  established as the cause; the Sable block-walk itself is the stall path.
+- The Lookout raid existed at crash time (spawned 05:30:02, normal tick logs
+  through 05:33:01, watchdog at 05:36:15; player session died at 05:27:20 and
+  the ship was patrolling near the player/grave area), but the exact triggering
+  entity/motion/pose delta was not captured.
+
+### Upstream disposition (as of 2026-12-18)
+
+- Sable **2.0.6+mc1.21.1** (2026-10-03) is still the latest 1.21.1 NeoForge
+  release; LocoNautics 0.1.4BETA and Hostile Skies 0.3.0 are also latest.
+- Open Sable PR **#1685** ("fix: don't publish the motion of an abandoned
+  sub-level collision pass") documents the same oversized-collision guard:
+  when the union of previous/current pose boxes is abandoned, the unresolved
+  motion is returned to vanilla `Entity.collide`, producing an effectively
+  unbounded collision sweep; the PR proposes narrowing the union and zeroing
+  the abandoned motion. It is open and not merged (`mergeable_state
+  unstable`).
+- Related open Sable reports: #1629 (watchdog in `Entity.collide` near a moving
+  structure), #1272 (`LevelAccelerator.grabChunkFast` synchronous chunk
+  generation on the server thread), #1375 (watchdog in `Level.getChunk` during
+  terrain generation with sub-levels), #601 (sublevel-empty tick CPU overhead)
+  and #1655 (item collision shape ignored on sub-levels). None has a released
+  fix.
+- No local Sable patch is appropriate here (PolyForm Shield license; W-59
+  already records no redistributed patch), and no upstream contact/report is
+  authorized (owner decision 2026-12-18). Owner-gated content options if raids
+  prove unstable in playtests: `hostile_skies-common.toml`
+  `general.enableRaidSpawns=false` (disables automatic raid spawns) and/or
+  `departure.enableExplosions=false` (clean departure without debris), or
+  wait for a Sable release containing the collision fix. No config change was
+  applied without a live reproduction/owner decision; W-11 remains open for a
+  controlled raid reproduction with a NeoForge client.
