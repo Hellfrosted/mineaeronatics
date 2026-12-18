@@ -525,6 +525,11 @@ upstream items remain watch-only.
   in the next client smoke (disable if items look flat/invisible); KubeJS local
   web server disabled via tracked + private `kubejs/config/web_server.json`
   override (`enabled=false`, preserved through fresh/restart boot; client smoke
-  pending); investigate Sodium's config rewrite before deciding; leave stale
+  pending); Sodium config rewrite investigated: pinned 0.8.15
+  unconditionally rewrites `sodium-options.json` on client init via
+  `loadFromDisk`/`writeToDisk`, so no override is shipped and defaults stay
+  (existing `sodium-mixins.properties` is not rewritten); leave stale
   bettergrass/betterbiomeblend mixin warnings noted only. KubeJS evidence:
-  [KubeJS web server override](../research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18).
+  [KubeJS web server override](../research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18);
+  Sodium evidence:
+  [Sodium config audit](../research/archive/dec-2026-audits.md#w69-sodium-config-audit-2026-12-18).

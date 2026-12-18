@@ -3904,3 +3904,29 @@ evidence was produced**. The test copy remains local under
 - W-15 remains open for real NeoForge client load (10–15 clients) on the
   workstation/LAN setup; the existing zero-player 6 GB evidence and the
   `-Xmx8G` server template remain unchanged.
+
+<a id="w69-sodium-config-audit-2026-12-18"></a>
+## W-69 Sodium config rewrite audit — 2026-12-18
+
+Status: static investigation complete; no pack change. Pinned Sodium
+`0.8.15+mc1.21.1` (`sodium-neoforge-0.8.15+mc1.21.1.jar`, SHA-256
+`2cb5842101f43d21ebeaa03dc0cf3cd5c88e3893306d00431f276ddfa599bb9a`)
+unconditionally rewrites `config/sodium-options.json` during client
+initialization. Receipt: `/var/opencode-tmp/receipt-w69-sodium.md`.
+
+### Findings
+
+- `SodiumClientMod.onInitialization` calls `SodiumOptions.loadFromDisk`,
+  which parses an existing `sodium-options.json` (or builds defaults), then
+  calls `SodiumOptions.writeToDisk(options)` on the success path even when the
+  file already existed. `writeToDisk` serializes the whole options tree with
+  pretty-printing via Gson and writes it with `FileUtil.writeTextRobustly`.
+  A shipped override would therefore be reformatted/re-serialized on every
+  client launch (and fingerprint changes can also flip notification fields and
+  rewrite it).
+- `sodium-mixins.properties` is different: `MixinConfig.load` writes the
+  default file only when it is absent; an existing file is loaded as
+  `Properties` and not rewritten.
+- Decision: do not ship a `sodium-options.json` override; keep Sodium's own
+  defaults. The rewrite is a file-formatting/mtime nit, not a reason to pin
+  an override that the mod itself rewrites at startup.
