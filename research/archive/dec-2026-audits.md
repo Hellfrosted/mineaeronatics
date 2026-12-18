@@ -2452,3 +2452,72 @@ avoids both on the pinned jar. Receipt: `/var/opencode-tmp/receipt-w75b.md`.
   Compat Dawn of Time recipe-template errors 8; CBC Going Ballistic lines 395;
   GeckoLib client-animation and Railways uppercase dead-asset notes unchanged
   (advisory/upstream candidates).
+
+
+<!-- added 2026-12-18: W-75 Dawn of Time / EveryCompat recipe templates -->
+
+<a id="w75-dawn-of-time-recipes-2026-12-18"></a>
+## Dawn of Time recipe templates for EveryCompat (W-75, 2026-12-18)
+
+Status: resolved the 8 Every Compat `[recipe template]` errors by adding the
+8 missing `dawnoftimebuilder:recipe/oak_*.json` base templates that the
+Dawn of Time 1.6.8 module reads; fresh/restart boots now log 0 Every Compat
+recipe-template errors and no server dynamic-resource failure summary. Upstream
+[EveryCompat #1288](https://github.com/MehVahdJukaar/WoodGood/issues/1288)
+documents the same missing-oak-recipe cause (Dawn of Time registers plain oak
+blocks but ships no oak recipes; Every Compat's collaborator recommends a
+datapack recipe for `oak_beam`). Receipt:
+`/var/opencode-tmp/receipt-w75c.md`.
+
+### What changed
+
+- Added 8 locally authored shaped-crafting recipes under
+  `overrides/openloader/minea-recipe-fixes/data/dawnoftimebuilder/recipe/`,
+  shaped after the pinned Dawn of Time 1.6.8 JAR's `waxed_oak_*` recipes with
+  vanilla oak ingredients:
+  - `oak_planks_plate.json` (3 vertical `minecraft:oak_planks` -> 6)
+  - `oak_planks_edge.json` (2 `minecraft:oak_slab` -> 6)
+  - `oak_pergola.json`, `oak_lattice.json` (`minecraft:oak_planks` -> 6)
+  - `oak_beam.json` (`minecraft:stripped_oak_log` + `minecraft:stone_bricks` -> 4)
+  - `oak_wall.json` (`minecraft:oak_planks` + `minecraft:stripped_oak_log` -> 9)
+  - `oak_support_beam.json` (`dawnoftimebuilder:oak_support_slab` + `minecraft:stripped_oak_log` -> 8)
+  - `oak_support_slab.json` (`minecraft:oak_slab` -> 6)
+  All 8 result ids are `dawnoftimebuilder:oak_*`; JSON parse validation and
+  per-file SHA-256 are in the receipt.
+- Synced the 8 files to the private witness and `overrides.sha256`
+  (446 → 455 entries after the new license file), and updated
+  `licenses/OVERRIDE-NOTICES.md` (now 22,917 bytes, SHA-256
+  `a8faca4aa1e7ee56da4e73c5ed0bfea9205918ac08545012136437e7bb7fef46`) plus its
+  private mirror: current tracked override tree 424 → 432 files (342 → 350 in
+  `minea-recipe-fixes`), with a Dawn of Time notice. Pinned JAR metadata
+  declares MIT; upstream [LICENSE.md at 9ce5ac0](https://github.com/Dawn-of-Time-Project/dawnoftime/blob/9ce5ac0920cf9b4eac7d7e683171c9e621f007a1/LICENSE.md)
+  states MIT (`Copyright (c) 2023 Pierre C`), preserved as
+  [Dawn-of-Time-MIT.txt](../../licenses/Dawn-of-Time-MIT.txt)
+  (1,065 bytes, SHA-256
+  `92d4bdc5004d8587dcab3ccc4986b41b87331ee13832f07c2e0801297d117f60`).
+  Private inclusion only; rights review remains under W-74 and distribution
+  gate stays blocked.
+- Rebuilt artifact set `/var/opencode-tmp/w75c-20261218/`:
+  - `pair/client.mrpack` 48,880,526 bytes SHA-256
+    `2739122a0539d0ee5894da879b33bbf7a48cbcc3627ade65617475aa83f7af8b`
+  - `pair/server.mrpack` 48,858,097 bytes SHA-256
+    `50ea955993bcfa143bfb0a7a1cf2b0ded7a078d170920f6c52e4948a1ed37c4e`
+  - `server.zip` 1,734,872,385 bytes (598 server mods, 1,155 entries,
+    including all 8 template recipes) SHA-256
+    `b6904d282c9718c8aed1c887a7c18f00e1f29583512e1b60eb169b239833fdf2`
+
+### Verification
+
+- Fresh extracted test copy: launch `2026-12-18T07:24:57Z` -> `Done
+  (51.432s)` at `07:27:51Z`; restart: `07:28:07Z` -> `Done (30.747s)` at
+  `07:30:36Z`; both clean stop exit 0 (`stopping=yes`, `chunks_saved=yes`),
+  Tailcraft ready, 25 DFC compiles each, no `cache/c2me-dfc`.
+- Fresh log metrics before → after this change: Every Compat recipe-template
+  errors **8 → 0**, Every Compat dynamic-resource failure summary lines
+  **1 → 0**; Spelunkery override failures 0; loot parse errors 0; Create:
+  Continuum recipe errors 0. Restart also has 0 Every Compat errors/failures.
+- Both boots contain `Generated runtime SERVER_DATA for pack
+  everycomp:dynamic_resources` (286.7 ms fresh, 366.8 ms restart).
+- Remaining W-75 items: GeckoLib malformed client animations (Born in
+  Chaos/Theurgy/Mowzie's), CBC Going Ballistic 395 log lines/boot, Railways
+  two uppercase dead assets; NotEnoughTrials 0 errors.

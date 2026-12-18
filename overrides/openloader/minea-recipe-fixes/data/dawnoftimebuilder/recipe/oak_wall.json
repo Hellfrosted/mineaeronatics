@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IiI",
+    "IiI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:oak_planks"
+    },
+    "i": {
+      "item": "minecraft:stripped_oak_log"
+    }
+  },
+  "result": {
+    "count": 9,
+    "id": "dawnoftimebuilder:oak_wall"
+  }
+}

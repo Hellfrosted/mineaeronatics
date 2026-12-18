@@ -1,5 +1,17 @@
 # Changelog
 
+- **Private snapshot (2026-12-18, W-75 Dawn of Time recipe templates):** Added
+  8 locally authored `dawnoftimebuilder:recipe/oak_*` shaped recipe templates
+  (`planks_plate`, `planks_edge`, `pergola`, `lattice`, `beam`, `wall`,
+  `support_beam`, `support_slab`) so Every Compat can generate recipe-swapped
+  wood variants; added Dawn of Time MIT license text/notice. Rebuilt pair/ZIP;
+  fresh `Done (51.432s)` / restart `Done (30.747s)` clean boots with Every
+  Compat recipe-template errors 8 → 0 and no dynamic-resource failure summary,
+  Spelunkery/loot/Continuum errors 0, 25 DFC compiles each, no
+  `cache/c2me-dfc`. Remaining GeckoLib/CBC Going Ballistic/Railways items stay
+  open upstream/advisory in W-75.
+  [Receipt](research/archive/dec-2026-audits.md#w75-dawn-of-time-recipes-2026-12-18)
+
 - **Private snapshot (2026-12-18, W-75 Spelunkery override restoration):**
   Restored 111 missing Spelunkery 0.4.5 `spelunkery:overrides/*` source files
   (43 loot, 42 Create recipe, 26 worldgen; copied byte-identical from the
