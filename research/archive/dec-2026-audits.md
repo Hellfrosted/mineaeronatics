@@ -3761,3 +3761,98 @@ made. Distribution gate remains blocked.
    Modrinth, unmodified, disabled by default and credited in README; a future
    CurseForge listing must use CurseForge's existing system, and no
    off-platform ZIP sharing occurs without clarification.
+
+<a id="w38-tmrv-source-component-audit-2026-12-18"></a>
+## TMRV Updated 0.9.4 source mapping and component-rights audit (W-38, 2026-12-18)
+
+Status: static source/artifact audit completed locally; no pack change made.
+Pinned TMRV 0.9.4 remains private-only per owner decision while the channel/host
+choice is unresolved. Receipt: `/var/opencode-tmp/receipt-w38.md`; audit files
+under `/var/opencode-tmp/w38-20261218/` (source clone at `tmrv-src/`, JEI
+artifacts at `jei/`, maintainer release asset at `tmrv-forge-release.jar`).
+
+### Pinned artifact and host block
+
+- Pack pin: external `mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar`, side BOTH,
+  1,843,232 bytes, SHA-256
+  `3f21c92821e80c4a27ede1d33dba8d655b240cf7d981448a7c2d8173b61f2e02`, SHA-512
+  `09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab`,
+  URL `https://edge.forgecdn.net/files/9600/357/toomanyrecipeviewers-0.9.4-mc.21.1.jar`.
+  The maintainer Forgejo asset
+  `https://git.tysontheember.dev/TysonTheEmber/TMRV/releases/download/release%2F0.9.4/toomanyrecipeviewers-0.9.4+mc.21.1.jar`
+  is byte-identical (downloaded and `cmp`-matched).
+- Modrinth project `yFypjcfd` (`tmrv`) latest release is still **0.9.0+mc.21.1**
+  (`pEhG9g9P`, 2026-06-28); 0.9.4 is not published there. GitHub mirror
+  `Nolij/TooManyRecipeViewers` (last push 2026-08-20) has tags only through
+  `release/0.9.1-dev.4`, no 0.9.4. Modrinth mrpack upload validation permits
+  `cdn.modrinth.com`, GitHub and GitLab hosts, not `edge.forgecdn.net` or
+  `git.tysontheember.dev`; therefore the pinned external URL still blocks
+  Modrinth publication.
+
+### Exact source and component mapping
+
+- **TMRV fork (`TysonTheEmber/TMRV`):** cloned tag `release/0.9.4` =
+  commit `9b5610c960d47fb465cc26c158553e1c99da8821` (`chore(release): 0.9.4`,
+  2026-11-13); `stonecutter_version = 0.9.4`. README states it is a modified
+  version of original TMRV by Nolij/Craftoria, "not made or endorsed by the
+  original authors", with changes in git history; license is OSL-3.0
+  (`LICENSE` SHA-256 `be4741d8…` matches JAR `LICENSE_toomanyrecipeviewers`).
+  Repo has 88 Java sources (84 `src/main/java` TMRV/mixin/plugin + 4
+  `jei-api` stubs); 132 of 133 TMRV class entries map to those sources; the
+  remaining `TooManyRecipeViewersConstants` is build-generated.
+- **JEI 19.70.0.469:** `versions/21.1-neoforge/gradle.properties` pins
+  `jei_version = 19.70.0.469`. `jei-api/build.gradle.kts` pulls five JEI Maven
+  artifacts (`common-api`, `neoforge-api`, `common`, `lib`, `neoforge`) and
+  shades selected `mezz/jei/**` classes and `assets/jei/**` (114 entries) plus
+  loader platform sources. JAR contains **588 `mezz/jei` classes; all 588 names
+  exist in the JEI 19.70.0.469 artifacts** (0 missing; source/binary artifacts
+  and all five sources jars are available at `maven.blamejared.com`). Byte
+  equality is 0 because TMRV runs its remap/stonecutter pipeline and keeps local
+  variable names (changelog 0.9.4); mapping is name/source-complete.
+  `LICENSE_jei` is MIT (Copyright 2014-2015 mezz), SHA-256 `108c93a9…`,
+  byte-identical to `jei-api/src/main/resources/LICENSE_jei` and included in
+  the JAR.
+- **EMI:** pinned source property `emi_version = 1.1.24+1.21.1`; README states
+  some code was copied from EMI in compliance with its license; JAR and source
+  carry `LICENSE_emi` (MIT, Copyright 2022 Emi, SHA-256 `4623d743…`). TMRV
+  README states all modifications are under OSL-3.0.
+- **LibNolij 0.6.0-dev.2 / ZSON 0.6.0-dev.4:** shaded and relocated into
+  `dev/nolij/toomanyrecipeviewers/libnolij/` (17 classes) and
+  `dev/nolij/toomanyrecipeviewers/zson/` (3 classes). Source tags exist at
+  `Nolij/LibNolij` `release/0.6.0-dev.2` (commit `d429740d…`) and
+  `Nolij/ZSON` `release/0.6.0-dev.4` (commit `de6e6625…`), both OSL-3.0;
+  their LICENSE hashes `be4741d8…` match the JAR's identical OSL texts
+  `LICENSE_libnolij` and `LICENSE_zson`.
+- **MezzConfig 0.5.12:** nested JAR
+  `META-INF/jarjar/mezz_config-1.21.1-neoforge-0.5.12.jar` (SHA-256
+  `d6140c4f…`); metadata/license MIT (Copyright 2026 mezz), embeds
+  `LICENSE-MezzConfig`, `LICENSE-DeduplicatingRunner`, `LICENSE-FileWatcher`;
+  binary and sources jars for 0.5.12 available at `maven.blamejared.com`.
+- Total JAR classes: 741 = 588 JEI + 133 TMRV + 17 LibNolij + 3 ZSON; plus
+  114 `assets/jei` entries, `LICENSE_*` notices, javadoc/resources and nested
+  MezzConfig.
+
+### Rights and hosting disposition
+
+- All component notices and source references are identified and retained in
+  the JAR/repo; JEI/EMI/MezzConfig MIT notices permit reuse with preserved
+  notices, and LibNolij/ZSON/TMRV OSL-3.0 have public exact source tags
+  (TMRV fork source on Forgejo; original Nolij repo GitHub). This resolves the
+  source-mapping and license/notice inventory, but publication/distribution
+  still requires an owner/channel decision, especially because the JAR is a
+  third-party fork not made/endorsed by the original TMRV authors and because
+  the current external URL host is not accepted by Modrinth uploads.
+- Options for owner decision (no action taken, no upstream contact authorized):
+  1. Keep pinned 0.9.4 private-only for private/dev builds (current state).
+  2. Authorize requesting the maintainer (TysonTheEmber) or original author to
+     publish 0.9.4 on Modrinth or a whitelisted GitHub release.
+  3. Trial Modrinth-hosted TMRV **0.9.0** (`pEhG9g9P`) for compatibility with
+     JEI 19.70.0.469/EMI/JEI plugins; 0.9.4 fixes (e.g. Confluence/local-var
+     mixin preservation) would be lost.
+  4. Publish an unmodified 0.9.4 copy on a whitelisted host (GitHub) with OSL
+     source/notice compliance, subject to owner rights/channel review; the
+     current policy forbids off-platform sharing/bundled public ZIPs without
+     clarification.
+  5. Use CurseForge's own existing-system reference for a future CurseForge
+     listing (owner target remains Modrinth first; needs separate channel
+     assessment).

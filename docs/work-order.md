@@ -261,9 +261,17 @@ upstream items remain watch-only.
   Publication gate remains blocked separately (W-41/W-74). Evidence:
   [W-37 shader review](../research/archive/dec-2026-audits.md#w37-complementary-shader-review-2026-12-18).
 - [ ] **W-38 TMRV Updated 0.9.4**: CurseForge CDN fails Modrinth upload
-  validation; resolve exact source mapping and component rights. Owner
-  decision 2026-12-18: keep the pinned 0.9.4 file private while resolving exact
-  source mapping and component rights before publication.
+  validation; source mapping/component-rights audit completed 2026-12-18 (pinned
+  CF JAR matches maintainer `release/0.9.4` Forgejo asset; source tag
+  `9b5610c` maps 84 TMRV Java sources + generated constants, 588 JEI 19.70.0.469
+  classes/assets, relocated LibNolij 0.6.0-dev.2/ZSON 0.6.0-dev.4, nested
+  MezzConfig 0.5.12; all OSL-3.0/MIT notices and source artifacts located).
+  Modrinth latest remains 0.9.0 only and GitHub mirror has no 0.9.4; current
+  edge.forgecdn.net/Forgejo host still violates Modrinth upload host rules.
+  Keep pinned 0.9.4 private until owner chooses an upstream mirror request,
+  whitelisted rehost/source arrangement, or trial of Modrinth 0.9.0; no pack
+  changes made. Evidence:
+  [W-38 TMRV audit](../research/archive/dec-2026-audits.md#w38-tmrv-source-component-audit-2026-12-18).
 - [x] **W-39 Copied config/data provenance inventory (2026-12-18)** — current
   override tree inventoried (310 tracked overrides plus side/default refs):
   notices updated for Create: Connected, Sparse Structures, Tectonic,
