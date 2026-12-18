@@ -3035,3 +3035,116 @@ dedicated-server level; client rendering smoke remains open.
   gameplay or performance verdict is claimed.
 - Distribution gate remains blocked; Modrinth first and rights review (W-74)
   still apply, though this JAR metadata is MIT with public source.
+
+<a id="w33-ldlib2-dependency-closure-2026-12-18"></a>
+## LDLib2 dependency-closure review (W-33, 2026-12-18)
+
+Status: static closure verification completed; review-only, no pack or config
+files changed and no projects removed yet. Evidence receipts:
+`/var/opencode-tmp/receipt-w33b.md` and `/var/opencode-tmp/receipt-w33c.md`. The check ran against the locked pins in
+`pakku/full-source/pakku-lock.json` and their exact JAR bytes in
+`/var/opencode-tmp/w79b-20261218/srv/mods/` (582 top-level JARs + 250 nested
+JARs, 696 mod ids); all seven inspected JAR SHA-512 hashes match the current HEAD lock; these
+closure pins are unchanged by the client-only W-77/W-78 additions.
+
+### Authoritative dependency closure
+
+NeoForge enforces each JAR's `META-INF/neoforge.mods.toml`; the lock's
+`required_dependencies` field and the live Modrinth version API are stale or
+incomplete for several of these projects (see below), so closure was computed
+from JAR metadata across top-level and nested JARs.
+
+| Project | Pin file | Required target deps in JAR | Named dependents |
+| --- | --- | --- | --- |
+| LDLib2 `ldlib` (`B1CBVXHX`) | `ldlib2-neoforge-1.21.1-2.2.51-all.jar` | — | `photon`, `sable_schematic_api`, `synaxis` |
+| Photon Editor `photon-editor` (`gzevkJbM`) | `photon-neoforge-1.21.1-2.1.4.jar` | `ldlib2` | `vsie` (AeroIE) |
+| Sable Photomancy `sable-schematic-tool` (`hNGBYvQN`) | `sable-photomancy-1.0.1.jar` | `ldlib2`, `sable` | `synaxis` |
+| Synaxis `synaxis` (`aJewFWOb`) | `synaxis-1.6.3.jar` | `ldlib2`, `sable_schematic_api`, `create`, `flywheel`, `sable` | none |
+| Aeronautics: Interstellar Expansion `aeroie` (`5A304hpb`) | `AeroIE-1.1.0.jar` | `photon`, `aeronautics`, `create`, `sable` | none |
+
+Required closure of `ldlib2` = **five projects**:
+`ldlib2`, `photon`, `sable_schematic_api`, `synaxis`, and `vsie` (AeroIE).
+Removing LDLib2 together with the three named dependents therefore also
+requires removing **AeroIE**, because AeroIE hard-requires Photon (Photon
+hard-requires LDLib2). No mod requires Synaxis or AeroIE, so the closure stops
+there.
+
+### Additional reverse-dependency checks
+
+- **KubeJS is not a dependent.** The pinned KubeJS JAR requires only
+  `neoforge` and `rhino`; its optional deps are Better Advanced Tooltips, EMI,
+  JEI and REI, and Better Advanced Tooltips is nested inside KubeJS (its own
+  metadata requires only `neoforge`). A full scan of KubeJS classes/resources
+  found zero `lowdraglib`/`ldlib`/`lowdragmc` bytes. The lock entry additionally
+  lists `iHLDc0eo` (Better Advanced Tooltips, Modrinth project lookup receipt
+  `receipt-w33c.md`) and `ldlib`; the live Modrinth version metadata lists
+  `rhino` and `iHLDc0eo`, not `ldlib`. Those entries do
+  not reflect a runtime dependency on LDLib2, so KubeJS stays.
+- **Create Big Cannons is not a dependent.** The pinned CBC JAR requires only
+  `create` and `ritchiesprojectilelib`; optional deps are `aeronautics`,
+  `copycats`, `curios`, `framedblocks`, `offroad`, `sable`, `simulated`; zero
+  class/data references to any target package/namespace were found. The lock's
+  CBC `required_dependencies` list mixes in CBC addons/optional integrations
+  (`create-radars`, `aeroie`, `photon`, `ldlib`, `ambush`,
+  `manned-cannons`, going-ballistic, advanced-technologies, armored-constructs);
+  the live Modrinth API lists only `rpl` and `create` (matching the JAR
+  required set). CBC and its addons stay; CBC does not require AeroIE.
+- **AeroIE is a dependent via Photon.** Its JAR hard-requires `photon`,
+  `create`, `sable` and `aeronautics` (plus NeoForge/Minecraft); `createbigcannons`,
+  `deepspace` and `patchouli` are optional. It has no direct `ldlib2`
+  requirement (only transitive through Photon). The lock lists direct `ldlib`
+  and CBC/RPL while omitting Sable/Aeronautics; the live API lists none. Thus
+  AeroIE must be removed with Photon under the owner's LDLib2 removal decision.
+- **Lock/API discrepancies for the named dependents:** Synaxis lock lists only
+  `sable-schematic-tool` + `ldlib` (JAR also requires Create/Flywheel/Sable);
+  Sable Photomancy lock is empty (JAR requires `ldlib2` + Sable); Photon lock
+  is empty (JAR requires `ldlib2`). Regenerate or refresh the lock rather than
+  trusting the stored `required_dependencies` when executing removal.
+
+### Other references and impact
+
+- **ModernFix only reference:** all non-target mod JAR classes were scanned;
+  the sole hit is ModernFix
+  `perf.dynamic_resources.ldlib.ClientProxyImplMixin`, which targets the older
+  `com/lowdragmc/lowdraglib/client/ClientProxy` class (absent from LDLib2, whose
+  classes are all `com/lowdragmc/lowdraglib2`) and is annotated
+  `@RequiresMod("ldlib")` (not `ldlib2`). No runtime dependency exists; its
+  `mixin.perf.dynamic_resources.ldlib` option is only a default comment in
+  `overrides/config/modernfix-mixins.properties` (not set explicitly). Verify
+  no ModernFix/mixin warning in the removal client smoke.
+- **No data/config/script references:** no other mod's data or resource files
+  reference `ldlib2`, `photon`, `vsie`, `aeroie`, `synaxis`, or
+  `sable_schematic_api`; tracked overrides/side-overrides/defaultconfigs contain
+  none. The only private config reference is
+  `.pakku/overrides/config/mods_optimizer/mods-database-override.json`, which
+  lists `"photon"` with rationale "photon is hard-required by vsie (AeroIE)".
+  Once both are removed, that entry becomes dead and must be dropped.
+- **Registry rows:** each of `research/pack-mods.csv` and
+  `research/mod-registry.csv` has five in-pack rows for these projects:
+  LDLib (`ldlib`, `B1CBVXHX`), AeroIE (`aeroie`, `5A304hpb`, row 52), Sable
+  Photomancy (`sable-schematic-tool`, `hNGBYvQN`), Photon Editor
+  (`photon-editor`, `gzevkJbM`), and Synaxis (`synaxis`, `aJewFWOb`, row 100).
+
+### Removal plan (not executed)
+
+No technical blocker; the next work step is to execute this plan:
+
+1. Remove `ldlib`, `photon-editor`, `synaxis`, `sable-schematic-tool`, and
+   `aeroie` from `pakku/full-source/pakku.json`; remove the same five project
+   entries from `pakku/full-source/pakku-lock.json` (or regenerate the lock
+   from the trimmed manifest, refreshing the invalid dependency metadata
+   noted above). Confirm no remaining manifest/lock project depends on them.
+2. Update `research/candidate-trials/build_mod_registry.py` to mark those five
+   rows removed (row 52 AeroIE, row 100 Synaxis, plus the three pack dependency
+   pins) and regenerate both CSVs; expect five fewer in-pack rows in each file.
+   Update `CHANGELOG.md` and tick W-33 with the removal receipt.
+3. Edit the private
+   `.pakku/overrides/config/mods_optimizer/mods-database-override.json` to
+   remove `"photon"` from `both` and update its description, update line 189
+   (its SHA-256) in `pakku/full-source/overrides.sha256`, and mirror the
+   private file in the witness `.pakku` tree. Run the fence.
+4. Rebuild the client/server pair and dedicated server ZIP, then run fresh +
+   restart dedicated boot through `tools/heavy-jvm.py`, checking 0 dependency
+   resolution errors and no references to removed mod ids. Run the client smoke
+   (W-07) to confirm no ModernFix/LDLib atlas-prep mixin warnings or missing
+   renderer errors and confirm the expected loss of the five mods' content/UI.

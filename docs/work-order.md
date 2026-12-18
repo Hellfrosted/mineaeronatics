@@ -179,6 +179,16 @@ upstream items remain watch-only.
   config toggle, required by Photon/Synaxis/Sable Photomancy. Owner decision
   2026-12-18: plan removal of LDLib2 together with all three dependents;
   verify dependency closure before removing (no upstream report now).
+  Closure review 2026-12-18 (JAR metadata, top-level + nested) found the
+  required closure is **five** projects: LDLib2, Photon Editor, Sable
+  Photomancy, Synaxis, and AeroIE (AeroIE hard-requires Photon; Synaxis/AeroIE
+  have no dependents). KubeJS and Create Big Cannons are not dependents; their
+  lock `required_dependencies` are stale/mixed, with JAR metadata/class scans
+  showing no LDLib2/Photon dependence. Removal not executed yet; plan = drop
+  the five manifest/lock projects, regen both CSVs, drop the private Mods
+  Optimizer `photon` override + checksum, rebuild pair/ZIP, fresh+restart boot,
+  client smoke. Evidence:
+  [LDLib2 closure review](../research/archive/dec-2026-audits.md#w33-ldlib2-dependency-closure-2026-12-18).
 - [x] **W-34 EMI/TMRV reload slowness and AllTheLeaks 90% heap notice** —
   static investigation complete: the old 582 s/63 s numbers came from the
   Diorama/YAMO/14 GB train-smoke run; later 16 GB join reloaded in ~2m02s
