@@ -91,6 +91,10 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
+    "moremousetweaks": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "reckless-trial-spawners": {
       "side": "BOTH",
       "update_strategy": "NONE"

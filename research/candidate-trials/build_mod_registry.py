@@ -402,6 +402,7 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "thief-neoforge-1.21.1-1.2.7.jar": "direct add 2026-12-16 (user request)",
     "reggadium-neoforge-1.21.1-1.3-beta.jar": "direct add 2026-12-18 (CLIENT-only trial)",
     "smart_bounds-1.1.0.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
+    "moremousetweaks-neoforge-1.1.1+1.21.1.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {

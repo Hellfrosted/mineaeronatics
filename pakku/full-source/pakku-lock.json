@@ -22706,6 +22706,46 @@
           "date_published": "2026-11-30T09:20:05.995236Z"
         }
       ]
+    },
+    {
+      "pakku_id": "f6YUFYEDdLyhhdO0",
+      "type": "MOD",
+      "side": "CLIENT",
+      "slug": {
+        "modrinth": "moremousetweaks"
+      },
+      "name": {
+        "modrinth": "More Mouse Tweaks"
+      },
+      "id": {
+        "modrinth": "S8drsznD"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "moremousetweaks-neoforge-1.1.1+1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/S8drsznD/versions/vsHdE5kj/moremousetweaks-neoforge-1.1.1%2B1.21.1.jar",
+          "id": "vsHdE5kj",
+          "parent_id": "S8drsznD",
+          "hashes": {
+            "sha512": "5050c02cca6df66805828ecba45a67b1201d5965a5ad7a57e731234209e3f3b3e5106957356c20b5c52263ab4901af4c6f1fbb55894cc0cc136d65dde5867652",
+            "sha1": "ab687b106106d9d41e05625ca3776a7760fcb75c"
+          },
+          "required_dependencies": [
+            "9s6osm5g",
+            "aC3cM3Vq"
+          ],
+          "size": 115255,
+          "date_published": "2025-09-03T08:46:47.837386Z"
+        }
+      ]
     }
   ],
   "lockfile_version": 2
