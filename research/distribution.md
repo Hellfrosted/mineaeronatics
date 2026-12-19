@@ -617,3 +617,20 @@ reviewed for the next client/channel gate:
   review gaps.
 - Client GLA/Slipstream behavior was not rerun here (W-10); notices now exist
   for any future client distribution review.
+
+### External-pin licence note: Create: Lightworks 1.3.0 (2026-12-18)
+
+`mods/createlightworks-neoforge-1.21.1-1.3.0.jar` (CurseForge file `10255271`,
+project `1785136`, 777,290 bytes, SHA-512
+`471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916`)
+is an unmodified external reference on both sides. Its `META-INF/neoforge.mods.toml`
+declares `PolyForm-Shield-1.0.0`; the bundled `LICENSE_lightworks` carries
+`Required Notice: Copyright (c) 2026 GoldskinMC` and additional permissions
+that expressly allow "use unmodified copies of the software, and distribute
+them as part of public or private modpacks and on servers". The JAR also
+bundles `sable-companion-common-1.21.1-1.4.2.jar` (Sable's Companion project,
+same publisher family as pinned Sable 2.0.6) as a nested JAR; boot resolves
+Companion 1.6.0 from the pack's existing pins instead. Recorded here so any
+future release review keeps the Required Notice with the JAR and confirms
+CurseForge modpack reference rules; this note is provenance evidence, not a
+release clearance, and the distribution gate remains blocked.

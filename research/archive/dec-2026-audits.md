@@ -4281,3 +4281,115 @@ errors. Logs `/var/opencode-tmp/w11/final-fresh.log` and
 `/var/opencode-tmp/w11/final-restart.log`; config persisted with all 16
 ignored recipe IDs. `tools/check.py --self-test` and the full fence passed
 before commit.
+
+<!-- added 2026-12-18: W-83 Create: Lightworks 1.3.0 external pin -->
+<a id="createlightworks-add-2026-12-18"></a>
+## Create: Lightworks 1.3.0 added (W-83, 2026-12-18)
+
+Status: owner requested adding https://github.com/Goldsk1n/CreateLightworks to
+the pack. Added as a BOTH-side CurseForge external pin and verified at the
+archive and dedicated-server level; client rendering, shader and in-flight
+vehicle-lighting behavior remain for W-07.
+
+### Pin and compatibility
+
+- Pinned publisher artifact: `createlightworks-neoforge-1.21.1-1.3.0.jar` from
+  CurseForge file `10255271` (`edge.forgecdn.net/files/10255/271/...`), project
+  `1785136` (`create-lightworks`), 777,290 bytes, SHA-1
+  `0e0d196a15759468c2be1982efbd2663f7c3bf57`, SHA-512
+  `471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916`,
+  SHA-256 `fa2c15420c82a3119712bc5175e884ba6bfb2f9f610aace1e2f790cf690425c1`.
+  Exact bytes staged at
+  `run/candidate-intake/artifacts/createlightworks-neoforge-1.21.1-1.3.0.jar`.
+  No Modrinth listing was found (`api.modrinth.com` search for CreateLightworks
+  and lightworks returned 0 hits on 2026-12-18); upstream tag `v1.3.0` is
+  commit `fe36ddc4`, the current source HEAD.
+- Metadata: `modId = lightworks`, `version = 1.3.0`, license
+  `PolyForm-Shield-1.0.0` with `LICENSE_lightworks` carrying the `Required
+  Notice: Copyright (c) 2026 GoldskinMC` and additional modpack/server/add-on
+  permissions; display URL points to the CurseForge project. Required
+  dependencies: `neoforge [21.1.125,)`, `minecraft [1.21.1]`, `create
+  [6.0.0,6.1.0)` all BOTH. Optional: `sable [1.0.4,)` BOTH, `curios [9,)`
+  BOTH, `lambdynlights [4,)` CLIENT, `sodiumdynamiclights [1.0,)` CLIENT. Pack
+  runtime is NeoForge 21.1.266 and Create 6.0.10, satisfying all ranges.
+- Bundled jar-in-jar: `META-INF/jarjar/sable-companion-common-1.21.1-1.4.2.jar`
+  declared with range `[1.4.2,)`; Sable 2.0.6 declares its own Companion
+  `[1.6.0,)`. Boot resolved `sable-companion-common-1.21.1-1.6.0.jar` from
+  `create_train_parts-0.7.1-1.21.1-6.0.10-281.jar` (1.6.0 satisfies both), so
+  no downgrade occurred.
+- Content: functional Create lighting (searchlight, floodlight, pan-tilt head,
+  rotating beacon, warning/head/tail/brake/edge lights, focusing lens,
+  flashlight/headlamp, beam sensor) that keeps working on Create contraptions,
+  trains and Sable/Aeronautics vehicles; fixed lights place server-side
+  invisible light blocks, moving lights use the client's world or optional
+  LambDynamicLights/Sodium Dynamic Lights. Includes optional compat classes for
+  Sable, Curios, Create: Radars, EntityCulling, Copycats+ and Iris shaders.
+  Pack has Sable 2.0.6, Curios 9.6.1, Create: Radars 5.1.3, EntityCulling
+  1.12.3, Copycats+ and Sodium 0.8.15 / Iris 1.8.14; LambDynamicLights and
+  Sodium Dynamic Lights are not installed, and Create: Dynamic Lights (mutually
+  exclusive with LambDynamicLights per upstream README) is not installed.
+- Upstream issues checked 2026-12-18: #5 (open) reports dark areas under Bliss
+  shaders with floodfill; maintainer says 1.3.0 fixed the dark areas and asks
+  Bliss to add `lightworks:beam_light`; Bliss is not the pack's default shader
+  and shaders stay optional/off by default, so this is informational for W-07
+  shader testing. #2 (Create: Sky clouds over beams) and #3 (Create:
+  Atmospherics waves over beams) were fixed in 1.2.0 and neither mod is in the
+  pack. No open report contradicts the pinned setup.
+
+### Pack changes and artifacts
+
+- Added external pin `mods/createlightworks-neoforge-1.21.1-1.3.0.jar` with
+  `side: BOTH` to `pakku/full-source/export-pins.json` (external refs 63 → 64;
+  lock projects unchanged at 567).
+- Updated `research/candidate-trials/build_mod_registry.py` (`CAT_OVERRIDE`,
+  `EXTERNAL_IDENTITY`, `DIRECT_FILES`) and regenerated CSVs: registry rows
+  795 → 796, pack rows 634 → 635; no missing or extra pack files; removed rows
+  unchanged at 78. (This snapshot also contains the prior uncommitted More
+  Mouse Tweaks 1.1.1 client-side add, committed separately as `1ba1145`.)
+- Rebuilt artifact set `/var/opencode-tmp/lightworks-20261219/` (Pakku 1.5.0,
+  Java 25; server ZIP builder with Java 21; both under `tools/heavy-jvm.py`):
+  - `pair/client.mrpack` — 38,777,273 bytes, SHA-256
+    `4947daba1657be2a515a946ff90de3e53ed6006e28257124de03658b859300ed`
+    (631 files; Lightworks with `client: required`, `server: unsupported`,
+    SHA-512/size matching the staged JAR).
+  - `pair/server.mrpack` — 38,749,676 bytes, SHA-256
+    `efc1309da8f43f890ef358cdcea3ed554557fac8d2a778928225b3a12cbbbfd9`
+    (583 files; Lightworks with `client: unsupported`, `server: required`).
+  - `server.zip` — 1,680,955,541 bytes (587 server mods, 1,145 entries),
+    SHA-256 `0aa3e9bc4cc886a64a7280236fb37fc724ec1247e4a93f258c57d55e397aa3a0`;
+    contains `mods/createlightworks-neoforge-1.21.1-1.3.0.jar` at the pinned
+    SHA-512/size.
+
+### Verification
+
+- Fresh extracted `server.zip` (`/var/opencode-tmp/lightworks-20261219/srv`,
+  EULA accepted for the test copy, voicechat port 24458 in the test copy only
+  because another host process held UDP 24454) under the shared heavy-JVM lock,
+  Java 21, `-Xmx8G`: launch `2026-12-19T09:17:02Z` → `Done (61.101s)` at
+  `09:20:05Z`; Tailcraft ready `09:20:12Z`; save-all flush + stop after a 20 s
+  grace period; clean exit 0 at `09:20:40Z` (`stopping=yes`,
+  `chunks_saved=yes`).
+- Restart boot on the same directory: launch `09:21:00Z` → `Done (30.494s)`
+  at `09:23:30Z`; Tailcraft ready `09:23:37Z`; clean exit 0 at `09:24:05Z`
+  (`stopping=yes`, `chunks_saved=yes`).
+- Both server logs: `Create: Lightworks 1.3.0 (lightworks)` in the mod list,
+  `lightworks.mixins.json` present in the Mixin Helper audit (3 common mixins),
+  0 Lightworks error/exception lines, 0 mandatory-dependency or mod-file
+  failures, 25 density-function compiles each, no `cache/c2me-dfc`;
+  `config/lightworks-server.toml` generated with pinned defaults
+  (`serverLightBlocks = true`, `maxBeamRange = 64`, `lightsMeltSnow = false`).
+- Mods Optimizer logs "Found no valid modId" for the Lightworks JAR alongside
+  existing noise for other JARs (e.g. `highlight`, `mezz_config`); NeoForge's
+  own discovery loads the mod and its metadata normally.
+- Fence: `tools/check.py --self-test` and `tools/check.py` passed. Receipt:
+  `/var/opencode-tmp/receipt-lightworks.md`.
+
+### Unresolved
+
+- Client join, rendering, shader (Complementary/Iris) and in-flight lighting on
+  contraptions/vehicles were not tested; remains W-07 client work. No gameplay
+  or performance verdict is claimed.
+- Distribution gate remains blocked. The JAR's PolyForm Shield 1.0.0 licence
+  explicitly permits modpack and server use and its `Required Notice` is
+  carried unmodified inside the JAR; CurseForge's own modpack reference rules
+  still apply to any public release (see `research/distribution.md`).

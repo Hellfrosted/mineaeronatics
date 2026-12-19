@@ -80,11 +80,17 @@ CAT_OVERRIDE = {
     "mineaero_core-0.1.3.jar": "World Generation",
     "ftb-library-neoforge-2101.1.41.jar": "Libraries & Core",
     "reggadium-neoforge-1.21.1-1.3-beta.jar": "Performance",
+    "createlightworks-neoforge-1.21.1-1.3.0.jar": "Content",
 }
 # External-pin identity overrides (filename -> name, slug, project id) for
 # direct adds whose filename does not yield a clean registry identity.
 EXTERNAL_IDENTITY = {
     "reggadium-neoforge-1.21.1-1.3-beta.jar": ("Reggadium", "reggadium", "1772884"),
+    "createlightworks-neoforge-1.21.1-1.3.0.jar": (
+        "Create: Lightworks",
+        "create-lightworks",
+        "1785136",
+    ),
     "planetary_expansion-1.0.5.2.jar": (
         "planetary_expansion-1.0.5.2.jar",
         "planetary_expansion",
@@ -403,6 +409,7 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "reggadium-neoforge-1.21.1-1.3-beta.jar": "direct add 2026-12-18 (CLIENT-only trial)",
     "smart_bounds-1.1.0.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
     "moremousetweaks-neoforge-1.1.1+1.21.1.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
+    "createlightworks-neoforge-1.21.1-1.3.0.jar": "direct add 2026-12-18 (user request)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {

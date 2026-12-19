@@ -293,6 +293,20 @@ upstream items remain watch-only.
   variance/GPU comparison runs unless reconsidered
   ([owner decision record](../research/archive/dec-2026-audits.md#owner-decisions-2026-12-18)).
 
+- [x] **W-83 Add Create: Lightworks 1.3.0 (BOTH-side)** — owner request
+  2026-12-18: added `createlightworks-neoforge-1.21.1-1.3.0.jar` (CurseForge
+  file `10255271`, project `1785136`, 777,290 bytes, SHA-512 `471f59ef…`,
+  PolyForm Shield 1.0.0 with explicit modpack/server permission) as an external
+  pin on both sides; external refs 63 → 64, lock projects unchanged at 567.
+  Functional Create lighting with optional Sable/Curios/Radars/EntityCulling/
+  Copycats+ hooks; requires Create `[6.0.0,6.1.0)` (pack 6.0.10) and NeoForge
+  `[21.1.125,)` (pack 21.1.266). Registry CSVs updated (796 registry / 635 pack
+  rows). Rebuilt pair/ZIP: client MRPACK 631 files, server MRPACK 583 files,
+  server ZIP 587 mods/1,145 entries (SHA-256 `0aa3e9bc…`). Fresh
+  `Done (61.101s)` / restart `Done (30.494s)` clean boots, 0 Lightworks errors,
+  25 DFC compiles each; client rendering/shader/vehicle-light behavior remains
+  W-07. Evidence:
+  [Lightworks add](../research/archive/dec-2026-audits.md#createlightworks-add-2026-12-18).
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)

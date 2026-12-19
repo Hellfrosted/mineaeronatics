@@ -755,6 +755,18 @@
         "sha512": "745cf3fc8aa51d93bef82ed4c7fffa6628f8c8b012c8002d601fe2a587fb826daa1435c16c4824b8582830d931ebf6b3c5639ab37bdaa2aab65529353bcbd3b7"
       },
       "side": "CLIENT"
+    },
+    {
+      "path": "mods/createlightworks-neoforge-1.21.1-1.3.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10255/271/createlightworks-neoforge-1.21.1-1.3.0.jar"
+      ],
+      "fileSize": 777290,
+      "hashes": {
+        "sha1": "0e0d196a15759468c2be1982efbd2663f7c3bf57",
+        "sha512": "471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916"
+      },
+      "side": "BOTH"
     }
   ],
   "embedded": {
