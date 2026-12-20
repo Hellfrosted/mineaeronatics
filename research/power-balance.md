@@ -76,10 +76,16 @@ Capped at 100. Minimal/maximum setup materials are in the setup description colu
 - **Fantasizing engines** (8,192 SU free-input, Yin Yang 32,768) dwarf every survival
   source per footprint — either they have hidden inputs (verify in-game) or
   `create_fantasizing-server.toml [engines] *_stress_provide` is the first knob to turn.
-- **Nuclear (Create Nuclear / STA / Geology reactor)**: output scales with reactor
-  size and rod layout (proximity bonuses/penalties, coolant), rod lifetime is short
-  (3 min uranium sets) — input score is dominated by rod replacement logistics and
-  radiation handling, both config-tunable (`[rods]`, `[ReactorHeat]`).
+- **Nuclear (Create Nuclear / STA / Geology reactor)**: raw reactor/turbine blocks
+  output kinetic stress, not FE — Create Nuclear `reactor_output` shaft (speed =
+  heat/32 split over outputs, 64,000 capacity coefficient × RPM), Create Geology
+  Steam Turbine (96 RPM × 1,041.67 SU/block coefficient = 100,000 SU per block),
+  and STA turbines (SU at RPM); FE requires a downstream converter (e.g. STA
+  Generator at 0.125 FE/t per SU load). Output scales with reactor size and rod
+  layout (proximity bonuses/penalties, coolant). Create Nuclear rod lifetimes are
+  config-tunable (`[rods]`, 5,000 ticks = 4m10s per set; `[ReactorHeat]`); Geology
+  has no config file or lifetime knob. Input score is dominated by rod replacement
+  logistics and radiation handling.
 
 ### Unlock era bands
 
