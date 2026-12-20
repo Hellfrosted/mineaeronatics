@@ -1,0 +1,32 @@
+#Whether to log the dirt block on common setup
+logDirtBlock = true
+#A magic number
+# Default: 42
+# Range: > 0
+magicNumber = 42
+#What you want the introduction message to be for the magic number
+magicNumberIntroduction = "The magic number is... "
+#A list of items to log on common setup.
+items = ["minecraft:iron_ingot"]
+#If true, structures of this mod spawn as already assembled contraptions
+#(physics sub-levels via Create Simulated) instead of plain static blocks.
+#Requires Create Simulated / Sable to be installed; otherwise it is ignored.
+isAssembled = false
+#Blocks of the lowest layer of a structure that count as ground and are NOT put into the
+#contraption when isAssembled = true (only if there is air directly above them).
+assembleGroundBlocks = ["minecraft:stone", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:grass_block", "minecraft:sand", "minecraft:red_sand", "minecraft:gravel", "minecraft:podzol", "minecraft:mud"]
+#Structure ids for which only the biggest connected part (the vehicle itself) is assembled;
+#everything not connected to it (ground leftovers, loose blocks) stays in the world.
+assembleLargestPartOnly = []
+#Structure ids that stand on a landing pad / platform. For them the blocks listed in
+#assemblePlatformBlocks are NOT assembled when they are on the lowest layer (they stay in the world).
+#Other blocks of that layer (e.g. copycat skids) are assembled as usual.
+assembleSkipFloorLayer = ["wasteland_spawn:bell_uh_1"]
+#Blocks of the platform skipped on the lowest layer for structures in assembleSkipFloorLayer.
+assemblePlatformBlocks = ["minecraft:gray_concrete", "minecraft:yellow_concrete"]
+#Structure ids that contain a vehicle inside a big building (hangar).
+#Only the box around the vehicle's modded blocks (any namespace except minecraft), and only
+#the parts of it that contain modded blocks, are assembled; the building stays in the world.
+#wasteland_spawn:plane_northern_lights is always treated as listed, even if an old config
+#file does not contain it (the plane touches the hangar floor, so it can't be told apart by connectivity).
+assembleModBlocksOnly = ["wasteland_spawn:plane_northern_lights"]

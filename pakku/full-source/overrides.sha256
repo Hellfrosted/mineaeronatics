@@ -30,7 +30,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-421ddff80252c27a30cab534ef8b3b16f816eaae5a52ad39400d3b4d98b327fe  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+eb1f68c5066e041d80691977535d2032b50f69e506228ab93838b8ab587ee9ea  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1  .pakku/overrides/mineaeronatics-licenses/Slipstream-MIT.txt
@@ -862,6 +862,7 @@ c65df863b8bfa5bc78786ea5a5b7b4c4c86793efddeb9c223d38fca2cc6636f6  .pakku/overrid
 6b0e120e6564b23a897496ab50bc6b53a7a399399654c99d356127e19fa99b3e  .pakku/overrides/config/openloader/packs/blooming-biosphere/data/minecraft/worldgen/placed_feature/trees_plains.json
 16923fab3914bcb5a6c8e0550f4e16909ad5e99811b51424470d27db76b2f919  .pakku/overrides/config/openloader/packs/blooming-biosphere/pack.mcmeta
 17fa677141b911eb5a8dcfd0d62f318f9970dcf3cbdae69ff83706149977dd2e  .pakku/overrides/config/openloader/packs/blooming-biosphere/pack.png
+20406fb5b5b8cd704be753590d808c3832c9245c3589d8a37d64d235af9e046d  .pakku/overrides/config/aeronautics_military_structures-common.toml
 0f54758a73d4c82d1f559a45c6511953b88dc1651ee8abc31c5454504d1249db  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/c/tags/item/building_blocks.json
 5ba5f6bf0b2f3ffbec626dac8e0da2e034b1d817cbdbe9bcc03673035670fc11  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/c/tags/item/genericstone.json
 e759bada7097810e8d6fac80db4f9af31adbb321be21ede434ef3aad8ba8ee3a  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/create_geology/tags/block/iron_host.json
