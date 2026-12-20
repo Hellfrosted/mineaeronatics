@@ -546,13 +546,21 @@ upstream items remain watch-only.
   (server helper ~21–22 MB RSS ready 7 s after Done; Windows helper spawned
   only at join, ~33–73 MB WS / ~57 MB private, exits with client; no client
   startup change). Server-side Tailcraft config/address/key persisted and
-  normal 25565 TCP/UDP remained reachable. **Remaining untested:** GUI Add
-  Server server-list ping (only connect-screen server pinger path observed),
-  failure toast on bad address, helper 60 s idle close while unused,
-  single-player Open to LAN toggle/temporary address/chat [Copy]/world-close
-  invalidation, second simultaneous remote client, online-mode=true +
-  whitelist live behavior, client-without-JAR live, key copy/move live. See
-  [W-42 live Tailcraft results](../research/archive/dec-2026-audits.md#w42-tailcraft-live-tunnel-2026-12-20)
+  normal 25565 TCP/UDP remained reachable. **GUI edge smoke 2026-12-20:**
+  Prism launch to title without `--server` showed 0 helper processes during
+  startup and took ~4m37s from javaw start; an invalid Tailcraft address
+  (last char changed `u`→`v`) spawned the helper, timed out dialing after
+  10 s, showed the vanilla server-list red `Can't connect to server` (no
+  Tailcraft-branded toast observed; `Tailcraft connection failed` absent from
+  logs), and the helper self-exited ~59.8 s after spawn (matches 60 s idle
+  timeout; exact exit not timestamped). **Remaining untested:** valid-address
+  GUI Add Server server-list ping + idle-close on valid ping (only
+  connect-screen server pinger path observed), Tailcraft resolve-failure toast
+  path, single-player Open to LAN toggle/temporary address/chat [Copy]/
+  world-close invalidation, second simultaneous remote client, online-mode=true
+  + whitelist live behavior, client-without-JAR live, key copy/move live. See
+  [W-42 live Tailcraft results](../research/archive/dec-2026-audits.md#w42-tailcraft-live-tunnel-2026-12-20),
+  [W-42 GUI edge results](../research/archive/dec-2026-audits.md#w42-tailcraft-gui-2026-12-20)
   and [Tailcraft isolated tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
 - [ ] **W-43 Manned Cannons 2.0.1** failed boot and remains rolled back to
   0.1.5; retry only on an upstream fix. **Photon Editor** held at 2.1.4.

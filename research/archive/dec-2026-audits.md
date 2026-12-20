@@ -5082,3 +5082,44 @@ events/process/sample logs, six screenshots) and `w42r-*` (`w42r-report.txt`
 process/events/logs). Both runs left instance config/options/mods unchanged
 except Prism playtime bookkeeping.
 
+<a id="w42-tailcraft-gui-2026-12-20"></a>
+## Tailcraft GUI edge smoke: startup and invalid-address failure (W-42, 2026-12-20)
+
+Status: time-boxed partial GUI session on workstation `DSKT-Quang` (Prism
+12.0.0, W-88 fixed instance, 16 GB heap). Sub-test A passed; sub-test B passed
+with deviations; valid-address server-list ping/idle and single-player Open to
+LAN were not reached because synthetic clicks on the GLFW window were
+unreliable (cua-driver input quirk; many clicks only hovered or failed to
+activate buttons; keyboard Tab/Enter used where possible).
+
+- **A — launch to title without `--server`:** Prism launch 00:19:10.650,
+  javaw PID 31224 created 00:19:42, title screen confirmed 00:24:19.061
+  (~4m27–4m37s from javaw start, <=4m38s from Launch click).
+  `tailcraft-helper` process count was 0 at four pre-join checks and the fresh
+  client log had 0 helper stdout/stderr lines during startup (only mod-list
+  entries) — no helper startup cost before joining.
+- **B — invalid Tailcraft address:** saved server entry "W42 Invalid" with
+  the valid 154-char address ending `...GQEv` (last `u` → `v`, confirmed in
+  `servers.dat`). Connection attempt 00:42:12.025: helper spawned (first
+  stderr line 00:42:12.098), DERP `derp-303` (fra), netcheck `udp=true`;
+  00:42:12.604 `derp-303 does not know about peer [b8jf7], removing route`;
+  00:42:22.102 helper `dial remote Minecraft port: context deadline exceeded`;
+  00:42:22.116 vanilla `ServerStatusPinger` ERROR `Can't ping ... Connection
+  reset`; second dial timeout 00:42:32.120. Helper shutdown logs 00:43:11.913
+  (`age 1m0s`, `wg: Device closing/closed`, 59.82 s after spawn, matching the
+  client's 60 s idle timeout); helper count 1 at 00:42:15 and 0 from 00:44:51
+  onward. Visible result was the vanilla server-list red `Can't connect to
+  server` on "W42 Invalid" (screenshot taken at 00:44:53, same screen state
+  retained); no Tailcraft `SystemToast` or `Tailcraft connection failed` /
+  `tailcraft.connect.failed` log line was observed in this path.
+- **Not tested:** valid-address GUI Add Server server-list ping + idle-close on
+  valid ping, Tailcraft resolve-failure toast path, singleplayer Open to LAN
+  toggle/temporary address/chat [Copy]/world-close invalidation. Client closed
+  gracefully (Alt+F4 00:47:40.296, `Stopping!` 00:47:41.796), Prism closed,
+  all process checks 0 by 00:51:29.
+- **Artifacts:** `/var/opencode-tmp/ws-20261220/uploads/w42gui-*`
+  (`w42gui-report.txt`, `w42gui-client-latest.log` 1,757,709 bytes,
+  `w42gui-log-excerpt.txt`, `w42gui-title-screen.png`,
+  `w42gui-invalid-address-form.png`, `w42gui-failure-serverlist*.png`,
+  timings/process-check/addresses files).
+
