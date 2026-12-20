@@ -5404,10 +5404,60 @@ Details:
     (GPU 26%), Mem 57% 9386/16384 MB, Ticked Entities Skipped 293.
   - Player spawned in `skylands:floating_golden_islands` at
     (-2500, 40700000, 10500), so no Create block entities were nearby
-    (`Rendered Block Entities: 0 Skipped: 0`); an in-world test with placed
-    Create machines and a shader-on (Complementary r5.10.1) run remain
-    pending under W-03/W-07. Client evidence saved on `DSKT-Quang` under
+    (`Rendered Block Entities: 0 Skipped: 0`). Client evidence saved on
+    `DSKT-Quang` under
     `C:\Users\nguco\.t3\scratch\2026-12-20-act-as-the-test-sub-6e421b50`
     (`shaders_off_latest.log` 2,671,433 bytes, PrismLauncher log, three
     in-world/F3 PNGs); server log
+    `/var/opencode-tmp/w90-20261220/server-ws.log`.
+- In-world workstation LAN run with shaders ON and placed Create machines —
+  PASS, 2026-12-20: the same fresh Prism instance (626 jars, Java 21.0.13.1,
+  16 GB, RTX 4070) launched with `ComplementaryReimagined_r5.10.1.zip` selected
+  in `config/iris.properties` (file 567,666 bytes, SHA-1 `7fc947d1…`, exact
+  match; original shaders-off config restored after exit).
+  - Test site built by server console at a smooth-stone platform (100,150,93
+    player view) with ~20 Create blocks placed with `/setblock`: belt, shaft,
+    cogwheel, gearbox, creative_motor, mechanical_press, mechanical_mixer,
+    deployer, mechanical_arm, mechanical_roller, package_frogport, packager,
+    factory_gauge, rope_pulley, hose_pulley, fluid_tank, steam_engine,
+    water_wheel and chain_conveyor (initial `create:roller`/`frogport`/
+    `factory_panel` ids were rejected and replaced with `mechanical_roller`/
+    `package_frogport`/`factory_gauge`), plus a 6-block cluster ~40 blocks
+    away at z=60; `forceload add 80 80 120 120`.
+  - Timeline: launch 03:54:20, connect 03:59:22, join 03:59:31, teleport to
+    `100.500 / 150.00000 / 93.500` facing the row, Sable UDP authentication
+    complete 03:59:56, graceful close 04:08:15, disconnect 04:08:19 (~8m21s
+    in-world); server stopped 04:08:28 exit 0 with all dimensions saved.
+  - Shaders really active: `Using shaderpack:
+    ComplementaryReimagined_r5.10.1.zip`, profile `HIGH`, Euphoria Patcher
+    defines applied, Iris pipeline created for overworld; no shader
+    compile/link failures (only 4 unresolved-uniform warnings and 3
+    block-ID-map parse warnings).
+  - Flywheel/Colorwheel: `Is OIT supported: true`; Colorwheel pipeline data
+    created for `IrisRenderingPipeline`; debug.log shows active
+    `colorwheel:indirect` pipeline compiles (`colorwheel:internal/indirect/...`,
+    `pipeline/indirect/clrwl_gbuffers/...`, `.../clrwl_shadow/...`) and no
+    `colorwheel:indirect -> flywheel:indirect` fallback warning. Nowheel
+    loaded (`Nowheel loaded`, Sable compat, whitelist override); Smart Bounds
+    mixins applied (`ChainConveyorBlockEntityMixin`); EntityCulling 1.12.3
+    active; CreateBetterFps 1.1.6 only benign refmap warning.
+  - F3: 47 fps early / 51 fps settled at 04:07:57 (GPU 73–79%, T: 120 vsync,
+    p50 57→69, p99.5 18→20), Mem 68% 11,160/16,384 MB → 88%
+    14,512/16,384 MB; `[Culling] Last pass: 2.12ms/0.54ms`, **Rendered Block
+    Entities: 33 Skipped: 156**, Rendered Entities: 3 Skipped: 0, Ticked
+    Entities: 1 Skipped: 315. Lower fps than shaders-off (73–88) is expected
+    with Complementary HIGH enabled.
+  - Screenshots show the full row of placed Create machines rendered with
+    correct models, shadows and lighting under active Complementary sky/clouds;
+    no missing, black or culled-away machines in view. The far 40-block
+    cluster was behind/outside the camera view and was not visually inspected.
+  - No FATAL, no mixin apply failures, no crash-reports, no `hs_err_*`, and no
+    in-world ERROR/Exception lines mentioning these mods, culling or
+    rendering; only unrelated recipe-viewer/CraftPresence noise. A stray
+    Windows UAC prompt briefly paused the game at 03:56/04:04; not mod-related.
+  - Client evidence under `C:\Users\nguco\.t3\scratch\2026-12-20-act-as-the-test-sub-6e421b50`:
+    `shaders_on_latest.log`, `shaders_on_debug.log`,
+    `shaders_on_PrismLauncher-0.log`,
+    `shaders_on_inworld_f3.png`, `shaders_on_inworld_f3_settled.png`,
+    `shaders_on_inworld_regular.png`. Server log:
     `/var/opencode-tmp/w90-20261220/server-ws.log`.
