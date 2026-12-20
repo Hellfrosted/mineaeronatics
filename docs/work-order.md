@@ -318,7 +318,7 @@ upstream items remain watch-only.
   `9978520`, project `1463807`, 9,074,701 bytes, SHA-512 `b1f70d4a…`, CLIENT
   external pin; custom license permits unmodified modpack inclusion with
   credit; requires Sodium; explicitly incompatible with Iris). Lock projects
-  567 → 562; external refs 64 → 65. Registry CSVs 797 registry / 630 pack
+  567 → 561; external refs 64 → 65. Registry CSVs 797 registry / 630 pack
   rows. Rebuilt pair/ZIP: client MRPACK 626 files, server MRPACK 581 files,
   server ZIP 585 mods/1,142 entries, SHA-256 `2ce9b6d6…`. Fresh
   `Done (279.306s)` / restart `Done (239.711s)` clean boots (`exit 0`,
@@ -332,6 +332,18 @@ upstream items remain watch-only.
   bytes, SHA-512 `5050c02c…`) as a **CLIENT-only** mod; registry CSVs updated.
   Included in the W-83/W-84 rebuilt pair/ZIP archives; client mouse behavior
   remains W-07. Evidence: commit `1ba1145`.
+- [x] **W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics
+  Remastered (2026-12-20)** — owner directive during biosphere/atmosphere
+  consolidation review: removed Project: Vibrant Journeys 1.21.1-7.0.9
+  (`Z8Xbk4yv`), AmbientSounds 6.4.0 (`fM515JnW`) and Sound Physics Remastered
+  1.5.5 (`qyVF9oeo`); no kept mod required them. Lock projects 561 → 558;
+  registry CSVs 797 registry / 627 pack rows. Blooming Biosphere 1.21.1
+  NeoForge check on 2026-12-20: none (8 NeoForge files, lowest 1.21.5/1.21.6
+  1.1.8; 1.21.1 has only 1.1.6 Fabric/Forge plus datapack `7foC4pVm`). Rebuilt
+  pair/ZIP: client MRPACK 623 files, server MRPACK 578 files, server ZIP 582
+  mods/1,139 entries (SHA-256 `2b0acadf…`). Fresh `Done (295.751s)` / restart
+  `Done (247.091s)` clean boots, 25 DFC compiles each. Evidence:
+  [W-85 removals](../research/archive/dec-2026-audits.md#w85-removals-2026-12-20).
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)

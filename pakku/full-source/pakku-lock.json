@@ -9520,45 +9520,6 @@
       ]
     },
     {
-      "pakku_id": "pbIuTIfyiJqOheCc",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ambientsounds"
-      },
-      "name": {
-        "modrinth": "AmbientSounds"
-      },
-      "id": {
-        "modrinth": "fM515JnW"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "AmbientSounds_NEOFORGE_v6.4.0_mc1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/fM515JnW/versions/GD4tf1mz/AmbientSounds_NEOFORGE_v6.4.0_mc1.21.1.jar",
-          "id": "12V0ayN5",
-          "parent_id": "fM515JnW",
-          "hashes": {
-            "sha512": "875a9cf07b79ac73f64590a19f8b852f22ef76b0668cb34c821632f8cd798f96d90b8e02bd84cf50978e328a2cfd70a797279bdc785cfeece21a4bcaf2f8a696",
-            "sha1": "8a9a736e0a4a2e9d06f813f923c7731531cdf5af"
-          },
-          "required_dependencies": [
-            "OsZiaDHq"
-          ],
-          "size": 85233773,
-          "date_published": "2026-12-17T16:21:37.414567Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "IziQP7v3HblBMX9r",
       "type": "MOD",
       "side": "BOTH",
@@ -12862,43 +12823,6 @@
       ]
     },
     {
-      "pakku_id": "O2oH439D8vjw4lsT",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "project-vibrant-journeys"
-      },
-      "name": {
-        "modrinth": "Project: Vibrant Journeys"
-      },
-      "id": {
-        "modrinth": "Z8Xbk4yv"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "projectvibrantjourneys-1.21.1-7.0.9.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/Z8Xbk4yv/versions/qfHqiJmQ/projectvibrantjourneys-1.21.1-7.0.9.jar",
-          "id": "qfHqiJmQ",
-          "parent_id": "Z8Xbk4yv",
-          "hashes": {
-            "sha512": "3d4ecbf01fcc524f9e2871507470f7656a3712cc8f6f2ef3f4a4a914654597aa94bb6d008c1c1bdd4c9e1c7488ac9d078ab9db95ad944ce466ba6fad0ac5963a",
-            "sha1": "0ff53ef70217ad1f309032ae99e57bcad2eb7e2c"
-          },
-          "required_dependencies": [],
-          "size": 762997,
-          "date_published": "2026-07-09T00:45:11.289509Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "bLhPRVwnlt1ei9tq",
       "type": "MOD",
       "side": "BOTH",
@@ -13211,44 +13135,6 @@
           ],
           "size": 439542,
           "date_published": "2026-12-10T17:41:42.554328Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "ASj0iLQueEyJec31",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "sound-physics-remastered"
-      },
-      "name": {
-        "modrinth": "Sound Physics Remastered"
-      },
-      "id": {
-        "modrinth": "qyVF9oeo"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
-          "id": "LLvKGlDG",
-          "parent_id": "qyVF9oeo",
-          "hashes": {
-            "sha512": "970410d5b9eeaf2f821c5656a7ccd546c3bc8f84b914e8f502e7e71d4ee1ab4f527c12e13398508b75cdd78cf4ce457ff751651330c330e344d74c947bdf9567",
-            "sha1": "e6e44dad18ace04a0fe7579a54af65a983a9b7bb"
-          },
-          "required_dependencies": [],
-          "size": 207659,
-          "date_published": "2026-12-08T15:24:26.202051Z"
         }
       ]
     },

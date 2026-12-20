@@ -975,10 +975,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ambientsounds": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "amendments": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1311,10 +1307,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "project-vibrant-journeys": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "quark": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1344,10 +1336,6 @@
       "update_strategy": "NONE"
     },
     "sophisticated-storage-in-motion": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sound-physics-remastered": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

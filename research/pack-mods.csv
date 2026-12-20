@@ -119,7 +119,6 @@ World Generation,,mineaero-core,mineaero-core,,local,,BOTH,yes,in-pack,embedded 
 World Generation,,Mythic Upgrades,mythic-upgrades,ERH7cFoy,modrinth,VBEYC2jr,BOTH,yes,in-pack,row 595; receipt in candidate-trials.md
 World Generation,,Not Enough Trials,not-enough-trials,1W5PhsYU,modrinth,SNODe0Gr,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 World Generation,,Nullscape,nullscape,LPjGiSO4,modrinth,3fv8O3xX,BOTH,yes,in-pack,row 599; receipt in candidate-trials.md
-World Generation,,Project: Vibrant Journeys,project-vibrant-journeys,Z8Xbk4yv,modrinth,qfHqiJmQ,BOTH,yes,in-pack,row 407; receipt in candidate-trials.md
 World Generation,,Repurposed Structures - Neoforge/Forge,repurposed-structures-forge,QDNS5oAT,modrinth,8duZuWci,BOTH,yes,in-pack,row 490; receipt in candidate-trials.md
 World Generation,,Ribbits,ribbits,8YcE8y4T,modrinth,XrUKaWrw,BOTH,yes,in-pack,row 472; receipt in candidate-trials.md
 World Generation,,SparseStructures,sparsestructures,,,MoJZpi20,SERVER,yes,in-pack,row 429
@@ -445,7 +444,6 @@ Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc
 Cosmetics & Visuals,,[Let's Do] HerbalBrews,lets-do-herbalbrews,Eh11TaTm,modrinth,kGYbyn9P,BOTH,yes,in-pack,row 578; receipt in candidate-trials.md
 Cosmetics & Visuals,,Abnormals Delight,abnormals-delight,ts3qjo5t,modrinth,jIwrgr25,BOTH,yes,in-pack,row 216; receipt in candidate-trials.md
 Cosmetics & Visuals,,Aether Addon: Emissivity,aether-emissivity,sKHHynnb,modrinth,WrVhiqkc,BOTH,yes,in-pack,row 89; receipt in candidate-trials.md
-Cosmetics & Visuals,,AmbientSounds,ambientsounds,fM515JnW,modrinth,12V0ayN5,BOTH,yes,in-pack,row 224; receipt in candidate-trials.md
 Cosmetics & Visuals,,Bathymetry,bathymetry,jn3yCCDl,modrinth,MVaUr2ix,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (CLIENT-only)
 Cosmetics & Visuals,,Bountiful Fares,bountiful-fares,YgrSDjlb,modrinth,TqdhHrt6,BOTH,yes,in-pack,row 508; receipt in candidate-trials.md
 Cosmetics & Visuals,,CC: Graphics,cc-graphics,lMJdP3PH,modrinth,5oEeKdVn,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
@@ -577,7 +575,6 @@ Quality of Life & Utility,,Sophisticated JEI Index,sophisticated-jei-index,u7Rbf
 Quality of Life & Utility,,Sophisticated Sorter,sophisticated-sorter,2LPywrDb,modrinth,NBVaQWhY,BOTH,yes,in-pack,row 618; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Storage in Motion,sophisticated-storage-in-motion,6vtFbyaJ,modrinth,f9uClJ0z,BOTH,yes,in-pack,row 427; receipt in candidate-trials.md
 Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,BOTH,yes,in-pack,row 619; receipt in candidate-trials.md
-Quality of Life & Utility,,Sound Physics Remastered,sound-physics-remastered,qyVF9oeo,modrinth,LLvKGlDG,BOTH,yes,in-pack,row 428; receipt in candidate-trials.md
 Quality of Life & Utility,,Storage Labels,labels,x6r7yhfi,modrinth,oQH8Om8c,BOTH,yes,in-pack,row 644; receipt in candidate-trials.md
 Quality of Life & Utility,,TabTPS,tabtps,cUhi3iB2,modrinth,JkFbz8lE,BOTH,yes,in-pack,row 632; receipt in candidate-trials.md
 Quality of Life & Utility,,TCDCommons API,tcdcommons,Eldc1g37,modrinth,mro8KOYg,BOTH,yes,in-pack,row 437; receipt in candidate-trials.md

@@ -463,6 +463,9 @@ REMOVED_SLUG = {
     "euphoria-patches": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
     "enhanced celestials 2: shaders": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
     "colorwheel": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "project-vibrant-journeys": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
+    "ambientsounds": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
+    "sound-physics-remastered": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
 }
 
 

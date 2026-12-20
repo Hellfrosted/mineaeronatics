@@ -4497,3 +4497,55 @@ was not tested (W-07).
 - Distribution gate stays blocked; Luxium is CurseForge-only and its license
   permits unmodified modpack inclusion but no rehosting; Modrinth channel rules
   would need separate clearance.
+
+<a id="w85-removals-2026-12-20"></a>
+## W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics Remastered (2026-12-20)
+
+Status: owner requested removal of three biosphere/atmosphere mods while reviewing
+consolidation toward Blooming Biosphere. Removed from lock/manifest and verified
+by fresh + restart dedicated boots; client join/rendering remains W-07.
+
+### Changes
+
+- Removed from `pakku.json` and `pakku-lock.json`: Project: Vibrant Journeys
+  1.21.1-7.0.9 (`Z8Xbk4yv`), AmbientSounds 6.4.0 (`fM515JnW`), Sound Physics
+  Remastered 1.5.5 (`qyVF9oeo`). No kept lock project required any of them, and
+  no tracked config/defaultconfig/override targeted them.
+- Lock projects 561 → 558; `build_mod_registry.py` `REMOVED_SLUG` updated and
+  CSVs regenerated: 797 registry rows, 627 pack rows (630 → 627).
+
+### Blooming Biosphere 1.21.1 NeoForge check (2026-12-20)
+
+Modrinth API lists 8 NeoForge files for Blooming Biosphere (`Ds9FyUc7`), none
+for 1.21.1: lowest is 1.1.8 for 1.21.5/1.21.6 (2025-06-11); the newest
+1.21.1-compatible files remain 1.1.6 `fabric`/`forge` plus the `datapack` file
+`7foC4pVm`. No 1.21.1 NeoForge build exists as of this check; consolidation
+onto it would require the 1.21.1 datapack route via OpenLoader or waiting for a
+NeoForge port.
+
+### Build and verification
+
+- Fence: `.venv/bin/python tools/check.py --self-test` and
+  `.venv/bin/python tools/check.py` passed.
+- Pair rebuilt with Pakku 1.5.0 / Java 25 under `tools/heavy-jvm.py`:
+  `client.mrpack` 38,769,081 bytes, SHA-256
+  `fb8cbc208531a5a84c1e4ffc8f0d21ebf442feecd13817026bf1a62b7e99b197` (623 files);
+  `server.mrpack` 38,742,831 bytes, SHA-256
+  `440b7f3411f90a6650d0f918faa480cf8eb12e694d1a160610534cdf55861dbe` (578 files).
+  Neither contains `projectvibrantjourneys`, `AmbientSounds` or
+  `sound-physics`.
+- Server ZIP built with Java 21: 1,595,079,888 bytes, SHA-256
+  `2b0acadf314564cb81ae3692918f76408c5044d7ecf3f1435a77074b0fde2e71`
+  (582 server mods, 1,139 entries).
+- Fresh dedicated boot (Java 21, `-Xmx8G`, test ports 25599/24459):
+  `Done (295.751s)` at 04:28:00Z, Tailcraft ready 04:28:09Z, exit 0,
+  stopping=yes, chunks_saved=yes at 04:28:37Z. Restart boot: `Done (247.091s)`
+  at 04:34:44Z, exit 0, stopping=yes, chunks_saved=yes at 04:35:20Z; 25 DFC
+  compiles each. Receipts at `/var/opencode-tmp/w85-20261220/`.
+
+### Unresolved
+
+- Client behavior after removal (audio ambience, sound attenuation) was not
+  tested; W-07 covers client smoke.
+- W-84 record corrected: lock projects ended at 561 (not 562); W-85 then took
+  them to 558.
