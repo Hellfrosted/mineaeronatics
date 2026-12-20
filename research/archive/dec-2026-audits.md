@@ -5013,3 +5013,72 @@ Temurin Java 21.0.13.1, `-XX:+UseZGC -XX:+AlwaysPreTouch
   config were restored to the known-good 16 GB/original-config state and
   verified by hash.
 
+<a id="w42-tailcraft-live-tunnel-2026-12-20"></a>
+## Tailcraft live full-pack tunnel join, Sable UDP auth and reconnect (W-42/W-47, 2026-12-20)
+
+Status: **passed live full-pack client joins through the Tailcraft address**
+on the W-88 fixed client (620 effective jars, 16 GB heap) against the Debian
+LAN server (W-88 server archive, `online-mode=false`, whitelist off), including
+Sable UDP authentication through the tunnel and a reconnect run. W-42 remains
+open only for the untested GUI edge cases listed in the work order.
+
+### Debian server helper
+
+- Restart boot `Done (100.171s)` at 23:20:15; Tailcraft logged ready at
+  23:20:22 (~7 s after Done) with address
+  `tcpGFwWCBvyN_tMHaB2HNa5RhU_kfocwKhLbBOrQUm1c2aOYw2B2FrWCC1NwAHbkkB7veiWhtPWjSSbAd3GphTo86TMWW3KTjMI2FxWCCuu8sPJ2T_WYsoRX16GpltCjGJKC0RcPLIrT9ygyVbVWFpGQEu`
+  (154 chars; matches `srv/config/tailcraft.json`). Helper process
+  `srv/.tailcraft/0.1.0-neoforge.1.21.1/linux-amd64/tailcraft-helper host
+  --target 127.0.0.1:25565 --key-file srv/config/tailcraft/server.key`
+  (PID 2428887, RSS ~21–22 MB) held ephemeral UDP sockets while Java
+  continued listening on TCP/UDP 25565; `server.key` SHA-256
+  `1bed0ccd0826c4280248968cddde092d16c04d4f8efbb26f859fbaf2b2a73819`.
+  Console `/tailcraft address` and `/tc` printed the address and usage.
+
+### Client Test 1 (join + chat denial + close)
+
+- PrismLauncher CLI accepted the 154-char address unmodified:
+  `prismlauncher.exe --launch mineaeronatics-ws-20261220 --server <addr>`.
+  Launch 23:53:08.895 → in-world 23:58:07.605 (wall 4m58.7s; ModernFix total
+  294.9 s); rendered in-world screenshots `w42-inworld.png` / `-join.png`.
+- Client helper spawned at join start (23:57:36.387, PID 10356,
+  `tailcraft-helper.exe join --address <addr>`, parent Minecraft javaw),
+  brought up DERP `derp-302`/sfo, `netcheck udp=true`, WireGuard device,
+  accepted TCP periodically; working set ~73 MB (private ~57 MB). On graceful
+  Alt+F4 at 00:01:16.074, Minecraft `Stopping!` 00:01:16.390, Sable UDP closed,
+  helper and all client processes gone by 00:01:25.134.
+- Server side `/var/opencode-tmp/ws-20261220/run/server.log`:
+  `[23:57:45] Crunchmybeloved[/127.0.0.1:52970] logged in with entity id 2252`;
+  `[23:57:54] [Sable] UDP authentication complete with /127.0.0.1:52970, UDP
+  routing to /127.0.0.1:32926`; left `[00:01:18]`. Client log shows
+  `Received UDP authentication request, sending response over UDP to
+  kubernetes.docker.internal/127.0.0.1:62304` at 23:57:52.327 and voice chat
+  connecting to `127.0.0.1:24455`.
+- Live non-op chat denial: typing `/tc address` (23:59:54.6) and
+  `/tailcraft address` (00:00:32.6) produced red
+  `Unknown or incomplete command, see below for error` responses (screenshots
+  `w42-chat-tc-address.png`, `w42-chat-tailcraft-address.png`; client log
+  `[CHAT]` lines confirm); no address leaked/returned. Server sees all tunnel
+  players as 127.0.0.1 (IP-ban caveat confirmed).
+
+### Client Test 2 (reconnect)
+
+- Second launch 00:04:26.794 → in-world 00:09:18.611 (wall 4m51.8s; ModernFix
+  total 287.751 s); new helper PID 19300 spawned at 00:08:49.369 and exited
+  with client. Server log: `[00:08:57] Crunchmybeloved[/127.0.0.1:54304]
+  logged in with entity id 2490`; `[00:09:06] [Sable] UDP authentication
+  complete with /127.0.0.1:54304, UDP routing to /127.0.0.1:57535`; left
+  `[00:10:40]`. Graceful Alt+F4 at 00:10:37.523, all processes gone by
+  00:11:00.298; screenshot `w42r-reconnect.png` shows normal in-world view/HUD.
+  Server helper session-expired log between runs was harmless; client
+  re-handshook and rejoined normally.
+
+### Artifacts
+
+`/var/opencode-tmp/ws-20261220/uploads/w42-*` (`w42-report.txt` 19,749 bytes,
+`w42-latest.log` 1,815,565 bytes, `w42-debug.log.gz`, `w42-PrismLauncher.log`,
+events/process/sample logs, six screenshots) and `w42r-*` (`w42r-report.txt`
+13,091 bytes, `w42r-latest.log` 1,808,180 bytes, `w42r-reconnect.png`,
+process/events/logs). Both runs left instance config/options/mods unchanged
+except Prism playtime bookkeeping.
+

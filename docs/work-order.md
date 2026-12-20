@@ -534,14 +534,26 @@ upstream items remain watch-only.
 
 ## P4 — deferred product/candidate items
 
-- [ ] **W-42 Tailcraft remaining tests**: full GUI join via `tc…` address,
-  server-list GUI ping, failure toast, helper idle close, single-player Open to
-  LAN toggle, second remote client, Sable UDP activation through tunnel (helper
-  UDP forwarding embedded in W-47; live client test pending), online-mode +
-  whitelist live behavior,
-  IP-ban caveat, reconnect, live lower-permission denial, client-without-JAR,
-  key copy/move, client startup/RAM impact. See
-  [Tailcraft tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
+- [ ] **W-42 Tailcraft remaining tests** — **2026-12-20 live progress:**
+  completed full-pack client join through the 154-char `tc…` Tailcraft address
+  via Prism CLI (`--server <tc address>`, rendered GUI in-world), **Sable UDP
+  authentication through the tunnel** (server log `UDP authentication complete
+  with /127.0.0.1…`; client received/answered UDP auth over helper loopback),
+  reconnect on a second launch, live lower-permission denial (`/tc address`
+  and `/tailcraft address` both returned client-side `Unknown or incomplete
+  command` for non-op player), IP-ban caveat confirmation (server sees
+  127.0.0.1 through tunnel), and client/server helper RAM/startup impact
+  (server helper ~21–22 MB RSS ready 7 s after Done; Windows helper spawned
+  only at join, ~33–73 MB WS / ~57 MB private, exits with client; no client
+  startup change). Server-side Tailcraft config/address/key persisted and
+  normal 25565 TCP/UDP remained reachable. **Remaining untested:** GUI Add
+  Server server-list ping (only connect-screen server pinger path observed),
+  failure toast on bad address, helper 60 s idle close while unused,
+  single-player Open to LAN toggle/temporary address/chat [Copy]/world-close
+  invalidation, second simultaneous remote client, online-mode=true +
+  whitelist live behavior, client-without-JAR live, key copy/move live. See
+  [W-42 live Tailcraft results](../research/archive/dec-2026-audits.md#w42-tailcraft-live-tunnel-2026-12-20)
+  and [Tailcraft isolated tests](../research/archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516).
 - [ ] **W-43 Manned Cannons 2.0.1** failed boot and remains rolled back to
   0.1.5; retry only on an upstream fix. **Photon Editor** held at 2.1.4.
   2026-12-18 upstream sweep: 2.0.1 still latest, no newer file/fix; retry on
@@ -593,8 +605,9 @@ upstream items remain watch-only.
   (client 634 files, server 587, ZIP 591 mods), and passed fresh/restart
   dedicated boots with Tailcraft ready and the new helper (`645f1b87…`)
   extracted; extracted-helper e2e passed TCP, UDP, two-client and 4096-byte
-  fragmented paths. Live Sable UDP activation through the tunnel remains
-  under W-42/W-07 workstation client testing. Evidence:
+  fragmented paths. **2026-12-20:** live full-pack client join via the
+  Tailcraft address confirmed server-side Sable UDP authentication complete
+  through 127.0.0.1 (W-42). Evidence:
   [helper implementation](../research/archive/dec-2026-audits.md#w47-tailcraft-udp-forwarding-2026-12-18)
   and [pack embedding](../research/archive/dec-2026-audits.md#w47-tailcraft-pack-embed-2026-12-18).
 - [x] **W-48 Client-side CVE-2026-114938 mitigation**: the pack does not ship
