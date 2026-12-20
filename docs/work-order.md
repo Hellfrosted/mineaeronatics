@@ -359,8 +359,12 @@ upstream items remain watch-only.
   client MRPACK 620 mod files, server MRPACK 575 mod files, server ZIP 579
   mods/1,543 entries (SHA-256 `d6778469…`). Fresh `Done (161.139s)` / restart
   `Done (98.315s)` clean boots, 25 DFC compiles each, both OpenLoader packs
-  auto-loaded, no new error class. Worldgen/client outcomes remain W-07.
-  Evidence:
+  auto-loaded, no new error class. Runtime KubeJS probe confirmed the winning
+  `overworld` noise settings come from the Lithosphere compat pack
+  (`zz-blooming-biosphere-lithosphere-compat`), `large_biomes` from
+  `mod/mr_lithosphere`, live dimension height 576/logical 512, and generated
+  chunks span 36 sections (Y -4..31 = 576). Worldgen gameplay/client outcomes
+  remain W-07. Evidence:
   [W-86 Blooming Biosphere](../research/archive/dec-2026-audits.md#w86-blooming-biosphere-2026-12-20).
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 

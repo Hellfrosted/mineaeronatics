@@ -4625,6 +4625,35 @@ biome layout and client behavior were not gameplay-tested (W-07).
   versus W-85 (brewinandchewin:pizza recipe parse error count unchanged at 4).
 - Receipts at `/var/opencode-tmp/w86-20261220/`.
 
+### Runtime confirmation that Lithosphere terrain is active (2026-12-20)
+
+After the W-86 boot, a KubeJS `ServerEvents.loaded` probe was run on a copy of the
+extracted server directory (`/var/opencode-tmp/w86-probe/srv`,
+`kubejs/server_scripts/zz_rescheck.js`, removed from the main test copy after the
+run) under the heavy-JVM lock (log:
+`/var/opencode-tmp/w86-probe/run/server-probe3.out`, clean boot exit 0,
+`Done (100.727s)`, stopping/chunks_saved yes). It logged, from the live server:
+
+- `RESCHECK noise_settings source=openloader//var/opencode-tmp/w86-probe/srv/config/openloader/packs/zz-blooming-biosphere-lithosphere-compat`
+  — the winning `minecraft:worldgen/noise_settings/overworld.json` is the compat
+  pack file, whose `noise`, `noise_router` and `spawn_target` are Lithosphere
+  1.9's values (BB's `surface_rule` retained).
+- `RESCHECK large_biomes source=mod/mr_lithosphere` — the Lithosphere mod data
+  pack supplies `large_biomes` noise settings.
+- `RESCHECK dim height=576 logical=512 minY=-64` — the live overworld
+  `DimensionType` is Lithosphere's (BB/vanilla is 384/384/-64).
+- Chunk NBT from the generated W-86 world (`region/r.-1.-1.mca` …
+  `region/r.0.0.mca`, 196–225 chunks each) has 36 sections spanning `Y -4..31`
+  = 576 blocks (vanilla/BB `noise_settings` height is 384), and the BB pack's
+  biome files/dimension pack are auto-loaded in `level.dat` `DataPacks.Enabled`
+  after `mod_data` with `zz-blooming-biosphere-lithosphere-compat` last.
+
+So the running server resolves Lithosphere's terrain noise settings and
+dimension height, not BB's vanilla-height terrain; BB supplies biome layout,
+biome JSONs, features, tags, lang and surface rules. This is a file-resolution
+and chunk-format check, not a visual/immediate gameplay inspection of terrain
+shape (W-07).
+
 ### Unresolved
 
 - Terrain/biome/decoration outcomes, BB surface-rule behavior with Lithosphere's
