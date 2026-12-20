@@ -41,7 +41,7 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   authentication completed server-side. `guiScale:3` was present before launch
   and remained in the rewritten `options.txt`. Evidence:
   [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
-  Follow-up Sable 2.0.7/Veil re-test remains W-90.
+  Follow-up Sable 2.0.7/Veil re-test remains W-57 (blocked by ironsable 1.3.0).
 - [x] **W-09 F3 FPS / frame timing** — captured 2026-12-20 on the workstation
   W-88 pair (3440x1440 full screen, RTX 4070): F3 showed 86 fps (`T: 120 vsync`,
   GPU 33%), HUD 28 fps (3 passes, max 60), p50=110 p98=43 p99.5=31 fps; settled
@@ -216,7 +216,10 @@ upstream items remain watch-only.
 - [x] **W-29 Veil/Sodium declared incompatibility** — FML enforces it, but
   Veil Bonk 0.3.4 overrides it and patches old Veil/Sodium rendering; Sable
   2.0.6 nests Veil 4.3.2 (PR #1724 open for Veil 4.6.0). Revisit in W-57;
-  human rendering check stays in playtest.
+  human rendering check stays in playtest. 2026-12-20: Sable 2.0.7 nests
+  Veil 4.6.0 (supports Sodium >=0.8.14-beta.3) but is blocked by ironsable
+  1.3.0's `<2.0.7` range; pack stays on Sable 2.0.6 + Veil Bonk for now
+  ([evaluation](../research/archive/dec-2026-audits.md#w57-sable-207-blocked-2026-12-20)).
 - [x] **W-30 MMT pack-check notes** — triaged from saved MMT receipts and
   current logs: all 21,600 placement errors were one `CarryOnAeroCompat` 1.1.1
   injection failure (removed in `fdd49dc`); current 598-mod snapshot has no
@@ -633,9 +636,20 @@ upstream items remain watch-only.
 - [ ] **W-57 Revisit Sable Veil update** when Sable ships Veil >=4.5.3 (PR
   #1724 open for Veil 4.6.0); remove/re-evaluate Veil Bonk then. 2026-12-18
   sweep: standalone Veil 4.5.3/4.6.0 released, but Sable 2.0.6 still nests
-  Veil 4.3.2 and PR #1724 is open/unmerged; wait for merge + Sable release.
+  Veil 4.3.2 and PR #1724 is open/unmerged. **2026-12-20 update:** Sable
+  2.0.7 (`vmXpTRHT`, `sable-neoforge-1.21.1-2.0.7.jar`, 13,035,732 bytes,
+  SHA-512 `3256611d…`) released and nests Veil 4.6.0, which supports Sodium
+  `>=0.8.14-beta.3+mc1.21.1` (pack has 0.8.15) so Veil Bonk 0.3.4 is no
+  longer needed for the Veil/Sodium incompatibility. However a fresh
+  dedicated boot with Sable 2.0.7 and Veil Bonk removed fails pre-load:
+  `Mod ironsable requires sable 2.0.3 or above, and below 2.0.7`
+  (ironsable 1.3.0 `META-INF/neoforge.mods.toml` range `[2.0.3,2.0.7)`;
+  Modrinth 1.3.0 is still latest). Pack changes were reverted; keep Sable
+  2.0.6 + Veil Bonk 0.3.4 and retry when ironsable releases a 2.0.7-compatible
+  build (then also re-check createwingsplus's computed `sable_version` range).
   Evidence:
-  [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18).
+  [Sable 2.0.7 evaluation](../research/archive/dec-2026-audits.md#w57-sable-207-blocked-2026-12-20)
+  and [upstream watch sweep](../research/archive/dec-2026-audits.md#upstream-watch-sweep-2026-12-18).
 - [x] **W-58 Review source code for all remaining hotspot mods** from the
   client-launch, server/join and player-present profiles — completed for all
   listed mods with exact pinned revisions/verdicts recorded in the

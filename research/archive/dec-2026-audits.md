@@ -4896,3 +4896,57 @@ Uploaded to `/var/opencode-tmp/ws-20261220/uploads/`: `latest-final.log`
 `log-matches-final.txt`, `debug.log.gz`. Receipt:
 `/var/opencode-tmp/receipt-w88-client-smoke.md`. Coordination thread for the
 workstation run: `t3-thread://v2/67db31a5-0b5d-4599-abbd-07e99fd5d1c3/mcp:launch:1fe4f87e87462f763c63e4463e2d426f34237d2073060c0de4a30cf94a209703`.
+
+<a id="w57-sable-207-blocked-2026-12-20"></a>
+## Sable 2.0.7 / Veil 4.6.0 evaluation blocked by ironsable (W-57, 2026-12-20)
+
+Status: Sable 2.0.7 and Veil Bonk removal are **not** applied; the test build
+failed pre-load and all pack edits were reverted. Pack remains Sable 2.0.6
+(`fg9dTRz9`) + Veil Bonk 0.3.4 (`WLqv0cLZ`).
+
+### Evaluation
+
+- Modrinth Sable release `2.0.7+mc1.21.1` (`vmXpTRHT`, published
+  `2026-12-20T03:35:55Z`), file `sable-neoforge-1.21.1-2.0.7.jar`,
+  13,035,732 bytes, SHA-512
+  `3256611d44bb29e496e529adbaa00e9c7afea63b8f78241ee75bc8109d84526e32d92f040affa5491b8d4e5165d3c307474256607fe10545eb7ee130dd31f3eb`,
+  SHA-1 `862dac46490b223a6fa1b3034a4689161a02a44c`. Nested jarjar holds
+  `veil-neoforge-1.21.1-4.6.0.jar`, `sable-companion-common-1.21.1-1.6.0.jar`
+  and `sable_rapier-1.21.1-2.0.7.jar`. Changelog: update Veil to 4.6.0;
+  entity/sub-level collision changes; sub-level storage/plot save fixes;
+  Create sticker constraint persistence fix; Jade compatibility fix.
+- Veil 4.6.0 metadata marks Sodium `[0.8.14-beta.3+mc1.21.1,)` optional and
+  incompatible with rubidium/embeddium/celeritas; pack Sodium 0.8.15 satisfies
+  it, so Veil Bonk's "new sodium with old veil" boot workaround (its 0.3.4
+  changelog explicitly describes itself as mixin-squared/dependency-locator
+  hacks for that pairing) is obsolete. Veil Bonk 0.3.4 is still latest on
+  Modrinth.
+- Test pack edits (later reverted): lock Sable `fg9dTRz9` → `vmXpTRHT`,
+  remove lock/manifest project `veil-bonk`, add Veil Bonk removed-registry row
+  (registry 798/623). Rebuilt under `tools/heavy-jvm.py` into
+  `/var/opencode-tmp/sable207-20261220/`:
+  `pair/client.mrpack` 40,950,289 bytes SHA-256
+  `131378594dd10967d3fa04ddf1828401d5798f34b3e237969a7c8e355433dc82`;
+  `pair/server.mrpack` 40,924,960 bytes SHA-256
+  `4cc927eab4a9978fa71c16621fa15e0b86da349b11fca81608a941d717da9071`;
+  `server.zip` 1,593,089,347 bytes SHA-256
+  `7fd0f74acd9fd3c607617c1007be7425bf45d0b2c127f036a65160f91e90cc3c`
+  (579 server mods, 1,543 entries). Client manifest had 618 files (615 mods +
+  3 resourcepacks, 0 `veil_bonk`).
+- Fresh extracted server boot log
+  `/var/opencode-tmp/sable207-20261220/run/server.log` listed
+  `Veil 4.6.0 (veil)` in mod discovery, then failed in 10.8 s pre-load:
+  `Error during pre-loading phase: Mod ironsable requires sable 2.0.3 or
+  above, and below 2.0.7` (crash report
+  `srv/crash-reports/crash-2026-12-19_23.15.28-fml.txt`). Modrinth ironsable
+  project `WB9oQ4EQ` latest is still 1.3.0 (`2026-12-07`), whose
+  `META-INF/neoforge.mods.toml` declares
+  `[[dependencies.ironsable]] modId="sable" versionRange="[2.0.3,2.0.7)"`.
+  A scan of all 579 server JAR metadata found ironsable as the only explicit
+  `<2.0.7` upper bound (other addons allow 2.0.7; createwingsplus declares a
+  computed `sable_version` range that must be rechecked after the blocker is
+  removed).
+- No pack files changed; wait for an ironsable release allowing Sable 2.0.7,
+  then retry the Sable/Veil update and re-run fresh/restart boots + client
+  smoke.
+
