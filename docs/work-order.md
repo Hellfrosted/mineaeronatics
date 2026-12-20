@@ -38,10 +38,6 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   train/perf cuts, mod additions, train-consolidation client smoke follow-ups).
   Owner confirmation 2026-12-18: keep `side-overrides/client/options.txt` `guiScale:3` (include for clients);
   verify it actually applies on the next client launch.
-- [ ] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
-  server; auth never completed in the 16 GB LAN session. Isolated test boots
-  used port 24455 because the host `amp` server holds UDP 24454; LAN UDP 24454
-  exposure and real client auth verification are still pending.
 - [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
   in the last session).
 - [x] **W-10 macOS client test** for GLA 1.2.0 and Slipstream 0.2.0 —
@@ -259,7 +255,7 @@ upstream items remain watch-only.
   (optional `showServerWarning=false`), Epic Fight has
   `ingame.enable_cosmetics=false` in `config/epicfight-client.toml` to skip its
   offline web call (W-71 decision), Simple Voice Chat's 10 s keep-alive timeout
-  is downstream of the watchdog stall (W-08/W-07), Cosmonautics `[Yes]` sends
+  is downstream of the watchdog stall (W-11/W-07), Cosmonautics `[Yes]` sends
   `/rn limit_world_border` (set 40,000; owner/op only) and marks itself shown
   (W-72 click check), and TMRV/JEI broken-recipe attribution still needs the
   next workstation log (W-70). Evidence:
