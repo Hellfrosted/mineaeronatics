@@ -91,11 +91,6 @@ EXTERNAL_IDENTITY = {
         "create-lightworks",
         "1785136",
     ),
-    "luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar": (
-        "Luxium: Let there be light",
-        "luxium",
-        "1463807",
-    ),
     "planetary_expansion-1.0.5.2.jar": (
         "planetary_expansion-1.0.5.2.jar",
         "planetary_expansion",
@@ -373,6 +368,20 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         detail="dependent of Ender Storage removal (W-76)",
         file="CodeChickenLib-1.21.1-4.6.1.529.jar",
     ),
+    "luxium": dict(
+        category="Content",
+        parent_mod="",
+        name="Luxium: Let there be light",
+        slug="luxium",
+        project_id="1463807",
+        source="curseforge",
+        version_pin="CF 9978520",
+        side="CLIENT",
+        in_pack="no",
+        status="removed",
+        detail="removed 2026-12-20: requires Sodium [0.8.13+mc1.21.1] exactly; pack Sodium 0.8.15 is required by Reeses Sodium Options/CreateBetterFps/Sable (W-88)",
+        file="luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar",
+    ),
 }
 OVERRIDE_DATAPACKS = {
     "blooming-biosphere.zip": dict(
@@ -428,7 +437,6 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "moremousetweaks-neoforge-1.1.1+1.21.1.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
     "lithosphere-1.9.jar": "direct add 2026-12-19 (swap for Tectonic, W-84)",
     "createlightworks-neoforge-1.21.1-1.3.0.jar": "direct add 2026-12-18 (user request)",
-    "luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar": "direct add 2026-12-19 (user request, CLIENT-only)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {

@@ -24,14 +24,17 @@ class PakkuEntrypointsTest(unittest.TestCase):
             self.assertIn(f'{jar}: FAILED', result.stdout)
             self.assertEqual(list(root.iterdir()), [jar])
 
-    def inventory(self, side):
+    def inventory(self, side, url='https://cdn.modrinth.com/data/p/versions/v/shader.zip'):
         with tempfile.TemporaryDirectory() as temp:
             fixture = Path(temp)
             for name, data in (
                 ('pakku.json', {'projects': {'example': {'side': side}}}),
                 ('pakku-lock.json', {'projects': [{
                     'slug': {'modrinth': 'example'}, 'side': 'BOTH', 'type': 'SHADER',
-                    'files': [{'type': 'modrinth', 'file_name': 'shader.zip', 'parent_id': 'p', 'id': 'v'}],
+                    'files': [{
+                        'type': 'modrinth', 'file_name': 'shader.zip', 'parent_id': 'p', 'id': 'v',
+                        'url': url,
+                    }],
                 }]}),
                 ('export-pins.json', {'external_refs': [{'path': 'mods/external.jar'}], 'embedded': {}}),
             ):
@@ -53,3 +56,10 @@ class PakkuEntrypointsTest(unittest.TestCase):
         result = self.inventory('INVALID')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('invalid configured sides for: example', result.stderr)
+
+    def test_offline_inventory_rejects_percent_encoded_modrinth_url(self):
+        result = self.inventory(
+            'BOTH', 'https://cdn.modrinth.com/data/p/versions/v/more%2B1.21.1.jar',
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('invalid percent-encoded Modrinth URL for example', result.stderr)

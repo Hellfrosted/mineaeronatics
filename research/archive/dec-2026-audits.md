@@ -4714,3 +4714,185 @@ W-07.
   placement or stream carving in BB biomes; boot + biome-source/feature
   attachment checks do not prove terrain visuals or density of generation.
   Track under W-07.
+
+
+<!-- added 2026-12-20: W-88 Luxium removal and W-87 URL fix -->
+
+<a id="w88-luxium-removal-2026-12-20"></a>
+## Luxium removal and client packaging fixes (W-88 / W-87, 2026-12-20)
+
+Status: fixed client packaging and removed the incompatible Luxium pin after a
+fresh workstation client import/launch uncovered two release-blocking defects
+in the W-84/W-86 pair. Server-side boots could not see either problem because
+both affected client-only metadata.
+
+### Findings
+
+- **More Mouse Tweaks URL double-encoding (W-87):** the lock URL for
+  `moremousetweaks-neoforge-1.1.1+1.21.1.jar` stored `%2B` instead of literal
+  `+`. Pakku re-encoded the percent sign on export, producing
+  `...1.1.1%252B1.21.1.jar` in the client MRPACK manifest; Prism's import
+  failed the request with HTTP 404 and reported `Out of 620 requests, 1 have
+  failed after 2 attempts`. Corrected the lock URL to literal `+`; added a
+  read-only validation in `tools/audit-pakku.py --inventory` rejecting
+  percent-encoded Modrinth lock URLs plus
+  `tests/test_pakku_entrypoints.py::test_offline_inventory_rejects_percent_encoded_modrinth_url`.
+- **Luxium incompatible Sodium range (W-88, corrects W-84):** a client launch
+  on the W-86 pair stopped at the mod-load error screen: `Mod luxium requires
+  sodium 0.8.13+mc1.21.1 Currently, sodium is 0.8.15+mc1.21.1`. Luxium
+  2.8.6-pre-alpha's `META-INF/neoforge.mods.toml` declares
+  `modId = "sodium"`, `versionRange = "[0.8.13+mc1.21.1]"` (exact version),
+  while the pack's Sodium 0.8.15 is required by Reeses Sodium Options 2.2.9
+  (`[0.8.15+mc1.21.1]` exact), CreateBetterFps 1.1.6
+  (`[0.8.14-beta.1,)`), Flerovium 1.2.1 (`[0.8.14-beta.2,0.9)`) and Sable
+  2.0.6's minimum (`>=0.8.12-alpha.2+mc1.21.1`); Sable 2.0.7 would require
+  even newer Sodium `>=0.8.14-beta.3+mc1.21.1`. No Sodium version satisfies
+  all pins, and CurseForge's Luxium project has only four files (latest
+  1.21.1 NeoForge `9978520`, 2026-12-02) with no newer metadata fix. Removed
+  the Luxium external pin from `export-pins.json`, registry CSVs (798/624),
+  README and distribution notes. The shader/lighting stack is currently
+  absent; choosing a replacement remains an owner decision.
+
+### Build and verification
+
+- Fence: `python3 tools/check.py --self-test` and `python3 tools/check.py`
+  passed (Ruff, pins/checksums, CSV schemas, Pakku metadata, 71 unit tests).
+- Rebuilt pair/ZIP under `tools/heavy-jvm.py` into
+  `/var/opencode-tmp/ws-20261220/`:
+  - `pair-fixed/client.mrpack` — 40,950,736 bytes, SHA-256
+    `c52bd21e660e545ed693af6bb71924b76c513d8bc8d461551c212f893675249f`
+    (619 mod files, no Luxium, More Mouse Tweaks URL `%2B`)
+  - `pair-fixed/server.mrpack` — byte-identical to W-86
+    (`ac6e19df741e400334715412caa41f5600087d7dcb7465f8088ff2e71c35de85`)
+  - `server-fixed.zip` — byte-identical to W-86
+    (`d6778469e67666c6cb3d7d5c6aa06c8f12147c578a979b92b9bc6f5918a7c400`,
+    579 server mods, 1,543 entries)
+
+Client smoke on the fixed pair is recorded in the next section.
+
+<a id="w88-client-smoke-2026-12-20"></a>
+## Fixed-client LAN smoke and log triage (2026-12-20)
+
+Status: PASS for the fixed W-88 client MRPACK on a fresh Windows workstation
+Prism instance. This was a real rendered LAN join and 6-minute in-world stay,
+not a dedicated-server boot; human gameplay/flight checks remain W-01/W-02/W-03.
+
+### Inputs and launch
+
+- Client MRPACK: `/var/opencode-tmp/ws-20261220/pair-fixed/client.mrpack`,
+  40,950,736 bytes, SHA-256
+  `c52bd21e660e545ed693af6bb71924b76c513d8bc8d461551c212f893675249f`;
+  manifest 616 mods + 3 resourcepacks + 4 `overrides/mods` jars = 620 effective
+  client mod jars; 619/619 manifest SHA-1 matched, 4/4 override JAR SHA-256
+  matched. Luxium absent; More Mouse Tweaks URL has `%2B` (not `%252B`);
+  `guiScale:3` present in `options.txt` before launch and after Minecraft
+  rewrote the file.
+- Server: W-86/W-88 dedicated server on Debian LAN `192.168.0.71:25565`, fresh
+  boot and restart `Done (100.419s)` on the test world; `online-mode=false`,
+  `white-list=false`. Client connected over LAN (not Tailscale).
+- Workstation environment `DSKT-Quang` (Windows, Ryzen 5 5600X, RTX 4070,
+  31.93 GiB visible RAM, Prism 12.0.0, Temurin Java 21.0.13.1), scratch
+  `C:\Users\nguco\.t3\scratch\2026-12-20-mineaeronatics-ws\`, instance
+  `mineaeronatics-ws-20261220` left on disk. Memory 16384 MB (`-Xms/-Xmx`),
+  JVM `-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication
+  -XX:-UseBASE64Intrinsics`; pre-launch `PrintFlagsFinal` and runtime `jcmd
+  VM.flags` both confirmed `UseBASE64Intrinsics = false` and 16 GiB heap.
+- Launch at workstation local 22:48:50.587 (-08:00) via
+  `prismlauncher.exe --launch mineaeronatics-ws-20261220 --server
+  192.168.0.71:25565`; in-world 22:53:40.551 (ModernFix menu→world 22.52 s,
+  total launch→world 286.07 s); graceful Alt+F4 at 22:59:44.525 = 6 min
+  03.974 s in-world; all java/prism processes gone by 23:00:02.397. A Windows
+  firewall prompt for OpenJDK Platform binary was approved once.
+- No crash reports, no `hs_err`, no OOM/FATAL/heap-space, no
+  disconnect/kick/reset lines; Crash Assistant logged normal completion.
+  Shaders not enabled (no Iris/Oculus jar, empty `shaderpacks`).
+
+### Server-side join evidence
+
+- `/var/opencode-tmp/ws-20261220/run/server.log`:
+  `22:53:26 Crunchmybeloved[/192.168.0.209:53787] logged in with entity id
+  1535 at (341.5, 79.0, 212.5)`; `22:53:27 joined the game`;
+  `22:53:34 [Sable] UDP authentication complete with /192.168.0.209:53787,
+  UDP routing to /192.168.0.209:62509`; Chunksmith LOD hello (`voxy=false
+  dh=false map=false, no LOD renderer`); voicechat secret exchange
+  22:53:45; `22:59:46 lost connection: Disconnected` / left the game (graceful
+  client close); clean `Stopping server` 23:06:05 and all dims saved.
+
+### F3 / runtime capture
+
+- `f3.png` (3440x1440, 22:59:01): Minecraft 1.21.1 NeoForge, Java 21.0.13.1,
+  86 fps (T: 120 vsync, GPU 33%), HUD 28 fps (3 passes, max 60), p50=110
+  p98=43 p99.5=31 fps; XYZ 341.500/79.00000/212.500, biome
+  `minecraft:snowy_taiga`, overworld; Sodium 0.8.15+mc1.21.1, ModernFix 5.28.0,
+  BadOptimizations 3.0.1, RTX 4070/OpenGL 4.6.0 NVIDIA 617.14; server
+  `"neoforge"`, 30 tx 312 rx; memory `80% 13254/16384MB`, off-heap +1186 MB.
+  `inworld-settled.png` at 22:58:49 (5m08.77s after join) shows 88 FPS;
+  `inworld.png` at 22:54:12.
+- `jcmd GC.heap_info`: ZHeap used 8,946M/capacity 16,384M at join and 8,064M
+  settled; Metaspace ~937M. Working-set/tasklist reported ~51–54 GB on a
+  31.93 GiB VM while private bytes were ~8.65 GiB — Windows/VM accounting
+  anomaly; `jcmd` heap is authoritative.
+
+### Log triage (final `latest.log`, 1,799,524 bytes, 9,940 lines)
+
+- **TMRV/EMI (W-70):** TMRV initialized 22:53:33.730, locked registries
+  22:54:05.815 (25 s after join). Dispatch: item subtypes 28 ms, fluid subtypes
+  2 ms, ingredients 9 ms, extra ingredients 18 ms, aliases 86 ms, categories
+  810 ms, vanilla extensions 29 ms, catalysts 7 ms, advanced 0 ms,
+  **recipes 8,900 ms**, transfer handlers 63 ms, GUI handlers 19 ms, runtime
+  0 ms, onRuntimeAvailable 215 ms, onRuntimeUnavailable 1 ms. EMI plugins:
+  `toomanyrecipeviewers` 10,546 ms (slowest), `extra_mod_integrations_irons_spellbooks`
+  6,421 ms, `extra_mod_integrations_farmers_delight` 4,420 ms, `emiffect`
+  3,433 ms, `emi` 3,091 ms; `Baked 196291 recipes in 5445ms`, reload finished
+  22:54:26.978 (~47 s after join) with no heap-pressure stall.
+  Non-fatal anomalies: duplicate EMI categories `farmersdelight:cooking`,
+  `cutting`, `decomposition`; `garnished:jei_plugin` IllegalStateException;
+  `sophisticatedstorage` and `sophisticatedstorageinmotion` duplicate
+  `CraftingDisplaySpec$SpecShapedRecipe` recipe extension; `thaumaturge:jei_plugin`
+  mixin `IllegalClassLoadError`; two Apprentice's Codex "broken recipe" entries
+  (`alchemists_flask`, `spellstained_runic_tablet`). No single plugin justified
+  a `tmrv_plugins.json5` override; tracked advisory as W-89.
+- **Epic Fight (W-71):** 21.17.3.1 loaded; shipped `epicfight-client.toml`
+  (SHA-256 `3083e89d…`) had `enable_cosmetics=false`, `provider=NULL`, blank
+  tokens; no cosmetics activity. Web-helper init/supported at 22:51:10.826/.833
+  and automatic login failed at 22:51:10.947 with root cause
+  `java.nio.channels.UnresolvedAddressException` (DNS/address failure) —
+  non-fatal, single WARN, no retry. Bytecode check of
+  `AuthenticationHelperImpl.initialize()` shows `autoLogin` is called whenever
+  `User.getAccessToken()` != `"0"`, independent of `enable_cosmetics`/provider;
+  original "skips request" premise was wrong and no pack toggle exists. Other
+  non-fatal warnings: 16 missing `epicfight:*` tips, `FakeLevel.refLevel is
+  null`, missing `air_slash` skill, `epicfight:sfx.no_sound`.
+- **Cosmonautics (W-72):** 26.12.310, 57 data nodes, 17 planets loaded with no
+  failures; `hasShownWorldBorderWarning=true`; 0 matches for `border` including
+  `limit_world_border`; no prompt/overlay in screenshots.
+- **KubeJS/Sodium (W-69):** `kubejs/config/web_server.json` stayed
+  `enabled=false`; 0 KubeJS web-server/localhost/61423 lines; KubeJS loaded
+  (79.02 ms; 21 missing-tag errors non-fatal). Sodium 0.8.15 rewrote
+  `sodium-options.json` with default quality/advanced/performance blocks and
+  no Iris/shader block (SHA-256 `44478bef…`).
+- **Sable/Lithosphere/Blooming Biosphere/EveryCompat:** Sable 2.0.6 loaded,
+  Sodium renderer mixins active, UDP auth succeeded; non-fatal warnings for
+  missing Vista mixin target, `SableTrackBlockEntity` ClassNotFound,
+  PlanetaryExpansion mixin version mismatch, two `SableSkyLightScale` uniform
+  warnings. `mr_lithosphere` 1.9.0 loaded; both OpenLoader BB packs
+  (`blooming-biosphere`, `zz-blooming-biosphere-lithosphere-compat`) loaded
+  automatically 22:52:59; EveryCompat 1.21-2.11.64 loaded 15 modules / 3,465
+  compat blocks (15.13%), client runtime gen 660.8 ms, no errors (W-82 not
+  reproduced).
+- Other external lookups failed non-fatally on the isolated LAN (NeoForge
+  version check timeout 22:51:40, CraftPresence Discord retries); 17
+  `GL_INVALID_VALUE` OpenGL debug messages during resource reload.
+
+### Artifacts
+
+Uploaded to `/var/opencode-tmp/ws-20261220/uploads/`: `latest-final.log`
+(`d8576a82…`), `latest-inworld.log` (`94ce8fc4…`), `PrismLauncher-0.log`,
+`instance.cfg` (`93ac25ec…`), `options.txt` (`4d427e91…`),
+`epicfight-client.toml` (`3083e89d…`), `rocketnautics-client.toml`
+(`f91e4c3b…`), `sodium-options.json` (`44478bef…`), `web_server.json`,
+`materials.json`, `inworld.png`, `inworld-settled.png`, `f3.png` (`3b162b97…`),
+`report.txt` (`f0ec82e5…`), `process-info.txt` (`89068bd2…`),
+`log-matches-final.txt`, `debug.log.gz`. Receipt:
+`/var/opencode-tmp/receipt-w88-client-smoke.md`. Coordination thread for the
+workstation run: `t3-thread://v2/67db31a5-0b5d-4599-abbd-07e99fd5d1c3/mcp:launch:1fe4f87e87462f763c63e4463e2d426f34237d2073060c0de4a30cf94a209703`.

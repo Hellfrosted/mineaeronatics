@@ -6,7 +6,7 @@ done, tick it and record the dated evidence link or receipt path next to it.
 Dated research records are evidence only, not work queues; link them here.
 
 Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
-2026-12-19.
+2026-12-20.
 
 ## P0 — owner / workstation decisions and playtests
 
@@ -33,13 +33,21 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
 - [ ] **W-06 8 GB client heap verification** after the perf cuts and Diorama
   removal; largest untested client target (`<=8 GB` heap, 16 GB currently the
   verified minimum).
-- [ ] **W-07 Client join/smoke retest on the current pair** after the latest
-  removals/config fixes (Diorama removed, YAMO scan off, Sable data fix,
-  train/perf cuts, mod additions, train-consolidation client smoke follow-ups).
-  Owner confirmation 2026-12-18: keep `side-overrides/client/options.txt` `guiScale:3` (include for clients);
-  verify it actually applies on the next client launch.
-- [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
-  in the last session).
+- [x] **W-07 Client join/smoke retest on the current pair** — completed
+  2026-12-20 on the W-88 fixed client MRPACK (SHA-256 `c52bd21e…`, 620
+  effective client mod jars): fresh Prism instance on the Windows workstation
+  joined `192.168.0.71:25565`, stayed in-world 6 min 03.97 s, and closed
+  gracefully with no crash/OOM/disconnect/mod-load error; Sable UDP
+  authentication completed server-side. `guiScale:3` was present before launch
+  and remained in the rewritten `options.txt`. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
+  Follow-up Sable 2.0.7/Veil re-test remains W-90.
+- [x] **W-09 F3 FPS / frame timing** — captured 2026-12-20 on the workstation
+  W-88 pair (3440x1440 full screen, RTX 4070): F3 showed 86 fps (`T: 120 vsync`,
+  GPU 33%), HUD 28 fps (3 passes, max 60), p50=110 p98=43 p99.5=31 fps; settled
+  screenshot showed 88 FPS; ZGC heap used 8.0 GiB at settled. Broader frame
+  pacing / 10–15-player / shader measurement remains W-03. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
 - [x] **W-10 macOS client test** for GLA 1.2.0 and Slipstream 0.2.0 —
   moot: both client-only external references were removed in `67e6728`
   (W-76); no macOS-only test target remains.
@@ -262,32 +270,42 @@ upstream items remain watch-only.
   [W-34/W-35 static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
   (MC3-Zouzs metadata is not reproducible/absent from current inputs; Tectonic
   overlay done in W-25.)
-- [ ] **W-70 Current-HEAD EMI/TMRV reload and broken-recipe log attribution**:
-  capture the next workstation client log on the 16 GB current pair; parse
-  `[TMRV] Dispatching ... took`, `Loaded in ...ms`, `Reloaded EMI in`,
-  `Baked ... recipes`, duplicate-category and plugin-exception lines; use
-  `config/tmrv_plugins.json5` overrides only if a specific plugin dominates.
-  Also confirm post-join reload no longer hits the 14 GB heap-pressure stall.
-  Evidence: [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
-- [ ] **W-71 Optional client noise configs (verification)**: owner decision
-  2026-12-18: ship `ingame.enable_cosmetics = false` in client
-  `epicfight-client.toml` (stops offline web-server `ConnectException`, loses
-  patron cosmetics only); keep RightClickHarvest's default server warning.
-  Applied 2026-12-18 via `side-overrides/client/config/epicfight-client.toml`
-  (95-line generated schema with only `enable_cosmetics` changed); archived
-  config verified, dedicated boots clean; client smoke still pending to observe
-  the skipped request. Evidence:
+- [x] **W-70 Current-HEAD EMI/TMRV reload and broken-recipe log attribution** —
+  captured the 16 GB workstation client log on the W-88 pair: TMRV initialized
+  22:53:33 and locked registries 22:54:05 (about 25 s after join); slowest
+  dispatch was `registerRecipes` 8,900 ms, then 810 ms categories, 215 ms
+  runtime, all other stages <100 ms; EMI reloaded `toomanyrecipeviewers` in
+  10,546 ms and baked 196,291 recipes in 5,445 ms (reload finished ~47 s after
+  join). No 14 GB heap-pressure stall (ZGC settled 8.0 GiB used / 16 GiB max).
+  Non-fatal TMRV anomalies attributed: duplicate EMI categories for
+  `farmersdelight:cooking|cutting|decomposition`; 4 plugin exceptions
+  (`garnished:jei_plugin` IllegalStateException, `sophisticatedstorage` and
+  `sophisticatedstorageinmotion` duplicate `CraftingDisplaySpec` extension,
+  `thaumaturge:jei_plugin` mixin IllegalClassLoadError); 2 Apprentice's Codex
+  broken recipes (`alchemists_flask`, `spellstained_runic_tablet`). No single
+  plugin dominated badly enough to justify an override; tracked as advisory
+  W-89. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
+- [x] **W-71 Optional client noise configs (verification)** — client smoke
+  2026-12-20 confirmed the shipped `epicfight-client.toml`
+  (`enable_cosmetics=false`, `provider=NULL`, blank tokens) was loaded and no
+  Epic Fight cosmetics activity occurred. Correction to the original premise:
+  the automatic-login request is **not** gated by `enable_cosmetics`;
+  `AuthenticationHelperImpl.initialize()` calls `autoLogin` whenever the
+  Minecraft user access token is not `"0"`, so the offline/DNS failure
+  (`UnresolvedAddressException` at mod init) still logs one non-fatal WARN,
+  with no retry or in-world effect. No pack-side toggle exists; accept as
+  harmless noise (owner no-upstream-report decision). RightClickHarvest's
+  default warning unchanged. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20),
   [Epic Fight client config](../research/archive/dec-2026-audits.md#epic-fight-client-config-2026-12-18).
-- [ ] **W-72 Cosmonautics world-border prompt suppressed**: owner decision
-  2026-12-18: suppress the prompt pack-side. Applied
-  `side-overrides/client/config/rocketnautics-client.toml` from the pinned
-  Cosmonautics 26.12.310 generated client schema with only
-  `hasShownWorldBorderWarning = true`; archived client config verified and
-  dedicated boots clean. This suppresses the one-time prompt (so `[Yes]`/`[No]`
-  is not offered; world border is unchanged); client smoke still needs to
-  confirm prompt absence. Evidence:
-  [Cosmonautics border-prompt suppression](../research/archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18)
-  and [static dispositions](../research/archive/dec-2026-audits.md#w34-w35-static-log-dispositions-2026-12-17).
+- [x] **W-72 Cosmonautics world-border prompt suppressed** — client smoke
+  2026-12-20 confirmed the shipped `rocketnautics-client.toml` has
+  `hasShownWorldBorderWarning=true`, no world-border prompt appeared on first
+  join, and the client log has zero matches for `border` (including
+  `limit_world_border`); Cosmonautics loaded all 17 planets cleanly. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20),
+  [Cosmonautics border-prompt suppression](../research/archive/dec-2026-audits.md#cosmonautics-border-prompt-2026-12-18).
 - [x] **W-36 Chunkgen comparison follow-ups** — owner decision 2026-12-18:
   confirmed keep C2ME, keep GA2 out, do not adopt SuperChunk; no further
   variance/GPU comparison runs unless reconsidered
@@ -323,15 +341,42 @@ upstream items remain watch-only.
   server ZIP 585 mods/1,142 entries, SHA-256 `2ce9b6d6…`. Fresh
   `Done (279.306s)` / restart `Done (239.711s)` clean boots (`exit 0`,
   `stopping=yes`, `chunks_saved=yes`), 25 DFC compiles each, no
-  dependency/Lithosphere errors. Client rendering for Luxium and terrain
-  gameplay remain W-07. Evidence:
+  dependency/Lithosphere errors. Luxium was removed again in W-88 after a
+  client dependency failure; terrain/biome swaps remain, while no client
+  shader mod is currently shipped. Evidence:
   [W-84 swaps](../research/archive/dec-2026-audits.md#w84-swaps-2026-12-19).
-- [x] **W-85 Add More Mouse Tweaks 1.1.1 client-side** — owner request
+- [x] **W-87 Add More Mouse Tweaks 1.1.1 client-side** — owner request
   2026-12-18: added Modrinth lock project `moremousetweaks` (`S8drsznD`,
   version `vsHdE5kj`, `moremousetweaks-neoforge-1.1.1+1.21.1.jar`, 115,255
   bytes, SHA-512 `5050c02c…`) as a **CLIENT-only** mod; registry CSVs updated.
   Included in the W-83/W-84 rebuilt pair/ZIP archives; client mouse behavior
-  remains W-07. Evidence: commit `1ba1145`.
+  remains W-07. Evidence: commit `1ba1145`. Follow-up 2026-12-20: its lock URL
+  had a percent-encoded `%2B` that Pakku exported as `%252B` (Prism import
+  404); corrected to literal `+` and added [`audit-pakku.py`](../tools/audit-pakku.py) URL validation.
+- [x] **W-88 Remove Luxium client pin after Sodium conflict (2026-12-20)** —
+  client smoke on the W-86 pair hit a mod-load error screen: Luxium
+  2.8.6-pre-alpha declares `sodium [0.8.13+mc1.21.1]` exactly, while the pack
+  runs Sodium 0.8.15+mc1.21.1 required by Reeses Sodium Options 2.2.9
+  (`[0.8.15+mc1.21.1]`), CreateBetterFps 1.1.6 (`[0.8.14-beta.1,)`),
+  Flerovium 1.2.1 (`[0.8.14-beta.2,0.9)`) and Sable 2.0.6's minimum. Removed
+  the Luxium external pin, updated registry CSVs (798/624), README and
+  distribution notes; rebuilt pair (client MRPACK 40,950,736 bytes, SHA-256
+  `c52bd21e…`; server MRPACK/ZIP byte-identical to W-86). No shader mod is
+  currently shipped; replacement decision remains owner-facing. Evidence:
+  [W-88 client packaging fix](../research/archive/dec-2026-audits.md#w88-luxium-removal-2026-12-20),
+  [W-84 swaps](../research/archive/dec-2026-audits.md#w84-swaps-2026-12-19).
+- [ ] **W-89 TMRV 0.9.4 advisory plugin exceptions and broken recipes** —
+  observed once on the 2026-12-20 workstation client smoke (non-fatal, recipe
+  bake still completed): duplicate EMI categories `farmersdelight:cooking`,
+  `cutting`, `decomposition`; `garnished:jei_plugin` `registerCategories`
+  IllegalStateException; `sophisticatedstorage` and
+  `sophisticatedstorageinmotion` duplicate `CraftingDisplaySpec$SpecShapedRecipe`
+  extension; `thaumaturge:jei_plugin` `onRuntimeAvailable` mixin
+  `IllegalClassLoadError`; and two Apprentice's Codex extended-crafting
+  "broken recipe" entries (`alchemists_flask`, `spellstained_runic_tablet`).
+  Watch-only/advisory under the owner's no-upstream-report decision; revisit
+  if a TMRV update or config override is desired. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
 - [x] **W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics
   Remastered (2026-12-20)** — owner directive during biosphere/atmosphere
   consolidation review: removed Project: Vibrant Journeys 1.21.1-7.0.9
@@ -370,7 +415,7 @@ upstream items remain watch-only.
   overworld source alongside all 7 BB biomes. Worldgen gameplay/client
   outcomes remain W-07. Evidence:
   [W-86 Blooming Biosphere](../research/archive/dec-2026-audits.md#w86-blooming-biosphere-2026-12-20).
-- [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
+- [x] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — could not reproduce on an idle host: W-88 dedicated server fresh/restart boots and a workstation client join all completed cleanly, with EveryCompat loading all 15 modules and registering 3,465 compat blocks (15.13%); one concurrent-boot CME event remains unreproduced and no upstream report is filed (owner no-upstream-report decision). Evidence: [W-88 client packaging fix](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20) and [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
 
 ## P3 — distribution / release gate (blocked)
 
@@ -641,16 +686,13 @@ upstream items remain watch-only.
   custom `TectonicField` sampler ~13.5 s self plus ~11 s wrapped vanilla noise in
   fresh boot; report via publisher form (fixed-seed terrain parity required),
   keep W-02 uppercase recipe issue tracked separately.
-- [ ] **W-69 Small source-review decisions**: owner decisions 2026-12-18:
-  keep ModernFix's `faster_item_rendering=true` setting (owner confirmed 2026-12-18: have this on; no further
-  visual gate); KubeJS local
-  web server disabled via tracked + private `kubejs/config/web_server.json`
-  override (`enabled=false`, preserved through fresh/restart boot; client smoke
-  pending); Sodium config rewrite investigated: pinned 0.8.15
-  unconditionally rewrites `sodium-options.json` on client init via
-  `loadFromDisk`/`writeToDisk`, so no override is shipped and defaults stay
-  (existing `sodium-mixins.properties` is not rewritten); leave stale
-  bettergrass/betterbiomeblend mixin warnings noted only. KubeJS evidence:
-  [KubeJS web server override](../research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18);
-  Sodium evidence:
+- [x] **W-69 Small source-review decisions** — client smoke 2026-12-20
+  confirmed KubeJS `web_server.json` stayed `enabled=false` and the client log
+  had zero KubeJS web-server/localhost/61423 lines (KubeJS loaded normally in
+  79 ms); Sodium 0.8.15 rewrote `sodium-options.json` with default quality
+  settings and no shader/Iris block, as documented. ModernFix
+  `faster_item_rendering=true` retained per owner; stale
+  bettergrass/betterbiomeblend mixin warnings noted only. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20),
+  [KubeJS web server override](../research/archive/dec-2026-audits.md#kubejs-web-server-override-2026-12-18),
   [Sodium config audit](../research/archive/dec-2026-audits.md#w69-sodium-config-audit-2026-12-18).

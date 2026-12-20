@@ -368,7 +368,7 @@ Content,,let-it-walk,let-it-walk,1780503,curseforge,CF 9540966,BOTH,no,trial-pas
 Content,,Linear Bearings Fix,linear-bearings-fix,xLxyRluH,modrinth,MQ6XuOMQ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Lithium,lithium,,,DDUrRVCA,BOTH,yes,in-pack,row 374
 Content,,Lithostitched,lithostitched,,,cZu4cHY3,SERVER,yes,in-pack,row 375
-Content,,Luxium: Let there be light,luxium,1463807,curseforge,CF 9978520,CLIENT,yes,in-pack,"direct add 2026-12-19 (user request, CLIENT-only); external pin"
+Content,,Luxium: Let there be light,luxium,1463807,curseforge,CF 9978520,CLIENT,no,removed,removed 2026-12-20: requires Sodium [0.8.13+mc1.21.1] exactly; pack Sodium 0.8.15 is required by Reeses Sodium Options/CreateBetterFps/Sable (W-88)
 Content,,Map Atlases [Forge],map-atlases-forge,4hwXMFif,modrinth,ecuMnNO4,BOTH,no,trial-passed,row 586; receipt in candidate-trials.md
 Content,,maps3d_1.2.5-1.21.1-neoforge.jar,maps3d_1.2.5,89,curseforge,CF 10086089,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,mineaero-shipregistry-shim-1.0.0.jar,mineaero-shipregistry-shim,,local,,BOTH,no,removed,2026-12-14: dropped dangling shim pin (requires removed shipregistry)

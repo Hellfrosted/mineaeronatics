@@ -288,7 +288,6 @@ Content,,Legendary Tooltips,legendary-tooltips,,,BabRJO04,CLIENT,yes,in-pack,row
 Content,,Linear Bearings Fix,linear-bearings-fix,xLxyRluH,modrinth,MQ6XuOMQ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Lithium,lithium,,,DDUrRVCA,BOTH,yes,in-pack,row 374
 Content,,Lithostitched,lithostitched,,,cZu4cHY3,SERVER,yes,in-pack,row 375
-Content,,Luxium: Let there be light,luxium,1463807,curseforge,CF 9978520,CLIENT,yes,in-pack,"direct add 2026-12-19 (user request, CLIENT-only); external pin"
 Content,,maps3d_1.2.5-1.21.1-neoforge.jar,maps3d_1.2.5,89,curseforge,CF 10086089,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,ModernFix,modernfix,,,Jv6KwKsr,BOTH,yes,in-pack,row 383
 Content,,Moonlight Lib,moonlight,,,jtTn4D6R,BOTH,yes,in-pack,row 384

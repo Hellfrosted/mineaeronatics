@@ -27,6 +27,9 @@ def inventory(source):
             raise ValueError(f"unsupported native audit source: {file['type']}")
         slug = project['slug']['modrinth']
         side = project['side']
+        url = file.get('url')
+        if not isinstance(url, str) or not url.startswith('https://') or '%' in url:
+            raise ValueError(f'invalid percent-encoded Modrinth URL for {slug}: {url!r}')
         if slug in locked_slugs or side not in sides:
             raise ValueError(f'invalid or duplicate locked project: {slug} ({side})')
         locked_slugs.add(slug)

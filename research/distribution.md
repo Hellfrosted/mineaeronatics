@@ -656,6 +656,14 @@ must use each platform's own reference mechanism for Luxium and confirm its
 permission separately; this note is provenance evidence, not a release
 clearance, and the distribution gate remains blocked.
 
+Update 2026-12-20: Luxium was removed from the pack (W-88) before client
+release because its NeoForge dependency metadata requires Sodium
+`0.8.13+mc1.21.1` exactly, while the pack runs Sodium `0.8.15+mc1.21.1`
+(required by Reeses Sodium Options 2.2.9, CreateBetterFps 1.1.6, Flerovium
+1.2.1 and Sable's minimum-bearing constraints). The Luxium external pin is no
+longer part of the pack; the shader stack remains absent pending an owner
+choice. The prior Luxium license notes remain historical provenance only.
+
 
 ### W-86 Blooming Biosphere datapack (2026-12-20)
 
