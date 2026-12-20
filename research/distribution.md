@@ -95,9 +95,6 @@ resolved before publication:
   patch/distribution review remains open.
 * **Tailcraft** is a private source build; exact destination-channel rights and notices
   remain unconfirmed.
-* **Client-only GLA and Slipstream** references: GLA is All Rights Reserved (do not bundle
-  or rehost); Slipstream's MIT text has unexpanded placeholders and no named copyright
-  holder, so notice attribution must be resolved before distribution.
 * **Server ZIP bundled JARs:** the runnable server ZIP resolves and bundles every server
   mod JAR plus embedded overrides and notices. Many JARs carry ARR, custom, CC-family or
   missing license metadata, and nested JARs remain an explicit review gap; exact rights for
