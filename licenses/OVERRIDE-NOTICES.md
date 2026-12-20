@@ -78,3 +78,15 @@ The current runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes; a
   adaptation of both packs; it is not an upstream release and inherits both
   packs' terms. The two packs' attribution/rights must be reviewed before any
   distribution.
+
+## W-92 Aeronautics Military Structures config override (2026-12-20)
+
+- `overrides/config/aeronautics_military_structures-common.toml` is the generated default config of pinned
+  `aeronautics_military_structures-0.0.1.jar` (Modrinth `Mkrg6jtp` version `yXcBHFW9`, release 0.0.6, 112,974 bytes,
+  SHA-512 `54e60ed09ad89f55e260c12efe32099cbc8f38bcdd3c536de51b9cec250524f62fef22057d9760cb868693bd56bafebb76d0dd9e837549fb66327bb7ddf49ae3`;
+  JAR metadata license `All Rights Reserved`; Modrinth reports `LicenseRef-All-Rights-Reserved`) with only
+  `isAssembled` changed from the default `true` to `false`. The mod's `StructureAssembler` otherwise converts the
+  `wasteland_spawn:plane_northern_lights` structure and scattered modded worldgen ores into Sable sub-levels that
+  stall Sable 2.0.6 Rapier physics on a fresh world (issue #40, W-92). Comments, key names and other defaults are
+  copied from the pinned mod binary; local configuration value only. Private development inclusion; distribution
+  rights and notices remain under the blocked distribution gate.
