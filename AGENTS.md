@@ -84,7 +84,7 @@ python3 tools/receipt.py --label "claim" -- COMMAND
 <a id="distribution-release-gate"></a>
 ## Distribution gate
 
-**Blocked.** Private development may continue; no snapshot is approved for publication, rehosting or updates. Current blockers and rights decisions are tracked in [docs/work-order.md](docs/work-order.md), [research/distribution.md](research/distribution.md), and [licenses/OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md).
+**Blocked.** Private development may continue; no snapshot is approved for publication, rehosting or updates. Current blockers and rights decisions are tracked in [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order), [research/distribution.md](research/distribution.md), and [licenses/OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md).
 
 Publication requires the owner to designate an exact snapshot and channel, freeze/hash inputs, inventory every shipped reference and nested asset, and confirm rights, required notices/source, and platform rules. Earlier rights reviews apply only to their frozen inputs. To clear: build twice and compare with [`compare-pack-archives.py`](#compare-pack-archives.py); record SHA-256/SHA-512; inspect files, sides, hashes and notices; install the exact archives cleanly; verify startup and a join; pass the gameplay/load gates; then obtain a human decision for that snapshot and channel. Changed inputs or terms reopen review.
 
@@ -96,7 +96,7 @@ Publication requires the owner to designate an exact snapshot and channel, freez
 <a id="configuration"></a>
 ## Work orders, known issues and configuration
 
-* Canonical open-work checklist: [docs/work-order.md](docs/work-order.md). Add new items there when discovered and tick them with dated evidence when done. Keep project status, playtest state and log triage in the work order and dated [research records](research/README.md), not in this file.
+* Canonical open-work tracker: [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order), with changes proposed and reviewed through pull requests. Add or update issues when work is discovered or completed, link dated evidence/receipts and the PR that closes them, and keep project status, playtest state and log triage in issues and dated [research records](research/README.md), not in this file.
 * Dated evidence applies only to its named inputs and conditions; current claims should link to current evidence. Do not paste raw logs or investigation chronology here.
 * Configuration lives in tracked [overrides/config](overrides/config/) references and [defaultconfigs](defaultconfigs/README.md); verify keys against the pinned mod JAR or exact upstream source before shipping.
 
@@ -171,7 +171,7 @@ Recurring failure modes from earlier threads. These are working rules; their dat
 * Never hand-write CSV rows or add columns in an ad-hoc script; update `tools/validate-csvs.py` with any schema change, and let the fence enforce pinned headers and ids.
 * Keep living-doc and OpenWiki links resolving when docs move; preserve the old anchor id as an alias on the new heading when renaming one.
 * Do not launch duplicate parallel work for one ask; search/list existing threads first and reuse or link them.
-* Long-running loops keep their next action and state in the work order or autoresearch state file. Ending a turn is not a checkpoint; post a short progress update at phase boundaries.
+* Long-running loops keep their next action and state in the tracking GitHub issue (or autoresearch state file). Ending a turn is not a checkpoint; post a short progress update at phase boundaries.
 * Do not reject or escalate on a false blocker; search upstream disposition first (see [Upstream issue research](#upstream-issue-research)).
 * Test on the agent machine before asking for workstation playtesting; keep the workstation boundary and LAN firewall rules.
 * Claims need receipts and current evidence; a boot is not gameplay proof.
