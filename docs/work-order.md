@@ -344,6 +344,24 @@ upstream items remain watch-only.
   mods/1,139 entries (SHA-256 `2b0acadf…`). Fresh `Done (295.751s)` / restart
   `Done (247.091s)` clean boots, 25 DFC compiles each. Evidence:
   [W-85 removals](../research/archive/dec-2026-audits.md#w85-removals-2026-12-20).
+- [x] **W-86 Swap Terralith/Geophilic/Terraphilic to Blooming Biosphere
+  datapack (2026-12-20)** — owner directive: keep Lithosphere and Tree Giant;
+  removed Terralith 2.6.2, Geophilic 3.7, Terraphilic (lock 558 → 555);
+  added Blooming Biosphere 1.1.6 datapack (`7foC4pVm`,
+  `blooming-biospshere-v1.1.6.zip`, 369,908 bytes, SHA-512 `4d022289…`,
+  CC-BY-NC-SA-4.0) as an unmodified OpenLoader global pack
+  (`overrides/config/openloader/packs/blooming-biosphere/`, 405 checksummed
+  files), plus `zz-blooming-biosphere-lithosphere-compat` supplying a merged
+  `noise_settings/overworld.json` (BB base + Lithosphere `noise`,
+  `noise_router`, `spawn_target`; keeps BB surface rules) so Lithosphere
+  terrain wins the file conflict. Kept Geophilic Backport (BB wins its desert
+  override). Registry CSVs 798 registry / 625 pack rows. Rebuilt pair/ZIP:
+  client MRPACK 620 mod files, server MRPACK 575 mod files, server ZIP 579
+  mods/1,543 entries (SHA-256 `d6778469…`). Fresh `Done (161.139s)` / restart
+  `Done (98.315s)` clean boots, 25 DFC compiles each, both OpenLoader packs
+  auto-loaded, no new error class. Worldgen/client outcomes remain W-07.
+  Evidence:
+  [W-86 Blooming Biosphere](../research/archive/dec-2026-audits.md#w86-blooming-biosphere-2026-12-20).
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)

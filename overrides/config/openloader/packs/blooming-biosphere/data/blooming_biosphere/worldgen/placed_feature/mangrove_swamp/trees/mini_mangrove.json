@@ -1,0 +1,18 @@
+{
+  "feature": "blooming_biosphere:mangrove_swamp/trees/mini_mangrove",
+  "placement": [
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 4
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "mangrove_propagule"
+        }
+      }
+    }
+  ]
+}

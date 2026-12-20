@@ -655,3 +655,16 @@ rehosting or modified redistribution. Any future CurseForge/Modrinth release
 must use each platform's own reference mechanism for Luxium and confirm its
 permission separately; this note is provenance evidence, not a release
 clearance, and the distribution gate remains blocked.
+
+
+### W-86 Blooming Biosphere datapack (2026-12-20)
+
+Terralith 2.6.2, Geophilic 3.7 and Terraphilic are removed. The Blooming
+Biosphere 1.1.6 datapack (`Ds9FyUc7`, `7foC4pVm`, CC-BY-NC-SA-4.0, 369,908
+bytes) is tracked unmodified under `overrides/config/openloader/packs/blooming-biosphere/`
+with provenance in [OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md), plus a
+locally authored compatibility pack (`zz-blooming-biosphere-lithosphere-compat`)
+that merges Lithosphere 1.9's `noise`/`noise_router`/`spawn_target` into BB's
+`noise_settings/overworld.json`. Any public channel must satisfy BB's
+attribution/non-commercial/share-alike terms and Lithosphere's
+All-Rights-Reserved data terms separately; the distribution gate remains blocked.

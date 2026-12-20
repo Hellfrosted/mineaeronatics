@@ -6,6 +6,8 @@ Private Minecraft 1.21.1 / NeoForge pack for Create, Aeronautics, exploration an
 
 Client graphics: [Luxium: Let there be light](https://www.curseforge.com/minecraft/mc-mods/luxium) 2.8.6-pre-alpha by Vinlanx is pinned as a client-only CurseForge external reference (file `9978520`) and is not bundled or rehosted; its `LICENSE.txt` permits including the official unmodified file in modpacks with credit to Vinlanx and a link to the project page. Luxium requires Sodium and is not compatible with Iris/Oculus, so the pack no longer ships Iris, Complementary Shaders, Iris Bonk, Euphoria Patcher, Colorwheel or Enhanced Celestials 2: Shader Support (removed 2026-12-19).
 
+World generation: [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere) 1.1.6 (CC-BY-NC-SA-4.0, by limesplatus) is shipped as an unmodified OpenLoader datapack with a local Lithosphere 1.9 terrain-noise merge; Terralith, Geophilic and Terraphilic were removed 2026-12-20.
+
 Quick starts, by mode:
 
 - **Build and install a snapshot:** [Build and install](AGENTS.md#build-and-install-a-private-snapshot) — client Prism instances must add `-XX:-UseBASE64Intrinsics` to the instance JVM arguments and verify it with `-XX:+PrintFlagsFinal -version` (see [runtime notes](AGENTS.md#java-runtimes)).

@@ -4549,3 +4549,91 @@ NeoForge port.
   tested; W-07 covers client smoke.
 - W-84 record corrected: lock projects ended at 561 (not 562); W-85 then took
   them to 558.
+
+<a id="w86-blooming-biosphere-2026-12-20"></a>
+## W-86 Swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (2026-12-20)
+
+Status: owner directive — keep Lithosphere, swap Terralith, Geophilic and
+Terraphilic for the Blooming Biosphere 1.21.1 datapack, keep Tree Giant.
+Applied and verified at archive + dedicated boot level; worldgen terrain,
+biome layout and client behavior were not gameplay-tested (W-07).
+
+### Pin and load-order design
+
+- Removed from `pakku.json`/`pakku-lock.json`: Terralith 2.6.2 (`8oi3bsk5`,
+  `IY93YaEe`), Geophilic 3.7 (`hl5OLM95`), Terraphilic (`8T4mO5eV`, the
+  Geophilic–Terralith merger). Lock projects 558 → 555. Kept Geophilic
+  Backport 1.3.3 (`uTfd4Kbj`, overrides beach/desert/pale_garden and bundles
+  its own `geophilic:` features; BB's global pack wins desert) and Tree Giant
+  2.0.0 (`8a1Ksvnk`).
+- Added Blooming Biosphere 1.1.6 (`Ds9FyUc7`, datapack version `7foC4pVm`,
+  `blooming-biospshere-v1.1.6.zip`, 369,908 bytes, SHA-512
+  `4d02228954e286b3b15524002cd2c0b21e4f71653eb1c75ae95834ee6663b0ab2d63e2454bdae616d1594f2be87a948c6b043e1c3e66798b3ad700e4a85d794f`,
+  CC-BY-NC-SA-4.0, 2025-02-15, loaders `datapack`, 1.21/1.21.1) by extracting
+  the unmodified archive into
+  `overrides/config/openloader/packs/blooming-biosphere/` (405 files, each
+  checksummed in `overrides.sha256` and mirrored to the private witness).
+  OpenLoader constructs global packs with `PackPosition.TOP` and required=true;
+  `PackRepository` appends required packs in TreeMap pack-id order
+  (`openloader/<absolute path>`) and `FallbackResourceManager` resolves from
+  the end of the list, so the alphabetically last OpenLoader pack has priority
+  over mod datapacks and earlier OpenLoader packs.
+- Blooming Biosphere's 1.21.1 datapack overrides
+  `data/minecraft/worldgen/noise_settings/overworld.json` (vanilla-based height
+  384 + its surface rules) and `data/minecraft/dimension/overworld.json`
+  (inline multi-noise biome layout with its 7 new biomes + 37 vanilla biome
+  files), which collides with Lithosphere 1.9's own
+  `noise_settings/overworld.json` (height 576, custom noise router).
+- Compat pack added:
+  `overrides/config/openloader/packs/zz-blooming-biosphere-lithosphere-compat/`
+  (`pack.mcmeta` + `data/minecraft/worldgen/noise_settings/overworld.json`,
+  filename SHA-256 `83388579…` / `98634a78…`). It sorts after
+  `blooming-biosphere` so it wins the `overworld` noise settings file: the
+  merged JSON is BB's file with Lithosphere's `noise`, `noise_router` and
+  `spawn_target` values substituted, keeping BB's `surface_rule` (stone-lined
+  cliffs, packed mud etc.). Net result: Lithosphere noise terrain and height
+  from its dimension type/density functions + BB dimension biome layout,
+  biomes, features, tags, lang and surface rules. This is a locally authored
+  compatibility merge, not an upstream-supported combination.
+- Geophilic Backport's mod data pack loads below the OpenLoader packs, so BB's
+  `desert` wins; GB's `beach` and `pale_garden` overrides still apply.
+
+### Verification
+
+- Fence: `.venv/bin/python tools/check.py --self-test` and
+  `.venv/bin/python tools/check.py` passed (Ruff, pins/checksums, CSV schemas,
+  Pakku metadata, 70 unit tests). CSVs regenerated: 798 registry / 625 pack rows.
+- Pair rebuilt with Pakku 1.5.0 / Java 25 under `tools/heavy-jvm.py`:
+  `client.mrpack` 40,951,210 bytes, SHA-256
+  `ad4525f2ee04b440e9ff2da5b0e95bc8170121aef570214d4867a7844bfe5fe9` (620 mod
+  files); `server.mrpack` 40,924,960 bytes, SHA-256
+  `ac6e19df741e400334715412caa41f5600087d7dcb7465f8088ff2e71c35de85` (575 mod
+  files); neither contains Terralith, Geophilic or Terraphilic.
+- Server ZIP built with Java 21: 1,593,039,750 bytes, SHA-256
+  `d6778469e67666c6cb3d7d5c6aa06c8f12147c578a979b92b9bc6f5918a7c400` (579 server
+  mods, 1,543 entries).
+- Fresh dedicated boot (Java 21, `-Xmx8G`, test ports 25599/24459):
+  `Done (161.139s)` at 04:57:25Z, exit 0, stopping=yes, chunks_saved=yes at
+  04:58:02Z. Restart boot: `Done (98.315s)` at 05:01:36Z, exit 0,
+  stopping=yes, chunks_saved=yes at 05:02:12Z; 25 DFC compiles each. OpenLoader
+  log: `Located 7 packs`; `Found new data pack .../packs/blooming-biosphere` and
+  `.../packs/zz-blooming-biosphere-lithosphere-compat` both loaded
+  automatically in that sorted order; BB biomes appear in runtime biome
+  warnings (`blooming_biosphere:autumnal_forest/chaparral/marsh/oak_woodland/
+  rainforest` Quark CREATURE-under-MONSTER category warnings — data warnings,
+  no failure); no datapack parse/missing-feature error and no new error class
+  versus W-85 (brewinandchewin:pizza recipe parse error count unchanged at 4).
+- Receipts at `/var/opencode-tmp/w86-20261220/`.
+
+### Unresolved
+
+- Terrain/biome/decoration outcomes, BB surface-rule behavior with Lithosphere's
+  noise router, Streams Reflowing/YUNG's Cave Biomes/Tree Giant interactions
+  with BB biome layout, and client rendering (Luxium) were not tested; W-07.
+- `Geophilic Backport` documentation says it requires Geophilic, which is now
+  removed; its jar bundles `geophilic:` features and booted without missing
+  references, but biome decoration behavior without Geophilic is unproven.
+- Distribution gate remains blocked; the tracked BB datapack copy and the
+  merged compat file preserve upstream provenance/attribution in
+  `licenses/OVERRIDE-NOTICES.md`, and BB's CC-BY-NC-SA-4.0 terms must be
+  confirmed for any published channel.

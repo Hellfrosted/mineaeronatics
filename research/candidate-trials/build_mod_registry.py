@@ -374,6 +374,19 @@ REMOVED_EXTRA = {  # pack-only pins with no decision/queue row; keep visible aft
         file="CodeChickenLib-1.21.1-4.6.1.529.jar",
     ),
 }
+OVERRIDE_DATAPACKS = {
+    "blooming-biosphere.zip": dict(
+        category="World Generation",
+        parent_mod="",
+        name="Blooming Biosphere",
+        slug="blooming-biosphere",
+        project_id="Ds9FyUc7",
+        source="modrinth",
+        version_pin="7foC4pVm",
+        side="BOTH",
+        detail="direct add 2026-12-20 (user request, OpenLoader datapack override; W-86)",
+    ),
+}
 DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 index)
     "electroenergetics-1.21.1-1.1.4.jar": "direct add 2026-12-13",
     "cmpackagecouriers-neoforge-2.3.1.jar": "direct add 2026-12-13",
@@ -466,6 +479,9 @@ REMOVED_SLUG = {
     "project-vibrant-journeys": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
     "ambientsounds": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
     "sound-physics-remastered": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
+    "terralith": "user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)",
+    "geophilic": "user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)",
+    "terraphilic": "user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)",
 }
 
 
@@ -796,6 +812,15 @@ def main():
         if r is not None and "direct add" not in r["detail"]:
             r["detail"] = (r["detail"] + "; " if r["detail"] else "") + why
 
+    # Global OpenLoader datapack overrides (not lock/export pins)
+    for fn, data in OVERRIDE_DATAPACKS.items():
+        r = rec()
+        r.update(data)
+        r["file"] = fn
+        r["in_pack"] = "yes"
+        r["status"] = "in-pack"
+        by_file[fn.lower()] = r
+
     # pack-only removed pins absent from decision/lock inputs
     for slug, data in REMOVED_EXTRA.items():
         if compact(slug) not in by_slug:
@@ -869,12 +894,18 @@ def main():
     pack_files = {p["files"][0]["file_name"].lower() for p in lock["projects"]}
     pack_files |= {Path(r["path"]).name.lower() for r in exp["external_refs"]}
     pack_files |= {Path(p).name.lower() for p in exp["embedded"]}
+    pack_files |= {fn.lower() for fn in OVERRIDE_DATAPACKS}
     have_files = {(r.get("file") or "").lower() for r in rows.values() if r["in_pack"] == "yes"}
     missing = sorted(pack_files - have_files)
     extra = sorted(have_files - pack_files)
     print("pack files not represented:", missing)
     print("pack rows not in pack files:", extra)
-    expected = len(lock["projects"]) + len(exp["external_refs"]) + len(exp["embedded"])
+    expected = (
+        len(lock["projects"])
+        + len(exp["external_refs"])
+        + len(exp["embedded"])
+        + len(OVERRIDE_DATAPACKS)
+    )
     print(f"registry rows: {len(out)}  pack rows: {len(pack)}  expected pack: {expected}")
     from collections import Counter
 

@@ -164,8 +164,8 @@ World Generation,,Structure Essentials mod,structure essentials mod,832882,curse
 World Generation,,Structure Generation Improver (SGI: Foundations!),structure-generation-improver-sgi-foundations,8NXpf3Um,modrinth,V2peAKW5,BOTH,yes,in-pack,row 434; receipt in candidate-trials.md
 World Generation,,Structurify - Structure Control,structurify,yz7AM2zx,modrinth,KDqZzIc2,BOTH,yes,in-pack,row 630; receipt in candidate-trials.md
 World Generation,,TerraBlender,terrablender,kkmrDlKT,modrinth,6e8GCrLb,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-World Generation,,Terralith,terralith,8oi3bsk5,modrinth,IY93YaEe,BOTH,yes,in-pack,row 440; receipt in candidate-trials.md
-World Generation,,Terraphilic,terraphilic,8T4mO5eV,modrinth,bdiZl5tW,BOTH,yes,in-pack,row 441; receipt in candidate-trials.md
+World Generation,,Terralith,terralith,8oi3bsk5,modrinth,IY93YaEe,BOTH,no,removed,user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)
+World Generation,,Terraphilic,terraphilic,8T4mO5eV,modrinth,bdiZl5tW,BOTH,no,removed,user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)
 World Generation,,The Graveyard (Fabric/Neoforge),the-graveyard-fabric,QivVPB8W,modrinth,cA7hmRfp,BOTH,yes,in-pack,row 635; receipt in candidate-trials.md
 World Generation,,The Roads More Travelled [TRMT],the-roads-more-travelled,74oZhrEe,modrinth,jPM7g67T,BOTH,yes,in-pack,row 638; receipt in candidate-trials.md
 World Generation,,Tidal Towns,tidal-towns,EEIwvQVo,modrinth,ahvrY85Y,BOTH,yes,in-pack,row 442; receipt in candidate-trials.md
@@ -236,6 +236,7 @@ Content,,Better ModList,better-modlist,,,QRL2q28j,CLIENT,yes,in-pack,row 243
 Content,,Better Third Person,better-third-person,,,aG5y4JUQ,CLIENT,yes,in-pack,row 246
 Content,,BetterF3,betterf3,,,maXNB1dn,,no,inherited,row 247
 Content,,BetterGrassify,bettergrassify,,,Rt96zVC1,CLIENT,yes,in-pack,row 248
+Content,,Blooming Biosphere,blooming-biosphere,Ds9FyUc7,modrinth,7foC4pVm,BOTH,yes,in-pack,"direct add 2026-12-20 (user request, OpenLoader datapack override; W-86)"
 Content,,Boids,boids,1515836,curseforge,CF 10419380,BOTH,yes,in-pack,row 252; receipt in candidate-trials.md
 Content,,Bookshelf,bookshelf-lib,,,1sdJl7J1,BOTH,yes,in-pack,row 253
 Content,,Bosses of Mass Destruction Forge,bosses-of-mass-destruction-forge,hFUzfDsn,modrinth,snhDYBxP,BOTH,yes,in-pack,row 507; receipt in candidate-trials.md
@@ -337,7 +338,7 @@ Content,,Fzzy Config,fzzy-config,hYykXjDp,modrinth,jRuOkBAG,BOTH,yes,in-pack,row
 Content,,Gateways to Eternity,gateways-to-eternity,8OIeAukW,modrinth,FNtkt80G,BOTH,yes,in-pack,row 335; receipt in candidate-trials.md
 Content,,GeckoLib 4,geckolib,,,pDQeS5pE,CLIENT,yes,in-pack,row 336
 Content,,General optimizations,general optimizations,,,—,,no,pending,row 208
-Content,,Geophilic,geophilic,,,5kFV8CEz,SERVER,yes,in-pack,row 337
+Content,,Geophilic,geophilic,,,5kFV8CEz,,no,removed,user directive 2026-12-20: swap Terralith/Geophilic/Terraphilic to Blooming Biosphere datapack (W-86)
 Content,,Geophilic Backport,geophilic backport,,,gA1uuNv3,,no,duplicate,row 338
 Content,,Glow Sticks,glow-sticks,pr7UDXB2,modrinth,xhylvV0V,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Gnetum,gnetum,,,3WifnKNy,CLIENT,yes,in-pack,row 339

@@ -55,10 +55,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "geophilic": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "iceberg": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1352,14 +1348,6 @@
       "update_strategy": "NONE"
     },
     "tree-giant": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "terralith": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "terraphilic": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

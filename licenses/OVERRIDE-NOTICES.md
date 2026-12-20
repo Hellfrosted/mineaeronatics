@@ -55,3 +55,26 @@ These are pinned in the client MRPACK as external Modrinth downloads and are **n
 ### Runnable server ZIP bundled-JAR inventory
 
 The current runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes; artifacts under `/var/opencode-tmp/w54-20261218/`) bundles 598 server mod JARs (1,549,452,443 bytes): 594 pinned external downloads (535 `cdn.modrinth.com`, 51 `edge.forgecdn.net`, 8 `github.com`) plus 4 embedded override JARs (Alternate Current, mineaero-core 0.1.2, MagicLib, Tailcraft). Of the 598, 584 load as server mods and 14 are client-only JARs that the Mods Optimizer renames `.jar.client` on first boot; all 598 remain bundled material. JAR metadata inspection found: 596/598 have a `license` field (missing: `kotlinforforge-5.13.0-all.jar`, `mezz_config-1.21.1-neoforge-0.7.4-standalone.jar`), 181 contain a license/notice-named file and 417 do not, 123 distinct raw license labels occur, 172 JARs declare ARR/custom/restrictive terms (26 labels) and 26 declare CC-family terms (12 labels). 108 outer JARs embed 254 nested JAR entries; 183 nested JARs contain mod metadata or a license file, 71 contain neither. The older 2026-11-16 inventory evidence remains above; this current inventory is in `/var/opencode-tmp/receipt-w39-w40.md` and the dated review section in `research/distribution.md#current-snapshot-provenance-inventory-2026-12-18`. This inventory is evidence for review, not permission to redistribute any given JAR; exact rights for every bundled JAR and nested library remain under the release gate.
+
+
+## Blooming Biosphere 1.1.6 datapack copy and Lithosphere compatibility merge (2026-12-20, W-86)
+
+- `overrides/config/openloader/packs/blooming-biosphere/` (405 files) is the
+  unmodified extraction of [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere)
+  datapack version `7foC4pVm` (`blooming-biospshere-v1.1.6.zip`, 369,908 bytes,
+  SHA-512 `4d02228954e286b3b15524002cd2c0b21e4f71653eb1c75ae95834ee6663b0ab2d63e2454bdae616d1594f2be87a948c6b043e1c3e66798b3ad700e4a85d794f`),
+  by limesplatus, licensed [CC-BY-NC-SA-4.0](https://modrinth.com/datapack/blooming-biosphere).
+  Attribution and non-commercial/share-alike terms must be satisfied for any
+  published channel; do not redistribute as an original work. The archive is
+  preserved byte-identically per file (git normalizes line endings for JSON;
+  `validate-pack.py` accepts LF/CRLF normalization).
+- `overrides/config/openloader/packs/zz-blooming-biosphere-lithosphere-compat/`
+  contains locally authored `pack.mcmeta` and a merged
+  `data/minecraft/worldgen/noise_settings/overworld.json`. The JSON starts from
+  Blooming Biosphere 1.1.6's file (CC-BY-NC-SA-4.0) and substitutes the `noise`,
+  `noise_router` and `spawn_target` values from pinned Lithosphere 1.9
+  (`iv9jp2k9`, `U5WCfdKO`, `LicenseRef-All-Rights-Reserved`), retaining BB's
+  `surface_rule` and other fields. This is a private-development compatibility
+  adaptation of both packs; it is not an upstream release and inherits both
+  packs' terms. The two packs' attribution/rights must be reviewed before any
+  distribution.
