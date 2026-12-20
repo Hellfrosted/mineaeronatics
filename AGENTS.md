@@ -85,7 +85,7 @@ Publication requires the owner to designate an exact snapshot and channel, freez
 ## Work orders and configuration
 
 * Canonical open-work tracker: [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order), with changes proposed and reviewed through pull requests. Add or update issues when work is discovered or completed, link evidence/receipts and the PR that closes them, and keep project status, playtest state and log triage in issues, not docs.
-* Configuration lives in tracked [overrides/config](overrides/config/) references and [defaultconfigs](defaultconfigs/README.md); verify keys against the pinned mod JAR or exact upstream source before shipping. The generated config audit lives in [analysis/config-audit/README.md](analysis/config-audit/README.md).
+* Configuration lives in tracked [overrides/config](overrides/config/) references and [defaultconfigs](defaultconfigs/README.md); verify keys against the pinned mod JAR or exact upstream source before shipping.
 
 <a id="reference"></a>
 ## Tool reference

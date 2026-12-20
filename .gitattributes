@@ -6,14 +6,6 @@
 
 * text=auto eol=lf
 
-# Byte-exact evidence and archived captures. These predate normalization and
-# are reviewed as artifacts, so they are never converted. `-text` keeps the
-# bytes as-is while leaving them diffable; logs are marked binary as well.
-research/pastebin-kp0rVbiX.txt -text
-server-baseline/evidence/*.log binary
-server-baseline/evidence/*.log.gz binary
-research/evidence/client-multiplayer-session.log binary
-
 # Shell and Gradle launchers keep LF; the Windows batch launcher needs CRLF.
 *.sh text eol=lf
 gradlew text eol=lf

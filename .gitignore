@@ -33,9 +33,6 @@ replay_pid*
 *.log
 *.log.gz
 crash-reports/
-!server-baseline/evidence/*.log
-!server-baseline/evidence/*.log.gz
-!research/evidence/client-multiplayer-session.log
 /run
 /runs
 *.pid
@@ -61,4 +58,3 @@ world_the_end/
 id_rsa*
 server.key
 research/
-research/evidence/client-multiplayer-session.log
