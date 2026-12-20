@@ -69,7 +69,7 @@ Performance,,Better Biome Reblend,bbrb,Xh8hkQmD,modrinth,HZlLCOct,CLIENT,no,remo
 Performance,,CreateBetterFps,createbetterfps,,,TBdhHzHS,CLIENT,yes,in-pack,row 283
 Performance,,Cull Particles MultiLoader,cull-particles-multiloader,Z0uZlmbF,modrinth,4ilDItnE,CLIENT,no,hold,row 542
 Performance,,Distant Horizons,distant horizons,uCdwusMi,modrinth,9w34y8ai,BOTH,no,removed,user directive 2026-12-13: remove DH and addons
-Performance,,Enhanced Celestials 2: Shader Support,enhanced celestials 2: shaders,6cEnKtmZ,modrinth,YySsQkKF,CLIENT,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
+Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials.md
 Performance,,Fast Item Frames,fast-item-frames,FsoeTIV0,modrinth,gAkkWcSn,BOTH,yes,in-pack,row 558; receipt in candidate-trials.md
 Performance,,Fast Noise,zfastnoise,OnlVIpq5,modrinth,9vSFkDAr,BOTH,yes,in-pack,row 320; receipt in candidate-trials.md
 Performance,,Fast Paintings,fast-paintings,z3TzcquW,modrinth,jnHMGnty,BOTH,yes,in-pack,row 559; receipt in candidate-trials.md
@@ -84,6 +84,7 @@ Performance,,Graphene,graphene,rmZ2S4Yi,modrinth,tJWeR9F1,BOTH,no,removed,user d
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
 Performance,,Immersive Optimization,immersive-optimization,vNZgQmjg,modrinth,8pYXaw9M,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Integrated Patches,integrated-patches,Yysh5NsL,modrinth,6bRXkasN,BOTH,yes,in-pack,row 349; receipt in candidate-trials.md
+Performance,,Iris Bonk,irisbonk,28XrxART,modrinth,sWjNqN1x,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Iron's Sable compat,irons-spells-n-spellbooks-aeronautics,r8EE9HjB,modrinth,P1rXi95l,BOTH,no,removed,0.1.4 boot: RaycastBuilderMixin 0 targets combined
 Performance,,Krypton Reno,krypton-fnp,JkxWVYwU,modrinth,SUeOFygw,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Let Me Despawn,lmd,vE2FN5qn,modrinth,83U4ROV4,SERVER,yes,in-pack,row 372; receipt in candidate-trials.md
@@ -114,6 +115,7 @@ Performance,,Very Many Players (NeoForge),very-many-players-neoforge,Qm8qDPDy,mo
 Performance,,Vista Aeronautics Fix,vista-aeronautics-fix,ayWsj31j,modrinth,q4MJ1X5o,CLIENT,no,hold,row 83
 Performance,CC: Tweaked,CC: Tweaked Unicode Support,cc-tweaked-unicode-support,rs5qthkA,modrinth,uhTiPJvG,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (1.0.4 substituted: 1.0.2 pins CC 1.120.2 exactly)
 Performance,Create,Create Smart Bounds,create-smart-bounds,kSok4DxT,modrinth,7hxjQATG,CLIENT,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-18 (user request, CLIENT-only)"
+Performance,Create,Create: Nowheel,nowheel,c47YxuuI,modrinth,3NKOvEei,CLIENT,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-20 (user request, CLIENT-only)"
 Performance,Create,Create: The Air War,create-the-air-war,GMrNnOis,modrinth,moqz93W3,BOTH,yes,in-pack,row 61; receipt in candidate-trials.md
 Performance,Create,Create: Threaded Trains,create-threaded-trains,RYJzdkDr,modrinth,ry1hvo4l,SERVER,no,removed,user directive 2026-12-16: train consolidation (thread-safety freeze risk)
 Performance,Farmer's Delight,Autochef's Delight,autochefs-delight,HY0PMpa3,modrinth,wAQJNu0O,BOTH,yes,in-pack,row 499; receipt in candidate-trials.md
@@ -257,10 +259,10 @@ Content,,Citadel,citadel,,,ZkgKf4xj,BOTH,yes,in-pack,row 262
 Content,,CleanCut,cleancut,,,6SKifXOp,CLIENT,yes,in-pack,row 263
 Content,,clientcrafting mod,clientcrafting mod,888790,curseforge,CF 7920161,CLIENT,no,trial-passed,row 465; receipt in candidate-trials.md
 Content,,Cloth Config v15 API,cloth-config,,,DhKPkWz2,BOTH,yes,in-pack,row 264
-Content,,Colorwheel,colorwheel,,,lV874ox8,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
+Content,,Colorwheel,colorwheel,,,1FvEz2SV,CLIENT,yes,in-pack,row 266
 Content,,Combat Roll,combat-roll,wGKYL7st,modrinth,FT7t1n1a,BOTH,yes,in-pack,row 516; receipt in candidate-trials.md
 Content,,Comforts,comforts,,,3kpPjcTc,BOTH,yes,in-pack,row 267
-Content,,Complementary Shaders,complementary-reimagined,,,RKfUB9VC,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
+Content,,Complementary Shaders,complementary-reimagined,,,oejeqDvb,CLIENT,yes,in-pack,row 185
 Content,,Concurrent Chunk Management Engine,c2me-neoforge,,,VACgDPOc,SERVER,yes,in-pack,row 268
 Content,,Configured,configured,457570,curseforge,CF 7276577,BOTH,yes,in-pack,row 269; receipt in candidate-trials.md
 Content,,Controlling,controlling,,,yq85FTYp,CLIENT,yes,in-pack,row 271
@@ -315,7 +317,7 @@ Content,,Enhanced Celestials 2: Default Lunar Events,enhanced-celestials-2-defau
 Content,,EntityCulling,entityculling,,,AtkoAcxJ,CLIENT,yes,in-pack,row 311
 Content,,Epic Fight,epic-fight,vu3NZ5Ma,modrinth,8HHhJt6i,BOTH,yes,in-pack,row 553; receipt in candidate-trials.md
 Content,,etched,etched,,,h6eJfwiW,BOTH,yes,in-pack,row 16
-Content,,Euphoria Patcher,euphoria-patches,915902,curseforge,CF 9708040,CLIENT,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
+Content,,Euphoria Patcher,euphoria-patches,915902,curseforge,HuPQnogf,CLIENT,yes,in-pack,row 314
 Content,,expandability-12.0.0.jar,expandability,824,curseforge,CF 5428824,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Exposure,exposure,,,tjX0GpFW,BOTH,yes,in-pack,row 317
 Content,,Extra Recipe,extra recipe,,,wBRCRiHK,,no,pending,row 660
@@ -350,7 +352,7 @@ Content,,Iceberg,iceberg,,,DNoLKINE,BOTH,yes,in-pack,row 343
 Content,,ImmediatelyFast,immediatelyfast,,,EJzmEPZV,CLIENT,yes,in-pack,row 344
 Content,,Immersive Armors,immersive-armors,eE2Db4YU,modrinth,h4723MW6,BOTH,yes,in-pack,row 565; receipt in candidate-trials.md
 Content,,Inventory Essentials,inventory-essentials,,,B2gBjJSj,BOTH,yes,in-pack,row 353
-Content,,Iris,iris,,,KduFYu4t,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
+Content,,Iris,iris,,,KduFYu4t,CLIENT,yes,in-pack,row 354
 Content,,Iron's Lib,irons-lib,9nfaJPtX,modrinth,UhUo5Pkj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Iron's Spells 'n Spellbooks,irons-spells-n-spellbooks,,,Gzh2DpBL,BOTH,yes,in-pack,row 196
 Content,,Ixeris,ixeris,,,wOoIT8ub,CLIENT,yes,in-pack,row 357

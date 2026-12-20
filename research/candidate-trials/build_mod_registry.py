@@ -437,6 +437,7 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "moremousetweaks-neoforge-1.1.1+1.21.1.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
     "lithosphere-1.9.jar": "direct add 2026-12-19 (swap for Tectonic, W-84)",
     "createlightworks-neoforge-1.21.1-1.3.0.jar": "direct add 2026-12-18 (user request)",
+    "nowheel-2.1.1+1.21.1neoforge.jar": "direct add 2026-12-20 (user request, CLIENT-only)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {
@@ -478,12 +479,6 @@ REMOVED_SLUG = {
     "storagedrawers": REMOVED["StorageDrawers-neoforge-1.21.1-13.11.4.jar"],
     "tectonic": "user directive 2026-12-19: swap Tectonic for Lithosphere (W-84)",
     "bbrb": "user directive 2026-12-19: swap Better Biome Reblend for newer Better Biome Blend 1.4.1 (W-84)",
-    "iris": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
-    "complementary-reimagined": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
-    "irisbonk": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
-    "euphoria-patches": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
-    "enhanced celestials 2: shaders": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
-    "colorwheel": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
     "project-vibrant-journeys": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
     "ambientsounds": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",
     "sound-physics-remastered": "user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)",

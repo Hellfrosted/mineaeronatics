@@ -5203,3 +5203,97 @@ Same role as Colorwheel:
 **Not verified here:** no in-game FPS A/B, no boot with Iris/Colorwheel, and no
 check of CreateBetterFps 1.1.6 against the current Sodium 0.8.15 beyond reading
 its version range.
+
+<a id="w91-iris-restore-and-nowheel-2026-12-20"></a>
+## W-91 Iris stack restore and Create: Nowheel add (2026-12-20)
+
+Status: owner requested restoring the pre-W-84 shader stack (replacing removed
+Luxium) and adding Create: Nowheel. Source changes, pair/ZIP rebuild, dedicated
+fresh+restart boots and local client construction completed; shader-on
+rendering, FPS and human play remain W-03/W-07.
+
+### Restored pre-W-84 Iris stack (from commit `4c89b43` lock/manifest)
+
+| Project | Pin | Side | Metadata check |
+| --- | --- | --- | --- |
+| `iris` (YL57xq9U) | `iris-neoforge-1.8.14-beta.1+mc1.21.1.jar` (`KduFYu4t`) | CLIENT | latest 1.21.1 NeoForge build (2026-06-13); JAR declares minecraft `[1.21,1.21.1)`, embeddium incompatible (not installed), no Sodium pin |
+| `colorwheel` (BzHgFoGz) | `colorwheel-neoforge-1.3.3+mc1.21.1.jar` (`jDPIQMH7`) | CLIENT | requires iris `[1.8.0,)`; optional flywheel `[1.0.0,2.0.0)` (pack 1.0.6 via Create), sable `[1.1.1,)` (pack 2.0.6); incompatible `irisflw` (absent) |
+| `complementary-reimagined` (HVnmMxH1) | `ComplementaryReimagined_r5.10.1.zip` (`fokAwHpM`) | CLIENT | reference-only external download; W-37 terms unchanged, disabled by default |
+| `euphoria-patches` (4H6sumDB) | `EuphoriaPatcher-1.11.7-r5.10.1-neoforge.jar` (`f3XBhmT4`) | CLIENT | matches Complementary r5.10.1 |
+| `enhanced-celestials-2-shader-support` (6cEnKtmZ) | `Enhanced-Celestials-2-Shaders-NeoForge-1.21.1-2.0.0.4.jar` (`YySsQkKF`) | BOTH | requires iris `[1.8.14-beta.1,)`, sodium `[0.8.0,)`, dataanchor `[2.0.0.18,)`, corgilib `[5.0.0.9,)`, EC2 core `[2.0.3.1,)`; all satisfied (Sodium 0.8.15, Data Anchor 2.0.0.18, CorgiLib 5.0.0.10, EC2 core 2.0.3.4) |
+| `irisbonk` (28XrxART) | `iris_bonk-1.21.1-0.1.5-neoforge.jar` (`sWjNqN1x`) | CLIENT | requires iris `[1.8,)` |
+
+Registry builder stale `REMOVED_SLUG` entries for these six removed. No
+Iris/Colorwheel config overrides existed in the pre-W-84 tree to restore.
+
+### Create: Nowheel add
+
+- Modrinth project `c47YxuuI` (`nowheel`, "Create: Nowheel"), version
+  `3NKOvEei` `2.1.1+1.21.1neoforge`, file
+  `nowheel-2.1.1+1.21.1neoforge.jar`, 86,568 bytes, SHA-512
+  `87e71aa5c7db450c4f42242922cf192537be99ff041ae8c959c219938ddebc06455858693afe9a536c8d7fcfd6fda136a8d0f017c050e4f27d04350b7cb43956`,
+  SHA-1 `83c6885a3e980ffbd458e89b6e5bcceb410e6840`, MIT, client-only
+  (`server_side: unsupported`); staged at
+  `run/candidate-intake/artifacts/nowheel-2.1.1+1.21.1neoforge.jar`. Lock URL
+  uses literal `+` so Pakku exports `%2B` (W-87 rule).
+- Required deps: NeoForge `[21.1.219,)` (pack 21.1.266), Create `[6.0.10,)`
+  (pack 6.0.10), EntityCulling `[1.11.2,)` (pack 1.12.3); optional Cloth
+  Config `[15,)` (pack 15.0.166). No Sodium dependency.
+- Behavior: visibility/tick/distance culling for Create Flywheel visuals and
+  EntityCulling integration, plus the EntityCulling + Sable disappearing-mob fix;
+  config defaults `overrideEntityCulling=true`, `tickCulling=false`,
+  `distanceCulling=false`, `forceRemoving=false` (potential-fidelity options
+  off). Mixes Flywheel base visual/storage, EntityCulling and vanilla
+  BE/renderer dispatcher; no direct Create/Smart Bounds mixin targets, so it
+  coexists with Create Smart Bounds (Belt/Chain conveyor AABBs credited).
+  README notes `flywheel:indirect` is needed for best results and Colorwheel
+  1.3+ when shaders are on, both satisfied by restored Colorwheel 1.3.3.
+- Added to lock/manifest as project `nowheel` CLIENT and
+  `research/candidate-trials/build_mod_registry.py` `DIRECT_FILES`. Lock and
+  manifest projects 555 → 562; registry CSVs 800 / 631 pack rows.
+
+### Build and verification
+
+- Fence: `.venv/bin/python tools/check.py --self-test` and
+  `.venv/bin/python tools/check.py` passed (Ruff, pins/checksums, CSV schemas,
+  Pakku metadata, unit tests).
+- Pair built with `tools/build-pakku.sh` (Pakku 1.5.0, Java 25) from
+  `/var/opencode-tmp/diorama-20261215/private` under `tools/heavy-jvm.py` into
+  `/var/opencode-tmp/w90-20261220/pair/`:
+  - `client.mrpack` 40,953,948 bytes, SHA-256
+    `2027cedde09d0138226c2b018d215951b0077001e8d97f23eaabd3338b642601`, 626
+    files (includes iris, colorwheel, iris_bonk, nowheel, EC2 shaders,
+    EuphoriaPatcher and `shaderpacks/ComplementaryReimagined_r5.10.1.zip`).
+  - `server.mrpack` 40,925,451 bytes, SHA-256
+    `cea5d7ed69de0e71c3f1633e58b4608a3678d41aa852a253e7d91229c74fce81`, 576
+    files (EC2 core/default events/shaders only; no client graphics mods).
+- Server ZIP built with `tools/build-server-zip.py --java` Java 21:
+  `/var/opencode-tmp/w90-20261220/server.zip`, 1,593,157,279 bytes, SHA-256
+  `db742a9351bf0ec99adf06ad8a64177b8ec3940333e9d17850458277b15c96f3`,
+  1,544 entries, 580 server mods.
+- Dedicated boot on a fresh extraction (`srv2`, Java 21, `-Xmx8G`,
+  `-XX:-UseBASE64Intrinsics`, ports 25600/24600):
+  `Done (144.017s)`, `save-all flush`, `stop`, all dimensions saved, exit 0
+  (`/var/opencode-tmp/w90-20261220/boot3.log`). Restart boot on `srv`
+  (ports 25599/24599): `Done (78.957s)`, all dimensions saved, exit 0
+  (`boot2.log`). No mod-dependency or mod-load errors. An earlier `srv` fresh
+  attempt hit the shared host's voicechat UDP port 24454 in use and the JVM
+  disappeared before the harness could stop it cleanly; the configs were moved
+  to private ports and both documented boots completed cleanly.
+- Local client construction on the agent machine (fresh directory, Xvfb
+  llvmpipe, Java 21, `-Xmx4096M`): reached title-screen resource reload and
+  atlas creation with no mod-load error screen; log shows Iris 1.8.14-beta.1,
+  Colorwheel 1.3.3 (`Is OIT supported: true`), Nowheel 2.1.1
+  (`Nowheel loaded`, `Nowheel Sable compat active`, `Overriden Entity Culling
+  whitelist`), Iris Bonk and Euphoria Patcher loaded; no Nowheel/Colorwheel/Iris
+  mixin errors in `/var/opencode-tmp/w90-20261220/client.log`. Screenshot
+  capture was skipped (PIL unavailable in the shell); a full local join was not
+  attempted (RAM-bound per W-88).
+
+### Unresolved
+
+- Shader-on rendering, Colorwheel/Nowheel FPS effect, and workstation play
+  remain W-03/W-07; no shader-on test was possible on llvmpipe GL 4.5.
+- Distribution gate stays blocked; restored Iris/Colorwheel/Nowheel are
+  Modrinth lock references (unmodified, no rehosting) and Complementary stays
+  W-37 reference-only.

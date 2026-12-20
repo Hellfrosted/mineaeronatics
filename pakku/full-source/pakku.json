@@ -2222,6 +2222,34 @@
     "better-biome-blend": {
       "side": "CLIENT",
       "update_strategy": "NONE"
+    },
+    "iris": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "colorwheel": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "complementary-reimagined": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "euphoria-patches": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "enhanced-celestials-2-shader-support": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irisbonk": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "nowheel": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
     }
   }
 }

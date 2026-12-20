@@ -25,8 +25,9 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   86 fps / p99.5 39 fps);
   [startup analysis](../research/archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17)
   drove the MoreCulling/QoL-trio removal (commit `7ce1d32`); frame pacing,
-  optional shaders (no shader mod currently shipped), terrain generation and
-  10–15-player load remain open under W-03.
+  optional shaders (Iris stack restored in W-91, off by default; no shader-on
+  measurement yet), terrain generation and 10–15-player load remain open under
+  W-03.
 - [x] **W-04 Workstation client A/B: remove MoreCulling 1.0.11** (client-only)
   — decided by user and removed in commit `7ce1d32`; no workstation A/B was run
   first, so post-removal startup/FPS measurement remains under W-07/W-49.
@@ -416,6 +417,24 @@ upstream items remain watch-only.
   Advisory/upstream watch only under the no-upstream-report decision; no
   local tag overrides yet. Evidence:
   [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
+- [x] **W-91 Restore pre-W-84 Iris shader stack and add Create: Nowheel (2026-12-20)**
+  — owner requests: restored Iris 1.8.14-beta.1 (CLIENT), Colorwheel 1.3.3
+  (CLIENT), Complementary Reimagined r5.10.1 (CLIENT reference-only,
+  disabled by default), Euphoria Patcher 1.11.7-r5.10.1 (CLIENT), Enhanced
+  Celestials 2: Shader Support 2.0.0.4 (BOTH) and Iris Bonk 0.1.5 (CLIENT)
+  from the pre-W-84 lock, replacing removed Luxium; added Create: Nowheel
+  2.1.1+1.21.1neoforge (Modrinth `c47YxuuI`/`3NKOvEei`, MIT, CLIENT, 86,568
+  bytes, SHA-512 `87e71aa5…`) as a direct add over the lock; its required
+  Create `[6.0.10,)`, EntityCulling `[1.11.2,)` and NeoForge `[21.1.219,)`
+  are satisfied. Lock/manifest projects 555 → 562; registry CSVs 800/631.
+  Rebuilt pair/ZIP: client MRPACK 626 files (40,953,948 bytes, SHA-256
+  `2027cedd…`), server MRPACK 576 files (40,925,451 bytes, SHA-256
+  `cea5d7ed…`), server ZIP 1,543 entries/580 mods (1,593,157,279 bytes,
+  SHA-256 `db742a93…`). Fresh `Done (144.017s)` and restart `Done
+  (78.957s)` clean boots, saved, exit 0; local client reached the title
+  screen with Nowheel/EntityCulling and Colorwheel initialized and no
+  mod-load error. Shader-on rendering/FPS remain W-03/W-07. Evidence:
+  [W-91 restore and Nowheel](../research/archive/dec-2026-audits.md#w91-iris-restore-and-nowheel-2026-12-20).
 - [x] **W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics
   Remastered (2026-12-20)** — owner directive during biosphere/atmosphere
   consolidation review: removed Project: Vibrant Journeys 1.21.1-7.0.9

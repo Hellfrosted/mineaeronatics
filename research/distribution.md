@@ -664,6 +664,16 @@ release because its NeoForge dependency metadata requires Sodium
 longer part of the pack; the shader stack remains absent pending an owner
 choice. The prior Luxium license notes remain historical provenance only.
 
+Update 2026-12-20 (W-91): the owner-directed restore returns the pre-W-84 Iris
+stack (Iris 1.8.14-beta.1, Colorwheel 1.3.3, Iris Bonk 0.1.5, Euphoria Patcher
+1.11.7-r5.10.1, Enhanced Celestials 2: Shader Support 2.0.0.4) as Modrinth lock
+projects and re-instates Complementary Reimagined r5.10.1 as a reference-only
+external download under its Complementary License Agreement 1.8 terms (W-37:
+unmodified, Modrinth system, credited, disabled by default, no upload). Create:
+Nowheel 2.1.1 (`c47YxuuI`, MIT) is a client-only Modrinth lock project. The
+distribution gate remains blocked; this note is provenance evidence, not a
+release clearance.
+
 
 ### W-86 Blooming Biosphere datapack (2026-12-20)
 
