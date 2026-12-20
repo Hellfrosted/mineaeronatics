@@ -1,16 +1,21 @@
-# Research and test evidence
+# Research reference data
 
-Dated evidence applies only to the inputs and conditions it names. Historical Packwiz commands describe retired builds; use the [build guide](../AGENTS.md) now. Paths under `run/` or `runs/` refer to local evidence, not files in a clone. Concepts live in [Learn](../AGENTS.md); this index is evidence only.
+Current reference data for pack work. Dated investigation records, receipts and change
+history live in Git history and the
+[open work issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order).
 
-- **Archives:** [Build receipts](../docs/release-snapshot.md), [snapshot records (Dec 15–17)](archive/snapshots-2026-12.md), [audits and investigations (Dec 15–17)](archive/dec-2026-audits.md) and [server-baseline evidence](../server-baseline/evidence/).
-- **Gameplay:** [Current priorities](../AGENTS.md), [Open work issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order), [Geology history](archive/nov-2026-receipts.md#w3-geology-and-tfmg-pin-history), [feature probes](archive/nov-2026-receipts.md#w3-automated-logistics-registration-probe-2026-11-17) and [playtest acceptance](archive/nov-2026-receipts.md#human-playtest-acceptance).
-- **Performance and transport:** [Fixed-region benchmark](archive/nov-2026-receipts.md#w2-fixed-window-c2me-benchmark-2026-11-17), [throughput follow-up](archive/nov-2026-receipts.md#w2-c2me-throughput-and-create-probe-2026-11-17), [GA2](archive/nov-2026-receipts.md#generator-accelerator-2-trial), [Tailcraft](archive/dec-2026-audits.md#tailcraft-isolated-test-2026-12-1516), [boot-time investigation](archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17), [chunkgen trial](archive/dec-2026-audits.md#controlled-chunk-generation-trial-c2me-vs-superchunk-vs-ga2-2026-12-16) and [W9 closeout](archive/nov-2026-receipts.md#w9-current-pack-voice-gate-2026-11-19).
-- **Power:** [Power generation balance framework](power-balance.md#power-generation-balance-framework) and [power-generation.csv](power-generation.csv) (every shaft/FE method with setup tiers, footprints, input/cost scores, and unlock era), [tech progression ordering audit](power-balance.md#tech-progression-ordering-audit-2026-12-13) (when each tier unlocks vs its intended era).
-- **Flight physics:** [Aeronautics/Sable thrust, push, and lever configs](aeronautics-physics.csv) (knob inventory with formulas and per-SU/top-speed metrics).
-- **Candidates:** [Decisions and source ledger](candidate-decisions.md). Canonical mod lists: [mod registry](mod-registry.csv) (every evaluated mod, grouped by function with add-ons under their main mod, `in_pack` mark) and [pack mods](pack-mods.csv) (current pack only) — regenerate with `python3 research/candidate-trials/build_mod_registry.py` from the repo root.
-- **Distribution:** [Release gate and rights evidence](../AGENTS.md).
-- **Layout (2026-12-14 consolidation):** the Pakku build pipeline moved from `research/w10-pakku-slice/` to top-level [`pakku/`](../pakku/full-source/pakku.json); zero-reference Nov-2026 receipts and the superseded reconsideration cluster were deleted (recoverable from git history). Dated Nov-2026 receipts were then merged verbatim into archive/nov-2026-receipts.md, distribution narratives into distribution.md, and promotion/upgrade records into promotions.md (2026-12-14).
-
-**Layout (2026-12-15 consolidation):** dated December audits merged into `archive/audits-2026-12.md`; candidate intake prompts, protocol, and trial receipts into `candidate-trials.md`; power generation, tech progression, and balance sweeps into `power-balance.md`; complexity analyzer source audit and upstream issue notes into `analysis/complexity-analyzer/README.md`; server-baseline evidence summaries into `server-baseline/evidence/README.md`; expanded distribution inventory into `distribution.md`; W9 Tailcraft and current-pack verification into `archive/nov-2026-receipts.md`. Old paths remain in git history.
-
-**Layout (2026-12-17 consolidation):** Dec 15–17 dated snapshot records merged verbatim into `archive/snapshots-2026-12.md`; audits and investigations (APT/server lag, Tailcraft tests, boot-time profile, chunkgen comparison/trial, config-key audit, MMT checks, mod issue audit, client log follow-ups) into `archive/dec-2026-audits.md`. Open work is tracked in [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order). Old paths remain in git history.
+- **Power:** [power-balance.md](power-balance.md) — power balance framework and scoring;
+  [power-generation.csv](power-generation.csv) — every shaft/FE generation method with
+  setup tiers, footprints, input/cost scores and unlock era.
+- **Flight physics:** [aeronautics-physics.csv](aeronautics-physics.csv) — Aeronautics/Sable
+  thrust, push and lever config knobs with formulas and per-SU/top-speed metrics.
+- **Mods:** [mod-registry.csv](mod-registry.csv) — every evaluated or shipped mod grouped by
+  function; [pack-mods.csv](pack-mods.csv) — current pack only. Regenerate with
+  `python3 research/candidate-trials/build_mod_registry.py` from the repo root.
+- **Candidates:** [candidate-decisions.md](candidate-decisions.md) — candidate intake ledger
+  with exact pins and dispositions; [candidate-trials.md](candidate-trials.md) — intake
+  protocol and limits.
+- **Config audit:** [analysis/config-audit/README.md](../analysis/config-audit/README.md) —
+  generated audit of every deliberate config setting.
+- **Paths:** `run/` and `runs/` paths in issues or git history are local to the agent
+  machine, not part of a clone.

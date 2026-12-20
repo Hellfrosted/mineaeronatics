@@ -6,4 +6,4 @@ This compatibility fixture uses [its own lock](mods.lock.json), not the full pac
 JAVA_HOME=/path/to/java-21 python3 server-baseline/install.py /path/to/new-empty-server
 ```
 
-Review and accept the EULA yourself. [Baseline evidence](evidence/) · [Full-pack receipts](../docs/release-snapshot.md)
+Review and accept the EULA yourself. [Baseline evidence](evidence/)
