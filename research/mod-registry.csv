@@ -64,12 +64,12 @@ Performance,,Alternate Current,alternate current,r0v8vy1s,modrinth,PCNyL6v4,SERV
 Performance,,Async Logger,asynclogger,zvNzKfGF,modrinth,z6QoWGKq,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,AsyncParticles,asyncparticles,c3onkd5k,modrinth,3Svh1w9H,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,BadOptimizations,badoptimizations,g96Z4WVZ,modrinth,h1nLwl3v,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
-Performance,,Better Biome Blend,better-biome-blend,Rs6c7WyL,modrinth,qmc1SklW,CLIENT,no,removed,0.1.4 boot: same modid as kept bbrb 1.5.2
-Performance,,Better Biome Reblend,bbrb,Xh8hkQmD,modrinth,HZlLCOct,BOTH,yes,in-pack,row 501; receipt in candidate-trials.md
+Performance,,Better Biome Blend,better-biome-blend,Rs6c7WyL,modrinth,qmc1SklW,CLIENT,yes,in-pack,row 502; receipt in candidate-trials.md
+Performance,,Better Biome Reblend,bbrb,Xh8hkQmD,modrinth,HZlLCOct,CLIENT,no,removed,user directive 2026-12-19: swap Better Biome Reblend for newer Better Biome Blend 1.4.1 (W-84)
 Performance,,CreateBetterFps,createbetterfps,,,TBdhHzHS,CLIENT,yes,in-pack,row 283
 Performance,,Cull Particles MultiLoader,cull-particles-multiloader,Z0uZlmbF,modrinth,4ilDItnE,CLIENT,no,hold,row 542
 Performance,,Distant Horizons,distant horizons,uCdwusMi,modrinth,9w34y8ai,BOTH,no,removed,user directive 2026-12-13: remove DH and addons
-Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials.md
+Performance,,Enhanced Celestials 2: Shader Support,enhanced celestials 2: shaders,6cEnKtmZ,modrinth,YySsQkKF,CLIENT,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
 Performance,,Fast Item Frames,fast-item-frames,FsoeTIV0,modrinth,gAkkWcSn,BOTH,yes,in-pack,row 558; receipt in candidate-trials.md
 Performance,,Fast Noise,zfastnoise,OnlVIpq5,modrinth,9vSFkDAr,BOTH,yes,in-pack,row 320; receipt in candidate-trials.md
 Performance,,Fast Paintings,fast-paintings,z3TzcquW,modrinth,jnHMGnty,BOTH,yes,in-pack,row 559; receipt in candidate-trials.md
@@ -84,7 +84,6 @@ Performance,,Graphene,graphene,rmZ2S4Yi,modrinth,tJWeR9F1,BOTH,no,removed,user d
 Performance,,Guard Villagers,guard-villagers,,,QsyeOCGv,BOTH,yes,in-pack,row 341
 Performance,,Immersive Optimization,immersive-optimization,vNZgQmjg,modrinth,8pYXaw9M,SERVER,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Integrated Patches,integrated-patches,Yysh5NsL,modrinth,6bRXkasN,BOTH,yes,in-pack,row 349; receipt in candidate-trials.md
-Performance,,Iris Bonk,irisbonk,28XrxART,modrinth,sWjNqN1x,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Iron's Sable compat,irons-spells-n-spellbooks-aeronautics,r8EE9HjB,modrinth,P1rXi95l,BOTH,no,removed,0.1.4 boot: RaycastBuilderMixin 0 targets combined
 Performance,,Krypton Reno,krypton-fnp,JkxWVYwU,modrinth,SUeOFygw,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Let Me Despawn,lmd,vE2FN5qn,modrinth,83U4ROV4,SERVER,yes,in-pack,row 372; receipt in candidate-trials.md
@@ -147,6 +146,7 @@ World Generation,,Integrated Stronghold,integrated-stronghold,KUJdfPQz,modrinth,
 World Generation,,Integrated Villages,integrated-villages,o1qh5qIF,modrinth,1UONxxCq,BOTH,yes,in-pack,row 352; receipt in candidate-trials.md
 World Generation,,It Takes a Pillage Continuation,it-takes-a-pillage-continuation,QOJOg1gE,modrinth,XhEvnngx,BOTH,yes,in-pack,row 356; receipt in candidate-trials.md
 World Generation,,Jaden's Nether Expansion,jadens-nether-expansion,v3UlehfS,modrinth,NactTrv2,BOTH,yes,in-pack,row 359; receipt in candidate-trials.md
+World Generation,,Lithosphere,lithosphere,iv9jp2k9,modrinth,U5WCfdKO,SERVER,yes,in-pack,"pack dependency/core pin (not a candidate row); direct add 2026-12-19 (swap for Tectonic, W-84)"
 World Generation,,mineaero-core,mineaero-core,,local,,BOTH,yes,in-pack,embedded JAR (export-pins.json); local source build
 World Generation,,Mythic Upgrades,mythic-upgrades,ERH7cFoy,modrinth,VBEYC2jr,BOTH,yes,in-pack,row 595; receipt in candidate-trials.md
 World Generation,,Nature's Spirit,nature's spirit,WBvnqHfV,modrinth,EQReaqUo,BOTH,no,removed,user directive 2026-12-13
@@ -256,10 +256,10 @@ Content,,Citadel,citadel,,,ZkgKf4xj,BOTH,yes,in-pack,row 262
 Content,,CleanCut,cleancut,,,6SKifXOp,CLIENT,yes,in-pack,row 263
 Content,,clientcrafting mod,clientcrafting mod,888790,curseforge,CF 7920161,CLIENT,no,trial-passed,row 465; receipt in candidate-trials.md
 Content,,Cloth Config v15 API,cloth-config,,,DhKPkWz2,BOTH,yes,in-pack,row 264
-Content,,Colorwheel,colorwheel,,,1FvEz2SV,CLIENT,yes,in-pack,row 266
+Content,,Colorwheel,colorwheel,,,lV874ox8,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
 Content,,Combat Roll,combat-roll,wGKYL7st,modrinth,FT7t1n1a,BOTH,yes,in-pack,row 516; receipt in candidate-trials.md
 Content,,Comforts,comforts,,,3kpPjcTc,BOTH,yes,in-pack,row 267
-Content,,Complementary Shaders,complementary-reimagined,,,oejeqDvb,CLIENT,yes,in-pack,row 185
+Content,,Complementary Shaders,complementary-reimagined,,,RKfUB9VC,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
 Content,,Concurrent Chunk Management Engine,c2me-neoforge,,,VACgDPOc,SERVER,yes,in-pack,row 268
 Content,,Configured,configured,457570,curseforge,CF 7276577,BOTH,yes,in-pack,row 269; receipt in candidate-trials.md
 Content,,Controlling,controlling,,,yq85FTYp,CLIENT,yes,in-pack,row 271
@@ -314,7 +314,7 @@ Content,,Enhanced Celestials 2: Default Lunar Events,enhanced-celestials-2-defau
 Content,,EntityCulling,entityculling,,,AtkoAcxJ,CLIENT,yes,in-pack,row 311
 Content,,Epic Fight,epic-fight,vu3NZ5Ma,modrinth,8HHhJt6i,BOTH,yes,in-pack,row 553; receipt in candidate-trials.md
 Content,,etched,etched,,,h6eJfwiW,BOTH,yes,in-pack,row 16
-Content,,Euphoria Patcher,euphoria-patches,915902,curseforge,HuPQnogf,CLIENT,yes,in-pack,row 314
+Content,,Euphoria Patcher,euphoria-patches,915902,curseforge,CF 9708040,CLIENT,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
 Content,,expandability-12.0.0.jar,expandability,824,curseforge,CF 5428824,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Exposure,exposure,,,tjX0GpFW,BOTH,yes,in-pack,row 317
 Content,,Extra Recipe,extra recipe,,,wBRCRiHK,,no,pending,row 660
@@ -349,7 +349,7 @@ Content,,Iceberg,iceberg,,,DNoLKINE,BOTH,yes,in-pack,row 343
 Content,,ImmediatelyFast,immediatelyfast,,,EJzmEPZV,CLIENT,yes,in-pack,row 344
 Content,,Immersive Armors,immersive-armors,eE2Db4YU,modrinth,h4723MW6,BOTH,yes,in-pack,row 565; receipt in candidate-trials.md
 Content,,Inventory Essentials,inventory-essentials,,,B2gBjJSj,BOTH,yes,in-pack,row 353
-Content,,Iris,iris,,,KduFYu4t,CLIENT,yes,in-pack,row 354
+Content,,Iris,iris,,,KduFYu4t,,no,removed,user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)
 Content,,Iron's Lib,irons-lib,9nfaJPtX,modrinth,UhUo5Pkj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Iron's Spells 'n Spellbooks,irons-spells-n-spellbooks,,,Gzh2DpBL,BOTH,yes,in-pack,row 196
 Content,,Ixeris,ixeris,,,wOoIT8ub,CLIENT,yes,in-pack,row 357
@@ -367,6 +367,7 @@ Content,,let-it-walk,let-it-walk,1780503,curseforge,CF 9540966,BOTH,no,trial-pas
 Content,,Linear Bearings Fix,linear-bearings-fix,xLxyRluH,modrinth,MQ6XuOMQ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Lithium,lithium,,,DDUrRVCA,BOTH,yes,in-pack,row 374
 Content,,Lithostitched,lithostitched,,,cZu4cHY3,SERVER,yes,in-pack,row 375
+Content,,Luxium: Let there be light,luxium,1463807,curseforge,CF 9978520,CLIENT,yes,in-pack,"direct add 2026-12-19 (user request, CLIENT-only); external pin"
 Content,,Map Atlases [Forge],map-atlases-forge,4hwXMFif,modrinth,ecuMnNO4,BOTH,no,trial-passed,row 586; receipt in candidate-trials.md
 Content,,maps3d_1.2.5-1.21.1-neoforge.jar,maps3d_1.2.5,89,curseforge,CF 10086089,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,mineaero-shipregistry-shim-1.0.0.jar,mineaero-shipregistry-shim,,local,,BOTH,no,removed,2026-12-14: dropped dangling shim pin (requires removed shipregistry)
@@ -425,7 +426,7 @@ Content,,srtg-1.0.2+1.21.1-neoforge.jar,srtg,,github,GH srtg/1.0.2+1.21.1,BOTH,y
 Content,,Stackable,stackable127,,,TBKpK48U,BOTH,yes,in-pack,row 653; receipt in candidate-trials.md
 Content,,Supplementaries,supplementaries,,,70UyzVwB,BOTH,yes,in-pack,row 436
 Content,,Tailcraft,tailcraft,,local,,BOTH,yes,in-pack,embedded JAR (export-pins.json); local source build
-Content,,Tectonic,tectonic,,,n4iyW7aB,SERVER,yes,in-pack,row 439
+Content,,Tectonic,tectonic,,,n4iyW7aB,,no,removed,user directive 2026-12-19: swap Tectonic for Lithosphere (W-84)
 Content,,thaumaturge,thaumaturge,1628024,curseforge,CF 9815157,BOTH,yes,in-pack,row 110; receipt in candidate-trials.md
 Content,,Thaumaturge Tech Compats (backlog),Thaumaturge Tech Compats (backlog),CF 1801758,modrinth,CF 10044504 / GH 1.21.1-1.0.9,BOTH,no,pending,row 650 (queue only)
 Content,,Thaumaturge Tweaks,thaumaturge tweaks,,github,GH v2.2.0-NeoForge-1.21.1,BOTH,yes,in-pack,row 659; receipt in candidate-trials.md

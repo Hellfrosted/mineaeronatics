@@ -634,3 +634,24 @@ Companion 1.6.0 from the pack's existing pins instead. Recorded here so any
 future release review keeps the Required Notice with the JAR and confirms
 CurseForge modpack reference rules; this note is provenance evidence, not a
 release clearance, and the distribution gate remains blocked.
+
+
+### W-84 swaps: Luxium, Lithosphere, Better Biome Blend (2026-12-19)
+
+Owner-directed swaps after the 2026-12-18 notes above: Tectonic 3.0.28 and the
+`config/tectonic.json` override are gone; Lithosphere 1.9 (`iv9jp2k9`,
+`U5WCfdKO`, 1,178,986 bytes, Modrinth label `LicenseRef-All-Rights-Reserved`)
+is referenced through Modrinth's existing system on both sides. Better Biome
+Reblend 1.5.2 is replaced by Better Biome Blend 1.21.1-1.4.1-neoforge
+(`Rs6c7WyL`, `qmc1SklW`, 80,512 bytes, Modrinth project label `Unlicense`, JAR
+metadata `LGPL` — mismatch to resolve before release). Iris 1.8.14,
+Complementary Reimagined r5.10.1, Iris Bonk, Euphoria Patcher, Enhanced
+Celestials 2: Shader Support and Colorwheel are removed; Luxium: Let there be
+light 2.8.6-pre-alpha (CurseForge project `1463807`, file `9978520`,
+9,074,701 bytes, SHA-512 `b1f70d4a…`) is a client-only CurseForge external
+reference whose bundled `LICENSE.txt` permits unmodified modpack inclusion with
+credit to Vinlanx and a link to an official project page, but forbids
+rehosting or modified redistribution. Any future CurseForge/Modrinth release
+must use each platform's own reference mechanism for Luxium and confirm its
+permission separately; this note is provenance evidence, not a release
+clearance, and the distribution gate remains blocked.

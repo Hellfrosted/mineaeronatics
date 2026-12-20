@@ -307,6 +307,25 @@ upstream items remain watch-only.
   25 DFC compiles each; client rendering/shader/vehicle-light behavior remains
   W-07. Evidence:
   [Lightworks add](../research/archive/dec-2026-audits.md#createlightworks-add-2026-12-18).
+- [x] **W-84 Terrain, biome-blend and graphics swaps (2026-12-19)** — owner
+  requests: swapped Tectonic 3.0.28 for Lithosphere 1.9 (`U5WCfdKO`, lock
+  SERVER / manifest BOTH, requires Lithostitched 1.8.1; removed
+  `overrides/config/tectonic.json`); swapped Better Biome Reblend 1.5.2 for
+  the newer Better Biome Blend 1.21.1-1.4.1-neoforge (`qmc1SklW`, CLIENT);
+  swapped Iris 1.8.14 + Complementary Reimagined r5.10.1 and their addons
+  (Iris Bonk, Euphoria Patcher, Enhanced Celestials 2: Shader Support,
+  Colorwheel) for Luxium: Let there be light 2.8.6-pre-alpha (CurseForge file
+  `9978520`, project `1463807`, 9,074,701 bytes, SHA-512 `b1f70d4a…`, CLIENT
+  external pin; custom license permits unmodified modpack inclusion with
+  credit; requires Sodium; explicitly incompatible with Iris). Lock projects
+  567 → 562; external refs 64 → 65. Registry CSVs 797 registry / 630 pack
+  rows. Rebuilt pair/ZIP: client MRPACK 626 files, server MRPACK 581 files,
+  server ZIP 585 mods/1,142 entries, SHA-256 `2ce9b6d6…`. Fresh
+  `Done (279.306s)` / restart `Done (239.711s)` clean boots (`exit 0`,
+  `stopping=yes`, `chunks_saved=yes`), 25 DFC compiles each, no
+  dependency/Lithosphere errors. Client rendering for Luxium and terrain
+  gameplay remain W-07. Evidence:
+  [W-84 swaps](../research/archive/dec-2026-audits.md#w84-swaps-2026-12-19).
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)

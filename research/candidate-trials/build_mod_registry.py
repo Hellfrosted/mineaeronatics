@@ -91,6 +91,11 @@ EXTERNAL_IDENTITY = {
         "create-lightworks",
         "1785136",
     ),
+    "luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar": (
+        "Luxium: Let there be light",
+        "luxium",
+        "1463807",
+    ),
     "planetary_expansion-1.0.5.2.jar": (
         "planetary_expansion-1.0.5.2.jar",
         "planetary_expansion",
@@ -178,7 +183,6 @@ REMOVED = {
     "pondererlib-1.21.1-neoforge-0.1.2-nofw.jar": "0.1.4: no longer downloadable at trialed bytes",
     "create_biotech-1.21.1-2.0.1.jar": "dependent of pondererlib-nofw unavailability",
     "dimensional_sable-1.1.0.jar": "0.1.4 boot: duplicate modid (bundled in Cosmonautics)",
-    "betterbiomeblend-neoforge-1.21.1-1.4.1.jar": "0.1.4 boot: same modid as kept bbrb 1.5.2",
     "moonlight-1.21.1-3.9.3-neoforge.jar": "0.1.4 promoted at locked 3.8.5 pin instead",
     "flywheel-neoforge-1.21.1-1.0.6.jar": "standalone JAR dropped: bundled inside Create (duplicate modid)",
     "spell_power-neoforge-1.6.0+1.21.1.jar": "dep variant dropped: keeper RFCD8Aio (row 622) promoted",
@@ -409,7 +413,9 @@ DIRECT_FILES = {  # filename -> detail (user-requested adds outside the 473 inde
     "reggadium-neoforge-1.21.1-1.3-beta.jar": "direct add 2026-12-18 (CLIENT-only trial)",
     "smart_bounds-1.1.0.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
     "moremousetweaks-neoforge-1.1.1+1.21.1.jar": "direct add 2026-12-18 (user request, CLIENT-only)",
+    "lithosphere-1.9.jar": "direct add 2026-12-19 (swap for Tectonic, W-84)",
     "createlightworks-neoforge-1.21.1-1.3.0.jar": "direct add 2026-12-18 (user request)",
+    "luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar": "direct add 2026-12-19 (user request, CLIENT-only)",
 }
 # Decisions-name -> canonical slug, for rows whose ledger name differs from the pack slug.
 SLUG_ALIAS = {
@@ -449,6 +455,14 @@ REMOVED_SLUG = {
     "forbidden-arcanus": REMOVED["forbidden_arcanus-2.6.1.jar"],
     "ender-storage": REMOVED["EnderStorage-1.21.1-2.13.0.191.jar"],
     "storagedrawers": REMOVED["StorageDrawers-neoforge-1.21.1-13.11.4.jar"],
+    "tectonic": "user directive 2026-12-19: swap Tectonic for Lithosphere (W-84)",
+    "bbrb": "user directive 2026-12-19: swap Better Biome Reblend for newer Better Biome Blend 1.4.1 (W-84)",
+    "iris": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "complementary-reimagined": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "irisbonk": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "euphoria-patches": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "enhanced celestials 2: shaders": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
+    "colorwheel": "user directive 2026-12-19: swap Iris + Complementary shaders for Luxium (W-84)",
 }
 
 

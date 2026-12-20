@@ -4393,3 +4393,107 @@ vehicle-lighting behavior remain for W-07.
   explicitly permits modpack and server use and its `Required Notice` is
   carried unmodified inside the JAR; CurseForge's own modpack reference rules
   still apply to any public release (see `research/distribution.md`).
+
+<a id="w84-swaps-2026-12-19"></a>
+## W-84 terrain, blend and graphics swaps (2026-12-19)
+
+Status: owner requested three swaps; applied as source changes, rebuilt pair/ZIP,
+and verified by fresh + restart dedicated boots. Client rendering/join behavior
+was not tested (W-07).
+
+### Changes
+
+- **Tectonic → Lithosphere:** removed Tectonic 3.0.28 (`lWDHr9jE`,
+  `n4iyW7aB`, MIT, lock `SERVER`) from `pakku.json`/`pakku-lock.json` and
+  removed the `overrides/config/tectonic.json` override and its
+  `overrides.sha256` line. Added Lithosphere 1.9 (`iv9jp2k9`, `U5WCfdKO`,
+  `lithosphere-1.9.jar`, 1,178,986 bytes, SHA-512
+  `7dc6b4d03091c63dcaf238948120236c72c67167516ae0148c31d371e7d8776c6e62da5e6e8549397b20f78c39f8a4f4c77057eecf4bf135c1bf8da574b0444a`,
+  SHA-1 `1197851f35c71bebf308afa6334ff2f523437d0c`, Modrinth release
+  2026-11-10, license `LicenseRef-All-Rights-Reserved`, lock side `SERVER`,
+  manifest side `BOTH` per the server-required convention). Its Modrinth
+  version declares required dependency Lithostitched `XaDC71GB`; pack keeps
+  Lithostitched 1.8.1 (`cZu4cHY3`). Staged JAR is
+  `run/candidate-intake/artifacts/lithosphere-1.9.jar`. The mod is a
+  multi-loader datapack wrapper (`mr_lithosphere` 1.9) that overrides
+  `minecraft:worldgen/noise_settings/overworld.json` and
+  `large_biomes.json` plus `lithosphere:*` density functions; its docs note
+  incompatibility with worldgen datapacks that also change vanilla
+  `noise_settings`. Terralith and the other kept biome/content mods load with
+  it; no Tectonic-dependent pin existed.
+- **Better Biome Reblend → Better Biome Blend:** removed Reblend 1.5.2
+  (`Xh8hkQmD`, `HZlLCOct`; 2025-04-05) and added the newer Better Biome Blend
+  1.21.1-1.4.1-neoforge (`Rs6c7WyL`, `qmc1SklW`,
+  `betterbiomeblend-neoforge-1.21.1-1.4.1.jar`, 80,512 bytes, SHA-512
+  `54e3a0d71fcc7daab447bec67726808694e08e8800efe7cd191cf1560dbcdcff06afff7aabf504dd14aa001d6c8f7aebc59313bd4ccdcd2c0276d6b64e009d98`,
+  SHA-1 `8b182828d9014a85aef975ccd2f3929d029f5585`, release 2026-07-08,
+  client-only with no required deps; jar metadata `license = "LGPL"`, Modrinth
+  decision row 502 labels `Unlicense` — record the mismatch for the rights
+  review). Staged at
+  `run/candidate-intake/artifacts/betterbiomeblend-neoforge-1.21.1-1.4.1.jar`.
+- **Iris + Complementary → Luxium:** owner confirmed the swap after being
+  shown that Luxium's page says "NOT COMPATIBLE WITH OCULUS AND IRIS". Removed
+  from lock/manifest: Iris 1.8.14-beta.1 (`YL57xq9U`), Complementary
+  Reimagined r5.10.1 (`HVnmMxH1`, SHADER), Iris Bonk 0.1.5 (`28XrxART`),
+  Euphoria Patcher 1.11.7 (`4H6sumDB`), Enhanced Celestials 2: Shader Support
+  2.0.0.4 (`6cEnKtmZ`, hard-requires Iris), and Colorwheel 1.3.3 (`BzHgFoGz`,
+  "Allows you to use Iris Shaders with Flywheel", hard-requires Iris). Added
+  Luxium: Let there be light `2.8.6-pre-alpha` (`luxium`, CurseForge project
+  `1463807`, file `9978520`, `luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar`,
+  9,074,701 bytes, SHA-512
+  `b1f70d4af4247146f484b872fc161127b7bcaf85fbe47f42bcc9e903c6f5508e348a312fe49adb5f97b8928fc55d364c01bb837ab1840b178cfac46e9fc3985b`,
+  SHA-1 `da08ef3a60b277e20faa5785b3d6fe617517500d`) as a CLIENT-side
+  external pin. It requires `neoforge [21.1.227,21.2)` (pack 21.1.266),
+  `minecraft [1.21.1]`, `sodium [0.8.13+mc1.21.1]` (pack 0.8.15+mc1.21.1).
+  JAR `LICENSE.txt` is a custom proprietary license permitting unmodified
+  modpack inclusion with credit to Vinlanx and an official project link;
+  staged at
+  `run/candidate-intake/artifacts/luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar`.
+  `README.md` and `licenses/OVERRIDE-NOTICES.md` updated (Tectonic override
+  notice removed; shader paragraph replaced).
+- Registry CSVs regenerated from the ledger: 797 registry rows, 630 pack rows
+  (635 → 630 = −1 terrain, −1 Reblend, −6 Iris stack, +1 Blend, +1 Luxium net).
+
+### Build and verification
+
+- Fence: `.venv/bin/python tools/check.py --self-test` and
+  `.venv/bin/python tools/check.py` passed (Ruff, pins/checksums, CSV schemas,
+  Pakku metadata, 70 unit tests).
+- Pair rebuilt with Pakku 1.5.0 / Java 25 under `tools/heavy-jvm.py`:
+  `client.mrpack` 38,770,476 bytes, SHA-256
+  `3b9430ca47853444580a96f154eb60c3212a0986530bbce1d2ecb4b7185ea080` (626 files);
+  `server.mrpack` 38,744,226 bytes, SHA-256
+  `8a3f9bd5abdad2c3450d3ea566ee5dea79def0c463622788cee77309df2ff287` (581 files).
+  Client contains `mods/lithosphere-1.9.jar`,
+  `mods/betterbiomeblend-neoforge-1.21.1-1.4.1.jar` and
+  `mods/luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar`; no
+  `tectonic`, `iris`, `complementary`, `colorwheel` or `euphoria` entries
+  remain on either side.
+- Server ZIP built with Java 21 under the same lock: 1,681,284,837 bytes,
+  SHA-256 `2ce9b6d6bedbf2f1cf245a2c59640c63742570e2933130f4f3d906d0441b4813`
+  (585 server mods, 1,142 entries; includes `mods/lithosphere-1.9.jar`).
+- Fresh extracted ZIP dedicated boot (Java 21, `-Xmx8G`, voicechat test copy
+  port 24459, server port 25599): `Done (279.306s)` at 03:27:14Z, Tailcraft
+  ready 03:27:22Z, `save-all flush` + `stop` after 20 s, exit 0, stopping=yes,
+  chunks_saved=yes at 03:27:50Z. Restart boot on the same directory:
+  `Done (239.711s)` at 03:33:52Z, exit 0, stopping=yes, chunks_saved=yes at
+  03:34:28Z. Both logs: Lithosphere 1.9 in the mod list, 25 density-function
+  compiles each, no missing/incompatible dependency or Lithosphere error; two
+  vanilla-style `Creating a MIN/MAX function between two non-overlapping inputs`
+  warnings reference `lithosphere:topography_final`/`river_mask` (data
+  warnings, no failure). Boot wall times were inflated by host contention
+  (another dedicated server process on the machine).
+- Receipts kept outside git at `/var/opencode-tmp/swap-20261220/`:
+  `receipt-build.md`, `receipt-zip.md`, `receipt-boot-fresh.md`,
+  `receipt-boot-restart.md`, `run/timeline-*.txt`, `run/server-*.out`.
+
+### Unresolved
+
+- Client join, Luxium rendering on the target laptop, and the absence of
+  Iris/Complementary were not tested; cluster under W-07.
+- Blooming Biosphere has no 1.21.1 NeoForge build (Modrinth 1.21.1 max is 1.1.6,
+  Fabric/Forge only; NeoForge files start at 1.21.5) — consolidation review
+  remains open.
+- Distribution gate stays blocked; Luxium is CurseForge-only and its license
+  permits unmodified modpack inclusion but no rehosting; Modrinth channel rules
+  would need separate clearance.

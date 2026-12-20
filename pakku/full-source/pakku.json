@@ -43,20 +43,12 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "irisbonk": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "item-descriptions": {
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "numismatics": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "euphoria-patches": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "farmers-delight": {
@@ -221,10 +213,6 @@
     },
     "cloth-config": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "colorwheel": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "comforts": {
@@ -399,10 +387,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "iris": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "irons-lib": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -539,10 +523,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "tectonic": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "titanium": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -553,10 +533,6 @@
     },
     "trashslot": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "complementary-reimagined": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "create-aeronautics-x-curios-api-compat": {
@@ -1139,10 +1115,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "enhanced-celestials-2-shader-support": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "equipment-compare": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1544,10 +1516,6 @@
       "update_strategy": "NONE"
     },
     "autochefs-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bbrb": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -2269,6 +2237,14 @@
     },
     "thief": {
       "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lithosphere": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "better-biome-blend": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     }
   }

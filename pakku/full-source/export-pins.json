@@ -767,6 +767,18 @@
         "sha512": "471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916"
       },
       "side": "BOTH"
+    },
+    {
+      "path": "mods/luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9978/520/luxium-neoforge-2.8.6-pre-alpha-1.21.1-fixfixfixfix.jar"
+      ],
+      "fileSize": 9074701,
+      "hashes": {
+        "sha1": "da08ef3a60b277e20faa5785b3d6fe617517500d",
+        "sha512": "b1f70d4af4247146f484b872fc161127b7bcaf85fbe47f42bcc9e903c6f5508e348a312fe49adb5f97b8928fc55d364c01bb837ab1840b178cfac46e9fc3985b"
+      },
+      "side": "CLIENT"
     }
   ],
   "embedded": {
