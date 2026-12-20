@@ -20,19 +20,38 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   not prove full progression.
 - [ ] **W-03 Measure frame pacing, optional shaders, new terrain generation and
   10–15-player load.** Current client baseline: 16 GB heap verified, 14 GB
-  stalls; [startup analysis](../research/archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17)
-  drove the MoreCulling/QoL-trio removal (commit `7ce1d32`); a current-HEAD
-  launch re-measure is still open under W-07/W-49.
+  stalls (W-06 now shows 8 GB is not viable: saturated heap with severe
+  periodic stalls; 16 GB is the practical minimum and F3 baseline on W-88 is
+  86 fps / p99.5 39 fps);
+  [startup analysis](../research/archive/dec-2026-audits.md#boot-time-investigation-startup-profile-decode-and-levers-2026-12-16-17)
+  drove the MoreCulling/QoL-trio removal (commit `7ce1d32`); frame pacing,
+  optional shaders (no shader mod currently shipped), terrain generation and
+  10–15-player load remain open under W-03.
 - [x] **W-04 Workstation client A/B: remove MoreCulling 1.0.11** (client-only)
   — decided by user and removed in commit `7ce1d32`; no workstation A/B was run
   first, so post-removal startup/FPS measurement remains under W-07/W-49.
-- [ ] **W-05 Workstation client A/B: `randomoptimization-common.toml`
-  `optimize_pack_lookup=false`** — owner decision 2026-12-18: include this A/B
-  in the next workstation smoke; keep both gameplay defaults
-  (`predictable_item_drops=true`, `fix_boat_fall_damage=true`).
-- [ ] **W-06 8 GB client heap verification** after the perf cuts and Diorama
-  removal; largest untested client target (`<=8 GB` heap, 16 GB currently the
-  verified minimum).
+- [x] **W-05 Workstation client A/B: `randomoptimization-common.toml`
+  `optimize_pack_lookup=false`** — completed 2026-12-20 on the W-88 fixed
+  client at 16 GB (`randomoptimization-common.toml` SHA-256 `3071fc7b…` base,
+  `a3fe9bef…` Arm B): Arm B ran cleanly in-world 6m52s with no crash/OOM/stall,
+  but total load+open-world was 284.97 s vs 286.07 s baseline (-0.38%, ~1 s
+  noise), menu→in-game 5.79 s slower, TMRV recipe dispatch 1.69 s faster, REMI
+  reload 1.17 s faster, F3 85 vs 86 fps (resolution differed: 2293x892 vs
+  3436x1393 in baseline, FPS comparison approximate). No measurable benefit;
+  keep default `optimize_pack_lookup=true` (gameplay defaults unchanged), no
+  pack change. Evidence:
+  [W-05/W-06 workstation results](../research/archive/dec-2026-audits.md#w05-w06-client-ab-heap-2026-12-20).
+- [x] **W-06 8 GB client heap verification** — completed 2026-12-20 on the
+  W-88 fixed client: at `-Xms/-Xmx8192m` (ZGC `InitialHeapSize=MaxHeapSize
+  8589934592`) it reached in-world in 6m17.3s wall and stayed 7m32.4s with no
+  OOM/crash/disconnect, but the 8 GB heap saturated (jcmd 7580–8192M/8192M;
+  F3 90–95%, Allocated 100%) with severe periodic render freezes/HUD 0–14 fps
+  through the first ~4 min and p99.5 1–2 fps at 6–7 min; total load +88 s
+  (+30.9%), menu→world 2.2x slower, TMRV recipes 3.9x, REMI reload 5.1x vs
+  16 GB. Technically joinable but **not viable for normal play**; keep **16 GB
+  as the practical client minimum** and do not lower heap for this pack.
+  Evidence:
+  [W-05/W-06 workstation results](../research/archive/dec-2026-audits.md#w05-w06-client-ab-heap-2026-12-20).
 - [x] **W-07 Client join/smoke retest on the current pair** — completed
   2026-12-20 on the W-88 fixed client MRPACK (SHA-256 `c52bd21e…`, 620
   effective client mod jars): fresh Prism instance on the Windows workstation
@@ -379,6 +398,23 @@ upstream items remain watch-only.
   "broken recipe" entries (`alchemists_flask`, `spellstained_runic_tablet`).
   Watch-only/advisory under the owner's no-upstream-report decision; revisit
   if a TMRV update or config override is desired. Evidence:
+  [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
+- [ ] **W-90 Client missing-tag-reference advisory warnings** — on the
+  2026-12-20 W-88 client smoke, LMFT/KubeJS logged non-fatal missing tag
+  references: `create_geology:metamorphic_rocks` (`minecraft:schist`),
+  `create_geology:alloy_temphighener` (`create_geology:titaniumongot` typo),
+  `create_geology:nitrogengases` (`nitrogendioxide`/`nitrogenoxide`),
+  `create_geology:building_blocks`/`c:building_blocks`
+  (`heavymineralsdust`), `c:genericstone`/`minecraft:genericstoneitem`
+  (`darkgneiss`, `deepgranite`, `deeplimestone`, `deepsandstone`),
+  `create_geology:iron_host` (`deepgranite`), `minecraft:undead`
+  (`valiant:spectralzombie`), `minecraft:entity_type/deflects_projectiles`
+  (`aero_additions:summoned_breeze`), and `idas:has_structure/*`
+  optional BYG/BoP biomes. Static JAR inspection confirms stale/typo IDs in
+  the pinned mod tags (e.g. Geology `titaniumongot`, `minecraft:schist`);
+  non-fatal but may leave some Geology blocks/fluids outside intended tags.
+  Advisory/upstream watch only under the no-upstream-report decision; no
+  local tag overrides yet. Evidence:
   [fixed-client LAN smoke](../research/archive/dec-2026-audits.md#w88-client-smoke-2026-12-20).
 - [x] **W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics
   Remastered (2026-12-20)** — owner directive during biosphere/atmosphere

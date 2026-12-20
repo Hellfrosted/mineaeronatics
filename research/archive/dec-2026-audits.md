@@ -4950,3 +4950,66 @@ failed pre-load and all pack edits were reverted. Pack remains Sable 2.0.6
   then retry the Sable/Veil update and re-run fresh/restart boots + client
   smoke.
 
+<a id="w05-w06-client-ab-heap-2026-12-20"></a>
+## Workstation client W-05 A/B and W-06 8 GB heap results (2026-12-20)
+
+Status: **W-05 completed — keep `optimize_pack_lookup=true` (no measurable
+benefit from false); W-06 completed — 8 GB is technically joinable but not
+viable for normal play; keep 16 GB as the client minimum.** Both runs used the
+W-88 fixed Prism instance `mineaeronatics-ws-20261220` (620 effective jars,
+Temurin Java 21.0.13.1, `-XX:+UseZGC -XX:+AlwaysPreTouch
+-XX:+UseStringDeduplication -XX:-UseBASE64Intrinsics`) on Windows workstation
+`DSKT-Quang` (Ryzen 5 5600X, RTX 4070, 31.93 GiB RAM) against Debian LAN server
+`192.168.0.71:25565`; local timestamps are Pacific (-08:00) on 2026-12-19.
+
+### W-05 RandomOptimization A/B (16 GB)
+
+- Original `minecraft/config/randomoptimization-common.toml` (583 bytes,
+  SHA-256 `3071fc7bc6922059ffb26691f19537e82c74122b654901511066d815aa824594`)
+  had `optimize_pack_lookup=true`, `predictable_item_drops=true`,
+  `fix_boat_fall_damage=true` (unchanged gameplay defaults). Arm B changed
+  only `optimize_pack_lookup = false` (SHA-256 `a3fe9bef…`) and was launched
+  23:20:44.010; javaw PID 39304 had `-Xms16384m -Xmx16384m` and `jcmd
+  VM.flags` confirmed ZGC/16 GiB/`UseBASE64Intrinsics=false`. It reached
+  in-world 23:25:33.138 (wall 289.13 s), stayed 6m52s, and closed gracefully
+  with no crash/OOM/stall; `jcmd` ZHeap used 11,190M/16,384M settled.
+- Comparison against Arm A (W-88 baseline, default true): total load+open
+  world 284.971 s vs 286.069 s (-1.098 s / -0.38%, noise); menu→in-game
+  28.312 s vs 22.521 s (+5.791 s slower); "Game took to start" -6.889 s;
+  TMRV `registerRecipes` 7,213 ms vs 8,900 ms (-1.69 s); REMI reload
+  19.597 s vs 20.765 s (-1.17 s); in-world→EMI finished 45.267 s vs 46.427 s;
+  F3 85 fps (p50=112/p98=48/p99.5=39, GPU 21%, Mem 71% 11736/16384MB) vs
+  baseline 86 fps (FPS approximate: Arm B window 2293x892 vs baseline F3
+  display 3436x1393). No win and no material regression; keep default true.
+- Artifacts: `/var/opencode-tmp/ws-20261220/uploads/w05-*` (19 files:
+  `w05-latest.log` 1,792,628 bytes SHA-256 `646e42d8…`, `w05-report.txt`,
+  `w05-randomoptimization-common.toml`, `w05-instance.cfg`, `w05-options.txt`,
+  `w05-f3.png`, `w05-settled.png`, jcmd/process/timeline/debug logs).
+
+### W-06 8 GB client heap (default config)
+
+- Restored original `randomoptimization-common.toml` (same SHA-256
+  `3071fc7b…`) and set `MinMemAlloc=8192`/`MaxMemAlloc=8192`; `jcmd` on javaw
+  PID 20456 confirmed `InitialHeapSize=MaxHeapSize 8589934592`, ZGC,
+  `UseBASE64Intrinsics=false`. Launch 23:34:04.129 → in-world 23:40:21.414
+  (wall 377.285 s / 6m17.3s; ModernFix total 372.951 s); no mod-load error,
+  crash, OOM/OOM-kill, heapdump, or disconnect; dwell 7m32.4s, graceful
+  Alt+F4, all processes gone.
+- However heap saturated: `jcmd` ZHeap used 8192M/8192M at join and settled
+  5m43, 7836M at 7m06, 7580M late; F3 showed Mem 90–95% (7416–7850/8192MB),
+  Allocated 100%, allocation rate dropping to 000MB/s. Post-join TMRV/REMI
+  work was 3.8–5.1x slower: `registerRecipes` 28,165 ms (+20.95 s),
+  `onRuntimeAvailable` 2,654 ms, REMI reload 99.778 s (vs 19.597 s), in-world
+  to EMI finished 172.851 s (2m52.9s vs 45.267 s). Window probes showed HUD 0,
+  14, 0, 4, 0 fps through the first ~4 min and 9 fps at 5m42 settled; F3 at
+  6m03 showed 1 fps / HUD 0 / p99.5 2 fps; at 7m06 81 fps / HUD 27 / p99.5
+  1 fps. Non-fatal Sable UDP reset 23:44:30 and RightClickHarvest hello
+  timeout 23:44:35 were collateral symptoms. Verdict: technically joins but
+  not smoothly playable at 8 GB; 16 GB remains the practical minimum.
+- Artifacts: `/var/opencode-tmp/ws-20261220/uploads/w06-*` (28 files:
+  `w06-latest.log` 1,797,445 bytes, `w06-report.txt`, `w06-instance.cfg`
+  8192 variant, `w06-f3.png`, `w06-f3-2347-81fps-p99.5-1fps.png`,
+  `w06-settled.png`, probes, jcmd/process/timeline/debug logs). Instance and
+  config were restored to the known-good 16 GB/original-config state and
+  verified by hash.
+
