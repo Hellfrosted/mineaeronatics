@@ -1,0 +1,54 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics missing tag reference fixes"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "c",
+        "path": "^tags/item/building_blocks\\.json$"
+      },
+      {
+        "namespace": "c",
+        "path": "^tags/item/genericstone\\.json$"
+      },
+      {
+        "namespace": "create_geology",
+        "path": "^tags/block/iron_host\\.json$"
+      },
+      {
+        "namespace": "create_geology",
+        "path": "^tags/item/alloy_temphighener\\.json$"
+      },
+      {
+        "namespace": "create_geology",
+        "path": "^tags/item/building_blocks\\.json$"
+      },
+      {
+        "namespace": "create_geology",
+        "path": "^tags/item/metamorphic_rocks\\.json$"
+      },
+      {
+        "namespace": "create_geology",
+        "path": "^tags/item/nitrogengases\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^tags/worldgen/biome/has_structure/(bopmohogany_biomes|bopredwood_biomes|byg_redwood_biomes|bygmohogany_biomes)\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^tags/damage_type/entity_type/deflects_projectiles\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^tags/entity_type/undead\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^tags/item/genericstoneitem\\.json$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:deepslate",
+    "create_geology:schist",
+    "create_geology:gneiss",
+    "create_geology:slate",
+    "create_geology:shale",
+    "create_geology:mountainousandesite",
+    "minecraft:basalt"
+  ]
+}
