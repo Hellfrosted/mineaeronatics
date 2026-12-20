@@ -6,13 +6,15 @@ done, tick it and record the dated evidence link or receipt path next to it.
 Dated research records are evidence only, not work queues; link them here.
 
 Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
-2026-12-18.
+2026-12-19.
 
 ## P0 — owner / workstation decisions and playtests
 
-- [x] **W-01 Two-player flight, docking and reconnect playtest** on the current
+- [ ] **W-01 Two-player flight, docking and reconnect playtest** on the current
   pair using the [playtest checklist](../research/archive/nov-2026-receipts.md#human-playtest-acceptance).
   Local rendered joins and command-driven motion are not human flight tests.
+  No completed two-player flight/docking/reconnect session receipt exists;
+  earlier LAN joins and command-driven probes do not satisfy this.
 - [ ] **W-02 Survival progression test** with the [exact-JAR Geology alias trial](../research/archive/nov-2026-receipts.md#recipe-defect-and-isolated-mitigation).
   Stock Geology 6.0.2 skips 75 uppercase recipe paths; four restored actions do
   not prove full progression.
@@ -36,8 +38,10 @@ Status legend: `[ ]` open, `[x]` done (evidence recorded). Last updated:
   train/perf cuts, mod additions, train-consolidation client smoke follow-ups).
   Owner confirmation 2026-12-18: keep `side-overrides/client/options.txt` `guiScale:3` (include for clients);
   verify it actually applies on the next client launch.
-- [x] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
-  server; auth never completed in the 16 GB LAN session.
+- [ ] **W-08 Simple Voice Chat `UDP 24454`**: expose/verify on the LAN test
+  server; auth never completed in the 16 GB LAN session. Isolated test boots
+  used port 24455 because the host `amp` server holds UDP 24454; LAN UDP 24454
+  exposure and real client auth verification are still pending.
 - [ ] **W-09 F3 FPS / frame timing** on the workstation (blocked by Windows UAC
   in the last session).
 - [x] **W-10 macOS client test** for GLA 1.2.0 and Slipstream 0.2.0 —
@@ -326,6 +330,12 @@ upstream items remain watch-only.
   dependency/Lithosphere errors. Client rendering for Luxium and terrain
   gameplay remain W-07. Evidence:
   [W-84 swaps](../research/archive/dec-2026-audits.md#w84-swaps-2026-12-19).
+- [x] **W-85 Add More Mouse Tweaks 1.1.1 client-side** — owner request
+  2026-12-18: added Modrinth lock project `moremousetweaks` (`S8drsznD`,
+  version `vsHdE5kj`, `moremousetweaks-neoforge-1.1.1+1.21.1.jar`, 115,255
+  bytes, SHA-512 `5050c02c…`) as a **CLIENT-only** mod; registry CSVs updated.
+  Included in the W-83/W-84 rebuilt pair/ZIP archives; client mouse behavior
+  remains W-07. Evidence: commit `1ba1145`.
 - [ ] **W-82 EveryCompat 2.11.64 parallel mod-construction CME under host contention** — one W-80 restart boot failed during mod construction with `java.util.ConcurrentModificationException` in `EveryCompat.forAllModules` while another dedicated-server boot ran concurrently; immediate retry on the same server directory passed cleanly (`Done (29.667s)`). No config link confirmed; reproduce on an idle host before filing upstream. Evidence: [W-80 config audit fixes](../research/archive/dec-2026-audits.md#config-audit-fixes-2026-12-18).
 
 ## P3 — distribution / release gate (blocked)
