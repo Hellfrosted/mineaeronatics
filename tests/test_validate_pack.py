@@ -106,6 +106,19 @@ class ValidatePackTest(unittest.TestCase):
                                side_dir=source / 'side-overrides')
         self.assertEqual([], errors)
 
+    def test_maps_tag_fixes_reference_to_openloader_pack_path(self):
+        source = self.fixture()
+        target = source / 'overrides/openloader/minea-tag-fixes/data/a.json'
+        target.parent.mkdir(parents=True)
+        target.write_text('{}\n')
+        checksum = source / 'overrides.sha256'
+        digest = hashlib.sha256(b'{}\n').hexdigest()
+        checksum.write_text(checksum.read_text()
+            + f'{digest}  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/a.json\n')
+        errors = pack.validate(source, overrides_dir=source / 'overrides',
+                               side_dir=source / 'side-overrides')
+        self.assertEqual([], errors)
+
     def test_rejects_checksummed_defaultconfig_without_tracked_file(self):
         source = self.fixture()
         defaults = source / 'defaultconfigs'

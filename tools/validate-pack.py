@@ -92,6 +92,10 @@ def tracked_override_target(path):
             "overrides/openloader/minea-sable-fixes/",
             ".pakku/overrides/config/openloader/packs/minea-sable-fixes/",
         ),
+        (
+            "overrides/openloader/minea-tag-fixes/",
+            ".pakku/overrides/config/openloader/packs/minea-tag-fixes/",
+        ),
     ):
         if path.startswith(prefix):
             return target + path[len(prefix) :]

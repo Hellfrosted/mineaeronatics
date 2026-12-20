@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "create_geology:mountainousandesite",
+    "minecraft:andesite",
+    "minecraft:granite"
+  ]
+}
