@@ -433,8 +433,14 @@ upstream items remain watch-only.
   SHA-256 `db742a93…`). Fresh `Done (144.017s)` and restart `Done
   (78.957s)` clean boots, saved, exit 0; local client reached the title
   screen with Nowheel/EntityCulling and Colorwheel initialized and no
-  mod-load error. Shader-on rendering/FPS remain W-03/W-07. Evidence:
-  [W-91 restore and Nowheel](../research/archive/dec-2026-audits.md#w91-iris-restore-and-nowheel-2026-12-20).
+  mod-load error. Conflict check vs CreateBetterFps/Smart Bounds/EntityCulling:
+  no hard mixin conflicts; workstation LAN shader-off run on `DSKT-Quang`
+  joined over LAN with all four loaded and stayed in-world ~7 min, F3 73–88
+  fps, no crash or mixin apply failures, clean stop. Shader-on rendering,
+  placed-Create-machine culling and FPS measurement remain W-03/W-07.
+  Evidence:
+  [W-91 restore and Nowheel](../research/archive/dec-2026-audits.md#w91-iris-restore-and-nowheel-2026-12-20),
+  [Nowheel conflict check](../research/archive/dec-2026-audits.md#nowheel-conflict-check-2026-12-20).
 - [x] **W-85 Remove Vibrant Journeys, AmbientSounds and Sound Physics
   Remastered (2026-12-20)** — owner directive during biosphere/atmosphere
   consolidation review: removed Project: Vibrant Journeys 1.21.1-7.0.9

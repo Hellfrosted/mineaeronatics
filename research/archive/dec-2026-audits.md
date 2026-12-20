@@ -5366,11 +5366,48 @@ Details:
   Colorwheel 1.3.3 with no mod-load error and no mixin apply failures for
   these mods; log lines `Nowheel loaded`, `Nowheel Sable compat active`,
   `Overriden Entity Culling whitelist`, `Is OIT supported: true`.
-- In-world verification: a fresh Prism instance
-  `mineaeronatics-ws-20261220-w91` was imported on `DSKT-Quang` from the W-91
-  client MRPACK (SHA-256 `2027cedd…`, 626 jars, Java 21.0.13.1, 16 GB heap,
-  `UseBASE64Intrinsics = false` verified) and the LAN ports 8765/25565 were
-  reachable, but the Debian `heavy-jvm` lock was held by another lane's
-  dedicated server (`/var/opencode-tmp/luxium-20261220/run2/`, pid 2704743),
-  which also listened on 25565. Per the runtime gate no second server was
-  booted; the in-world join and shader-on check remain pending.
+- In-world workstation LAN run (shaders off) — PASS, 2026-12-20: after the
+  other lane released the runtime lock, the W-91 server (`srv2`, fresh W-91
+  world, `online-mode=false`, `white-list=false`, ports 25565/24599) was run
+  under `heavy-jvm` and a fresh Prism instance
+  `mineaeronatics-ws-20261220-w91` on `DSKT-Quang` (imported from the W-91
+  client MRPACK, SHA-256 `2027cedd…`, 626 jars, Temurin Java 21.0.13.1,
+  `-Xms16384M -Xmx16384M`, `UseBASE64Intrinsics = false` verified, RTX 4070 /
+  OpenGL 4.6.0) joined over LAN `192.168.0.71:25565`.
+  - Timeline: launch 02:59:02, client connect 03:05:42, in-world from
+    03:06:04, close request 03:13:06 (`Stopping!` 03:13:06.166); 6m52s–7m02s
+    in-world. Server: `Crunchmybeloved [/192.168.0.209] logged in`, Sable
+    UDP authentication complete, `lost connection: Disconnected` 03:13:08,
+    clean stop 03:17:53 exit 0 with all dimensions saved.
+  - Mods loaded: Nowheel 2.1.1 (`Nowheel loaded`, `Nowheel Sable compat
+    active`, `Overriden Entity Culling whitelist`), EntityCulling 1.12.3
+    (`Shutting down culling task!`, F3 `[Culling]` active: Ticked Entities 2
+    Skipped 210→293), Smart Bounds 1.1.0 (config factory, no errors),
+    CreateBetterFps 1.1.6 (only benign refmap warning), Colorwheel 1.3.3
+    (`Is OIT supported: true`), Iris 1.8.14-beta.1 (`Shaders are disabled
+    because no valid shaderpack is selected`, pipeline created for overworld),
+    Flywheel 1.0.6.
+  - No fatal errors, no mixin apply failures, no crash report and no hs_err
+    files. Known noise only: Mixin Helper audit reflection errors (752 lines
+    at startup, pre-existing), 17 `GL_INVALID_VALUE Invalid texture format`
+    GlDebug lines during resource reload before join (none after join), 5
+    ModernFix wrong-thread layer warnings (Magic Mirror/Tombstone), Vista's
+    Iris visual-issues note, and benign missing-refmap warnings.
+  - For shaders-off, Flywheel logged expected fallback `Flywheel backend fell
+    back from 'colorwheel:indirect' to 'flywheel:indirect'` three times
+    (Colorwheel backends are only supported with a shaderpack); that keeps
+    Nowheel's indirect-path code active via `flywheel:indirect`. No error
+    mentioned Nowheel/Smart Bounds/CreateBetterFps/EntityCulling/Flywheel
+    culling failures.
+  - F3 at 03:07:25: 73 fps (T: 120 vsync, GPU 20%), Mem 70%
+    11472/16384 MB, Culling last pass 0.66ms/0.38ms; at 03:11:30: 88 fps
+    (GPU 26%), Mem 57% 9386/16384 MB, Ticked Entities Skipped 293.
+  - Player spawned in `skylands:floating_golden_islands` at
+    (-2500, 40700000, 10500), so no Create block entities were nearby
+    (`Rendered Block Entities: 0 Skipped: 0`); an in-world test with placed
+    Create machines and a shader-on (Complementary r5.10.1) run remain
+    pending under W-03/W-07. Client evidence saved on `DSKT-Quang` under
+    `C:\Users\nguco\.t3\scratch\2026-12-20-act-as-the-test-sub-6e421b50`
+    (`shaders_off_latest.log` 2,671,433 bytes, PrismLauncher log, three
+    in-world/F3 PNGs); server log
+    `/var/opencode-tmp/w90-20261220/server-ws.log`.
