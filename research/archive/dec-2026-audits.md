@@ -5123,3 +5123,83 @@ activate buttons; keyboard Tab/Enter used where possible).
   `w42gui-invalid-address-form.png`, `w42gui-failure-serverlist*.png`,
   timings/process-check/addresses files).
 
+
+## CreateBetterFps vs Colorwheel source review and pack overlap (2026-12-20)
+
+Read-only source review for candidate rows 173 (`create-better-fps`, installed)
+and 176 (`colorwheel`, removed W-84). No runtime test, no pack change; the
+current pack ships no shader mod (W-03/W-84), so Colorwheel would be inert.
+Inputs: `MoePus/CreateBetterFPS` 1.21.1 branch `ebceb28` plus pinned jar
+`createbetterfps-1.21.1-1.1.6.jar` (`Ky9tEdcm`); `djefrey/Colorwheel` master
+`ce88ac6` (1.3.3) plus historical trial jar
+`colorwheel-neoforge-1.3.2+mc1.21.1.jar`; pinned `create-1.21.1-6.0.10.jar`
+(bundles Flywheel 1.0.6 and Ponder 1.0.82 per `META-INF/jarjar/metadata.json`);
+pinned `flerovium-...-1.2.1-all.jar`, `sodium 0.8.15`, `immediatelyfast 1.6.15`,
+`obe 1.2.16-patch.1`, `smart_bounds 1.1.0`, `entityculling 1.12.3`,
+`badoptimizations 3.0.1`, `GPUBooster 1.3.2`, `AsyncParticles 21.1.4.14`,
+`vista 6.1.0`. Bytecode scan covered 326 of 555 lock jars present in
+`run/candidate-intake/artifacts/` plus the rendering/perf jars downloaded and
+inspected above; 229 missing lock jars were not scanned, so the peer list is
+complete for inspected mods only.
+
+### What each mod actually does
+
+| | CreateBetterFps 1.1.6 | Colorwheel 1.3.3 |
+| --- | --- | --- |
+| Layer | Create's catnip `SuperByteBuffer` CPU vertex path (Create BERs, contraptions, schematics/blueprint, Ponder, hat/armor overlays; 86 Create classes reference `SuperByteBuffer`) | Flywheel 1.0 backend for kinetic block-entity visuals + Iris shader pipeline (Colorwheel 1.3.2: 228 classes, 53 GLSL files) |
+| Mixin/entry targets | 3 catnip mixins (`ShadedBlockSbbBuilder`, `SuperBufferFactory`, `SuperByteBufferBuilder`) swap in `SodiumByteBuffer implements SuperByteBuffer` | Registers `colorwheel:instancing` and `colorwheel:indirect` backends; extends Iris programs/SSBO/OIT/shadow/blend, adds shaderpack GLSL programs (fallback mode when pack lacks them) |
+| Dependencies | `sodium` required `[0.8.14-beta.1,)`; `iris` optional `[1.8.8,)` (Modrinth text says Iris needed for 1.21.1) | `iris` required `[1.8.0,)`; `flywheel` optional; `sable` optional; `irisflw` (Iris Flywheel Compat) declared incompatible |
+| Mechanism | Replays the quad template with Sodium `VertexBufferWriter`/`VertexFormatRegistry`/`NormI8`/`MatrixHelper`; writes native or Iris TERRAIN/ENTITY vertex formats; per-quad backface culling (perspective only), diffuse/light caching, fast math | Replaces Flywheel's draw managers with Iris-aware instancing/indirect pipelines; indirect adds GPU culling (+30% claim in instance-heavy scenes); patches Iris for Flywheel geometry |
+| Sodium use | Built on Sodium API | Zero `sodium`/`embeddium` references in 1.3.2 jar |
+| Active when | Always (Sodium present); largest gain when Flywheel backends are off, i.e. Iris shaderpack on without Colorwheel | Only when an Iris shaderpack is active and supported (or fallback); inert with no shaderpack |
+
+**Verdict: not the same thing.** They optimize different render stacks that
+only meet at Iris vertex-format/Iris pipeline knowledge. Stock Flywheel 1.0.6
+marks `flywheel:instancing`/`flywheel:indirect` unsupported when
+`ShadersModHelper.isShaderPackInUse()`; with Iris on and no Colorwheel, Create
+falls back to its catnip `SuperByteBuffer` renderers, which is exactly what
+CreateBetterFps accelerates. With Colorwheel installed, Flywheel (63 Create
+`Visual` classes: belts, arms, shafts, gears, water wheels, trains, contraptions)
+stays on through Colorwheel, so CreateBetterFps only covers the remaining
+catnip paths. They are complementary and coexisted in earlier trial clients
+(`run/gm/2026-12-13-promote-473/client-test/mods/` has both 1.1.5 and 1.3.2).
+
+### What else in the pack does similar work
+
+Same mechanism or target as CreateBetterFps:
+
+- **Flerovium 1.2.1** (installed, same author MoePus): sibling mod, same
+  technique — rewrites entity, item, block-breaking decal and particle rendering
+  through Sodium `VertexBufferWriter` into vanilla/Iris vertex formats with
+  fast math, backface culling and light caching. Different targets, zero
+  overlap with `SuperByteBuffer`.
+- **Sodium 0.8.15**: the base API/pipeline CreateBetterFps plugs into; not a
+  duplicate.
+- **ImmediatelyFast 1.6.15**: same family of vertex-submission batching for
+  immediate mode (HUD, text, signs, maps, item buffers); no Sodium API, has
+  Iris compat. CreateBetterFps's own page recommends it.
+- **OBE 1.2.16**: also speeds block-entity rendering, but by caching/baking
+  static BE renders rather than optimizing vertex writes; its Sodium reference
+  is only the config screen.
+- **Create Smart Bounds 1.1.0**: same Create BER cost target, culling side —
+  shrinks Create BE render bounds/caching (arms, belts, chain conveyors, factory
+  panels, PSI/deployers, rollers, frog ports).
+- **EntityCulling 1.12.3**: async path-traced visibility culling of entities and
+  block entities; removes work instead of speeding vertex writes.
+- Adjacent but not the same: **GPUBooster 1.3.2** (vanilla `BufferBuilder` DSA
+  upload, matrix math, SIMD frustum culling), **AsyncParticles 21.1.4.14** (GPU
+  particle vertices), **BadOptimizations 3.0.1** (mostly non-rendering),
+  **ModernFix/Lithium/FerriteCore/Saturn/C2ME** (memory/tick/chunk work).
+
+Same role as Colorwheel:
+
+- **Nothing in the current pack.** No Iris/Luxium/Oculus, no shaderpack, no
+  Iris Flywheel Compat (explicitly incompatible with Colorwheel, not shipped).
+  Luxium and Iris were removed in W-84/W-88, Enhanced Celestials 2 Shader
+  Support in W-84. Flywheel itself is bundled inside `create-1.21.1-6.0.10.jar`.
+- Vista 6.1.0 is a content mod (TVs, mirrors, projectors) that Colorwheel only
+  carries compat code for; it does not replace Flywheel or Iris.
+
+**Not verified here:** no in-game FPS A/B, no boot with Iris/Colorwheel, and no
+check of CreateBetterFps 1.1.6 against the current Sodium 0.8.15 beyond reading
+its version range.

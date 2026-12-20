@@ -170,10 +170,10 @@ create-continuum-vanilla-backport-integration,user direct link,https://www.curse
 vanilla-backport-extras,user direct link,https://www.curseforge.com/minecraft/mc-mods/vanilla-backport-extras,,pending,,,,pending
 backported-spells-irons-spells-x-vanilla-backport,user direct link,https://www.curseforge.com/minecraft/mc-mods/backported-spells-irons-spells-x-vanilla-backport,,pending,,,,pending
 create-aeronautics-tournament,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-tournament,Heavy evaluation before inclusion,pending,,,,pending
-create-better-fps,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-better-fps,Source review and test,pending,,,,pending
+create-better-fps,user direct link,https://www.curseforge.com/minecraft/mc-mods/create-better-fps,Source review and test,pending,,,,source review 2026-12-20: catnip SuperByteBuffer path; Flerovium sibling; see research/archive/dec-2026-audits.md#createbetterfps-vs-colorwheel-source-review-and-pack-overlap-2026-12-20; runtime A/B pending
 flerovium,user direct link,https://www.curseforge.com/minecraft/mc-mods/flerovium,Source review and test,pending,,,,pending
 immediatelyfast,user direct link,https://www.curseforge.com/minecraft/mc-mods/immediatelyfast,Source review and test,pending,,,,pending
-colorwheel,user direct link,https://www.curseforge.com/minecraft/mc-mods/colorwheel,Consider addons,pending,,,,pending
+colorwheel,user direct link,https://www.curseforge.com/minecraft/mc-mods/colorwheel,Consider addons,pending,,,,source review 2026-12-20: Flywheel/Iris backend; no current pack peer; inert without shaderpack; see research/archive/dec-2026-audits.md#createbetterfps-vs-colorwheel-source-review-and-pack-overlap-2026-12-20
 notenoughrecipebook,user direct link,https://www.curseforge.com/minecraft/mc-mods/notenoughrecipebook,,pending,,,,pending
 tmrv,user direct link,https://modrinth.com/mod/tmrv,EMI; no JEI,Exact client recipe-viewer bridge; version metadata declares JEI incompatible,0.9.0+mc.21.1,https://modrinth.com/project/tmrv/version/pEhG9g9P,2026-06-28T20:48:09.478880Z,existing inclusion confirmed; JEI/TMRV coexistence requires runtime test
 emi-recipe-sharing,user direct link,https://www.curseforge.com/minecraft/mc-mods/emi-recipe-sharing,,pending,,,,pending
