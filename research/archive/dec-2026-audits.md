@@ -5297,3 +5297,80 @@ Iris/Colorwheel config overrides existed in the pre-W-84 tree to restore.
 - Distribution gate stays blocked; restored Iris/Colorwheel/Nowheel are
   Modrinth lock references (unmodified, no rehosting) and Complementary stays
   W-37 reference-only.
+
+<a id="nowheel-conflict-check-2026-12-20"></a>
+## Nowheel conflict check vs CreateBetterFps, Smart Bounds and EntityCulling (2026-12-20)
+
+Status: source/bytecode review plus local client construction; no hard mixin
+conflicts found. In-world workstation run was prepared but not executed because
+the shared `heavy-jvm` runtime lock was held by another lane's long-running
+dedicated server; no server was booted outside the lock.
+
+### Mixin target overlap (pinned jars)
+
+| Pair | Shared targets | Result |
+| --- | --- | --- |
+| Nowheel 2.1.1 vs CreateBetterFps 1.1.6 | none (catnip `ShadedBlockSbbBuilder`/`SuperBufferFactory`/`SuperByteBufferBuilder` vs Flywheel/EntityCulling/vanilla targets) | Compatible, additive: Nowheel culls whole visuals/block entities; CreateBetterFps speeds the remaining catnip `SuperByteBuffer` vertex path |
+| Nowheel vs Smart Bounds 1.1.0 | none (Smart Bounds targets 11 Create BE classes; Nowheel has no Create mixins) | No mixin conflict; see AABB duplication below |
+| Nowheel vs EntityCulling 1.12.3 | `Entity`, `BlockEntity`, `BlockEntityRenderDispatcher` (+ Nowheel patches EntityCulling classes directly) | Intentional integration, not a hard conflict; see behavior changes below |
+| Nowheel vs Colorwheel 1.3.3 (also in pack) | Flywheel `BlockEntityStorage`, `EntityStorage` (`createRaw`/`willAccept` HEAD injects); Colorwheel injects `createRaw` HEAD | Designed together; Nowheel's `legacy_removing` code only acts when the backend id path is `indirect` (`flywheel:indirect`/`colorwheel:indirect`) or `forceRemoving=true`, otherwise it returns early |
+
+Details:
+
+- **EntityCulling.** Nowheel requires EntityCulling `[1.11.2,)` (pack 1.12.3)
+  and its targets exist in 1.12.3: `CullTask.cullBlockEntities`/`closerThan`,
+  `Config.hitboxLimit`, `EntityCullingModBase.prefetchBlockEntityData`/
+  `clientTick`/`blockEntityWhitelist`, `EntityCullingMod.setupAABB`. Both mods
+  inject cancellable HEAD handlers into `BlockEntityRenderDispatcher.render`;
+  neither uses `@Overwrite`. With defaults (`overrideEntityCulling=true`)
+  Nowheel removes `create:rope_pulley` and `create:hose_pulley` from
+  EntityCulling's block-entity whitelist on first client tick, treats
+  Flywheel-visual-only block entities as renderable for EntityCulling's
+  prefetch, raises EntityCulling's `hitboxLimit` to at least 1000, and
+  redirects the block-entity `closerThan` call for distance culling. One
+  behavioral difference: Nowheel's dispatcher HEAD cancel does not check
+  `shouldRenderOffScreen` (EntityCulling's own handler does), so a culled
+  `shouldRenderOffScreen` block entity that is not whitelisted/forced-visible
+  could be skipped where EntityCulling alone would render it. Turning
+  `overrideEntityCulling=false` stops the whitelist change only; the other
+  EntityCulling mixins stay applied.
+- **Create Smart Bounds.** No shared classes. Nowheel
+  `compat/create/CreateBoxes` ports Smart Bounds' AABBs for belt controllers,
+  chain conveyors and tracks (plus its own water-wheel box) and
+  `EntityCullingModMixin.setupAABB` HEAD returns them for Create
+  `CachedRenderBBBlockEntity` instances instead of EntityCulling reading
+  `getRenderBoundingBox()`. Smart Bounds' mixins still apply to
+  `createRenderBoundingBox`/`getRenderBoundingBox` and cover the other Create
+  BEs (arm, factory panel, PSI, deployer, roller, frog port, ejector,
+  schematicannon), so the two are compatible but duplicate AABB logic for
+  EntityCulling on belt/chain-conveyor/track; a future Smart Bounds change
+  would not automatically flow into Nowheel's copies.
+- **CreateBetterFps.** Zero shared target classes or config interaction.
+  CreateBetterFps optimizes Create's catnip `SuperByteBuffer` renderers;
+  Nowheel culls Flywheel visuals and block entities through Flywheel/
+  EntityCulling. No conflict expected; both benefit from the restored
+  Colorwheel/Iris stack when shaders are on.
+- **Colorwheel.** Nowheel's `legacy_removing` storage mixins share
+  `BlockEntityStorage`/`EntityStorage` with Colorwheel's shader-material
+  injection but gate on the indirect backend id and only cancel culled
+  entries; both are HEAD injects without `@Overwrite`. Nowheel's README
+  requires indirect Flywheel and Colorwheel 1.3+ under shaders, matching the
+  restored Colorwheel 1.3.3. Local client startup applied both without mixin
+  errors.
+
+### Runtime evidence
+
+- Local client construction on the agent machine (W-91 626-file client on
+  Xvfb llvmpipe, `/var/opencode-tmp/w90-20261220/client.log`) loaded Nowheel
+  2.1.1, EntityCulling 1.12.3, Smart Bounds 1.1.0, CreateBetterFps 1.1.6 and
+  Colorwheel 1.3.3 with no mod-load error and no mixin apply failures for
+  these mods; log lines `Nowheel loaded`, `Nowheel Sable compat active`,
+  `Overriden Entity Culling whitelist`, `Is OIT supported: true`.
+- In-world verification: a fresh Prism instance
+  `mineaeronatics-ws-20261220-w91` was imported on `DSKT-Quang` from the W-91
+  client MRPACK (SHA-256 `2027cedd…`, 626 jars, Java 21.0.13.1, 16 GB heap,
+  `UseBASE64Intrinsics = false` verified) and the LAN ports 8765/25565 were
+  reachable, but the Debian `heavy-jvm` lock was held by another lane's
+  dedicated server (`/var/opencode-tmp/luxium-20261220/run2/`, pid 2704743),
+  which also listened on 25565. Per the runtime gate no second server was
+  booted; the in-world join and shader-on check remain pending.
