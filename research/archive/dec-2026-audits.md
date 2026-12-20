@@ -5461,3 +5461,72 @@ Details:
     `shaders_on_inworld_f3.png`, `shaders_on_inworld_f3_settled.png`,
     `shaders_on_inworld_regular.png`. Server log:
     `/var/opencode-tmp/w90-20261220/server-ws.log`.
+
+<a id="w91-far-cluster-shader-fps-matrix-2026-12-20"></a>
+## W-91 far-cluster verification and shader-FPS tuning matrix (2026-12-20)
+
+Status: far-cluster visual/culling check passed; shader profile and Nowheel
+config tuning measured on the workstation; no pack change applied because none
+showed a settled FPS gain. Client test conditions: fresh Prism instance
+`mineaeronatics-ws-20261220-w91` on `DSKT-Quang` (Ryzen 5 5600X, RTX 4070,
+Temurin 21.0.13.1, 16 GB heap, `-XX:-UseBASE64Intrinsics`, window 2293x892,
+`maxFps=120`, vsync on, renderDistance 12, simulationDistance 12, Sodium
+defaults) over LAN to the W-91 `srv2` server on port 25565. Test site: smooth
+platform at (100,150,93) with the near row of ~20 Create blocks at z=100 and
+the far cluster of 7 Create blocks at z=60 (~26-33 blocks away). Each arm was
+a separate fresh launch with shaders set to Complementary Reimagined r5.10.1;
+Iris reported the expected `Profile:` line and `Using shaderpack:` in every
+arm; Colorwheel pipeline data was created with no Flywheel backend fallback or
+Colorwheel/Flywheel errors; no shader compile/link failures, no FATAL, no mixin
+apply failures, no crash-reports and no `hs_err` files.
+
+### Far cluster (Arm 1, HIGH profile, Nowheel defaults)
+
+| View | XYZ / yaw | F3 Culling BE rendered/skipped | Visual |
+| --- | --- | --- | --- |
+| Near row, facing south | 100.5 / 150 / 93.5, yaw 0 | 33 / 156 | all near-row machines rendered correctly |
+| Near far cluster, facing north | 100.5 / 150 / 67.5, yaw 180 | 39 / 45 | all 7 far-cluster machines (mechanical arm, casings, rollers/frogport, pulleys, water wheel) rendered up close, lit/textured, none missing/black |
+| Near row, facing north (33 blocks) | 100.5 / 150 / 93.5, yaw 180 | 36 / 51 | far cluster rendered at centre, none invisible/black |
+
+Culling stats changed with camera view (33/156 → 39/45 → 36/51), confirming
+EntityCulling/Nowheel visibility culling reacts while the far cluster still
+renders correctly under shaders. Arm 2 (Nowheel `tickCulling=true`,
+`distanceCulling=true`) reported 30 rendered / 159 skipped at the near-row
+view; the far cluster was not re-checked there. Screenshots:
+`arm1_A1.png`, `arm1_A2.png`, `arm1_far_near.png`, `arm1_far_fromrow.png`.
+
+### Shader-FPS matrix (near-row viewpoint, 2293x892)
+
+| Arm | Setup | Settled A3 fps (GPU%) | p50 / p98 / p99.5 (A3) | BE rend/skip | Shader/Iris notes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | HIGH profile, Nowheel defaults | 50 settled (A2; A3 not captured) | 64 / 24 / 22 (A2) | 33 / 156 | baseline control |
+| 2 | HIGH + Nowheel `tickCulling=true`, `distanceCulling=true` | 51 (77%) | 68 / 29 / 27 | 30 / 159 | `Profile: HIGH`; no shader errors |
+| 3 | MEDIUM profile + Nowheel tuned | 48 (58%) | 64 / 33 / 30 | 30 / 159 | `Profile: MEDIUM`; no shader errors |
+| 4 | LOW profile + Nowheel tuned | 51 (61%) | 74 / 34 / 32 | 30 / 159 | `Profile: LOW`; no shader errors |
+
+Early A1 captures (~48 s after in-world) were 35–55 fps while memory/world
+state warmed (Mem 45–56%); A2/A3 settled at Mem 73–89% of the 16 GB heap and
+`Allocated 100% 16384MB` with ~190–360 MB/s allocation. Settled average fps
+was 48–51 across HIGH/MEDIUM/LOW, i.e. within run-to-run noise. Lowering the
+profile from HIGH to MEDIUM/LOW reduced GPU load from 77–79% to 58–61% and
+slightly raised p99.5 (27 → 30–32), but did not raise average fps, pointing to
+a CPU/memory-bound limit in this scene/resolution rather than GPU. Nowheel
+`tickCulling`/`distanceCulling` gave no FPS gain over defaults (51 vs ~50) and
+change culling/ticking behaviour, so the defaults stay off.
+
+### Disposition
+
+- No pack config or override change: keep Complementary default profile (HIGH
+  when selected), shaders off by default, and Nowheel defaults
+  (`overrideEntityCulling=true`, `tickCulling=false`, `distanceCulling=false`).
+- Far-cluster rendering/culling is verified; lower-profile GPU headroom may
+  help weaker GPUs but is not validated on the 5-year-old laptop target, and no
+  settled avg-FPS gain was measured here.
+- Workstation configs restored after the matrix (`iris.properties` shaders off,
+  `nowheel.json` defaults, shader option `.txt` removed); no Prism/javaw
+  processes remain. Artifacts on `DSKT-Quang` under
+  `C:\\Users\\nguco\\.t3\\scratch\\2026-12-20-act-as-the-test-sub-6e421b50`
+  (`arm1_*`..`arm4_*` logs and screenshots); server log
+  `/var/opencode-tmp/w90-20261220/server-ws.log`. Server stopped cleanly at
+  05:29:31 PST (exit 0, all dimensions saved) and the heavy-JVM lock/port were
+  released.
