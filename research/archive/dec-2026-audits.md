@@ -4666,3 +4666,51 @@ shape (W-07).
   merged compat file preserve upstream provenance/attribution in
   `licenses/OVERRIDE-NOTICES.md`, and BB's CC-BY-NC-SA-4.0 terms must be
   confirmed for any published channel.
+
+<a id="w86-streams-yungs-compat-2026-12-20"></a>
+## W-86 follow-up: Streams Reflowing and YUNG's Cave Biomes under Blooming Biosphere (2026-12-20)
+
+Status: runtime compatibility probe on the W-86 extracted server copy
+(`/var/opencode-tmp/w86-probe/`, KubeJS `ServerEvents.loaded` probe
+`kubejs/server_scripts/zz_rescheck.js`, removed after the run; log
+`/var/opencode-tmp/w86-probe/run/server-probe5.out`, clean boot exit 0,
+`Done (97.394s)`, stopping/chunks_saved yes). Gameplay/visual outcomes remain
+W-07.
+
+### Results
+
+- Active overworld biome source class:
+  `dev.worldgen.lithostitched.impl.worldgen.biomeinjector.internal.InjectorBiomeSource`
+  with **81 possible biomes**.
+- `possibleBiomes()` contains all 7 Blooming Biosphere biomes
+  (`rainforest`, `autumnal_forest`, `chaparral`, `marsh`, `oak_woodland`,
+  `snowy_cherry_grove`, `tidepools`) **and**
+  `yungscavebiomes:lost_caves` and `yungscavebiomes:frosted_caves`
+  (`true`). Earlier boot log also shows TerraBlender
+  `Registered region yungscavebiomes:overworld to index 2 for type OVERWORLD`
+  and runtime yungscavebiomes biome/mob-category warnings. So YUNG's Cave
+  Biomes is still injected into the overworld biome source alongside BB's
+  inline `dimension/overworld.json` layout.
+- `streamsreflowing:stream` is **not** in `possibleBiomes()` (it is not a
+  surface biomes-source entry), but Streams Reflowing's biome modifiers applied:
+  `minecraft:plains`, `minecraft:swamp`, `minecraft:desert` and BB's
+  `blooming_biosphere:rainforest` all list generation features
+  `streamsreflowing:river`, `streamsreflowing:water_skin`,
+  `streamsreflowing:stream_vegetation`, `streamsreflowing:river_flow`,
+  `streamsreflowing:snow_cleanup`. Streams Reflowing's
+  `#streamsreflowing:stream_biomes` includes `#minecraft:is_overworld`, which
+  BB extends via `#blooming_biosphere:is_overworld` (tag merge, `replace:false`),
+  so BB biomes receive the stream features too.
+- Upstream check 2026-12-20: Modrinth Blooming Biosphere listings show only
+  Tectonic compatibility, Custom Biome Saplings and Fabric Seasons compat; no
+  YUNG's Cave Biomes or Streams Reflowing compatibility pack/issue was found.
+  Streams Reflowing's own description claims built-for-compatibility across
+  worldgen mods; YUNG's Cave Biomes requires TerraBlender and injects in code
+  (region registered as above).
+
+### Unresolved
+
+- No in-world `/locate biome` or chunk sampling was run for cave-biome
+  placement or stream carving in BB biomes; boot + biome-source/feature
+  attachment checks do not prove terrain visuals or density of generation.
+  Track under W-07.
