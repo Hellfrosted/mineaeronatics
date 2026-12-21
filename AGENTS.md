@@ -63,7 +63,7 @@ python3 tools/receipt.py --label "claim" -- COMMAND
 ## Build and install a private snapshot
 
 * **Client:** verify archive SHA-256 → Prism → Add Instance → Import into a fresh instance. Before first launch add `-XX:-UseBASE64Intrinsics` to Settings → Java → JVM arguments for CVE-2026-114938 (or use a vendor-fixed build), restart, and verify as in [Runtime and server safety](#runtime-and-server-safety). Trust warnings for external publishers and embedded patched JARs are expected; never bypass them on an unverified archive. Use a scoped, expiring URL for private hosting. In-place Prism updates and save-preserving rollback are unverified.
-* **Server:** extract into a fresh directory, review and accept the EULA yourself, use the included start script. Installing only the server MRPACK needs a hash-verifying installer that supports the pinned NeoForge version.
+* **Server:** extract into a fresh directory, review and accept the EULA yourself, use the included start script. Installing from the server MRPACK follows the manual, reference-based [server install guide](SERVER-INSTALL.md) (official NeoForge 21.1.266 installer, hash-verified publisher references, applied overrides); the private bundled `server.zip` stays a boot-test artifact only under the [Distribution gate](#distribution-gate).
 
 ## Runtime and server safety
 
@@ -117,4 +117,4 @@ Trigger: user request only. The full procedure, scoring, bands, guardrails and s
 
 ## Docs map
 
-[README](README.md) · [research](research/README.md) · [distribution](research/distribution.md) · [power balance](research/power-balance.md) · [defaultconfigs](defaultconfigs/README.md) · [side-overrides](side-overrides/README.md) · [server-baseline](server-baseline/README.md) · [mineaero-core](mineaero-core/README.md) · [Alternate Current](vendor/alternate-current/README.md) · [OVERRIDE-NOTICES](licenses/OVERRIDE-NOTICES.md). Paths under `run/` or `runs/` are local to the agent machine, not in a clone.
+[README](README.md) · [research](research/README.md) · [distribution](research/distribution.md) · [power balance](research/power-balance.md) · [defaultconfigs](defaultconfigs/README.md) · [side-overrides](side-overrides/README.md) · [server-baseline](server-baseline/README.md) · [server install](SERVER-INSTALL.md) · [mineaero-core](mineaero-core/README.md) · [Alternate Current](vendor/alternate-current/README.md) · [OVERRIDE-NOTICES](licenses/OVERRIDE-NOTICES.md). Paths under `run/` or `runs/` are local to the agent machine, not in a clone.
