@@ -75,7 +75,7 @@ python3 tools/receipt.py --label "claim" -- COMMAND
 
 ## Distribution gate
 
-**Blocked.** Private development continues; no snapshot is approved for publication, rehosting or updates. Blockers and rights decisions: [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order). Publication requirements, platform rules, project restrictions and open rights questions live in [research/distribution.md](research/distribution.md); per-artifact provenance and notices in [OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md). Changed inputs or terms reopen review.
+**Blocked.** Private development continues; no snapshot is approved for publication, rehosting or updates. Blockers and rights decisions: [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order). Publication requirements, platform rules, project restrictions and open rights questions live in [research/distribution.md](research/distribution.md); per-artifact provenance and notices in [OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md); required credits and the listing credit/terms block in [CREDITS-AND-TERMS.md](licenses/CREDITS-AND-TERMS.md). Changed inputs or terms reopen review.
 
 ## Work orders and configuration
 

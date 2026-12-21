@@ -3,9 +3,11 @@
 **Blocked.** Private development may continue, but no snapshot is approved for publication,
 rehosting or updates. Open blockers and rights decisions are tracked in the
 [GitHub issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order)
-and in [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). This page records the
-durable rules and open rights questions; it is provenance evidence, not a legal determination or
-release clearance.
+and in [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). Required credits and the
+owner-approved non-commercial listing credit/terms block are in
+[licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md). This page records the durable
+rules and open rights questions; it is provenance evidence, not a legal determination or release
+clearance.
 
 ## Publication requirements
 
@@ -45,7 +47,8 @@ The owner must designate an exact snapshot and channel, then:
   Agreement 1.8 permits unmodified inclusion via existing platform systems, requires credit in
   the modpack description when enabled by default and pack-author responsibility for resulting
   problems, and forbids uploading or directly hosting the shader ZIP. Shaders stay disabled by
-  default; do not bundle the ZIP.
+  default; do not bundle the ZIP. Credit text and responsibility statement are drafted in
+  [licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md).
 * **Create and Create Aeronautics:** code is MIT but assets are reserved
   ([Create](https://github.com/Creators-of-Create/Create/blob/HEAD/LICENSE.md),
   [Simulated Project](https://github.com/Creators-of-Aeronautics/Simulated-Project/blob/main/LICENSE.md));
@@ -56,23 +59,45 @@ The owner must designate an exact snapshot and channel, then:
 * **Joy of Creation** is labeled GPL-3.0-or-later by Modrinth; that does not convert the modpack
   or other mods to that license, and binary redistribution still needs GPL compliance and
   source/notice review.
-* **Moonlight Lib and Supplementaries** embed Supplementaries Team Licenses (v1.5/v1.6) that
-  prohibit public redistribution and commercial use and require obtaining unmodified files from
-  official sources; do not mirror either JAR or assume the modpack clause clears a channel.
+* **Moonlight Lib and Supplementaries** embed Supplementaries Team Licenses (v1.5/v1.6/v1.1)
+  that prohibit public redistribution and commercial use and require obtaining unmodified files
+  from official sources; do not mirror either JAR or assume the modpack clause clears a channel.
+  Owner-approved non-commercial posture and family credits are drafted in
+  [licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md).
 * **3D Skin Layers and EntityCulling** embed tr7zw licenses restricting commercial advantage and
-  requiring notice; review proposed use and distribution against the exact texts.
+  requiring notice; review proposed use and distribution against the exact texts. The pack is
+  non-commercial and credits tr7zw in
+  [licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md).
 * **Prism, Iceberg, Legendary Tooltips** (CC-BY-NC-ND-4.0), **Aeronautics Camera Sync**
-  (CC-BY-ND-4.0), **Jade** (CC-BY-NC-SA-4.0) and **Patchouli** (CC-BY-NC-SA-3.0) have restrictive
-  labels; confirm version-specific coverage and attribution.
+  (CC-BY-ND-4.0 project label vs MIT JAR metadata), **Jade** (CC-BY-NC-SA-4.0), **Patchouli**
+  (CC-BY-NC-SA-3.0), **Quark** (CC-BY-NC-SA-3.0) and the other 25 CC-family JARs have restrictive
+  labels; confirm version-specific coverage and attribution. Non-commercial/attribution credits
+  and applicable CC license texts are in
+  [licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md). Quark's generated config
+  override was default-only and is now empty (no copied comments or changed values).
 * **All Rights Reserved projects** (including Lithosphere 1.9): a platform listing is not a
   blanket grant to rehost a JAR or add it to another channel. Better Biome Blend's Modrinth label
-  (`Unlicense`) and JAR metadata (`LGPL`) disagree; resolve before release.
+  (`Unlicense`) and JAR metadata (`LGPL`) disagree; resolve before release. The local
+  `zz-blooming-biosphere-lithosphere-compat` merge that copied Lithosphere ARR noise values was
+  removed on 2026-12-21 per the owner W-74 decision; Lithosphere 1.9 stays an unmodified
+  reference and its terrain merge no longer applies to the overworld.
 * **Create: Lightworks 1.3.0** carries a Required Notice (`Copyright (c) 2026 GoldskinMC`) and
   bundles a nested Sable Companion JAR; keep the notice with the JAR and confirm CurseForge
-  modpack reference rules.
-* **Blooming Biosphere 1.1.6** is CC-BY-NC-SA-4.0: attribution and non-commercial/share-alike terms
-  apply to any published channel. The local `zz-blooming-biosphere-lithosphere-compat` pack
-  adapts both it and Lithosphere data and inherits both packs' terms.
+  modpack reference rules. The notice is transcribed in
+  [licenses/CREDITS-AND-TERMS.md](../licenses/CREDITS-AND-TERMS.md).
+* **Blooming Biosphere 1.1.6** by limesplatus is CC-BY-NC-SA-4.0: attribution, non-commercial and
+  share-alike terms apply to any published channel; the pack is non-commercial and the datapack
+  ships unmodified with [CC-BY-NC-SA-4.0.txt](../licenses/CC-BY-NC-SA-4.0.txt) packaged in
+  `mineaeronatics-licenses/`. The local Lithosphere merge compat pack was removed 2026-12-21; no
+  copied Lithosphere data ships. W-74 fresh/restart boot probes confirmed the winning
+  `minecraft:worldgen/noise_settings/overworld.json` is now
+  `openloader/.../blooming-biosphere` while the live overworld dimension type remains
+  Lithosphere's `height=576`/`logical=512`/`minY=-64`; Blooming Biosphere's noise settings use
+  vanilla height 384, so the pair now combines BB terrain noise at 384 height with Lithosphere's
+  576-height dimension type. Both fresh (`Done (147.124s)`, wall 254 s) and restart
+  (`Done (106.396s)`) boots plus the SRTG `terraintool:continents` fresh boot
+  (`Done (144.332s)`) completed cleanly with no new error class, but this terrain/height
+  combination is a gameplay/visual outcome left for owner/playtest review, not proven terrain.
 
 <a id="expanded-override-provenance-and-distribution-review"></a>
 ## Override provenance and remaining rights review
@@ -83,17 +108,38 @@ Per-artifact sources, hashes, license labels and modifications are recorded in
 * **Copied/adapted mod data** under `overrides/openloader/minea-recipe-fixes/` (including
   Spelunkery copies, Create: Connected loot tables, Dawn of Time recipe templates, IDAS tables)
   and `minea-geology-fixes/`: a source mod's platform listing does not clear restrictive,
-  unspecified or custom terms; exact permission or source review is needed.
-* **Create: Connected** code and generated config are AGPL-3.0 (or-later label unconfirmed);
-  the 16 adapted loot tables and config comments need grant/source/notice review.
+  unspecified or custom terms; exact permission or source review is needed. W-74 cleanup added
+  the missing MIT/LGPL/CC notice and attribution files (Garnished, CreateTreadmill, Aero Cables,
+  Big Tires, Just Enough Breeding, Create: Engineering, Compact Controls, Aeromancy Additions,
+  MoreTraffic LGPL-2.1, Curios, Nomadic Tents, Cosmonautics/GPL, Create, Dawn of Time, Spelunkery,
+  Blooming Biosphere, Jaden's Nether Expansion, Theurgy, Quark, Sound of Steam) listed in
+  [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). Restrictive/unspecified copied
+  namespaces stay private-only until permissions/terms are settled (owner decision 2026-12-21,
+  no P0 removals).
+* **Create: Connected** code and generated config are AGPL-3.0 (or-later label recorded); the
+  owner accepted AGPL scope on 2026-12-21. The 16 adapted loot tables stay with the AGPL notice
+  and corresponding-source offer in
+  [licenses/Create-Connected-SOURCE-OFFER.md](../licenses/Create-Connected-SOURCE-OFFER.md); the
+  config override was minimized to its 13 local non-default feature switches with no upstream
+  comments.
 * **ServerCore** config comments come from an MIT binary; preserve the MIT notice and confirm
   binary-to-source mapping. **Sparse Structures** config comments mix MIT (binary) and CC0
-  (upstream tag) evidence; the exact template grant is unresolved.
-* **MagicLib** is a local metadata-only repack from a public commit with no tracked repack
-  recipe; **Alternate Current** is a private metadata-only patch of the upstream NeoForge JAR;
-  **Tailcraft** is a private source build. Exact rights, notices and LGPL corresponding-source
-  obligations remain open for each.
-* **Server ZIP bundled JARs:** the runnable server ZIP resolves and bundles every server mod JAR
-  plus embedded overrides and notices. Many JARs carry ARR, custom, CC-family or missing license
-  metadata, and nested JARs remain an explicit review gap; rights for every bundled JAR and nested
-  library remain under the release gate.
+  (upstream tag) evidence; the exact template grant is unresolved. W-74 minimised the
+  ARR/custom/AGPL generated configs (`aeronautics_military_structures`, `createnuclear`,
+  `thaumaturge`, `sablefloaters`, `sable-common`/`sable-server`, `quark`, `create_connected`, both
+  defaultconfigs) to changed keys or empty files checked against fresh pinned-mod defaults.
+* **MagicLib** is a local metadata-only repack from a public commit; the owner approved the
+  embedded-JAR route on 2026-12-21 with a tracked recipe and corresponding-source bundle in
+  [vendor/magiclib/](../vendor/magiclib/README.md) and the written offer in
+  [licenses/MagicLib-CORRESPONDING-SOURCE.md](../licenses/MagicLib-CORRESPONDING-SOURCE.md).
+  **Alternate Current** is a private metadata-only patch of the upstream NeoForge JAR;
+  **Tailcraft** is a private source build; their license texts and notices are packaged in each
+  MRPACK and server ZIP under `mineaeronatics-licenses/`.
+* **Server ZIP bundled JARs:** the refreshed #25 inventory of the 580 server-ZIP JARs (576
+  external downloads + 4 embedded overrides) found 370 standard-label, 151 ARR, 32 other
+  restrictive/custom and 25 CC-family JARs, 2 without metadata, 404 without a license/notice-named
+  file, 119 distinct raw labels, and 243 nested entries in 102 outer JARs (66 undocumented);
+  `libraries/` adds 102 classpath entries. Both stale removed-mod license files were dropped from
+  the private inputs/checksums and the untracked `mods_optimizer/mods-database-override.json` is
+  now tracked. Rights for every bundled JAR and nested library remain under the release gate;
+  the server ZIP stays private-only.

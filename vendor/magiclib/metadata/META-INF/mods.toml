@@ -1,0 +1,6 @@
+modLoader = 'javafml'
+loaderVersion = '*'
+license = 'LGPL-3'
+mods = [{modId = 'magiclib_core', version = '0.8.882', displayName = 'MagicLib', description = "MagicLib multiloader library (repacked: template placeholders expanded; malilib-extra submod dropped - its mixin targets a method removed in frozen-pack MaLiLib).\n", logoFile = 'icon.png', authors = 'Hendrix-Shen, Plusls', displayURL = 'https://github.com/Hendrix-Shen/MagicLib', displayTest = 'NONE'}, {modId = 'magiclib_minecraft_api', version = '0.6.114+e341501-stable', displayName = 'MagicLib Minecraft API', description = "Unleash magic into Minecraft, infuse souls, ascend to heaven!\n", logoFile = 'icon.png', authors = 'Hendrix-Shen, Plusls', displayURL = 'https://github.com/Hendrix-Shen/MagicLib', displayTest = 'NONE'}]
+mixins = [{config = 'magiclib-core-bootstrap.mixins.json'}, {config = 'magiclib-minecraft-api.mixins.json'}]
+dependencies.magiclib_minecraft_api = [{modId = 'magiclib_core', mandatory = true, versionRange = '*', ordering = 'AFTER', side = 'BOTH'}, {modId = 'minecraft', mandatory = true, versionRange = '[1.21,1.21.2)', ordering = 'NONE', side = 'BOTH'}]

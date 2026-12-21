@@ -1,5 +1,2 @@
 [kinetics.contraptions]
-	# Maximum amount of blocks in a structure movable by Pistons, Bearings or other means.
-	# Mod default: 2048. See defaultconfigs/README.md: this pack lowers it deliberately so that
-	# large builds move to the physics system instead of cheap Create contraptions.
 	maxBlocksMoved = 1024

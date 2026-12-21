@@ -14,8 +14,8 @@ the pack author acknowledges responsibility for problems, and the pack does not 
 the shader ZIP.
 
 World generation: [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere) 1.1.6
-(CC-BY-NC-SA-4.0, by limesplatus) is shipped as an unmodified OpenLoader datapack with a local
-Lithosphere 1.9 terrain-noise merge.
+(CC-BY-NC-SA-4.0, by limesplatus) is shipped unmodified as an OpenLoader datapack; the copied
+Lithosphere 1.9 terrain-noise merge pack was removed (W-74).
 
 **Start here**
 
@@ -28,4 +28,7 @@ Lithosphere 1.9 terrain-noise merge.
   · [open work and known issues](https://github.com/Hellfrosted/mineaeronatics/issues?q=is%3Aissue+is%3Aopen+label%3Awork-order).
 
 Pack source and configuration: [LGPL-3.0-or-later](LICENSE). Third-party material retains its
-own terms. [Publication is blocked](AGENTS.md#distribution-gate).
+own terms; required credits and the draft listing terms block are in
+[licenses/CREDITS-AND-TERMS.md](licenses/CREDITS-AND-TERMS.md) and provenance notices in
+[licenses/OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md).
+[Publication is blocked](AGENTS.md#distribution-gate).
