@@ -51,7 +51,7 @@
     {
       "path": "mods/KineticGrip-1.21.1-1.0.5.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8265/245/KineticGrip-1.21.1-1.0.5.jar"
+        "https://cdn.modrinth.com/data/6u6JD0DQ/versions/8cMJMOuM/KineticGrip-1.21.1-1.0.5.jar"
       ],
       "fileSize": 249838,
       "hashes": {
@@ -279,7 +279,7 @@
     {
       "path": "mods/ballastmod-0.1.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/8870/309/ballastmod-0.1.1.jar"
+        "https://cdn.modrinth.com/data/5ypXYrfG/versions/XzlV3NlT/ballastmod-0.1.1.jar"
       ],
       "fileSize": 30381,
       "hashes": {
@@ -339,7 +339,7 @@
     {
       "path": "mods/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar"
+        "https://cdn.modrinth.com/data/5IIKsxiL/versions/KM1ZKFXI/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar"
       ],
       "fileSize": 223299,
       "hashes": {
@@ -375,7 +375,7 @@
     {
       "path": "mods/configured-neoforge-1.21.1-2.6.3.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/7276/577/configured-neoforge-1.21.1-2.6.3.jar"
+        "https://github.com/MrCrayfish/Configured/releases/download/v1.21.1-2.6.3/configured-neoforge-1.21.1-2.6.3-signed.jar"
       ],
       "fileSize": 428793,
       "hashes": {
@@ -387,7 +387,7 @@
     {
       "path": "mods/framework-neoforge-1.21.1-0.13.11.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar"
+        "https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.11/framework-neoforge-1.21.1-0.13.11-signed.jar"
       ],
       "fileSize": 387334,
       "hashes": {
@@ -399,7 +399,7 @@
     {
       "path": "mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/5610/814/cosmeticarmorreworked-1.21.1-v1-neoforge.jar"
+        "https://github.com/zlainsama/CosmeticArmorReworked/releases/download/1.21.1-v1-neoforge/cosmeticarmorreworked-1.21.1-v1-neoforge.jar"
       ],
       "fileSize": 92722,
       "hashes": {
@@ -447,7 +447,7 @@
     {
       "path": "mods/goblintraders-neoforge-1.21.1-1.11.2.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/6427/515/goblintraders-neoforge-1.21.1-1.11.2.jar"
+        "https://github.com/MrCrayfish/GoblinTraders/releases/download/v1.21.1-1.11.2/goblintraders-neoforge-1.21.1-1.11.2-signed.jar"
       ],
       "fileSize": 462245,
       "hashes": {
@@ -495,7 +495,7 @@
     {
       "path": "mods/createoxidized-neoforge-1.21.1-1.0.0.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/9682/933/createoxidized-neoforge-1.21.1-1.0.0.jar"
+        "https://cdn.modrinth.com/data/UPyGFGkG/versions/DwIGzdFq/createoxidized-neoforge-1.21.1-1.0.0.jar"
       ],
       "fileSize": 819014,
       "hashes": {

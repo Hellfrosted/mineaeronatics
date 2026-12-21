@@ -395,6 +395,65 @@ Agent-machine snapshot receipts and staging paths cited in older history are not
   Private development inclusion; distribution rights, notices and changed-asset review remain under W-74 and the
   blocked distribution gate.
 
+## External download pins: Modrinth-first host replacements (2026-12-21)
+
+Modrinth `.mrpack` upload validation only allows `cdn.modrinth.com`, `github.com`,
+`raw.githubusercontent.com` and `gitlab.com` download hosts (3xx redirects are followed;
+URIs must not contain unencoded spaces or other illegal RFC 3986 characters). The eight
+external pins below were moved from `edge.forgecdn.net` to an official allowed-host copy
+of the **same bytes**: `path`, `side`, `fileSize`, SHA-1 and SHA-512 in
+[pakku/full-source/export-pins.json](../pakku/full-source/export-pins.json) are unchanged.
+Each replacement URL was downloaded and hash-verified; GitHub release asset URLs
+302-redirect to GitHub's release-asset CDN (observed `release-assets.githubusercontent.com`)
+and the three MrCrayfish release assets carry a `-signed` filename while the mrpack
+destination `path` keeps its prior filename.
+
+- `mods/KineticGrip-1.21.1-1.0.5.jar` — 249,838 bytes, SHA-512 `2a7b40f9…2ea5d8bd6f`;
+  official Modrinth file (project `6u6JD0DQ`, version `8cMJMOuM`, version 1.0.5):
+  `https://cdn.modrinth.com/data/6u6JD0DQ/versions/8cMJMOuM/KineticGrip-1.21.1-1.0.5.jar`
+  (was `https://edge.forgecdn.net/files/8265/245/KineticGrip-1.21.1-1.0.5.jar`).
+- `mods/ballastmod-0.1.1.jar` — 30,381 bytes, SHA-512 `9b1aede6…3bf18acb`; official
+  Modrinth file (project `5ypXYrfG`, version `XzlV3NlT`, version 0.1.1):
+  `https://cdn.modrinth.com/data/5ypXYrfG/versions/XzlV3NlT/ballastmod-0.1.1.jar`
+  (was `https://edge.forgecdn.net/files/8870/309/ballastmod-0.1.1.jar`).
+- `mods/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar` — 223,299 bytes, SHA-512
+  `3f88a8f1…887407cd`; official Modrinth file (project `5IIKsxiL`, version `KM1ZKFXI`,
+  version 4.07-1.21.1):
+  `https://cdn.modrinth.com/data/5IIKsxiL/versions/KM1ZKFXI/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar`
+  (was `https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar`).
+- `mods/createoxidized-neoforge-1.21.1-1.0.0.jar` — 819,014 bytes, SHA-512
+  `d3f01a3b…51d8ddc3`; official Modrinth file (project `UPyGFGkG`, version `DwIGzdFq`,
+  version 1.0.0):
+  `https://cdn.modrinth.com/data/UPyGFGkG/versions/DwIGzdFq/createoxidized-neoforge-1.21.1-1.0.0.jar`
+  (was `https://edge.forgecdn.net/files/9682/933/createoxidized-neoforge-1.21.1-1.0.0.jar`).
+- `mods/configured-neoforge-1.21.1-2.6.3.jar` — 428,793 bytes, SHA-512
+  `1e5037fc…8dea203`; official MrCrayfish/Configured GitHub release asset (tag
+  `v1.21.1-2.6.3`, asset `configured-neoforge-1.21.1-2.6.3-signed.jar`):
+  `https://github.com/MrCrayfish/Configured/releases/download/v1.21.1-2.6.3/configured-neoforge-1.21.1-2.6.3-signed.jar`
+  (was `https://edge.forgecdn.net/files/7276/577/configured-neoforge-1.21.1-2.6.3.jar`).
+- `mods/framework-neoforge-1.21.1-0.13.11.jar` — 387,334 bytes, SHA-512
+  `bcc662c5…9f27551`; official MrCrayfish/Framework GitHub release asset (tag
+  `v1.21.1-0.13.11`, asset `framework-neoforge-1.21.1-0.13.11-signed.jar`):
+  `https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.11/framework-neoforge-1.21.1-0.13.11-signed.jar`
+  (was `https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar`).
+- `mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar` — 92,722 bytes, SHA-512
+  `0bfae464…8e9a4b8b318`; official zlainsama/CosmeticArmorReworked GitHub release asset
+  (tag `1.21.1-v1-neoforge`):
+  `https://github.com/zlainsama/CosmeticArmorReworked/releases/download/1.21.1-v1-neoforge/cosmeticarmorreworked-1.21.1-v1-neoforge.jar`
+  (was `https://edge.forgecdn.net/files/5610/814/cosmeticarmorreworked-1.21.1-v1-neoforge.jar`).
+- `mods/goblintraders-neoforge-1.21.1-1.11.2.jar` — 462,245 bytes, SHA-512
+  `020a4c81…5ac27d83`; official MrCrayfish/GoblinTraders GitHub release asset (tag
+  `v1.21.1-1.11.2`, asset `goblintraders-neoforge-1.21.1-1.11.2-signed.jar`):
+  `https://github.com/MrCrayfish/GoblinTraders/releases/download/v1.21.1-1.11.2/goblintraders-neoforge-1.21.1-1.11.2-signed.jar`
+  (was `https://edge.forgecdn.net/files/6427/515/goblintraders-neoforge-1.21.1-1.11.2.jar`).
+
+Remaining `edge.forgecdn.net` external pins: 47 of the 55 stay unchanged pending per-item
+owner host/permission decisions (no exact-hash file on Modrinth, GitHub or GitLab was
+found; tracking issue #25). The pinned TMRV 0.9.4 JAR is not changed here: the
+owner-authorized unmodified mirror bundle with OSL-3.0 source archive and notices is
+prepared, but publishing needs a public allowed host (the repository is private; tracking
+issue #23).
+
 ## Runnable server ZIP bundled-JAR inventory (2026-12-18 snapshot)
 
 The 2026-12-18 runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes) bundles 598 server
