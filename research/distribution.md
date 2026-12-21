@@ -32,6 +32,14 @@ The owner must designate an exact snapshot and channel, then:
   material need version-specific review.
 * A reference-only `.mrpack` must not bundle or rehost restricted mods or shaders; keep restricted
   references unmodified and credited where required.
+* Modrinth `.mrpack` upload validation accepts download URLs only from `cdn.modrinth.com`,
+  `github.com`, `raw.githubusercontent.com` and `gitlab.com` (HTTP 3xx redirects are followed;
+  URIs must not contain unencoded spaces or other illegal RFC 3986 characters). GitHub release
+  asset URLs 302-redirect to GitHub's release-asset CDN (observed
+  `release-assets.githubusercontent.com`) and are accepted because redirects are followed;
+  Forgejo and `edge.forgecdn.net` are not. Mirror only byte-identical files on an allowed host with the same
+  SHA-1/SHA-512/size, or split the mod out with an explicit owner decision (see
+  [OVERRIDE-NOTICES](../licenses/OVERRIDE-NOTICES.md) for pinned replacements).
 
 ## Project-level restrictions
 

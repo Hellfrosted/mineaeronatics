@@ -264,11 +264,11 @@ Content,,Combat Roll,combat-roll,wGKYL7st,modrinth,FT7t1n1a,BOTH,yes,in-pack,row
 Content,,Comforts,comforts,,,3kpPjcTc,BOTH,yes,in-pack,row 267
 Content,,Complementary Shaders,complementary-reimagined,,,oejeqDvb,CLIENT,yes,in-pack,row 185
 Content,,Concurrent Chunk Management Engine,c2me-neoforge,,,VACgDPOc,SERVER,yes,in-pack,row 268
-Content,,Configured,configured,457570,curseforge,CF 7276577,BOTH,yes,in-pack,row 269; receipt in candidate-trials.md
+Content,,Configured,configured,,github,GH v1.21.1-2.6.3,BOTH,yes,in-pack,row 269; receipt in candidate-trials.md
 Content,,Controlling,controlling,,,yq85FTYp,CLIENT,yes,in-pack,row 271
 Content,,copycats,copycats,,,zLlVJXf0,,no,removed,0.1.5 user directive: copycat-only
 Content,,Corail Tombstone,corail-tombstone,YT5K34AB,modrinth,e68NhQJm,BOTH,yes,in-pack,row 272; receipt in candidate-trials.md
-Content,,CosmeticArmorReworked,cosmeticarmorreworked,237307,curseforge,CF 5610814,BOTH,yes,in-pack,row 274; receipt in candidate-trials.md
+Content,,CosmeticArmorReworked,cosmeticarmorreworked,,github,GH 1.21.1-v1-neoforge,BOTH,yes,in-pack,row 274; receipt in candidate-trials.md
 Content,,Crafting Tweaks,crafting-tweaks,,,IhkQpEve,BOTH,yes,in-pack,row 277
 Content,,CraftPresence,craftpresence,,,tjZKI2uh,CLIENT,yes,in-pack,row 275
 Content,,Crawl,crawl,H1JOVjhn,modrinth,AD7UZON8,BOTH,yes,in-pack,row 192; receipt in candidate-trials.md
@@ -280,7 +280,7 @@ Content,,Create Big Cannons addons,create big cannons addons,,,—,,no,pending,r
 Content,,Create Slice & Dice,create slice & dice,,,D6mQaFRW,,no,duplicate,row 281
 Content,,Create: Astral Sorcery,create: astral sorcery,,,— (exact CurseForge file unresolved; ver,,no,pending,row 663
 Content,,Create: OSHA violation,create: osha violation,,,createoshaviolation-1.0.0.jar,,no,pending,row 657
-Content,,Create: Oxidation,create: oxidation,1810413,curseforge,CF 9682933,BOTH,yes,in-pack,row 492; receipt in candidate-trials.md
+Content,,Create: Oxidation,create: oxidation,UPyGFGkG,modrinth,DwIGzdFq,BOTH,yes,in-pack,row 492; receipt in candidate-trials.md
 Content,,Create: Split the Atom,create: split the atom,,curseforge,CF 10309927,BOTH,yes,in-pack,row 669; receipt in candidate-trials.md
 Content,,create_engines-2.9.2-1.21.1.jar,create_engines,,github,GH v2.9.2,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Create_Step_Up-1.21.1-0.3.4.jar,Create_Step_Up,132,curseforge,CF 10115132,BOTH,yes,in-pack,external pin (export-pins.json)
@@ -321,7 +321,7 @@ Content,,Euphoria Patcher,euphoria-patches,915902,curseforge,HuPQnogf,CLIENT,yes
 Content,,expandability-12.0.0.jar,expandability,824,curseforge,CF 5428824,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,Exposure,exposure,,,tjX0GpFW,BOTH,yes,in-pack,row 317
 Content,,Extra Recipe,extra recipe,,,wBRCRiHK,,no,pending,row 660
-Content,,Extreme Sound Muffler,extreme sound muffler,363363,curseforge,CF 10188149,BOTH,yes,in-pack,row 193; receipt in candidate-trials.md
+Content,,Extreme Sound Muffler,extreme sound muffler,5IIKsxiL,modrinth,KM1ZKFXI,BOTH,yes,in-pack,row 193; receipt in candidate-trials.md
 Content,,Farmer's Delight,farmers-delight,,,XTVZDOol,BOTH,yes,in-pack,row 318
 Content,,Farmer's Pizzeria,farmers-pizzeria,L4BVXQ8I,modrinth,gBsjDqcT,BOTH,yes,in-pack,row 557; receipt in candidate-trials.md
 Content,,fastasyncbackups,fastasyncbackups,,,9MexhgnS,,no,removed,user directive 2026-12-18: remove until permission-gated/scheduled backup replacement
@@ -331,7 +331,7 @@ Content,,flerovium,flerovium,,,fCSfXd4K,CLIENT,yes,in-pack,row 175
 Content,,Flowing Fluids,flowing-fluids,s1I3BT95,modrinth,eacsLDPg,BOTH,no,removed,user directive: vanilla infinite water returns
 Content,,Forcemaster (RPG Series Plus),forcemaster-rpg-class,K3yHebFL,modrinth,6Kq3jVnt,BOTH,yes,in-pack,row 562; receipt in candidate-trials.md
 Content,,Forgified Fabric API,forgified-fabric-api,,,C4eskNuR,BOTH,yes,in-pack,row 327
-Content,,Framework,framework,549225,curseforge,CF 7530361,BOTH,yes,in-pack,row 329; receipt in candidate-trials.md
+Content,,Framework,framework,,github,GH v1.21.1-0.13.11,BOTH,yes,in-pack,row 329; receipt in candidate-trials.md
 Content,,Fresh Animations,fresh-animations,50dA9Sha,modrinth,HC1XRKGD,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Fresh Animations: Extensions,fresh-animations-extensions,YAVTU8mK,modrinth,ZEbc9x74,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Fresh Animations: Player Extension,fa-player-extension,TAIMVZCL,modrinth,Wj7NeGjP,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -344,7 +344,7 @@ Content,,Geophilic,geophilic,,,5kFV8CEz,,no,removed,user directive 2026-12-20: s
 Content,,Geophilic Backport,geophilic backport,,,gA1uuNv3,,no,duplicate,row 338
 Content,,Glow Sticks,glow-sticks,pr7UDXB2,modrinth,xhylvV0V,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Gnetum,gnetum,,,3WifnKNy,CLIENT,yes,in-pack,row 339
-Content,,Goblin Traders,goblin traders,363703,curseforge,CF 6427515,BOTH,yes,in-pack,row 340; receipt in candidate-trials.md
+Content,,Goblin Traders,goblin traders,,github,GH v1.21.1-1.11.2,BOTH,yes,in-pack,row 340; receipt in candidate-trials.md
 Content,,greenhouseconfig-2.2.3+1.21.1-neoforge.jar,greenhouseconfig,,github,GH 2.2.3+1.21.1,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,handcrafted,handcrafted,,,JfqnpP2Z,,no,removed,user directive 2026-12-16: perf cut for <=8 GB client heap (decor footprint)
 Content,,Hybrid Birds,hybrid-birds,txgXquyE,modrinth,CiOuxTdE,BOTH,yes,in-pack,row 249; receipt in candidate-trials.md
@@ -489,7 +489,7 @@ Content,Create,create-dragons-plus,create-dragons-plus,,,b0u9vk8C,BOTH,yes,in-pa
 Content,Create,create-dual-gauge-tracks,create-dual-gauge-tracks,1667999,curseforge,CF 9516609,BOTH,no,removed,user directive 2026-12-16: train consolidation (narrow-gauge niche; ARR notice)
 Content,Create,create-enchantment-industry,create-enchantment-industry,,,L6VSDdC4,BOTH,yes,in-pack,row 55
 Content,Create,create-gunsmithing-aeronautics-combat,create-gunsmithing-aeronautics-combat,1780533,curseforge,CF 9410969,BOTH,yes,in-pack,row 58; receipt in candidate-trials.md
-Content,Create,create-kinetic-grip,create-kinetic-grip,1523676,curseforge,CF 8265245,BOTH,yes,in-pack,row 40; receipt in candidate-trials.md
+Content,Create,create-kinetic-grip,create-kinetic-grip,6u6JD0DQ,modrinth,8cMJMOuM,BOTH,yes,in-pack,row 40; receipt in candidate-trials.md
 Content,Create,create-modular-propellers,create-modular-propellers,1747865,curseforge,CF 10041922,BOTH,no,removed,0.1.5 forced: hard-requires copycats
 Content,Create,create-morefix,create-morefix,1725776,curseforge,CF 9096755,BOTH,no,removed,0.1.5 forced: hard mixin ref to Copycats+
 Content,Create,create-odometer,create-odometer,1731093,curseforge,CF 9140856,BOTH,yes,in-pack,row 56; receipt in candidate-trials.md
@@ -533,7 +533,7 @@ Content,Create Aeronautics,Create Aeronautics [Offroad] Addon: StickyWheels,crea
 Content,Create Aeronautics,Create Aeronautics: burner fuel,create-aeronautics-burner-fuel,OizKjGJm,modrinth,e0B0nsFU,BOTH,yes,in-pack,row 74; receipt in candidate-trials.md
 Content,Create Aeronautics,Create Aeronautics: Tournament,create-aeronautics-tournament,cBLjBt5l,modrinth,Q9aNXMIX,BOTH,yes,in-pack,row 173; receipt in candidate-trials.md
 Content,Create Aeronautics,create-aeronautics-automated-logistics,create-aeronautics-automated-logistics,,,ESwTkggq,BOTH,yes,in-pack,row 30
-Content,Create Aeronautics,create-aeronautics-ballast,create-aeronautics-ballast,1532013,curseforge,CF 8870309,BOTH,yes,in-pack,row 155; receipt in candidate-trials.md
+Content,Create Aeronautics,create-aeronautics-ballast,create-aeronautics-ballast,5ypXYrfG,modrinth,XzlV3NlT,BOTH,yes,in-pack,row 155; receipt in candidate-trials.md
 Content,Create Aeronautics,create-aeronautics-more-envelopes,create-aeronautics-more-envelopes,1616424,curseforge,CF 9208985,BOTH,yes,in-pack,row 108; receipt in candidate-trials.md
 Content,Create Aeronautics,create-aeronautics-shield-generator-force-field,create-aeronautics-shield-generator-force-field,1559550,curseforge,CF 8427886,BOTH,no,trial-passed,row 42; receipt in candidate-trials.md
 Content,Create Aeronautics,create-aeronautics-ship-front-decorations,create-aeronautics-ship-front-decorations,1665036,curseforge,CF 8714199,BOTH,yes,in-pack,row 60; receipt in candidate-trials.md
