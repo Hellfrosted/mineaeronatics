@@ -103,3 +103,23 @@ The current runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes; a
   ticking/despawn; all other keys, comments and defaults are copied from the pinned mod binary; local
   configuration value only. Private development inclusion; distribution rights and notices remain
   under the blocked distribution gate.
+
+## W-97 Tombstone village tag override (2026-12-20)
+
+- `overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json`
+  replaces the `tombstone:vanilla_village` tag shipped in pinned `tombstone-neoforge-1.21.1-9.5.6.jar` (Modrinth
+  project `YT5K34AB`, version `e68NhQJm`, 2,520,705 bytes, SHA-512
+  `c987d0321bf9c38107c33882c23761963c2a76bd6b24baf24b83ae846efd56d8f29ecb9bec8a80092f1624910ed10d2b7e3d07cf2dde3984524fb65d894a539c`;
+  JAR metadata license `All Rights Reserved`), whose shipped values are the five vanilla village structures
+  (`minecraft:village_desert`, `village_plains`, `village_savanna`, `village_snowy`, `village_taiga`), with the
+  nested tag `#minecraft:village`. `#minecraft:village` is populated by pinned
+  `integrated_villages-1.4.0+1.21.1-neoforge.jar` (Modrinth project `o1qh5qIF`, version `1UONxxCq`, 4,882,325 bytes,
+  SHA-512
+  `f58e5b86b12503b29aa24e2b75ba24fa00343ecbba116b9e2b19137b16d44969f9602c8ae97c3dc728c1b3fbd612f2db35d127fed7bd462f0c422385ca2fa50a`)
+  with the pack's integrated village structures, which replace vanilla villages because Integrated Villages sets
+  `Disable Vanilla Villages = true` in its generated config. Tombstone 9.5.6 `ItemSearchable.inventoryTick` runs
+  `WorldHelper.findNearestStructure` for this tag synchronously on the server thread for the Villager Gift
+  (`tombstone:villager_gift`) and Seeker Rod (`tombstone:seeker_rod`); searching the disabled vanilla village
+  structures never succeeds and stalls the tick past the server watchdog (issue #53, W-97). Only the tag reference is
+  overridden; no upstream code or text is bundled. Private development inclusion; distribution rights and notices
+  remain under the blocked distribution gate.
