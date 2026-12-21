@@ -95,17 +95,17 @@ Agent-machine snapshot receipts and staging paths cited in older history are not
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
   is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and
   applicable grant remain under review; including the notice does not clear distribution.
-- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 350 files; 102 `pack.mcmeta`
+- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 353 files; 104 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
   tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup`
   tag (938 values, 15 contributors, `replace: true`), W-55 Create: Engineering Curios fixes, W-75
-  stray mod-data fixes, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
+  stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
   filters hide the IDAS Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus
   Beyond Dimensions' `ars_source_pathway` loot table now that Ars Nouveau is removed. Source
   namespaces and their declared JAR licenses as recorded at snapshot: `nomadictents` (GNU GPL v3),
   `create` ("Read attached LICENSE.md"), `delightfulcreators` (All Rights Reserved), `create_connected`
   (AGPL-3.0, above), `garnished` (MIT), `aether_ores` (Not specified), `create_compressed` (ARR),
-  `create_continuum` (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR),
+  `create_continuum` (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR), `cbc_going_ballistic` (ARR),
   `minecraft` (vanilla/other), `create_creative_assembly` (ARR), `createengenieering` (MIT),
   `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush License),
   `aerocables`/`aerocompact`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
@@ -331,6 +331,69 @@ Agent-machine snapshot receipts and staging paths cited in older history are not
   (issue #21). Known trade-off: `AspectJeiSync.onRuntimeAvailable` no longer runs at runtime, so
   aspect-composition knowledge gating and stack page refresh are skipped. Private development
   inclusion; distribution rights and notices remain under the blocked gate.
+
+## W-75 CBC Going Ballistic and GeckoLib animation overrides (2026-12-20)
+
+- **CBC Going Ballistic 0.3.4 data corrections (3 files under
+  `overrides/openloader/minea-recipe-fixes/data/cbc_going_ballistic/cbc_going_ballistic/`):** modified copies of
+  `item_projectiles/createbigcannons.json` (1,164 bytes, SHA-256
+  `177266fa8fb3f1c17c2ab668594c7185ba78308bf23c05f93a7292198cff4dc5`), `item_projectiles/cbc_at.json` (3,018 bytes,
+  SHA-256 `dfb6100b832a41c2b922ef451ba4884ec24e84509cb7db2c959f33a64b0a8f48`) and
+  `propellant_items/createbigcannons.json` (1,418 bytes, SHA-256
+  `7a541dd841ae618609219cd96de95eef59a2a42e01eeddd6af2415486769fbee`) from pinned `cbc_going_ballistic-0.3.4.jar`
+  (Modrinth project `xxaCKdq3`, version `2UBNqCiE`, 215,248 bytes, SHA-256
+  `a1021fea8e742b073d96489c4db62de9a98e5fc0f6c0889a01b4cdb3b66ce1d9`, SHA-512
+  `80db56797aa55c5e3b05859eaad3b6a38f72b51ac9860b45b589fed70e81b51b2d7fc051932d1a0d51773cf05ebcac668b973ee296017bbcdd2ba0a44c23827b`;
+  JAR metadata license `All Rights Reserved`; no license file). Changes relative to the JAR (all other values
+  match): the two `createbigcannons:autocannon_cartridge{...}` selector keys in `item_projectiles/createbigcannons.json`
+  and the same two keys in `propellant_items/createbigcannons.json` regain the missing `}` before `]` so Going
+  Ballistic's `ItemStackSelector`/`TagParser` accepts them (previously 4 parse ERROR lines per reload);
+  `createbigcannons:grapeshot` becomes the registered `createbigcannons:bag_of_grapeshot` item id; and the four
+  `cbc_at:autocannon_cartridge{...}` keys become `createbigcannons:autocannon_cartridge{...}` because CBC Advanced
+  Technology 0.1.4c registers no `cbc_at:autocannon_cartridge` (only `cbc_at:heavy_autocannon_cartridge` and the
+  round items). `pack.mcmeta` adds two filter entries (102 → 104) blocking the absent optional `cbc_enhanced_shells`
+  `item_projectiles` (89 mappings) and `propellant_items` (5 entries) files; remove the filters and revisit mappings
+  if `cbc_enhanced_shells` is added. Modified data copies for private development only; no upstream code bundled;
+  rights and notices remain under W-74 and the blocked distribution gate.
+- **GeckoLib animation resource pack (`overrides/config/openloader/packs/minea-geckolib-animation-fixes/`, 8 files):**
+  `pack.mcmeta` (local, pack_format 34, SHA-256
+  `ad5c03baba4af82901ad6fe3e22186ed14226c1d44d717b4a7533c705b7edbf3`) plus seven modified client animation JSON
+  files that replace invalid values rejected by GeckoLib 4.9.6 at resource reload (8 `Unable to parse animation`
+  errors in the 2026-12-20 client log). All other bytes match the pinned source JARs:
+  - Born in Chaos 1.7.6 (`born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar`, Modrinth project `1kcHy4de`, version
+    `ttcWWp3r`, 11,842,184 bytes, SHA-256
+    `a0271a24db8622434d9573c5e789d451a05c9211173885049284e1911e2499c7`, SHA-512
+    `69310fffb1d60f27c75ece2bf2f6feb06f9b364cd772917544fad06cacf24b195f838c6fc3807ca8d5ae84675fb08db59179ced4d18de71b9b7d8ddabe4b0fe7`;
+    JAR metadata `All Rights Reserved`; no license file):
+    `assets/born_in_chaos_v1/animations/{babyskeleton,babyskeletondeamon,boneimp,scarletpersecutor}.animation.json`
+    replace the invalid string vector value `"-"` with `0` in the named keyframes (`idle` tail rotation in the first
+    three; `attack` right/left arm rotation in `scarletpersecutor`). SHA-256: babyskeleton/boneimp
+    `fc358af3b94e8f4e9a5c7960fdf526a305b1d505e32f54e53cb87574046e58ee`, babyskeletondeamon
+    `a65f074ed17eb55838657cb1f3b65a1a81746435ff662699f100c939ae4bdbda`, scarletpersecutor
+    `b1dc3ff160e82244886e8fbf8d7fb3f7e25f18b9e23b48e466dae576cea84bcd`. Private-only until permission; modified
+    ARR asset copy.
+  - Mowzie's Mobs 1.8.2 (`mowziesmobs-1.21.1-1.8.2.jar`, Modrinth project `BFbX9xcm`, version `xgAXTl17`,
+    36,042,925 bytes, SHA-256 `b8e7e39fb6430326de7fbb193db56588ee8bd04d0054527924fe588f37131e4f`, SHA-512
+    `ab10d2f759df613d5094bac26c5a8bbe144786699018f7e4ae027fc4a86632aa7f96206f2c8be9970338eadef42539614a19b41d0d70b6216c3ed1c4c4421f0a`;
+    JAR metadata `custom`/`LicenseRef-Mowzies-Mobs-License`; no license file):
+    `assets/mowziesmobs/animations/elokosa.animation.json` (1,305,350 bytes, SHA-256
+    `ef9cfcd6f5c414f227ee45868a183b4aaba8334e2cced655496bcb5c2fb30854`) replaces the three `NaN` tokens in the
+    `attack_single` tuft rotation expressions with `0`; `assets/mowziesmobs/animations/umvuthi.animation.json`
+    (183,336 bytes, SHA-256 `dd065a60e9934eac4991eb352937298feea4a161508ec694a8b7c95ca8eb234d`) replaces the four `NaN`
+    tokens in the `supernova` ring rotation expressions with `0`. Private-only until permission; modified
+    custom-licensed asset copy.
+  - Theurgy 1.80.1 (`theurgy-1.21.1-neoforge-1.80.1.jar`, Modrinth project `uOVMgoil`, version `mb96yKO6`,
+    5,326,179 bytes, SHA-256 `961f7d8ff01c53f8e5d5df3d2c63c694030ac0d73b81b08fef1d7ac8e4e65863`, SHA-512
+    `b0cfcc1cc563864c024ad5b407e239975cfae92214ce9932fe3768d4c39b7ac11688e7d6ac49ce996410b0df744ea8b65ffe83b35360699524ff7d420a3aa995`;
+    JAR metadata `MIT AND CC-BY-4.0`, credits link `https://github.com/klikli-dev/theurgy#licensing`):
+    `assets/theurgy/animations/calcination_oven.animation.json` (16,372 bytes, SHA-256
+    `636af3db31675351082eaa521b3e8bf0d62e56d39cd75fbbc59ad963a3501bd7`) replaces the 12
+    `["easeInOutQuint", "easeInOutQuint", "easeInOutQuint"]` position/rotation vectors in
+    `animation.calcination_oven.start` and `animation.calcination_oven.stop` with `[0, 0, 0]`, leaving the valid
+    `easing` fields and all other animations unchanged. Preserve attribution/license terms for this MIT/CC-BY-4.0
+    asset before distribution.
+  Private development inclusion; distribution rights, notices and changed-asset review remain under W-74 and the
+  blocked distribution gate.
 
 ## Runnable server ZIP bundled-JAR inventory (2026-12-18 snapshot)
 
