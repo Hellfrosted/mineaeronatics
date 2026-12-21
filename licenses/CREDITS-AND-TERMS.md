@@ -103,10 +103,14 @@ text ships in this directory:
 ### Other required credits and notices
 
 - **Create: Lightworks 1.3.0** by GoldskinMC: Required Notice: Copyright (c)
-  2026 GoldskinMC. PolyForm Shield 1.0.0 with explicit permission to use
-  unmodified copies in modpacks and servers; bundles nested Sable Companion
-  1.4.2. Keep unmodified and retain this notice; use CurseForge's own reference
-  system for its channel.
+  2026 GoldskinMC. PolyForm Shield 1.0.0 with explicit permission (Additional
+  Permission 1) to use unmodified copies and distribute them as part of public
+  or private modpacks and on servers; bundles nested Sable Companion 1.4.2.
+  Mirrored byte-identically on 2026-12-21 in the owner-authorized allowed-host
+  release `Hellfrosted/mineaeronatics-pin-mirror` tag `pins-2026-12-21` with
+  the Required Notice and full licence text (`LICENSE_lightworks` embedded and
+  attached; see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)). Keep unmodified
+  and retain this notice.
 - **Create and Create Aeronautics** (Create Team / Creators of Create;
   Simulated Project / Create Aeronautics team): code MIT, assets All Rights
   Reserved. Referenced unmodified; no Create/Aeronautics asset files are
@@ -116,8 +120,11 @@ text ships in this directory:
   Wheeler-Shigley: JAR metadata GNU GPL v3.0, Modrinth GPL-3.0-or-later.
   Referenced unmodified; no copied data. [GPL-3.0.txt](GPL-3.0.txt).
 - **TooManyRecipeViewers 0.9.4** by Nolij (@xdMatthewbx) and the Craftoria
-  team: OSL-3.0. Third-party fork not endorsed by original authors; kept as an
-  unmodified reference and handled with the W-38 host/source notice work.
+  team: OSL-3.0. Third-party fork (TysonTheEmber) not endorsed by original
+  authors. Unmodified allowed-host mirror published 2026-12-21 at
+  `Hellfrosted/tmrv-0.9.4-mirror` tag `tmrv-0.9.4` together with the OSL-3.0
+  source archive (`release/0.9.4` = `9b5610c9…`), licence text and written
+  source offer/component notices; see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
 - **Create: Connected 1.3.4** by hlysine: AGPL-3.0; the 16 adapted loot tables
   and minimized config ship with the AGPL notice and corresponding-source offer
   in [Create-Connected-SOURCE-OFFER.md](Create-Connected-SOURCE-OFFER.md) and
@@ -138,7 +145,14 @@ text ships in this directory:
   **Create: Offroad: Narrow Roads** (ARR), and the other All-Rights-Reserved
   and custom-labeled projects in `jar_inventory.tsv`: kept as unmodified
   platform references; not rehosted or added to another channel without
-  permission.
+  permission. The 2026-12-21 CurseForge-pin audit split 16 of these
+  ARR/restricted/unknown-terms external pins (`createsky`, `cbcaeronauticsmissiles`,
+  `CA_Ship_Front_Decorations`, `Cca`, `aeronautical_explorations`,
+  `thaumic_aeronautics`, `thaumaturge`, `casters_gauntlet`, `thaumaturge_tinkerer`,
+  `thaumicbases`, `visual_keybinder`, `VanillaBackportXNET`, `FarmersStructures`,
+  `AstralSorcery`, `sta`, `tryitout`) out of the allowed-host mirror and
+  proposed their split-out from the Modrinth-target pack; they stay unchanged
+  on `edge.forgecdn.net` in the interim (see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)).
 - **Better Biome Blend 1.21.1-1.4.1**: JAR metadata LGPL with embedded LGPLv3
   text; Modrinth project label says Unlicense. Recorded as LGPLv3
   ([LGPL-3.0.txt](LGPL-3.0.txt)); label mismatch open.
@@ -154,6 +168,14 @@ text ships in this directory:
   (MIT, no license file); Create Offroad 1.3.3 by Simulated Team (bundled in Create Aeronautics;
   code MIT, assets ARR); Create: Cosmonautics 26.12.310 by webyep-art and M_W_K (GPL v3); and
   local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).
+- **Permitted-licence CurseForge mirror (2026-12-21):** 28 permissive-licence
+  external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1,
+  LGPL-3.0 and PolyForm Shield with modpack permission) are mirrored
+  byte-identically in `Hellfrosted/mineaeronatics-pin-mirror` tag
+  `pins-2026-12-21`. The release ships per-file attribution, licence texts,
+  embedded licence files and copyleft source offers (`NOTICES.md`,
+  `SOURCE-OFFER.md`); provenance is recorded in
+  [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
 - **Embedded override JARs**: `mineaero_core-0.1.3.jar` (local source,
   LGPL-3.0-or-later; [LGPL-3.0.txt](LGPL-3.0.txt));
   `alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` (MIT, Copyright (c)
