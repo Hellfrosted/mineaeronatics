@@ -40,6 +40,12 @@ The owner must designate an exact snapshot and channel, then:
   Forgejo and `edge.forgecdn.net` are not. Mirror only byte-identical files on an allowed host with the same
   SHA-1/SHA-512/size, or split the mod out with an explicit owner decision (see
   [OVERRIDE-NOTICES](../licenses/OVERRIDE-NOTICES.md) for pinned replacements).
+* **Public server deliverable (owner decision 2026-12-21):** manual, reference-based
+  installation steps live in [SERVER-INSTALL.md](../SERVER-INSTALL.md) — server admins install
+  NeoForge 21.1.266 with the official installer, fetch the release `server.mrpack` references
+  from their publisher URLs with hash checks, and apply its `overrides/`. No bundled third-party
+  or Mojang/NeoForge files go into a public artifact; the private `server.zip` stays a boot-test
+  artifact only under this gate.
 * **CurseForge-pin host migration (owner decisions 2026-12-21, #23/#25):** permitted-licence
   pins are mirrored byte-identically in the public release
   `Hellfrosted/mineaeronatics-pin-mirror` tag `pins-2026-12-21` (28 JARs plus per-file
