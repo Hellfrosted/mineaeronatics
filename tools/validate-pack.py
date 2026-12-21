@@ -66,6 +66,23 @@ def pin_errors(policy):
             or not matches(ARTIFACT_URL, downloads[0])
         ):
             errors.append(f"bad downloads on {path}: expected one HTTPS artifact URL")
+    split = policy.get("modrinth_split", [])
+    if not isinstance(split, list):
+        errors.append("modrinth_split must be a list of external pin paths")
+        split = []
+    external = {
+        pin.get("path"): pin.get("path")
+        for pin in policy["external_refs"]
+        if isinstance(pin, dict) and isinstance(pin.get("path"), str)
+    }
+    split_paths = [path for path in split if isinstance(path, str)]
+    for path in split:
+        if not isinstance(path, str):
+            errors.append(f"bad modrinth_split entry: {path!r}")
+        elif path not in external:
+            errors.append(f"modrinth_split entry is not an external pin: {path}")
+    if len({path.casefold() for path in split_paths}) != len(split_paths):
+        errors.append("modrinth_split has duplicate paths")
     for path, digest in policy["embedded"].items():
         if not safe_path(path, "mods/") or path.casefold() in paths:
             errors.append(f"bad or duplicate embedded pin path: {path!r}")

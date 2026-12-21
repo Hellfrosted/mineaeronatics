@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build only the canonical private candidate MRPACK pair, never native exports.
 set -euo pipefail
-if [[ $# != 3 ]]; then
-  echo 'usage: build-pakku.sh PRIVATE_OVERRIDES PAKKU_JAR NEW_OUTPUT' >&2
+if [[ $# != 3 && $# != 4 ]] || [[ ${4:-} != '' && ${4:-} != --modrinth-target ]]; then
+  echo 'usage: build-pakku.sh PRIVATE_OVERRIDES PAKKU_JAR NEW_OUTPUT [--modrinth-target]' >&2
   exit 2
 fi
 candidate=$(cd -- "$(dirname -- "$0")/../pakku" && pwd)
@@ -28,7 +28,11 @@ if [[ ${#native[@]} != 1 ]]; then
   echo 'Expected exactly one native Pakku Modrinth export' >&2
   exit 1
 fi
-python3 "$candidate/project-exports.py" "$scratch/source" "${native[0]}" "$scratch/pair"
+if [[ ${4:-} == --modrinth-target ]]; then
+  python3 "$candidate/project-exports.py" "$scratch/source" "${native[0]}" "$scratch/pair" --modrinth-target
+else
+  python3 "$candidate/project-exports.py" "$scratch/source" "${native[0]}" "$scratch/pair"
+fi
 mv -T --no-clobber -- "$scratch/pair" "$output"
 if [[ -d "$scratch/pair" ]]; then
   printf 'Output appeared during build: %s\n' "$output" >&2

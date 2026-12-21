@@ -62,12 +62,18 @@ The owner must designate an exact snapshot and channel, then:
   second-export concept, so simply deleting or excluding these refs would also remove the mods
   from the full-featured private pair/ZIP (and would strand dependents such as
   `thaumaturge`'s addons, `AstralSorcery`'s JEI/KubeJS addons, and `sta`'s library `ruminate`).
-  Recommended implementation: add an optional `"modrinth_split": [paths]` list to
-  `export-pins.json` (schema-validated by `validate-pack.py` and `project-exports.py`) and a
-  `--modrinth-target` projection flag that omits those refs only for the Modrinth-channel
-  export while the default private/dev pair stays complete; needs an owner decision on pack
-  composition/gameplay and on dependent mods before building and boot-testing that channel.
-  Until then the 16 pins stay unchanged on `edge.forgecdn.net`.
+  Implemented (owner decision 2026-12-21): `pakku/full-source/export-pins.json` carries a
+  tracked `modrinth_split` list of those 16 external-pin paths; `validate-pack.py` and
+  `pakku/project-exports.py` validate that every entry is a unique external pin, and
+  `python3 pakku/project-exports.py ... --modrinth-target` (or
+  `bash tools/build-pakku.sh PRIVATE_OVERRIDES PAKKU_JAR NEW_OUTPUT --modrinth-target`) omits
+  the listed pins from the projected client/server MRPACK pair. The default build (no flag)
+  is unchanged and keeps the full private pair with all 16 pins; the Modrinth-target pair
+  drops only those references (their URLs and the 16 `edge.forgecdn.net` downloads remain in
+  `export-pins.json` for the full build). Unit tests cover the flag, validation and refusals;
+  pack composition/gameplay with the 16 mods absent from the Modrinth-channel build and the
+  dependent-mod side effects still need owner review before that pair is released. Until
+  then the 16 pins stay unchanged on `edge.forgecdn.net` in the full pack.
 
 ## Project-level restrictions
 

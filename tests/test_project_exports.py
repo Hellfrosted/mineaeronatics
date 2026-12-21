@@ -73,6 +73,43 @@ class ProjectExportsTest(unittest.TestCase):
             self.assertEqual(pair['client'][2], EMBEDDED)
             self.assertEqual(pair['server'][2], EMBEDDED)
 
+    def test_modrinth_target_omits_split_pins_but_default_keeps_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, native = self.make_inputs(root)
+            policy = json.loads((source / 'export-pins.json').read_text())
+            policy['modrinth_split'] = ['mods/external.jar']
+            (source / 'export-pins.json').write_text(json.dumps(policy))
+            full = root / 'full'
+            TOOL['project'](source, native, full)
+            pair = self.read_pair(full)
+            self.assertIn('mods/external.jar', pair['client'][0])
+            target = root / 'target'
+            TOOL['project'](source, native, target, modrinth_target=True)
+            pair = self.read_pair(target)
+            self.assertNotIn('mods/external.jar', pair['client'][0])
+            self.assertNotIn('mods/external.jar', pair['server'][0])
+            self.assertIn('mods/both.jar', pair['client'][0])
+            self.assertIn('mods/both.jar', pair['server'][0])
+
+    def test_rejects_malformed_modrinth_split(self):
+        bad = (
+            'mods/external.jar',
+            ['mods/missing.jar'],
+            ['mods/external.jar', 'mods/external.jar'],
+            [1],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, native = self.make_inputs(root)
+            policy = json.loads((source / 'export-pins.json').read_text())
+            for index, split in enumerate(bad):
+                with self.subTest(split=split):
+                    policy['modrinth_split'] = split
+                    (source / 'export-pins.json').write_text(json.dumps(policy))
+                    with self.assertRaisesRegex(ValueError, 'modrinth_split'):
+                        TOOL['project'](source, native, root / f'out-{index}', modrinth_target=True)
+
     def test_embedded_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

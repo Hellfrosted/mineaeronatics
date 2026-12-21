@@ -24,6 +24,19 @@ class PakkuEntrypointsTest(unittest.TestCase):
             self.assertIn(f'{jar}: FAILED', result.stdout)
             self.assertEqual(list(root.iterdir()), [jar])
 
+    def test_build_pakku_rejects_unknown_mode_flag(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            jar = root / 'pakku.jar'
+            jar.write_bytes(b'unverified')
+            result = subprocess.run(
+                ['bash', ROOT / 'tools/build-pakku.sh', root, jar, root / 'pair', '--bogus'],
+                capture_output=True, text=True, check=False, env={**os.environ, 'LC_ALL': 'C'},
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('usage: build-pakku.sh', result.stderr)
+            self.assertEqual(list(root.iterdir()), [jar])
+
     def inventory(self, side, url='https://cdn.modrinth.com/data/p/versions/v/shader.zip'):
         with tempfile.TemporaryDirectory() as temp:
             fixture = Path(temp)

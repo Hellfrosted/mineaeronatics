@@ -774,5 +774,23 @@
     "mods/mineaero_core-0.1.3.jar": "cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be",
     "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar": "a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f",
     "mods/tailcraft-0.1.0-neoforge.1.21.1.jar": "c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28"
-  }
+  },
+  "modrinth_split": [
+    "mods/AstralSorcery-2.0.3.59.jar",
+    "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
+    "mods/Cca-2.3.jar",
+    "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
+    "mods/VanillaBackportXNET-1.21-v2.0.jar",
+    "mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar",
+    "mods/casters_gauntlet-1.21.1-1.3.0.jar",
+    "mods/cbcaeronauticsmissiles-0.2.1.jar",
+    "mods/createsky-0.1.2.jar",
+    "mods/sta-0.7.1.jar",
+    "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
+    "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
+    "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
+    "mods/thaumicbases-3.6.023.5-1.21.1.jar",
+    "mods/tryitout-neoforge-0.3.0-beta.jar",
+    "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
+  ]
 }

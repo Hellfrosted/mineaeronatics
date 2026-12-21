@@ -58,6 +58,34 @@ class ValidatePackTest(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertTrue(any(field in error for error in errors), errors)
 
+    def test_accepts_modrinth_split_of_external_pins(self):
+        source = self.fixture()
+        policy = json.loads((source / 'export-pins.json').read_text())
+        policy['modrinth_split'] = [policy['external_refs'][0]['path']]
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        self.assertEqual([], pack.validate(source))
+
+    def test_rejects_bad_modrinth_split(self):
+        source = self.fixture()
+        policy = json.loads((source / 'export-pins.json').read_text())
+        policy['modrinth_split'] = ['mods/not-a-pin.jar']
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        errors = pack.validate(source)
+        self.assertTrue(any('modrinth_split entry is not an external pin' in e for e in errors), errors)
+        policy['modrinth_split'] = 'mods/external.jar'
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        errors = pack.validate(source)
+        self.assertTrue(any('modrinth_split must be a list' in e for e in errors), errors)
+
+    def test_rejects_duplicate_modrinth_split(self):
+        source = self.fixture()
+        policy = json.loads((source / 'export-pins.json').read_text())
+        path = policy['external_refs'][0]['path']
+        policy['modrinth_split'] = [path, path]
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        errors = pack.validate(source)
+        self.assertTrue(any('modrinth_split has duplicate paths' in e for e in errors), errors)
+
     def test_requires_tracked_override_in_checksums(self):
         source = self.fixture()
         (source / 'overrides/config').mkdir(parents=True)
