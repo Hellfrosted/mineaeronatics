@@ -84,3 +84,22 @@ The current runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes; a
   stall Sable 2.0.6 Rapier physics on a fresh world (issue #40, W-92). Comments, key names and other defaults are
   copied from the pinned mod binary; local configuration value only. Private development inclusion; distribution
   rights and notices remain under the blocked distribution gate.
+
+## W-95 DoesPotatoTick config override (2026-12-20)
+
+- `overrides/config/doespotatotick-common.toml` is the generated default config of pinned
+  `doespotatotick-1.21.1-5.6.4.jar` (CurseForge project 825355, file 8405504, 46,635 bytes, SHA-512
+  `ca7c65dbba945e9aae8d8e4f3a0abdf234fb87a6bd77ff059c04ded84558eba82291493f3e5fab0f15ca19bd7ffb82e1c2e826f2d80cd0dffbfa1b5237361136`;
+  JAR metadata license `MIT`; no license-named file in the JAR) with only
+  `ItemEntitiesAlwaysTick` changed from the generated default `false` to `true`, under
+  `[DoesPotatoTickConfig."Entity Ticking Settings"."Always Tick Settings".Entities."Fast Ignore"]`.
+  The generated default was verified byte-identical across two independent first-boot configs
+  (2026-12-16 test server and local MMT instance; SHA-256 `84e06f1d7ba7a78938cb564f89aa40f67a601c98f2188b552369d3a8a33cb072`).
+  DoesPotatoTick 5.6.4 cancels `EntityTickEvent.Pre` for entities outside an active-chunk box that is
+  computed only on player login/dimension change and never refreshed; item entities caught in a
+  hungry-node pull (Thaumaturge `NodeHunger.drag`) therefore never tick, age, despawn or swallow while
+  the node block entity keeps adding velocity, producing the giant-Motion items behind the
+  2026-12-16 Sable stall (issue #50, W-95). `ItemEntitiesAlwaysTick = true` restores vanilla item
+  ticking/despawn; all other keys, comments and defaults are copied from the pinned mod binary; local
+  configuration value only. Private development inclusion; distribution rights and notices remain
+  under the blocked distribution gate.
