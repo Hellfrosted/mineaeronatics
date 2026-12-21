@@ -25,8 +25,10 @@ def validate_pins(pins):
         or not isinstance(pins.get("embedded"), dict)
     ):
         raise ValueError("export-pins.json must contain external_refs and embedded objects")
+    if any(not isinstance(pin, dict) for pin in pins["external_refs"]):
+        raise ValueError("invalid external pin: non-object entry")
     for pin in pins["external_refs"]:
-        if not isinstance(pin, dict) or pin.get("side") not in ("CLIENT", "SERVER", "BOTH"):
+        if pin.get("side") not in ("CLIENT", "SERVER", "BOTH"):
             raise ValueError(f"invalid external pin: {pin!r}")
         path = pin.get("path")
         downloads = pin.get("downloads")
@@ -49,6 +51,15 @@ def validate_pins(pins):
             or not re.fullmatch("[0-9a-f]{40}", hashes["sha1"])
         ):
             raise ValueError(f"invalid external pin: {pin!r}")
+    split = pins.get("modrinth_split", [])
+    if not isinstance(split, list) or any(not isinstance(path, str) for path in split):
+        raise ValueError("export-pins.json modrinth_split must be a list of paths")
+    if len(set(split)) != len(split):
+        raise ValueError("export-pins.json modrinth_split has duplicate paths")
+    external_paths = {pin["path"] for pin in pins["external_refs"]}
+    unknown = [path for path in split if path not in external_paths]
+    if unknown:
+        raise ValueError(f"modrinth_split entry is not an external pin: {unknown[0]!r}")
 
 
 def native_refs(index):
@@ -72,12 +83,13 @@ def native_refs(index):
     return refs
 
 
-def project(source, native, output):
+def project(source, native, output, modrinth_target=False):
     try:
         pins = json.loads((source / "export-pins.json").read_text())
     except (OSError, ValueError) as exc:
         raise ValueError(f"invalid export-pins.json in {source}") from exc
     validate_pins(pins)
+    split = set(pins.get("modrinth_split", [])) if modrinth_target else set()
     try:
         with zipfile.ZipFile(native) as archive:
             names = [name for name in archive.namelist() if not name.endswith("/")]
@@ -94,6 +106,8 @@ def project(source, native, output):
         raise ValueError(f"invalid native archive in {native}") from exc
     refs = native_refs(index)
     for pin in pins["external_refs"]:
+        if pin["path"] in split:
+            continue
         ref = dict(pin)
         side = ref.pop("side")
         membership = {"CLIENT": ("client",), "SERVER": ("server",), "BOTH": SIDES}[side]
@@ -118,7 +132,7 @@ def project(source, native, output):
                     embedded[dest] = hashlib.sha512(data).hexdigest()
         if embedded != pins["embedded"]:
             raise ValueError(f"{side}: embedded JAR paths or hashes differ from approved pins")
-        results[side] = (dict(index, files=sorted(files, key=lambda f: f["path"])), entries)
+        results[side] = (dict(index, files=sorted(files, key=lambda f: str(f["path"]))), entries)
     output.mkdir()
     for side, (manifest, entries) in results.items():
         with zipfile.ZipFile(output / f"{side}.mrpack", "w") as archive:
@@ -134,5 +148,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("source", "native", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument(
+        "--modrinth-target",
+        action="store_true",
+        help="omit export-pins.json modrinth_split external pins from the projected pair",
+    )
     args = parser.parse_args()
-    project(args.source, args.native, args.output)
+    project(args.source, args.native, args.output, modrinth_target=args.modrinth_target)

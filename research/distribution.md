@@ -40,6 +40,40 @@ The owner must designate an exact snapshot and channel, then:
   Forgejo and `edge.forgecdn.net` are not. Mirror only byte-identical files on an allowed host with the same
   SHA-1/SHA-512/size, or split the mod out with an explicit owner decision (see
   [OVERRIDE-NOTICES](../licenses/OVERRIDE-NOTICES.md) for pinned replacements).
+* **CurseForge-pin host migration (owner decisions 2026-12-21, #23/#25):** permitted-licence
+  pins are mirrored byte-identically in the public release
+  `Hellfrosted/mineaeronatics-pin-mirror` tag `pins-2026-12-21` (28 JARs plus per-file
+  attribution, licence texts, embedded licence files and copyleft source offers in `NOTICES.md`
+  / `SOURCE-OFFER.md`; every URL re-downloaded unauthenticated and hash-verified). TMRV 0.9.4 is
+  in `Hellfrosted/tmrv-0.9.4-mirror` tag `tmrv-0.9.4` with its OSL-3.0 source archive, licence
+  and written source offer. Reggadium moved to its official GitHub `v1.3-beta` release and
+  Planetary Expansion to its official GitHub `v1.0.5` release (accepted by the owner with
+  re-test; if a re-test fails the pin reverts and the mod joins the split list).
+* **Split-out from the Modrinth-target pack (16 pins, pending mechanism):** the remaining
+  All-Rights-Reserved, custom-restricted, unknown-terms or source-unavailable pins
+  (`createsky`, `cbcaeronauticsmissiles`, `CA_Ship_Front_Decorations`, `Cca`,
+  `aeronautical_explorations`, `thaumic_aeronautics`, `thaumaturge`, `casters_gauntlet`,
+  `thaumaturge_tinkerer`, `thaumicbases`, `visual_keybinder`, `VanillaBackportXNET`,
+  `FarmersStructures`, `AstralSorcery`, `sta`, `tryitout`) are **not** mirrored. Structural
+  finding: the repository defines a single pack (`pakku.json` "W10 full candidate"); external
+  pins live only in `pakku/full-source/export-pins.json` and
+  `pakku/project-exports.py` adds every ref to both projected MRPACKs, while
+  `build-server-zip.py` builds the runnable ZIP from `server.mrpack`. There is no channel or
+  second-export concept, so simply deleting or excluding these refs would also remove the mods
+  from the full-featured private pair/ZIP (and would strand dependents such as
+  `thaumaturge`'s addons, `AstralSorcery`'s JEI/KubeJS addons, and `sta`'s library `ruminate`).
+  Implemented (owner decision 2026-12-21): `pakku/full-source/export-pins.json` carries a
+  tracked `modrinth_split` list of those 16 external-pin paths; `validate-pack.py` and
+  `pakku/project-exports.py` validate that every entry is a unique external pin, and
+  `python3 pakku/project-exports.py ... --modrinth-target` (or
+  `bash tools/build-pakku.sh PRIVATE_OVERRIDES PAKKU_JAR NEW_OUTPUT --modrinth-target`) omits
+  the listed pins from the projected client/server MRPACK pair. The default build (no flag)
+  is unchanged and keeps the full private pair with all 16 pins; the Modrinth-target pair
+  drops only those references (their URLs and the 16 `edge.forgecdn.net` downloads remain in
+  `export-pins.json` for the full build). Unit tests cover the flag, validation and refusals;
+  pack composition/gameplay with the 16 mods absent from the Modrinth-channel build and the
+  dependent-mod side effects still need owner review before that pair is released. Until
+  then the 16 pins stay unchanged on `edge.forgecdn.net` in the full pack.
 
 ## Project-level restrictions
 

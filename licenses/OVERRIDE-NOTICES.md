@@ -522,12 +522,195 @@ destination `path` keeps its prior filename.
   `https://github.com/MrCrayfish/GoblinTraders/releases/download/v1.21.1-1.11.2/goblintraders-neoforge-1.21.1-1.11.2-signed.jar`
   (was `https://edge.forgecdn.net/files/6427/515/goblintraders-neoforge-1.21.1-1.11.2.jar`).
 
-Remaining `edge.forgecdn.net` external pins: 47 of the 55 stay unchanged pending per-item
-owner host/permission decisions (no exact-hash file on Modrinth, GitHub or GitLab was
-found; tracking issue #25). The pinned TMRV 0.9.4 JAR is not changed here: the
-owner-authorized unmodified mirror bundle with OSL-3.0 source archive and notices is
-prepared, but publishing needs a public allowed host (the repository is private; tracking
-issue #23).
+Remaining `edge.forgecdn.net` external pins after this commit: see the 2026-12-21 follow-up
+section below (28 permitted-licence pins moved to the owner-authorized public mirror release,
+two official GitHub release pins accepted, TMRV 0.9.4 moved to its mirror; 16
+All-Rights-Reserved/restricted/unknown-terms pins stay unchanged pending split-out).
+
+## External download pins: TMRV 0.9.4 allowed-host mirror (2026-12-21, #23)
+
+Owner decision 2026-12-21 authorized a public GitHub mirror release of the unmodified
+TooManyRecipeViewers Updated 0.9.4 JAR. Published at
+`https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/tag/tmrv-0.9.4` (repo
+`Hellfrosted/tmrv-0.9.4-mirror`, PUBLIC), tag `tmrv-0.9.4`. The pin in
+[pakku/full-source/export-pins.json](../pakku/full-source/export-pins.json) now uses
+`https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/download/tmrv-0.9.4/toomanyrecipeviewers-0.9.4-mc.21.1.jar`;
+`path`, `side`, `fileSize` (1,843,232), SHA-1 `b0f5b0a8defeb63528f048c9071d1e8e628acdc0` and
+SHA-512 `09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab`
+are unchanged; the public URL was downloaded without credentials and hash-verified (SHA-256
+`3f21c92821e80c4a27ede1d33dba8d655b240cf7d981448a7c2d8173b61f2e02`, byte-identical to CurseForge
+file 9600357 and the maintainer Forgejo `release/0.9.4` asset).
+
+Release assets and OSL-3.0 notice/source compliance (also copied into the repo `main` branch):
+unmodified JAR; `toomanyrecipeviewers-0.9.4+mc.21.1-sources.tar.gz` (`git archive` of tag
+`release/0.9.4` = commit `9b5610c960d47fb465cc26c158553e1c99da8821`, SHA-256
+`20958bb085083a5e61d56589fd47c6569ba90a1a1a601fc3663d72c255b2df03`); `TMRV-0.9.4-OSL-3.0-NOTICE.md`
+(written source offer + component notices: JEI 19.70.0.469 MIT, EMI 1.1.24+1.21.1 MIT, LibNolij
+0.6.0-dev.2 OSL-3.0, ZSON 0.6.0-dev.4 OSL-3.0, MezzConfig 0.5.12 MIT); `LICENSE-TMRV-OSL-3.0.txt`;
+`SHA256SUMS`; `SHA512SUMS`; `RELEASE-BODY.md` (repo README). The fork is not made or endorsed by
+the original authors and this mirror is not affiliated with either. Registry rows
+(`research/mod-registry.csv`, `research/pack-mods.csv`) now record `source=github`, `project_id=''`,
+`version_pin='GH tmrv-0.9.4'`. Asset hashes: NOTICE SHA-256
+`599aac2e5c6e546df9cd3fe1c84554ef5538c409b137d259b969ad4121e6a5f7`; OSL-3.0 text SHA-256
+`be4741d827008446e5e8bf9ee42f9e57b57245b6aed260fbdaf00ffebe958fb7`; source archive SHA-512
+`6111eaf5403332f62cf9fce6660bb099bf85d56abbc97bb0263f47a4c9d3facda454c916306c75343687596cdef220ec36bbd7cdd6a9dba617a44afab37611db`.
+
+## External download pins: permitted-licence CurseForge mirror (2026-12-21, #25)
+
+Owner decision 2026-12-21: mirror the permissive-licence CurseForge CDN pins to a public
+allowed-host mirror with exact bytes and notice/source compliance; split All-Rights-Reserved or
+unknown-terms pins out of the Modrinth-target pack (no publisher contact). Published release:
+`https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/tag/pins-2026-12-21` (repo
+`Hellfrosted/mineaeronatics-pin-mirror`, PUBLIC), with `README.md`, `NOTICES.md`,
+`SOURCE-OFFER.md`, `SHA256SUMS`, `SHA512SUMS`, the standard licence texts and every embedded
+licence/notice file listed below. Each mirrored URL was downloaded without credentials and
+verified for size, SHA-1, SHA-512 and SHA-256 against the prior CurseForge pin; no byte was
+changed and `path`, `side`, `fileSize`, SHA-1 and SHA-512 in `export-pins.json` are identical to
+the CurseForge pin. All 28 registry rows now record `source=github`, `project_id=''`,
+`version_pin='GH mirror pins-2026-12-21'`.
+
+
+- `mods/absolute_kinematics-1.0.1.jar` — 255,396 bytes, SHA-512 `ff89f5e8…0394c168b195`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/absolute_kinematics-1.0.1.jar`
+  (was `https://edge.forgecdn.net/files/8511/680/absolute_kinematics-1.0.1.jar`); source/upstream https://github.com/RCXcrafter/Absolute-Kinematics.
+- `mods/aerowarptics-1.4.0.jar` — 3,941,786 bytes, SHA-512 `cb21c517…f599bd99db3d`; licence **CC-BY-NC-SA-4.0**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/aerowarptics-1.4.0.jar`
+  (was `https://edge.forgecdn.net/files/9953/657/aerowarptics-1.4.0.jar`); source/upstream https://github.com/ICEconchy/Aerowarptics.
+- `mods/alltheleaks-1.1.16-1.21.1-neoforge.jar` — 573,753 bytes, SHA-512 `75e89a56…5b39b086faa9`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/alltheleaks-1.1.16-1.21.1-neoforge.jar`
+  (was `https://edge.forgecdn.net/files/9498/307/alltheleaks-1.1.16-1.21.1-neoforge.jar`); source/upstream https://github.com/pietro-lopes/AllTheLeaks; MixinSquared 0.3.3 (`META-INF/jarjar/mixinsquared-neoforge-0.3.3.jar`) — MIT, Copyright (c) 2023-present Bawnorton and 2022-present LlamaLad7..
+- `mods/boids-1.21.1-NeoForge-2.0.1.jar` — 72,170 bytes, SHA-512 `33f9a103…a16b01dc667d`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/boids-1.21.1-NeoForge-2.0.1.jar`
+  (was `https://edge.forgecdn.net/files/10419/380/boids-1.21.1-NeoForge-2.0.1.jar`); upstream https://www.curseforge.com/projects/10419380.
+- `mods/cgs-aeronautics-compat-1.1.0.jar` — 57,555 bytes, SHA-512 `665579da…3b14be3580dc`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/cgs-aeronautics-compat-1.1.0.jar`
+  (was `https://edge.forgecdn.net/files/9410/969/cgs-aeronautics-compat-1.1.0.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/create-gunsmithing-aeronautics-combat; Sable Companion Common 1.21.1-1.6.0 (`META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar`) — MIT, Copyright (c) 2026 RyanHCode..
+- `mods/cosmonautics-asteroid-config-1.2.1.jar` — 37,402 bytes, SHA-512 `99750e24…890cd16db926`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/cosmonautics-asteroid-config-1.2.1.jar`
+  (was `https://edge.forgecdn.net/files/10248/556/cosmonautics-asteroid-config-1.2.1.jar`); upstream https://www.curseforge.com/projects/10248556.
+- `mods/create-easy-schematics-1.0.0.jar` — 616,533 bytes, SHA-512 `a0b00ff4…81b7395d5c0f`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-easy-schematics-1.0.0.jar`
+  (was `https://edge.forgecdn.net/files/10139/823/create-easy-schematics-1.0.0.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/create-easy-schematics; Apache Commons Imaging 1.0.0-alpha5/3.12.0 imageio modules (unmodified nested JARs `META-INF/jarjar/common-image-3.12.0.jar`, `common-io`, `common-lang`, `imageio-core`, `imageio-metadata`, `imageio-webp`) — Apache-2.0..
+- `mods/create-odometer-neoforge-1.21.1-1.2.0.jar` — 121,952 bytes, SHA-512 `5df36464…b04a9220f863`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-odometer-neoforge-1.21.1-1.2.0.jar`
+  (was `https://edge.forgecdn.net/files/9140/856/create-odometer-neoforge-1.21.1-1.2.0.jar`); source/upstream https://github.com/diggydwarff/create-odometer.
+- `mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar` — 172,851 bytes, SHA-512 `6c808a68…635fd612621b`; licence **MIT License**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`
+  (was `https://edge.forgecdn.net/files/9208/985/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-more-envelopes.
+- `mods/Create_Step_Up-1.21.1-0.3.4.jar` — 1,756,393 bytes, SHA-512 `d1c5eb5c…8e7cedd2e832`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Create_Step_Up-1.21.1-0.3.4.jar`
+  (was `https://edge.forgecdn.net/files/10115/132/Create_Step_Up-1.21.1-0.3.4.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/create-step-up; embedded licence file attached as `Create_Step_Up-1.21.1-0.3.4-LICENSE.txt`.
+- `mods/createlightworks-neoforge-1.21.1-1.3.0.jar` — 777,290 bytes, SHA-512 `471f59ef…c8dbf1055916`; licence **PolyForm-Shield-1.0.0 (+ Required Notice; additional permission 1 allows unmodified distribution in modpacks)**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createlightworks-neoforge-1.21.1-1.3.0.jar`
+  (was `https://edge.forgecdn.net/files/10255/271/createlightworks-neoforge-1.21.1-1.3.0.jar`); source/upstream https://github.com/Goldsk1n/CreateLightworks; embedded licence file attached as `createlightworks-neoforge-1.21.1-1.3.0-LICENSE_lightworks.txt`; Sable Companion Common 1.21.1-1.4.2 (`META-INF/jarjar/sable-companion-common-1.21.1-1.4.2.jar`) — Sable PolyForm Shield 1.0.0 (Copyright RyanHCode; see Sable-PolyForm-Shield-1.0.0.txt)..
+- `mods/createpropellers-0.4.0.jar` — 620,382 bytes, SHA-512 `c4960c51…426430408a8c`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createpropellers-0.4.0.jar`
+  (was `https://edge.forgecdn.net/files/9312/964/createpropellers-0.4.0.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/create-propeller.
+- `mods/Delightful-Backport-1.0-1.21.1-neoforge.jar` — 28,449 bytes, SHA-512 `6b172a56…46278d8ebfbc`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Delightful-Backport-1.0-1.21.1-neoforge.jar`
+  (was `https://edge.forgecdn.net/files/8392/795/Delightful-Backport-1.0-1.21.1-neoforge.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/vanillabackport-x-farmers-delight-compat.
+- `mods/doespotatotick-1.21.1-5.6.4.jar` — 46,635 bytes, SHA-512 `ca7c65db…1b5237361136`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/doespotatotick-1.21.1-5.6.4.jar`
+  (was `https://edge.forgecdn.net/files/8405/504/doespotatotick-1.21.1-5.6.4.jar`); source/upstream https://github.com/MCTeamPotato/DoesPotatoTick.
+- `mods/duplicationless-1.21.1-1.2.1.jar` — 230,919 bytes, SHA-512 `573d84a6…cd5e1caded8a`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/duplicationless-1.21.1-1.2.1.jar`
+  (was `https://edge.forgecdn.net/files/8646/414/duplicationless-1.21.1-1.2.1.jar`); source/upstream https://github.com/MCTeamPotato/Duplicationless.
+- `mods/expandability-12.0.0.jar` — 44,765 bytes, SHA-512 `f6a13c85…56a7ee1a806b`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/expandability-12.0.0.jar`
+  (was `https://edge.forgecdn.net/files/5428/824/expandability-12.0.0.jar`); source/upstream https://github.com/florensie/ExpandAbility.
+- `mods/kubejstweaks-1.0.7.jar` — 421,343 bytes, SHA-512 `731b649d…8948de9964a8`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/kubejstweaks-1.0.7.jar`
+  (was `https://edge.forgecdn.net/files/9360/127/kubejstweaks-1.0.7.jar`); source/upstream https://github.com/pietro-lopes/KubeJSTweaks; MixinSquared 0.3.3 (`META-INF/jarjar/mixinsquared-neoforge-0.3.3.jar`) — MIT, Copyright (c) 2023-present Bawnorton and 2022-present LlamaLad7..
+- `mods/maps3d_1.2.5-1.21.1-neoforge.jar` — 198,869 bytes, SHA-512 `e962ad24…658054de96ac`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/maps3d_1.2.5-1.21.1-neoforge.jar`
+  (was `https://edge.forgecdn.net/files/10086/89/maps3d_1.2.5-1.21.1-neoforge.jar`); upstream https://www.curseforge.com/projects/1008689; embedded licence file attached as `maps3d_1.2.5-1.21.1-neoforge-LICENSE_3d-maps.txt`.
+- `mods/MecanumWheels-1.21.1-1.0.2.jar` — 3,191,896 bytes, SHA-512 `9231c973…198f8e494e20`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/MecanumWheels-1.21.1-1.0.2.jar`
+  (was `https://edge.forgecdn.net/files/9373/137/MecanumWheels-1.21.1-1.0.2.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/aeronautics-mecanumwheels.
+- `mods/nomadictents-21.1.0.jar` — 702,008 bytes, SHA-512 `a1d48bb3…9e8e25491f47`; licence **GPL-3.0-or-later**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/nomadictents-21.1.0.jar`
+  (was `https://edge.forgecdn.net/files/7401/669/nomadictents-21.1.0.jar`); source/upstream https://github.com/skyjay1/Nomadic-Tents; Infiniverse 1.21-2.0.1.0 (`META-INF/jarjar/infiniverse-1.21-2.0.1.0.jar`) — MIT License..
+- `mods/observerlib-1.10.3.jar` — 114,651 bytes, SHA-512 `64c4f94f…f5c52dafcd34`; licence **LGPL-3.0**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/observerlib-1.10.3.jar`
+  (was `https://edge.forgecdn.net/files/8726/128/observerlib-1.10.3.jar`); source/upstream https://github.com/HellFirePvP/ObserverLib.
+- `mods/overloadedarmorbar-neoforge-1.21-2.jar` — 22,307 bytes, SHA-512 `c68b66a2…81d75e0a8f57`; licence **CC0-1.0**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/overloadedarmorbar-neoforge-1.21-2.jar`
+  (was `https://edge.forgecdn.net/files/5537/850/overloadedarmorbar-neoforge-1.21-2.jar`); source/upstream https://github.com/Tfarcenim/OverloadedArmorBar; embedded licence file attached as `overloadedarmorbar-neoforge-1.21-2-LICENSE_OverloadedArmorBar.txt`.
+- `mods/ruminate-0.7.1.jar` — 138,355 bytes, SHA-512 `d656b959…61559b496943`; licence **GPL-3.0-only**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/ruminate-0.7.1.jar`
+  (was `https://edge.forgecdn.net/files/10248/201/ruminate-0.7.1.jar`); source/upstream https://github.com/multyfora/ruminate-1.21.1; embedded licence file attached as `ruminate-0.7.1-LICENSE.txt`.
+- `mods/shtreimel-neoforge-1.21.1-0.7.0.jar` — 494,360 bytes, SHA-512 `8707a536…81d1567eb71d`; licence **MIT**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/shtreimel-neoforge-1.21.1-0.7.0.jar`
+  (was `https://edge.forgecdn.net/files/9350/960/shtreimel-neoforge-1.21.1-0.7.0.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/shtreimel-sable-server-utility.
+- `mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar` — 25,872,399 bytes, SHA-512 `fb241753…6899bf1dc72f`; licence **MIT License**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar`
+  (was `https://edge.forgecdn.net/files/10218/974/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar`); source/upstream https://github.com/MacatMovie/SkyLands-Reimagined.
+- `mods/solcarrot-1.21.1-1.16.6.jar` — 105,355 bytes, SHA-512 `41a98cbc…62f41f7289b3`; licence **LGPL-2.1**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/solcarrot-1.21.1-1.16.6.jar`
+  (was `https://edge.forgecdn.net/files/7374/98/solcarrot-1.21.1-1.16.6.jar`); source/upstream https://github.com/Cazsius/Spice-of-Life-Carrot-Edition.
+- `mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar` — 527,044 bytes, SHA-512 `da21cc4f…0fbfacbd62d9`; licence **Apache-2.0**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar`
+  (was `https://edge.forgecdn.net/files/10342/544/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/thaumaturge-optimization; embedded licence file attached as `ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1-LICENSE.txt`.
+- `mods/yammo-1.0.6.jar` — 44,539 bytes, SHA-512 `91ecb8f7…37f81918f0b3`; licence **LGPL-3.0**; mirrored at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/yammo-1.0.6.jar`
+  (was `https://edge.forgecdn.net/files/7372/662/yammo-1.0.6.jar`); source/upstream https://github.com/Judiraal/yamo.
+
+Nested third-party components inside these unmodified JARs and their notices: MixinSquared 0.3.3
+(MIT; AllTheLeaks, KubeJS Tweaks); Sable Companion Common 1.21.1-1.6.0 (MIT; Create: Gunsmithing
+Aeronautics Combat) and 1.21.1-1.4.2 (Sable PolyForm Shield 1.0.0; Create: Lightworks, Required
+Notice `Copyright (c) 2026 GoldskinMC`); Infiniverse 1.21-2.0.1.0 (MIT; Nomadic Tents); Apache
+Commons Imaging 3.12.0 modules (Apache-2.0; Create: Easy Schematics). Copyleft written source
+offers (Nomadic Tents GPL-3.0-or-later, Ruminate GPL-3.0-only, Spice of Life LGPL-2.1, ObserverLib
+LGPL-3.0, YAMO LGPL-3.0) are recorded per item in the release `SOURCE-OFFER.md` and point at the
+public upstream repositories. Create: Lightworks 1.3.0 is PolyForm Shield 1.0.0 with the upstream
+Required Notice and Additional Permission 1 (unmodified distribution inside public/private
+modpacks and on servers); it is mirrored unchanged with the notice and full licence text.
+AeroWarptics 1.4.0 is CC-BY-NC-SA-4.0 (attribution, non-commercial, share-alike on adaptations).
+
+### Official GitHub release pins accepted (2026-12-21)
+
+- `mods/reggadium-neoforge-1.21.1-1.3-beta.jar` (Reggadium, CLIENT, LGPL-3.0): moved from
+  `https://edge.forgecdn.net/files/9401/116/reggadium-neoforge-1.21.1-1.3-beta.jar` to the
+  official GitHub release `https://github.com/Reggarfgod/Reggadium/releases/download/v1.3-beta/reggadium-neoforge-1.21.1-1.3-beta.jar`
+  (tag `v1.3-beta`). New exact bytes: 1,221,330 bytes (was 1,221,335), SHA-1
+  `6b23acdce499f7a10a268d318bd137350158f9c1`, SHA-512
+  `edb427bc05aefb84d27918cb350c27b26b6eb4a05158d51b93fcc9c54e3adacedf5b25c8b759b78ad2a23445edd14ce7b7bdc7b051cd6a02801ce8129d1ecf51`,
+  SHA-256 `20488844c2c97eb48c5c8fa02dcef66095c145f48428583b6816d49716feecf7`; the 5-byte
+  difference from CurseForge 9401116 is LF vs CRLF in `reggadium.neoforge.mixins.json` (same
+  version 1.3-beta). Registry rows: `source=github`, `project_id=''`, `version_pin='GH v1.3-beta'`.
+- `mods/planetary_expansion-1.0.5.jar` (Cosmonautics: Planetary Expansion, BOTH, GPL-3.0-or-later):
+  renamed from `mods/planetary_expansion-1.0.5.2.jar` and moved from `https://edge.forgecdn.net/files/10320/650/planetary_expansion-1.0.5.2.jar`
+  to the official GitHub release `https://github.com/Antme08s/planetary_expansion/releases/download/v1.0.5/planetary_expansion-1.0.5.jar`
+  (tag `v1.0.5`, older than the CF beta 1.0.5.2), accepted by the owner with re-test. New exact
+  bytes: 7,260,994 bytes (was 7,270,210), SHA-1 `1b644bed087677b97758e9c2e63327f0b2f7b213`,
+  SHA-512 `dc01c2b5e0702ca2b27b0cf707899730fc12bc3a63da51f112ace8862b3b3e0608de1131f580f090105dffb8c8dbeadb9200fe89d7440aef8c44efd661729630`,
+  SHA-256 `ca8edf2f7677405cd279f8a072d38931a9d8699b167f85464a86076f557a0df2`. Registry rows:
+  `source=github`, `project_id=''`, `version_pin='GH v1.0.5'`.
+
+### Pins not mirrored: split-out list (16, unchanged in `export-pins.json`)
+
+These pins declare All-Rights-Reserved, custom-restricted, unknown terms, or a licence whose
+source obligation cannot be met; they are **not** mirrored and stay on `edge.forgecdn.net`
+unchanged pending the split-out mechanism recorded in
+[research/distribution.md](../research/distribution.md). No publisher was contacted.
+
+
+- `mods/AstralSorcery-2.0.3.59.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/Cca-2.3.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar` — All Rights Reserved (mods.toml `license="All Right Reserved"`).
+- `mods/VanillaBackportXNET-1.21-v2.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar` — Not specified / unknown terms (mods.toml `license="Not specified"` (MCreator)).
+- `mods/casters_gauntlet-1.21.1-1.3.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/cbcaeronauticsmissiles-0.2.1.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/createsky-0.1.2.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/sta-0.7.1.jar` — Custom split license: code GPL-3.0, assets All Rights Reserved (embedded LICENSE splits code GPL-3.0 from ARR assets; binary redistribution of ARR assets not permitted).
+- `mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar` — Custom ARR (prohibits publishing/distributing builds) (embedded LICENSE: "All rights reserved"; summary forbids distributing builds).
+- `mods/thaumaturge_tinkerer-1.21.1-0.5.jar` — All Rights Reserved + CC-BY-NC-3.0 legacy portions (mods.toml LGPL label mismatch) (mods.toml says LGPL v3 but embedded META-INF/LICENSE says All Rights Reserved + CC-BY-NC 3.0).
+- `mods/thaumic_aeronautics-1.21.1-1.1.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/thaumicbases-3.6.023.5-1.21.1.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/tryitout-neoforge-0.3.0-beta.jar` — MPL-2.0 but no available corresponding source (source obligation not satisfiable) (mods.toml license MPL-2.0; issueTrackerURL github.com/Horizzon9/tryitout returns 404; no public source repo found).
+- `mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 
 ## Runnable server ZIP bundled-JAR inventory (2026-12-21 refreshed, #25 inventory)
 

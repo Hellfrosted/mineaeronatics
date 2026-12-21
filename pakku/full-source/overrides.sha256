@@ -29,7 +29,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-e4fba893d370d114dacab6d4d7a7e2fa01f08fbbfb8b55743af6a5ce5adc3eb1  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+ca673214144d78cf05d83ed6767bc7118965ca0a6a6d58bf98c55545aee03ba1  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 2dbe7ae34755fa412755a7b9e4c7695735a5b13b5ce71c85dfc916e0c4e6b316  .pakku/overrides/mineaeronatics-licenses/SparseStructures-MIT.txt
@@ -903,7 +903,7 @@ d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  .pakku/overrid
 38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-ND-4.0.txt
 8812f83442fd0eca14eb0208988e190fdcbfebec58fa5459d3218edfdfdc5a32  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-3.0.txt
 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-4.0.txt
-fd240a30b898f3fbcb9f26e7993e71151b9d91d0e261c8fb48dc91e8276db02e  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
+175b8ebbb63f45cc0ef1dca83136c82398a89d820503325485b9c9efa8140cd6  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
 d438024c0254b8c3bf899e9405365202a56a22010c374b7cfc0530e98652ac19  .pakku/overrides/mineaeronatics-licenses/Create-Connected-SOURCE-OFFER.md
 2382116a50f4779cd338bcb8d8ab50363f2f72805f0bf1d69d169dfc781f3724  .pakku/overrides/mineaeronatics-licenses/Create-LICENSE.md
 a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrides/mineaeronatics-licenses/CreateEngineering-MIT.txt
