@@ -30,7 +30,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-68dd2c79deace93cb4e40c7540b259c3d16e51e2c1594fd99b847fb0d8e233a1  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+ea04cc83a68eae415d880cebed681c006cc95336df35995b3ba7df73d019be2b  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1  .pakku/overrides/mineaeronatics-licenses/Slipstream-MIT.txt
@@ -886,3 +886,5 @@ ea82f0148e5098108d8ae233b063ed8855b4a7895ce7e2d50457351b2dbdf56d  .pakku/overrid
 7cc5c11bd54751268fbacce2c0d5e455b66902785905f256890cac1a39886892  .pakku/overrides/config/doespotatotick-common.toml
 ef26be19d3490e7eb2c8296315fa8f429048ddf4bd07fbe3778a100bdf35a039  .pakku/overrides/config/openloader/packs/minea-tombstone-fixes/pack.mcmeta
 2ddac88c5b5d61e1109ec59334344a957ca5b9f242052e4f7dfe1cf536c49612  .pakku/overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json
+255540bb2f71bacf592905a61e41c662d39b7092e4547eee11a7944db9c79a33  .pakku/overrides/config/exmi/enable_config.json
+16be6fead717026f7f9628412775e768987ff4e3affabd8dea718640f29b1fad  .pakku/overrides/config/tmrv_plugins.json5

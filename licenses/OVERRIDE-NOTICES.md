@@ -302,6 +302,36 @@ Agent-machine snapshot receipts and staging paths cited in older history are not
   code or text is bundled. Private development inclusion; rights and notices remain under the
   blocked gate.
 
+- **W-89 TMRV / EXMI recipe-viewer workarounds** —
+  `overrides/config/exmi/enable_config.json` is a minimal local EXMI switch using the pinned Extra
+  Mod Integrations 1.0.3 `ExMIEnableConfig` schema (`enabledIntegrations` map, path
+  `exmi/enable_config.json` under the game config directory; `ExMIEnableConfig.checkIntegration` in
+  the JAR's embedded `extra-mod-integrations-core-neoforge-1.0.3+1.21.1.jar`, Modrinth `bpRHnWUb`
+  version `bxgGyUjY`, 316,330 bytes, SHA-512
+  `9267359eefc56bdb1eca2992cba12363f54f974f27ca2031ecb0677ba4c3bcd1d563db94dd569bbdf085a8b890cd7aa681ae6f485859051565b6a2cf50adc4c8`;
+  metadata MIT). It sets `enabledIntegrations.farmersdelight = false`, the supported
+  per-integration switch documented in
+  [Kneelawk/extra-mod-integrations#71](https://github.com/Kneelawk/extra-mod-integrations/issues/71),
+  because Farmer's Delight 1.3.4 now ships its own native EMI plugin and EXMI's embedded
+  `extra-mod-integrations-farmers-delight` plugin registers the same
+  `farmersdelight:cooking`/`cutting`/`decomposition` categories (duplicate EMI categories and
+  recipes; issue #21). No upstream text is copied; local configuration value only. Known trade-off:
+  the 13 `jei.farmersdelight.info.*` info pages contributed by that EXMI integration are dropped.
+  `overrides/config/tmrv_plugins.json5` is the generated default plugin config of pinned
+  TooManyRecipeViewers 0.9.4 (`toomanyrecipeviewers-0.9.4-mc.21.1.jar`, CurseForge file 9600357,
+  1,843,232 bytes, SHA-512
+  `09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab`;
+  metadata OSL-3.0; path `config/tmrv_plugins.json5` from
+  `TooManyRecipeViewersMod.PLUGIN_CONFIG_FILE`) with one added `pluginPhaseOverrides` entry:
+  `"thaumaturge:jei_plugin": {"onRuntimeAvailable": "SKIP"}`. Keys, values and layout were produced
+  by the pinned JAR's own `TMRVPluginConfig.write` (`Zson`) serializer and re-read by its parser; the
+  serializer's `//` comment lines are omitted so the file is also valid plain JSON, and only the
+  listed override differs from the generated default. It silences the Thaumaturge 1.1.0
+  `ThaumaturgeJEIPlugin.onRuntimeAvailable` -> `AspectJeiSync` mixin `IllegalClassLoadError`
+  (issue #21). Known trade-off: `AspectJeiSync.onRuntimeAvailable` no longer runs at runtime, so
+  aspect-composition knowledge gating and stack page refresh are skipped. Private development
+  inclusion; distribution rights and notices remain under the blocked gate.
+
 ## Runnable server ZIP bundled-JAR inventory (2026-12-18 snapshot)
 
 The 2026-12-18 runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes) bundles 598 server
