@@ -1,125 +1,319 @@
 # Notices for copied overrides and embedded artifacts
 
-The following entries record upstream-generated configuration text, copied or modified data overrides, and embedded or bundled private artifacts for the 2026-12-18 private snapshot (runnable artifacts at `/var/opencode-tmp/w54-20261218/`). The earlier entries were based on the exact SHA-512-pinned artifacts in the 2026-11-16 pack snapshot. This file is provenance evidence, not a general license grant, legal determination or release clearance; the distribution gate remains blocked.
+Provenance evidence for private-development material in this repository, not a general license
+grant, legal determination or release clearance; the [distribution gate](../research/distribution.md)
+stays blocked. License texts are in this directory; per-file paths and SHA-256 digests for tracked
+overrides and configs are in [pakku/full-source/overrides.sha256](../pakku/full-source/overrides.sha256).
+Agent-machine snapshot receipts and staging paths cited in older history are not part of a clone.
 
-- `create_connected-common.toml` contains comment strings also present in the pinned Create: Connected 1.3.4 binary's `com/hlysine/create_connected/config/CCommon$Comments.class` and its [corresponding 1.3.4 source tag](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/src/main/java/com/hlysine/create_connected/config/CCommon.java). The mod's `META-INF/neoforge.mods.toml` and the [versioned source metadata](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/gradle.properties) label it GNU Affero General Public License v3.0, while the Modrinth project metadata reports AGPL-3.0-or-later; the former do not establish an or-later grant. The [tagged upstream license](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/LICENSE) is reproduced in [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt). Local feature values are changed. The applicability of the code license to the generated configuration and the exact version grant remain to be determined; do not silently label this material solely as this project's LGPL work.
-- `overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/` contains 16 loot tables adapted from the pinned Create: Connected 1.3.4 JAR (SHA-512 `05dd0871ae5813b4cc395be5a667e93ffd85e50a86543744331257dd65ea9ba3b801486c557d1687bf114fe446e5265ab10fce606c499f25b313d8af561641f4`). Each local file adds a NeoForge `item_exists` condition; all other JSON values were compared with the JAR and match. The [1.3.4 source tag's amber table](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/src/generated/resources/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json) matches that unmodified JAR table. Upstream's [tagged source tree](https://github.com/hlysine/create_connected/tree/741c951e7207db902ea18c83af9aa75870a2d833) and [AGPL license](Create-Connected-AGPL-3.0.txt) are identified here for provenance. Release review must determine the applicable grant, corresponding-source and attribution obligations and preservation of notices; this notice alone is not clearance.
-- `sparsestructures.json5` contains comments from `sparse-structures-default-config.json5` inside the pinned Sparse Structures 3.0 binary. The binary's `LICENSE_SparseStructures` says MIT, copyright © 2023 Maxence, and is reproduced unmodified in [SparseStructures-MIT.txt](SparseStructures-MIT.txt). The local configuration removes the mansion example entry (numerically a no-op because its factor equals the default spreadFactor 2.0); no value differs from the pinned default template. Upstream's [v3.0 source tag default file](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/common/src/main/resources/sparse-structures-default-config.json5) matches the packaged template. That tag targets Minecraft 1.21.5, whereas the pinned JAR targets 1.21.1; it is not established as the JAR source. Its [root license file](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/LICENSE) contains CC0 1.0, unlike the binary and Modrinth's MIT label. The JAR also labels itself MIT in its NeoForge metadata. The JAR template and 1.21.5 tag template share SHA-256 `75a830a8a005a44bbc21b51066d54558f6dd1fa61960e9fedd173ade24913725`; the older upstream [1.21](https://github.com/MaxenceDC/sparsestructures/tree/1.21) and [unpublished 1.21.1](https://github.com/MaxenceDC/sparsestructures/tree/unpublished_1.21.1) branch templates instead hash to `79b44bbbb8a87609d870ae2274d0d78d41e50e5922e32f644b6517d7053f7f8a`. Those branch heads preserve the MIT notice but are not established as the 2025 JAR source. Preserve both pieces of evidence; this notice does not resolve the exact template grant.
-## Embedded JAR: mineaero-core
+## Embedded JARs
 
-`mods/mineaero_core-0.1.3.jar` (SHA-256 `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`, SHA-512 `cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`) is a local source build of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.3; source in this repository; module metadata declares `LGPL-3.0-or-later`, matching the repository root README/LICENSE, per the owner 2026-12-18 W-74 decision). It gates structure starts by distance from origin, suppresses C2ME's debug DFC dumps while keeping compilation active, caches NTGL 3.2.0 datapack directory listings per resource reload, and sets the JVM system property `spark.useOsTmpDir=true` during mod construction so spark uses the OS temp directory on both client and dedicated-server JVMs (spark 1.10.124 reads only the system property, not its config JSON). The repository root `LICENSE` text is LGPL-3.0 ([LGPL-3.0.txt](LGPL-3.0.txt)); the JAR contains no separate license-named entry. This is a private-development inclusion; distribution rights and notices for the selected channel remain under review and the distribution gate stays blocked.
+- **Alternate Current** — `mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` (patched
+  SHA-256 `dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4`; full upstream origin,
+  hashes and MIT notice in [vendor/alternate-current/README.md](../vendor/alternate-current/README.md)
+  and [Alternate-Current-MIT.txt](Alternate-Current-MIT.txt)). Private patch changes only the
+  `META-INF/neoforge.mods.toml` Minecraft dependency upper bound from `[1.21,1.21.1)` to
+  `[1.21,1.21.2)`; classes, mixins, resources and other metadata are byte-identical. Private
+  inclusion only; patch/distribution review remains open.
+- **mineaero-core** — `mods/mineaero_core-0.1.3.jar` (SHA-256
+  `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`, SHA-512
+  `cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`;
+  behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build of
+  the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.3); module
+  metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's 2026-12-18 W-74
+  decision, and the JAR has no separate license-named entry. It gates structure starts by distance
+  from origin, suppresses C2ME debug DFC dumps while keeping compilation active, caches NTGL 3.2.0
+  datapack listings per resource reload, and sets `spark.useOsTmpDir=true` during construction
+  (spark 1.10.124 reads only the system property). Private inclusion; distribution rights and
+  notices for the selected channel remain under review.
+- **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256
+  `a31f399f136c56ae4512e17983b8dedea5db829829a63f782ce52e46d2ff6f4c`, SHA-512
+  `c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28`).
+  Private source build of [Hellfrosted/tailcraft](https://github.com/Hellfrosted/tailcraft) at
+  commit `be680945b9a825c5acdefc5869bfa8228302623a` (a NeoForge port of
+  [RefinedChicken/tailcraft](https://github.com/RefinedChicken/tailcraft) at
+  `31328bf18bc54f8b42b27efbeb6e23624eea9c80`) containing the UDP-capable helper for Sable traffic.
+  Metadata declares BSD-3-Clause; the text is [Tailcraft-BSD-3-Clause.txt](Tailcraft-BSD-3-Clause.txt),
+  and the JAR embeds `META-INF/LICENSE-tailcraft.txt` and `META-INF/TAILCRAFT-NOTICES.txt` with
+  bundled Go helper notices. Private inclusion; exact destination-channel rights and notices remain
+  unconfirmed.
+- **MagicLib** — `mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` (1,730,664 bytes; SHA-256
+  `c5412ed7f0d5e918455359aa250cee4978db14024030997ad3a96b00214ca002`, SHA-512
+  `a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f`).
+  Local metadata-only repack from [Hendrix-Shen/MagicLib](https://github.com/Hendrix-Shen/MagicLib)
+  tag `0.8-patch.17` / commit `e3415015670294479745f7ae9cc319ba4ddefe2a`, not the publisher
+  Modrinth file [`t8Km6ejk`](https://modrinth.com/mod/magiclib/version/t8Km6ejk) (1,752,639 bytes;
+  SHA-512 `ef38b9a682b6ce65b399d78277410ec74f63a7860ae074cb0957cabcb883a0bb7592556eb0dae8ba5a1bf66a14578240bcfac53d6012c29938a43dff528cfda3`).
+  It removes three `malilib-extra` entries (`magiclib-malilib-extra.mixins.json`,
+  `top/hendrixshen/magiclib/entrypoint/malilib/`, `MagicLibNeoForge.class`) because that mixin
+  targets a method removed in frozen-pack MaLiLib, updates `META-INF/MANIFEST.MF`, `META-INF/mods.toml`
+  and `META-INF/neoforge.mods.toml` (template placeholders expanded; submod/dependency/mixin entry
+  removed), and leaves the other 1,291 common entries byte-identical. Metadata declares `LGPL-3`
+  (Modrinth labels `LGPL-3.0-only`); embedded `LICENSE` and `LICENSE_MixinExtras` are preserved as
+  [MagicLib-LGPL-3.0.txt](MagicLib-LGPL-3.0.txt) and [MixinExtras-MIT.txt](MixinExtras-MIT.txt).
+  The upstream commit is public but no tracked repack recipe/source bundle exists; resolve the
+  exact grant and LGPL corresponding-source/notice obligations before publication.
 
-## Embedded JAR: Tailcraft
+## Copied or adapted data and generated configuration
 
-`mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256 `a31f399f136c56ae4512e17983b8dedea5db829829a63f782ce52e46d2ff6f4c`, SHA-512 `c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28`) is a private source build of [Hellfrosted/tailcraft](https://github.com/Hellfrosted/tailcraft) at commit `be680945b9a825c5acdefc5869bfa8228302623a` (a NeoForge port of [RefinedChicken/tailcraft](https://github.com/RefinedChicken/tailcraft) at `31328bf18bc54f8b42b27efbeb6e23624eea9c80`), containing the UDP-capable helper for Sable traffic. The mod metadata declares BSD-3-Clause; the copyright and license text is preserved as [Tailcraft-BSD-3-Clause.txt](Tailcraft-BSD-3-Clause.txt), and the JAR embeds `META-INF/LICENSE-tailcraft.txt` and `META-INF/TAILCRAFT-NOTICES.txt` with bundled Go helper dependency notices. This is a private development inclusion; exact rights and notices for the destination channel remain unconfirmed and the distribution gate remains blocked.
+- **Create: Connected config** (`create_connected-common.toml`) — comments also present in pinned
+  Create: Connected 1.3.4 `com/hlysine/create_connected/config/CCommon$Comments.class` and its
+  [corresponding source tag](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/src/main/java/com/hlysine/create_connected/config/CCommon.java).
+  Mod metadata and [versioned source](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/gradle.properties)
+  label it GNU Affero General Public License v3.0, while Modrinth reports AGPL-3.0-or-later; the
+  metadata does not establish an or-later grant. The [tagged license](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/LICENSE)
+  is [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt). Local feature values differ;
+  whether the code license covers generated configuration and the exact version grant remain open.
+  Do not label this material solely as this project's LGPL work.
+- **Create: Connected loot tables** — 16 files under
+  `overrides/config/openloader/packs/minea-connected/data/create_connected/loot_table/blocks/`
+  (plus local `pack.mcmeta`), adapted from the pinned 1.3.4 JAR (SHA-512
+  `05dd0871ae5813b4cc395be5a667e93ffd85e50a86543744331257dd65ea9ba3b801486c557d1687bf114fe446e5265ab10fce606c499f25b313d8af561641f4`).
+  Each local file adds a NeoForge `item_exists` condition; all other JSON values match the JAR.
+  The [1.3.4 source tag's amber table](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/src/generated/resources/data/create_connected/loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst.json)
+  matches the unmodified JAR table. Upstream's [tagged source tree](https://github.com/hlysine/create_connected/tree/741c951e7207db902ea18c83af9aa75870a2d833)
+  and AGPL license are identified for provenance; grant, corresponding-source, attribution and
+  notice obligations remain open. This notice alone is not clearance.
+- **Sparse Structures config** (`sparsestructures.json5`) — comments from
+  `sparse-structures-default-config.json5` inside the pinned Sparse Structures 3.0 binary, whose
+  `LICENSE_SparseStructures` says MIT (© 2023 Maxence), reproduced as
+  [SparseStructures-MIT.txt](SparseStructures-MIT.txt). The local config removes the mansion
+  example entry (numerically a no-op because its factor equals the default spreadFactor 2.0); no
+  other value differs from the pinned template. Upstream's [v3.0 tag default file](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/common/src/main/resources/sparse-structures-default-config.json5)
+  matches the packaged template but targets 1.21.5, not the pinned 1.21.1 JAR. Its
+  [root license](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/LICENSE)
+  is CC0 1.0, unlike the binary and Modrinth MIT label; the JAR also labels itself MIT in NeoForge
+  metadata. The JAR and 1.21.5 tag templates share SHA-256
+  `75a830a8a005a44bbc21b51066d54558f6dd1fa61960e9fedd173ade24913725`; the older
+  [1.21](https://github.com/MaxenceDC/sparsestructures/tree/1.21) and
+  [unpublished 1.21.1](https://github.com/MaxenceDC/sparsestructures/tree/unpublished_1.21.1)
+  branch templates hash to `79b44bbbb8a87609d870ae2274d0d78d41e50e5922e32f644b6517d7053f7f8a`.
+  Those branch heads preserve the MIT notice but are not established as the 2025 JAR source;
+  preserve both pieces of evidence and treat the exact template grant as unresolved.
+- **ServerCore configuration** (`servercore/`) — comments also found in the pinned ServerCore
+  1.5.19 binary, which labels itself MIT; the upstream
+  [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
+  is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and
+  applicable grant remain under review; including the notice does not clear distribution.
+- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 350 files; 102 `pack.mcmeta`
+  filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
+  tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup`
+  tag (938 values, 15 contributors, `replace: true`), W-55 Create: Engineering Curios fixes, W-75
+  stray mod-data fixes, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
+  filters hide the IDAS Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus
+  Beyond Dimensions' `ars_source_pathway` loot table now that Ars Nouveau is removed. Source
+  namespaces and their declared JAR licenses as recorded at snapshot: `nomadictents` (GNU GPL v3),
+  `create` ("Read attached LICENSE.md"), `delightfulcreators` (All Rights Reserved), `create_connected`
+  (AGPL-3.0, above), `garnished` (MIT), `aether_ores` (Not specified), `create_compressed` (ARR),
+  `create_continuum` (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR),
+  `minecraft` (vanilla/other), `create_creative_assembly` (ARR), `createengenieering` (MIT),
+  `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush License),
+  `aerocables`/`aerocompact`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
+  `cmpackagecouriers` (Lambda License), `createdeco` (ARR), `curios` (LGPL-3.0-or-later),
+  `dungeonsdelight` (AZURUNE License), `integrated_api` (ARR), `justenoughbreeding` (MIT),
+  `moretraffic` (LGPL-2.1), `rocketnautics` (GPL v3), plus the separately detailed `dawnoftimebuilder`
+  and `spelunkery` namespaces. These copied or modified files are not cleared by the source mod's
+  platform listing; restrictive, unspecified and custom terms need exact permission/source review.
+- **Spelunkery 0.4.5 override-source copies** — 111 files under
+  `overrides/openloader/minea-recipe-fixes/data/spelunkery/overrides/`: byte-identical copies of
+  matching data resources inside pinned `spelunkery-1.21.1-0.4.5-neoforge.jar` (Modrinth
+  `A9ac6DN7`, SHA-512 `fa5c0d8a537bb5c44e49a789f0106ae5c4929aeda08b94066568248d239fb4f5d594457d04073ea3c7a60b0562db008d548ca40518dc233415826009ab6f45bb`),
+  at the `spelunkery:overrides/*` paths its `ModLootOverrides` provider expects. They cover 43
+  loot tables, 42 Create recipes and 26 worldgen feature overrides, using the JAR's current
+  `recipe/`/`loot_table/` data so the provider emits the target namespaces/paths (including Create
+  `recipe/` singular); no JSON content was edited. JAR metadata declares `LGPLv3`; Modrinth labels
+  `LGPL-3.0-only`; upstream
+  [LICENSE at 3e7ad9f](https://github.com/Silversmith-Mods/Spelunkery/blob/3e7ad9f9bfd1da58161ac4ae81b99336f936f427/LICENSE)
+  is GNU LGPL v3, preserved as [LGPL-3.0.txt](LGPL-3.0.txt). Works around open upstream
+  [issue #419](https://github.com/Silversmith-Mods/Spelunkery/issues/419) and Create
+  recipe-compatibility [issue #423](https://github.com/Silversmith-Mods/Spelunkery/issues/423);
+  private inclusion only, with reuse/distribution terms and notices to review before release.
+- **Dawn of Time 1.6.8 recipe templates** — 8 files under
+  `overrides/openloader/minea-recipe-fixes/data/dawnoftimebuilder/recipe/`: locally authored
+  `oak_planks_plate`, `oak_planks_edge`, `oak_pergola`, `oak_lattice`, `oak_beam`, `oak_wall`,
+  `oak_support_beam` and `oak_support_slab` shaped-crafting templates adapted from the pinned
+  Dawn of Time 1.6.8 JAR's `waxed_oak_*` shapes with vanilla oak ingredients (`minecraft:oak_planks`,
+  `minecraft:oak_slab`, `minecraft:stripped_oak_log`). Every Compat reads these
+  `dawnoftimebuilder:recipe/oak_*.json` templates to generate recipe-swapped recipes for wood
+  variants; resolves the missing-template errors tracked in
+  [EveryCompat issue #1288](https://github.com/MehVahdJukaar/WoodGood/issues/1288) (a collaborator
+  recommends a datapack recipe for `oak_beam`). Pinned JAR metadata declares MIT; upstream
+  [LICENSE.md at 9ce5ac0](https://github.com/Dawn-of-Time-Project/dawnoftime/blob/9ce5ac0920cf9b4eac7d7e683171c9e621f007a1/LICENSE.md)
+  states MIT (© 2023 Pierre C), preserved as [Dawn-of-Time-MIT.txt](Dawn-of-Time-MIT.txt).
+  Locally authored recipe data for private development; review before release.
+- **IDAS 1.14.0 optional-compat overrides** — 6 files under
+  `overrides/openloader/minea-recipe-fixes/data/idas/`, copied from pinned
+  `idas-1.14.0+1.21.1-neoforge.jar` (JAR metadata All Rights Reserved; Modrinth `Z8OZShAU`
+  labels `LicenseRef-All-Rights-Reserved`). Five chest loot tables retain all original entries
+  with a new top-level `neoforge:conditions` entry gating on `neoforge:mod_loaded` `iceandfire`;
+  `integrated_structure_spawners/dread_citadel.json` is replaced with `{"mobs": []}`. These
+  modified copies require permission or another reviewed arrangement before publication; revisit
+  the spawner replacement if Ice and Fire is added.
+- **Geology fixes** (`overrides/openloader/minea-geology-fixes/`, 26 files) — 24 unchanged Create
+  recipe JSON files under `data/create/recipe/` from Create 6.0.10 (Modrinth `UjX6dr61`) carry the
+  MIT notice in embedded `CREATE-RECIPE-NOTICE.txt` (SHA-256 `ee4602d6…`);
+  `data/create_geology/recipe/mixing/svack_ingot_alloying.json` is a locally modified copy
+  correcting the result id from `create_geology:OFFsvackingot` to `create_geology:svackingot`, from
+  a source JAR whose metadata says `Not specified` (exact grant unresolved); `pack.mcmeta` is local.
+- **Sable fixes** (`overrides/openloader/minea-sable-fixes/`, 2 files) —
+  `data/sable/tags/block/bouncy.json` adapts Sable 2.0.6's tag slightly (adds optional entries),
+  plus local `pack.mcmeta`. Sable declares PolyForm Shield License 1.0.0, preserved as
+  [Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt); distribution and change
+  terms remain to be reviewed for the selected channel.
+- **Tag fixes** (`overrides/openloader/minea-tag-fixes/`, 20 files, W-90) — local tag fixes adapted
+  from pinned mod JARs to remove invalid or typo'd tag references:
+  `create_geology-6.0.2-neoforge-1.21.1.jar` (Modrinth `fEowlQGd`, SHA-512
+  `daed3c9215bbaee9b44db4c23b9edc689cc96232eb7bab003a47c0d4ac1f761406f68f1d131eed2da1283c7d59eae9b97b2b500b8adc77d0e59fbd90615c030c`;
+  metadata `Not specified`) — eight item/block tags with typo or stale ids (`metamorphic_rocks`,
+  `alloy_temphighener`, `nitrogengases`, `building_blocks`, `iron_host`, `c:genericstone`,
+  `c:building_blocks`, `minecraft:genericstoneitem`); nitrogen gas ids are re-declared in a new
+  `create_geology:tags/fluid/nitrogengases.json` fluid tag because no nitrogen gas bucket items
+  are registered, leaving the item tag empty.
+  `valiant-0.0.1.jar` (Modrinth `KLiRy3iX`, SHA-512
+  `50064377080bcce88cfa6f412837a18e475bbaf5a86843e01d3ef18fdc50430e3800cafb2787ec4aba0ec09bdb34acafa6d5c587bcb13078d22438b2e234fc57`;
+  metadata ARR) — `minecraft:undead` full merged values replacing stale `valiant:spectralzombie`
+  with registered `valiant:arcanezombie`, capturing the 83-entry union of vanilla plus 12 pinned
+  mod tag files (Galosphere 1.5.5, Jaden's Nether Expansion 2.4.1, L_Ender's Cataclysm 3.33,
+  Quark 4.1-490, SkyLands Reimagined 0.9.6.1, Born in Chaos 1.7.6, Easy NPC 7.22.2, The Graveyard
+  4.0.1, Iron's Spells 'n Spellbooks 3.16.4, Dungeons Delight 1.5.2, Thaumaturge 1.1.1, Tombstone
+  9.5.6) with `replace: true` and a path filter blocking lower-pack contributions.
+  `aero_additions-1.2.8.jar` (Modrinth `BIUbXz9g`, SHA-512
+  `07b6ec26de94216afdc9e0ab3bebeea3eba28b8b8c30892ccda8d23314941c0302794bfdf6a795c1a94754f91050760a7d0ab6c7c0558217326204fa21ef074a`;
+  metadata MIT) — adds `aero_additions:summoned_breeze` to vanilla `minecraft:deflects_projectiles`
+  and replaces the mis-nested `data/minecraft/tags/damage_type/entity_type/deflects_projectiles.json`
+  with an empty tag. `idas-1.14.0+1.21.1-neoforge.jar` (Modrinth `AIc4TkZo`, SHA-512
+  `140b1050b08938a2edf6fdd47d592b457cd9acce26ee2b2f69ee84bfb316caeab696f85c504e414f5187d42bed6e506e9e9253dc27c17df052c4e6730163def6`;
+  metadata ARR) — four `idas:has_structure/*` BYG/BoP biome tags rewritten with `required: false`
+  optional entries plus three locally authored alias tags (`bygredwood_biomes`, `bygmahogany_biomes`,
+  `bopmahogany_biomes`) matching ids referenced by `lumber_camp_*` structures. `pack.mcmeta` is
+  local. Path filters block future lower-pack contributions to these tag paths (notably
+  `minecraft:undead`, `c:building_blocks`, `c:genericstone`, `minecraft:genericstoneitem` and the
+  `idas` biome tags); revisit captured values whenever mods are added or updated. Modified copies
+  for private development only; restrictive/unspecified source terms need review before publication.
+- **Sound of Steam texture alias** (`overrides/config/openloader/packs/sound-of-steam-texture-alias/`,
+  2 files) — `haunted_whistle_particle.png` (SHA-256
+  `43c4e66d7f79c8541ab570385cdcbc459ef4d2422fb61a1009a342917c12850a`) is byte-identical to
+  `assets/pipeorgans/textures/block/particle/haunted_whistle_particle.png` in pinned Create: Sound
+  of Steam (`pipeorgans-0.9.2.2+1.21.1.jar`, metadata MIT, no license-named file and no supplied
+  copyright notice); `pack.mcmeta` is local.
+- **AlmostUnified config** (`overrides/config/almostunified/unification/materials.json`) —
+  generated-default AlmostUnified 1.21.1-1.4.2 (`almostunified-neoforge-1.21.1-1.4.2.jar`,
+  Modrinth version `e8iYxxI3`) unification schema with `ignored_recipe_ids` populated with 16
+  Arcon recipe paths to work around AlmostUnified 1.4.2 rewriting Arcon's custom `arcon:material`
+  ingredient (`item` key removed) on unified inputs; every other key matches the generated default.
+  JAR metadata declares All Rights Reserved; local configuration values only, no upstream comments
+  or code copied.
+- **KubeJS web server config** (`overrides/kubejs/config/web_server.json`) — local JSON using the
+  KubeJS `WebServerProperties` schema (`enabled`, `port`, `public_address`, `auth`) from pinned
+  `kubejs-neoforge-2101.7.2-build.381.jar` (metadata GNU LGPLv3; text [LGPL-3.0.txt](LGPL-3.0.txt)),
+  with `enabled` set to `false` to disable KubeJS's local editor HTTP server. `auth` is deliberately
+  pinned to an empty string: pinned `WebServerProperties.load()` generates a fresh random token
+  and rewrites this file whenever `auth` is absent, while the empty token is inert and fail-closed
+  under `enabled=false`; if the editor server is ever enabled, replace `auth` with a chosen token.
+  No upstream comments or code copied; generated-default schema keys only.
+- **Cosmonautics client config** (`side-overrides/client/config/rocketnautics-client.toml`) —
+  generated-default client config from pinned `cosmonautics-26.12.310.jar` (`RocketConfig$Client`
+  schema) with `hasShownWorldBorderWarning = true` so the one-time first-join world-border warning
+  prompt is suppressed; all other values unchanged. Metadata declares GNU GPL v3 and the JAR embeds
+  `META-INF/LICENSE.txt` and `META-INF/NOTICE.txt`; private-development copy, rights review W-74.
+- **Epic Fight client config** (`side-overrides/client/config/epicfight-client.toml`) —
+  generated-default 95-line client config for pinned `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar`
+  (`ClientConfig` schema), with `[ingame] enable_cosmetics = false` to skip the offline
+  `https://epic-fight.com` cosmetics request. Metadata declares Code GPL-3.0, Assets All Rights
+  Reserved; copied schema/defaults for private development, reuse/distribution obligations W-74.
+- **Generated configuration and defaults** — 36 files under `overrides/config/` (20 top-level plus
+  `adaptive_performance_tweaks/` 6, `sable_beyond/` 5, `servercore/` 2, `almostunified/` 1,
+  `chunksmith/` 1, `spark/` 1) contain values and/or comments from pinned mod binaries; special
+  cases Create: Connected, Sparse Structures and ServerCore are above.
+  `defaultconfigs/create-server.toml` and `create_submarine-server.toml` quote Create (JAR says
+  "Read attached LICENSE.md") and Create Deep Seas (All Rights Reserved) comments/defaults.
+  `side-overrides/client/options.txt`, `config/immediatelyfast.json`, `config/epicfight-client.toml`
+  and `config/rocketnautics-client.toml` are client-side references not in the server ZIP. Confirm
+  any comment/schema copying obligations before distribution.
 
-Modrinth references in the client MRPACK do not bundle the mods themselves. The runnable server ZIP does resolve and bundle all 598 server mod JARs (594 pinned downloads plus 4 embedded override JARs) and the recorded overrides and notices. Further source, license or attribution obligations must be determined before distribution. Revisit this notice whenever those files or pinned artifact versions change.
+## Datapacks
 
-The ServerCore configuration overrides contain comments also found in the pinned ServerCore 1.5.19 binary. The binary labels itself MIT; the upstream [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md) is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and applicable grant remain under review; see [expanded override provenance](../research/distribution.md#expanded-override-provenance-and-distribution-review). Inclusion of the notice does not itself clear distribution.
+- **Blooming Biosphere 1.1.6** (W-86) —
+  `overrides/config/openloader/packs/blooming-biosphere/` (405 files) is the unmodified extraction
+  of [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere) version `7foC4pVm`
+  (`blooming-biospshere-v1.1.6.zip`, 369,908 bytes, SHA-512
+  `4d02228954e286b3b15524002cd2c0b21e4f71653eb1c75ae95834ee6663b0ab2d63e2454bdae616d1594f2be87a948c6b043e1c3e66798b3ad700e4a85d794f`)
+  by limesplatus, licensed
+  [CC-BY-NC-SA-4.0](https://modrinth.com/datapack/blooming-biosphere). Attribution and
+  non-commercial/share-alike terms must be satisfied for any published channel; do not
+  redistribute as an original work. Files are preserved byte-identically (Git normalizes JSON line
+  endings; [validate-pack.py](../AGENTS.md#validate-pack.py) accepts LF/CRLF normalization).
+  `overrides/config/openloader/packs/zz-blooming-biosphere-lithosphere-compat/` holds locally
+  authored `pack.mcmeta` and a merged `data/minecraft/worldgen/noise_settings/overworld.json`
+  starting from Blooming Biosphere 1.1.6's file and substituting the `noise`, `noise_router` and
+  `spawn_target` values from pinned Lithosphere 1.9 (`iv9jp2k9`, `U5WCfdKO`,
+  `LicenseRef-All-Rights-Reserved`), retaining BB's `surface_rule` and other fields. This
+  private-development adaptation is not an upstream release and inherits both packs' terms; both
+  packs' attribution/rights must be reviewed before distribution.
 
-## Current-snapshot copied overrides (2026-12-18)
+## Post-2026-12-18 overrides
 
-The current tracked override tree has 432 files under `overrides/` plus 4 shipped client-side references under `side-overrides/client/` and 2 partial defaults under `defaultconfigs/` (README files are not exported as data). Exact per-file paths, sizes, SHA-256 digests, source namespaces and declared source licenses are in `/var/opencode-tmp/receipt-w39-w40.md`; packaged hashes are in `pakku/full-source/overrides.sha256` (457 entries). Inclusion is for private development only; the distribution gate remains blocked.
-
-- **`overrides/openloader/minea-recipe-fixes/` (350 files; 102 filter entries in `pack.mcmeta`):** copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot tables), including the W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup` tag (938 values, 15 contributors, `replace: true`), W-55 Create: Engineering Curios fixes, W-75 stray mod-data fixes, the 8 Dawn of Time recipe templates below, and the 111 Spelunkery override-source copies described in the next bullet. W-76 removal filters hide the IDAS Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus Beyond Dimensions' `ars_source_pathway` loot table now that Ars Nouveau is removed. Source namespaces and their current declared JAR licenses include `nomadictents` (137 files, GNU GPL v3), `create` (24, JAR says "Read attached LICENSE.md"), `delightfulcreators` (17, All Rights Reserved), `create_connected` (16, AGPL-3.0; see earlier bullet), `garnished` (15, MIT), `aether_ores` (8, Not specified), `create_compressed` (8, All Rights Reserved), `idas` (6, All Rights Reserved), `netherexp` (6, CC BY-NC-ND 4.0), `cbc_at` (4, All Rights Reserved), `minecraft` (3, vanilla/other), `create_creative_assembly` (2, All Rights Reserved), `createengenieering` (2, MIT), `dragonsteel` (2, All Rights Reserved), `dungeons_arise` (2, All Rights Reserved), `ambush` (1, Ambush License), `aerocables`/`aerocompact`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (1, All Rights Reserved (Modified)), `cmpackagecouriers` (1, Lambda License), `createdeco` (1, All Rights Reserved), `curios` (1, LGPL-3.0-or-later), `dungeonsdelight` (1, AZURUNE License), `integrated_api` (1, All Rights Reserved), `justenoughbreeding` (1, MIT), `moretraffic` (1, LGPL-2.1), `rocketnautics` (1, GPL v3). These copied or modified files are not cleared by the source mod's platform listing; restrictive, unspecified and custom terms need exact permission/source review before distribution.
-- **Spelunkery 0.4.5 override-source copies (111 files under `overrides/openloader/minea-recipe-fixes/data/spelunkery/overrides/`):** byte-identical copies of the matching data resources inside pinned `spelunkery-1.21.1-0.4.5-neoforge.jar` (Modrinth version `A9ac6DN7`, SHA-512 `fa5c0d8a537bb5c44e49a789f0106ae5c4929aeda08b94066568248d239fb4f5d594457d04073ea3c7a60b0562db008d548ca40518dc233415826009ab6f45bb`), placed at the `spelunkery:overrides/*` source paths that Spelunkery's `ModLootOverrides` dynamic provider expects. They cover 43 loot tables, 42 Create recipes, and 26 worldgen feature overrides (111 total), using the JAR's current `recipe/`/`loot_table/` data so the dynamic provider can emit them at the target namespaces/paths (including Create `recipe/` singular). No JSON content was edited. JAR metadata declares `LGPLv3`; Modrinth labels `LGPL-3.0-only`; upstream [LICENSE at 3e7ad9f](https://github.com/Silversmith-Mods/Spelunkery/blob/3e7ad9f9bfd1da58161ac4ae81b99336f936f427/LICENSE) is the GNU LGPL v3 text, preserved in [LGPL-3.0.txt](LGPL-3.0.txt). Works around upstream [issue #419](https://github.com/Silversmith-Mods/Spelunkery/issues/419) (open) and the Create recipe-compatibility issue [#423](https://github.com/Silversmith-Mods/Spelunkery/issues/423); private inclusion only, review reuse/distribution terms and notice obligations before release.
-- **Dawn of Time 1.6.8 recipe templates (8 files under `overrides/openloader/minea-recipe-fixes/data/dawnoftimebuilder/recipe/`):** locally authored `oak_planks_plate`, `oak_planks_edge`, `oak_pergola`, `oak_lattice`, `oak_beam`, `oak_wall`, `oak_support_beam` and `oak_support_slab` shaped-crafting recipe templates adapted from the pinned Dawn of Time 1.6.8 JAR's shipped `waxed_oak_*` shapes with vanilla oak ingredients (`minecraft:oak_planks`, `minecraft:oak_slab`, `minecraft:stripped_oak_log`). Every Compat reads these `dawnoftimebuilder:recipe/oak_*.json` templates to generate recipe-swapped recipes for its wood variants; resolves the missing-template errors tracked in [EveryCompat issue #1288](https://github.com/MehVahdJukaar/WoodGood/issues/1288) (collaborator reply recommends a datapack recipe for `oak_beam`). Pinned JAR metadata declares MIT; upstream [LICENSE.md at 9ce5ac0](https://github.com/Dawn-of-Time-Project/dawnoftime/blob/9ce5ac0920cf9b4eac7d7e683171c9e621f007a1/LICENSE.md) states MIT (Copyright (c) 2023 Pierre C), preserved as [Dawn-of-Time-MIT.txt](Dawn-of-Time-MIT.txt). Locally authored recipe-data copies for private development; review before release.
-- **IDAS 1.14.0 optional-compat overrides (6 files under `overrides/openloader/minea-recipe-fixes/data/idas/`):** copied from pinned `idas-1.14.0+1.21.1-neoforge.jar` (JAR metadata `All rights reserved`; Modrinth project `Z8OZShAU` labels `LicenseRef-All-Rights-Reserved`). Five chest loot tables retain all original entries with a new top-level `neoforge:conditions` entry gating them on `neoforge:mod_loaded` `iceandfire`; `integrated_structure_spawners/dread_citadel.json` is replaced with `{"mobs": []}`. File SHA-256 digests: `integrated_structure_spawners/dread_citadel.json` `f4f75f6922adbfefa0cb2217d5c483376bb93ae9b63c5ddb0c89e977237c9f1d`; `dread_citadel/dread_citadel.json` `2049c3907ff4e6dd147d2bef69a256405ccdbb8a393b0d322d0d00572da984f5`; `dread_citadel/dread_citadel_library.json` `52318470a71f89e223c3207ae9c67ffcdf7a0a9864db3577edcc667d84a8a937`; `dread_citadel/dread_citadel_throne.json` `56a7bbcf6691c729b150029a2ec25bc5c1f44ab90ad6de60891d7ff3b298379c`; `haunted_manor/if_haunted_manor.json` `7c6255590b57cd736a8bd425f7be3f4bf8e7436229b4b656eed493b03db19090`; `labyrinth/if_labyrinth_tomb.json` `1013388658dc39c6a5477f8928134c9915c133a02d20fc14ee0d6b82615af1b5`. These modified IDAS data copies require permission or another reviewed arrangement before publication; if Ice and Fire is added, revisit the spawner replacement.
-- **`overrides/openloader/minea-geology-fixes/` (26 files):** 24 Create recipe JSON files under `data/create/recipe/` are unchanged recipe data from Create 6.0.10 (Modrinth `UjX6dr61`) and carry the MIT notice in embedded `CREATE-RECIPE-NOTICE.txt` (SHA-256 `ee4602d6…`). `data/create_geology/recipe/mixing/svack_ingot_alloying.json` is a locally modified copy correcting the result id from `create_geology:OFFsvackingot` to `create_geology:svackingot`; the source JAR metadata says `Not specified`, so its exact grant is unresolved. `pack.mcmeta` is local.
-- **`overrides/openloader/minea-sable-fixes/` (2 files):** `data/sable/tags/block/bouncy.json` adapts Sable 2.0.6's tag slightly (adds optional entries; SHA-256 `bae9ef5a…`), plus local `pack.mcmeta`; Sable's declared license is PolyForm Shield License 1.0.0, preserved as [Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt). Its distribution and change terms remain to be reviewed for the selected channel.
-- **`overrides/openloader/minea-tag-fixes/` (20 files, W-90 missing-tag-reference fixes):** local tag-data fixes adapted from pinned mod JARs to remove invalid or typo'd tag references: `create_geology-6.0.2-neoforge-1.21.1.jar` (Modrinth `fEowlQGd`, SHA-512 `daed3c9215bbaee9b44db4c23b9edc689cc96232eb7bab003a47c0d4ac1f761406f68f1d131eed2da1283c7d59eae9b97b2b500b8adc77d0e59fbd90615c030c`; JAR metadata `Not specified`) — eight item/block tags with typo or stale ids (`metamorphic_rocks`, `alloy_temphighener`, `nitrogengases`, `building_blocks`, `iron_host`, `c:genericstone`, `c:building_blocks`, `minecraft:genericstoneitem`); the nitrogen gas ids are re-declared in a new `create_geology:tags/fluid/nitrogengases.json` fluid tag because no nitrogen gas bucket items are registered, and the item tag is left empty; `valiant-0.0.1.jar` (Modrinth `KLiRy3iX`, SHA-512 `50064377080bcce88cfa6f412837a18e475bbaf5a86843e01d3ef18fdc50430e3800cafb2787ec4aba0ec09bdb34acafa6d5c587bcb13078d22438b2e234fc57`; JAR metadata `All Rights Reserved`) — `minecraft:undead` full merged values replacing stale `valiant:spectralzombie` with the registered `valiant:arcanezombie`, capturing the current 83-entry union of vanilla plus 12 pinned mod tag files (Galosphere 1.5.5, Jaden's Nether Expansion 2.4.1, L_Ender's Cataclysm 3.33, Quark 4.1-490, SkyLands Reimagined 0.9.6.1, Born in Chaos 1.7.6, Easy NPC 7.22.2, The Graveyard 4.0.1, Iron's Spells 'n Spellbooks 3.16.4, Dungeons Delight 1.5.2, Thaumaturge 1.1.1, Tombstone 9.5.6) with `replace: true` and a path filter that blocks lower-pack contributions; `aero_additions-1.2.8.jar` (Modrinth `BIUbXz9g`, SHA-512 `07b6ec26de94216afdc9e0ab3bebeea3eba28b8b8c30892ccda8d23314941c0302794bfdf6a795c1a94754f91050760a7d0ab6c7c0558217326204fa21ef074a`; JAR metadata `MIT`) — adds `aero_additions:summoned_breeze` to vanilla `minecraft:deflects_projectiles` and replaces the mis-nested `data/minecraft/tags/damage_type/entity_type/deflects_projectiles.json` with an empty tag; `idas-1.14.0+1.21.1-neoforge.jar` (Modrinth `AIc4TkZo`, SHA-512 `140b1050b08938a2edf6fdd47d592b457cd9acce26ee2b2f69ee84bfb316caeab696f85c504e414f5187d42bed6e506e9e9253dc27c17df052c4e6730163def6`; JAR metadata `All rights reserved`) — four `idas:has_structure/*` BYG/BoP biome tags rewritten with `required: false` optional entries plus three locally authored alias tags (`bygredwood_biomes`, `bygmahogany_biomes`, `bopmahogany_biomes`) matching the ids referenced by `lumber_camp_*` structures. `pack.mcmeta` is local. The path filters block future lower-pack contributions to these tag paths (notably `minecraft:undead`, `c:building_blocks`, `c:genericstone`, `minecraft:genericstoneitem` and the `idas` biome tags); revisit the captured values whenever mods are added or updated. Modified copies for private development only; restrictive/unspecified source terms need review before publication.
-- **`overrides/config/openloader/packs/minea-connected/` (17 files):** the 16 Create: Connected 1.3.3 loot tables and `pack.mcmeta` described in the earlier notice above; AGPL-3.0 scope and grant remain open.
-- **`overrides/config/openloader/packs/sound-of-steam-texture-alias/` (2 files):** `haunted_whistle_particle.png` (SHA-256 `43c4e66d7f79c8541ab570385cdcbc459ef4d2422fb61a1009a342917c12850a`) is byte-identical to `assets/pipeorgans/textures/block/particle/haunted_whistle_particle.png` in pinned Create: Sound of Steam (`pipeorgans-0.9.2.2+1.21.1.jar`, JAR metadata `MIT`, no license-named file and no supplied copyright notice); `pack.mcmeta` is local.
-- **`overrides/config/almostunified/unification/materials.json`:** generated-default AlmostUnified 1.21.1-1.4.2 (`almostunified-neoforge-1.21.1-1.4.2.jar`, Modrinth version `e8iYxxI3`) unification config schema with `ignored_recipe_ids` populated with 16 Arcon recipe paths to work around AlmostUnified 1.4.2 rewriting Arcon's custom `arcon:material` ingredient (`item` key removed) on unified inputs; every other key matches the generated default. JAR metadata declares `All Rights Reserved`; local configuration values only, no upstream comments or code copied.
-- **KubeJS web server config (`overrides/kubejs/config/web_server.json`):** local JSON override using the KubeJS `WebServerProperties` schema (`enabled`, `port`, `public_address`, `auth`) from pinned `kubejs-neoforge-2101.7.2-build.381.jar` (JAR metadata `GNU LGPLv3`; notice text [LGPL-3.0.txt](LGPL-3.0.txt)), with `enabled` set to `false` to disable KubeJS's local editor HTTP server. `auth` is deliberately pinned to an empty string: the pinned `WebServerProperties.load()` generates a fresh random token and rewrites this file whenever `auth` is absent, while the empty token is inert and fail-closed under `enabled=false`; if the editor server is ever enabled, replace `auth` with a chosen token. No upstream comments or code copied; generated-default schema keys only.
-- **Cosmonautics client config (`side-overrides/client/config/rocketnautics-client.toml`):** generated-default client config from pinned `cosmonautics-26.12.310.jar` (`RocketConfig$Client` schema) with `hasShownWorldBorderWarning = true` so the one-time first-join world-border warning prompt is suppressed; all other values unchanged. JAR metadata declares `GNU GPL v3` and the JAR embeds `META-INF/LICENSE.txt` and `META-INF/NOTICE.txt`; private-development config copy, rights review under W-74.
-- **Epic Fight client config (`side-overrides/client/config/epicfight-client.toml`):** generated-default 95-line client config for pinned `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar` (client config schema from `ClientConfig`), with `[ingame] enable_cosmetics = false` to skip the offline `https://epic-fight.com` cosmetics request. JAR metadata declares `Code: GPL-3.0; Assets: All Rights Reserved`. Copied schema/default values for private development; reuse/distribution obligations remain under W-74.
-- **Generated configuration and defaults:** 33 files directly under `overrides/config/` (including `adaptive_performance_tweaks/`, `chunksmith/config.json`, `create_connected-common.toml`, `create_fantasizing-server.toml`, `createnuclear-server.toml`, `createpropellers-server.toml`, `electroenergetics-server.toml`, `mineaero_core-common.toml`, `mixinhelper.json`, `modernfix-mixins.properties`, `offroad-server.toml`, `quark-common.toml`, `sable*`, `servercore/`, `simulated-server.toml`, `spark/config.json`, `sparsestructures.json5`, `thaumaturge-common.toml`, `yammo-common.toml`) contain values and/or comment strings from pinned mod binaries; the earlier notice covers the special Create: Connected, Sparse Structures and ServerCore cases. `defaultconfigs/create-server.toml` and `create_submarine-server.toml` quote Create and Create Deep Seas comments/defaults (Create JAR says "Read attached LICENSE.md"; Deep Seas JAR says All Rights Reserved); `side-overrides/client/options.txt`, `config/immediatelyfast.json`, `config/epicfight-client.toml` and `config/rocketnautics-client.toml` are client-side references not in the server ZIP. Confirm any comment/schema copying obligations before distribution.
-
-## Current-snapshot embedded and client-external JAR notices (2026-12-18)
-
-### Embedded JAR: Alternate Current
-
-`mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` (SHA-256 `dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4`, SHA-512 `7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49`) is a private-development patch of upstream Alternate Current 1.9.0 NeoForge ([Modrinth version `PCNyL6v4`](https://modrinth.com/mod/alternate-current/version/PCNyL6v4), upstream SHA-512 `e7715d92987ad902f316ae657558a58e647b4f076d6962e6ac5b6bdb802755f1a37c2380b69002ce930b29dc02fe96989d41818462f7bc236c4ad709b0842480`). Only the `META-INF/neoforge.mods.toml` Minecraft dependency upper bound changes from `[1.21,1.21.1)` to `[1.21,1.21.2)`; mod classes, mixins, resources and other metadata are byte-identical. Upstream metadata declares MIT; the exact upstream `LICENSE` (Copyright (c) 2022 Space Walker) is preserved as [Alternate-Current-MIT.txt](Alternate-Current-MIT.txt). See also `vendor/alternate-current/README.md`. Private inclusion only; patch/distribution review remains open.
-
-### Embedded JAR: MagicLib
-
-`mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` (1,730,664 bytes; SHA-256 `c5412ed7f0d5e918455359aa250cee4978db14024030997ad3a96b00214ca002`, SHA-512 `a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f`) is a local metadata-only repack derived from [Hendrix-Shen/MagicLib](https://github.com/Hendrix-Shen/MagicLib) tag `0.8-patch.17` / commit `e3415015670294479745f7ae9cc319ba4ddefe2a`, not the publisher Modrinth file [`t8Km6ejk`](https://modrinth.com/mod/magiclib/version/t8Km6ejk) (1,752,639 bytes; SHA-512 `ef38b9a682b6ce65b399d78277410ec74f63a7860ae074cb0957cabcb883a0bb7592556eb0dae8ba5a1bf66a14578240bcfac53d6012c29938a43dff528cfda3`). Compared with upstream, it removes three `malilib-extra` entries (`magiclib-malilib-extra.mixins.json`, `top/hendrixshen/magiclib/entrypoint/malilib/`, `MagicLibNeoForge.class`) because that mixin targets a method removed in frozen-pack MaLiLib, updates `META-INF/MANIFEST.MF`, `META-INF/mods.toml` and `META-INF/neoforge.mods.toml` (template placeholders expanded; submod/dependency/mixin entry removed), and leaves the other 1,291 common entries byte-identical. Its metadata declares `LGPL-3` (the Modrinth project labels `LGPL-3.0-only`) and describes the file as repacked; it embeds `LICENSE` and `LICENSE_MixinExtras`, preserved exactly as [MagicLib-LGPL-3.0.txt](MagicLib-LGPL-3.0.txt) and [MixinExtras-MIT.txt](MixinExtras-MIT.txt). The upstream commit is public, but no tracked local repack recipe/source bundle exists; resolve the exact grant and LGPL corresponding-source/notice obligations before publication; private inclusion only.
-
-### Runnable server ZIP bundled-JAR inventory
-
-The current runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes; artifacts under `/var/opencode-tmp/w54-20261218/`) bundles 598 server mod JARs (1,549,452,443 bytes): 594 pinned external downloads (535 `cdn.modrinth.com`, 51 `edge.forgecdn.net`, 8 `github.com`) plus 4 embedded override JARs (Alternate Current, mineaero-core 0.1.2, MagicLib, Tailcraft). Of the 598, 584 load as server mods and 14 are client-only JARs that the Mods Optimizer renames `.jar.client` on first boot; all 598 remain bundled material. JAR metadata inspection found: 596/598 have a `license` field (missing: `kotlinforforge-5.13.0-all.jar`, `mezz_config-1.21.1-neoforge-0.7.4-standalone.jar`), 181 contain a license/notice-named file and 417 do not, 123 distinct raw license labels occur, 172 JARs declare ARR/custom/restrictive terms (26 labels) and 26 declare CC-family terms (12 labels). 108 outer JARs embed 254 nested JAR entries; 183 nested JARs contain mod metadata or a license file, 71 contain neither. The older 2026-11-16 inventory evidence remains above; this current inventory is in `/var/opencode-tmp/receipt-w39-w40.md` and the current review in [research/distribution.md](../research/distribution.md#expanded-override-provenance-and-distribution-review). This inventory is evidence for review, not permission to redistribute any given JAR; exact rights for every bundled JAR and nested library remain under the release gate.
-
-
-## Blooming Biosphere 1.1.6 datapack copy and Lithosphere compatibility merge (2026-12-20, W-86)
-
-- `overrides/config/openloader/packs/blooming-biosphere/` (405 files) is the
-  unmodified extraction of [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere)
-  datapack version `7foC4pVm` (`blooming-biospshere-v1.1.6.zip`, 369,908 bytes,
-  SHA-512 `4d02228954e286b3b15524002cd2c0b21e4f71653eb1c75ae95834ee6663b0ab2d63e2454bdae616d1594f2be87a948c6b043e1c3e66798b3ad700e4a85d794f`),
-  by limesplatus, licensed [CC-BY-NC-SA-4.0](https://modrinth.com/datapack/blooming-biosphere).
-  Attribution and non-commercial/share-alike terms must be satisfied for any
-  published channel; do not redistribute as an original work. The archive is
-  preserved byte-identically per file (git normalizes line endings for JSON;
-  `validate-pack.py` accepts LF/CRLF normalization).
-- `overrides/config/openloader/packs/zz-blooming-biosphere-lithosphere-compat/`
-  contains locally authored `pack.mcmeta` and a merged
-  `data/minecraft/worldgen/noise_settings/overworld.json`. The JSON starts from
-  Blooming Biosphere 1.1.6's file (CC-BY-NC-SA-4.0) and substitutes the `noise`,
-  `noise_router` and `spawn_target` values from pinned Lithosphere 1.9
-  (`iv9jp2k9`, `U5WCfdKO`, `LicenseRef-All-Rights-Reserved`), retaining BB's
-  `surface_rule` and other fields. This is a private-development compatibility
-  adaptation of both packs; it is not an upstream release and inherits both
-  packs' terms. The two packs' attribution/rights must be reviewed before any
-  distribution.
-
-## W-92 Aeronautics Military Structures config override (2026-12-20)
-
-- `overrides/config/aeronautics_military_structures-common.toml` is the generated default config of pinned
-  `aeronautics_military_structures-0.0.1.jar` (Modrinth `Mkrg6jtp` version `yXcBHFW9`, release 0.0.6, 112,974 bytes,
-  SHA-512 `54e60ed09ad89f55e260c12efe32099cbc8f38bcdd3c536de51b9cec250524f62fef22057d9760cb868693bd56bafebb76d0dd9e837549fb66327bb7ddf49ae3`;
-  JAR metadata license `All Rights Reserved`; Modrinth reports `LicenseRef-All-Rights-Reserved`) with only
-  `isAssembled` changed from the default `true` to `false`. The mod's `StructureAssembler` otherwise converts the
-  `wasteland_spawn:plane_northern_lights` structure and scattered modded worldgen ores into Sable sub-levels that
-  stall Sable 2.0.6 Rapier physics on a fresh world (issue #40, W-92). Comments, key names and other defaults are
-  copied from the pinned mod binary; local configuration value only. Private development inclusion; distribution
-  rights and notices remain under the blocked distribution gate.
-
-## W-95 DoesPotatoTick config override (2026-12-20)
-
-- `overrides/config/doespotatotick-common.toml` is the generated default config of pinned
-  `doespotatotick-1.21.1-5.6.4.jar` (CurseForge project 825355, file 8405504, 46,635 bytes, SHA-512
+- **W-92 Aeronautics Military Structures config** —
+  `overrides/config/aeronautics_military_structures-common.toml` is the generated default config of
+  pinned `aeronautics_military_structures-0.0.1.jar` (Modrinth `Mkrg6jtp` version `yXcBHFW9`,
+  release 0.0.6, 112,974 bytes, SHA-512
+  `54e60ed09ad89f55e260c12efe32099cbc8f38bcdd3c536de51b9cec250524f62fef22057d9760cb868693bd56bafebb76d0dd9e837549fb66327bb7ddf49ae3`;
+  metadata All Rights Reserved; Modrinth `LicenseRef-All-Rights-Reserved`) with only `isAssembled`
+  changed from default `true` to `false`. The mod's `StructureAssembler` otherwise converts the
+  `wasteland_spawn:plane_northern_lights` structure and scattered modded worldgen ores into Sable
+  sub-levels that stall Sable 2.0.6 Rapier physics on a fresh world (issue #40, W-92). Comments,
+  key names and other defaults come from the pinned binary; local configuration value only.
+  Private development inclusion; distribution rights and notices remain under the blocked gate.
+- **W-95 DoesPotatoTick config** — `overrides/config/doespotatotick-common.toml` is the generated
+  default config of pinned `doespotatotick-1.21.1-5.6.4.jar` (CurseForge project 825355, file
+  8405504, 46,635 bytes, SHA-512
   `ca7c65dbba945e9aae8d8e4f3a0abdf234fb87a6bd77ff059c04ded84558eba82291493f3e5fab0f15ca19bd7ffb82e1c2e826f2d80cd0dffbfa1b5237361136`;
-  JAR metadata license `MIT`; no license-named file in the JAR) with only
-  `ItemEntitiesAlwaysTick` changed from the generated default `false` to `true`, under
+  metadata MIT, no license-named file) with only `ItemEntitiesAlwaysTick` changed from default
+  `false` to `true`, under
   `[DoesPotatoTickConfig."Entity Ticking Settings"."Always Tick Settings".Entities."Fast Ignore"]`.
-  The generated default was verified byte-identical across two independent first-boot configs
-  (2026-12-16 test server and local MMT instance; SHA-256 `84e06f1d7ba7a78938cb564f89aa40f67a601c98f2188b552369d3a8a33cb072`).
-  DoesPotatoTick 5.6.4 cancels `EntityTickEvent.Pre` for entities outside an active-chunk box that is
-  computed only on player login/dimension change and never refreshed; item entities caught in a
-  hungry-node pull (Thaumaturge `NodeHunger.drag`) therefore never tick, age, despawn or swallow while
-  the node block entity keeps adding velocity, producing the giant-Motion items behind the
-  2026-12-16 Sable stall (issue #50, W-95). `ItemEntitiesAlwaysTick = true` restores vanilla item
-  ticking/despawn; all other keys, comments and defaults are copied from the pinned mod binary; local
-  configuration value only. Private development inclusion; distribution rights and notices remain
-  under the blocked distribution gate.
-
-## W-97 Tombstone village tag override (2026-12-20)
-
-- `overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json`
-  replaces the `tombstone:vanilla_village` tag shipped in pinned `tombstone-neoforge-1.21.1-9.5.6.jar` (Modrinth
-  project `YT5K34AB`, version `e68NhQJm`, 2,520,705 bytes, SHA-512
-  `c987d0321bf9c38107c33882c23761963c2a76bd6b24baf24b83ae846efd56d8f29ecb9bec8a80092f1624910ed10d2b7e3d07cf2dde3984524fb65d894a539c`;
-  JAR metadata license `All Rights Reserved`), whose shipped values are the five vanilla village structures
-  (`minecraft:village_desert`, `village_plains`, `village_savanna`, `village_snowy`, `village_taiga`), with the
-  nested tag `#minecraft:village`. `#minecraft:village` is populated by pinned
-  `integrated_villages-1.4.0+1.21.1-neoforge.jar` (Modrinth project `o1qh5qIF`, version `1UONxxCq`, 4,882,325 bytes,
+  The generated default was byte-identical across two independent first-boot configs (2026-12-16
+  test server and local MMT instance; SHA-256
+  `84e06f1d7ba7a78938cb564f89aa40f67a601c98f2188b552369d3a8a33cb072`). DoesPotatoTick 5.6.4 cancels
+  `EntityTickEvent.Pre` for entities outside an active-chunk box computed only on player
+  login/dimension change and never refreshed; item entities caught in a hungry-node pull
+  (Thaumaturge `NodeHunger.drag`) therefore never tick, age, despawn or swallow while the node
+  block entity keeps adding velocity, producing the giant-Motion items behind the 2026-12-16 Sable
+  stall (issue #50, W-95). `ItemEntitiesAlwaysTick = true` restores vanilla item ticking/despawn;
+  all other keys, comments and defaults come from the pinned binary; local value only. Private
+  development inclusion; rights and notices remain under the blocked gate.
+- **W-97 Tombstone village tag** —
+  `overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json`
+  replaces the `tombstone:vanilla_village` tag shipped in pinned
+  `tombstone-neoforge-1.21.1-9.5.6.jar` (Modrinth `YT5K34AB`, version `e68NhQJm`, 2,520,705 bytes,
   SHA-512
+  `c987d0321bf9c38107c33882c23761963c2a76bd6b24baf24b83ae846efd56d8f29ecb9bec8a80092f1624910ed10d2b7e3d07cf2dde3984524fb65d894a539c`;
+  metadata All Rights Reserved), whose shipped values are the five vanilla village structures
+  (`minecraft:village_desert`, `village_plains`, `village_savanna`, `village_snowy`,
+  `village_taiga`), with nested tag `#minecraft:village`. `#minecraft:village` is populated by
+  pinned `integrated_villages-1.4.0+1.21.1-neoforge.jar` (Modrinth `o1qh5qIF`, version `1UONxxCq`,
+  4,882,325 bytes, SHA-512
   `f58e5b86b12503b29aa24e2b75ba24fa00343ecbba116b9e2b19137b16d44969f9602c8ae97c3dc728c1b3fbd612f2db35d127fed7bd462f0c422385ca2fa50a`)
-  with the pack's integrated village structures, which replace vanilla villages because Integrated Villages sets
-  `Disable Vanilla Villages = true` in its generated config. Tombstone 9.5.6 `ItemSearchable.inventoryTick` runs
-  `WorldHelper.findNearestStructure` for this tag synchronously on the server thread for the Villager Gift
-  (`tombstone:villager_gift`) and Seeker Rod (`tombstone:seeker_rod`); searching the disabled vanilla village
-  structures never succeeds and stalls the tick past the server watchdog (issue #53, W-97). Only the tag reference is
-  overridden; no upstream code or text is bundled. Private development inclusion; distribution rights and notices
-  remain under the blocked distribution gate.
+  with the pack's integrated village structures, which replace vanilla villages because Integrated
+  Villages sets `Disable Vanilla Villages = true` in its generated config. Tombstone 9.5.6
+  `ItemSearchable.inventoryTick` runs `WorldHelper.findNearestStructure` synchronously on the
+  server thread for the Villager Gift (`tombstone:villager_gift`) and Seeker Rod
+  (`tombstone:seeker_rod`); searching the disabled vanilla structures never succeeds and stalls
+  the tick past the watchdog (issue #53, W-97). Only the tag reference is overridden; no upstream
+  code or text is bundled. Private development inclusion; rights and notices remain under the
+  blocked gate.
+
+## Runnable server ZIP bundled-JAR inventory (2026-12-18 snapshot)
+
+The 2026-12-18 runnable `server.zip` (SHA-256 `40820e9e…`, 1,734,647,919 bytes) bundles 598 server
+mod JARs (1,549,452,443 bytes): 594 pinned external downloads (535 `cdn.modrinth.com`, 51
+`edge.forgecdn.net`, 8 `github.com`) plus 4 embedded override JARs (Alternate Current, mineaero-core
+0.1.2, MagicLib, Tailcraft). Of the 598, 584 load as server mods and 14 are client-only JARs that
+the Mods Optimizer renames `.jar.client` on first boot; all 598 remain bundled material. JAR
+metadata inspection found: 596/598 have a `license` field (missing:
+`kotlinforforge-5.13.0-all.jar`, `mezz_config-1.21.1-neoforge-0.7.4-standalone.jar`), 181 contain a
+license/notice-named file and 417 do not, 123 distinct raw license labels occur, 172 JARs declare
+ARR/custom/restrictive terms (26 labels) and 26 declare CC-family terms (12 labels). 108 outer JARs
+embed 254 nested JAR entries; 183 nested JARs contain mod metadata or a license file, 71 contain
+neither. Earlier snapshot inventories live in Git history. This inventory is evidence for review,
+not permission to redistribute any given JAR; exact rights for every bundled JAR and nested library
+remain under the release gate.
