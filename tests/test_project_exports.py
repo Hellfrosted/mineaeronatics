@@ -39,6 +39,7 @@ class ProjectExportsTest(unittest.TestCase):
         with zipfile.ZipFile(native, 'w') as archive:
             archive.writestr('modrinth.index.json', json.dumps(index))
             archive.writestr('overrides/config/common.toml', b'common')
+            archive.writestr('overrides/config/removed.toml', b'removed')
             archive.writestr('client-overrides/config/client.toml', b'client')
             archive.writestr('server-overrides/config/server.toml', b'server')
             archive.writestr('overrides/mods/embedded.jar', EMBEDDED)
@@ -109,6 +110,76 @@ class ProjectExportsTest(unittest.TestCase):
                     (source / 'export-pins.json').write_text(json.dumps(policy))
                     with self.assertRaisesRegex(ValueError, 'modrinth_split'):
                         TOOL['project'](source, native, root / f'out-{index}', modrinth_target=True)
+
+    def test_modrinth_target_applies_channel_overrides_and_removals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, native = self.make_inputs(root)
+            policy = json.loads((source / 'export-pins.json').read_text())
+            policy['modrinth_overrides'] = ['config/common.toml', 'config/extra.toml']
+            policy['modrinth_override_removals'] = ['config/removed.toml']
+            (source / 'export-pins.json').write_text(json.dumps(policy))
+            channel = source / '.pakku/modrinth-overrides/config'
+            channel.mkdir(parents=True)
+            (channel / 'common.toml').write_bytes(b'channel common')
+            (channel / 'extra.toml').write_bytes(b'channel extra')
+            full = root / 'full'
+            TOOL['project'](source, native, full)
+            for side in ('client', 'server'):
+                with zipfile.ZipFile(full / f'{side}.mrpack') as archive:
+                    self.assertEqual(archive.read('overrides/config/common.toml'), b'common')
+                    self.assertEqual(archive.read('overrides/config/removed.toml'), b'removed')
+                    self.assertNotIn('overrides/config/extra.toml', archive.namelist())
+            target = root / 'target'
+            TOOL['project'](source, native, target, modrinth_target=True)
+            for side in ('client', 'server'):
+                with zipfile.ZipFile(target / f'{side}.mrpack') as archive:
+                    self.assertEqual(
+                        archive.read('overrides/config/common.toml'), b'channel common')
+                    self.assertEqual(
+                        archive.read('overrides/config/extra.toml'), b'channel extra')
+                    self.assertNotIn('overrides/config/removed.toml', archive.namelist())
+
+    def test_modrinth_target_rejects_missing_channel_override(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, native = self.make_inputs(root)
+            policy = json.loads((source / 'export-pins.json').read_text())
+            policy['modrinth_overrides'] = ['config/extra.toml']
+            (source / 'export-pins.json').write_text(json.dumps(policy))
+            with self.assertRaisesRegex(ValueError, 'missing modrinth override'):
+                TOOL['project'](source, native, root / 'target', modrinth_target=True)
+
+    def test_modrinth_target_rejects_missing_removal_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, native = self.make_inputs(root)
+            policy = json.loads((source / 'export-pins.json').read_text())
+            policy['modrinth_override_removals'] = ['config/absent.toml']
+            (source / 'export-pins.json').write_text(json.dumps(policy))
+            with self.assertRaisesRegex(ValueError, 'modrinth override removal not found'):
+                TOOL['project'](source, native, root / 'target', modrinth_target=True)
+
+    def test_rejects_malformed_modrinth_channel_overrides(self):
+        bad = (
+            ('modrinth_overrides', 'config/extra.toml'),
+            ('modrinth_overrides', ['../extra.toml']),
+            ('modrinth_overrides', ['mods/extra.jar']),
+            ('modrinth_overrides', ['config/extra.toml', 'config/extra.toml']),
+            ('modrinth_override_removals', ['config/old.toml', 'config/old.toml']),
+            ('modrinth_overrides', ['config/shared.toml']),
+        )
+        for key, value in bad:
+            with self.subTest(key=key, value=value), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                source, native = self.make_inputs(root)
+                policy = json.loads((source / 'export-pins.json').read_text())
+                policy[key] = value
+                if key == 'modrinth_overrides' and value == ['config/shared.toml']:
+                    policy['modrinth_override_removals'] = ['config/shared.toml']
+                (source / 'export-pins.json').write_text(json.dumps(policy))
+                with self.assertRaisesRegex(ValueError, key):
+                    TOOL['project'](source, native, root / 'target', modrinth_target=True)
 
     def test_embedded_hash_mismatch_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,13 +1,34 @@
 {
   "replace": true,
   "values": [
-    "ca_ship_front_decorations:unicorn_figurehead",
-    "ca_ship_front_decorations:copper_golem_figurehead",
-    "ca_ship_front_decorations:villager_figurehead",
-    "ca_ship_front_decorations:yellow_bear_figurehead",
-    "ca_ship_front_decorations:skeleton_figurehead",
-    "ca_ship_front_decorations:leviathan_figurehead",
-    "ca_ship_front_decorations:snake_figurehead",
+    {
+      "id": "ca_ship_front_decorations:unicorn_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:copper_golem_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:villager_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:yellow_bear_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:skeleton_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:leviathan_figurehead",
+      "required": false
+    },
+    {
+      "id": "ca_ship_front_decorations:snake_figurehead",
+      "required": false
+    },
     "dndecor:industrial_plating_block",
     "dndecor:diagonal_girder",
     "dndecor:dark_metal_block",

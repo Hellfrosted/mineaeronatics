@@ -776,21 +776,37 @@
     "mods/tailcraft-0.1.0-neoforge.1.21.1.jar": "c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28"
   },
   "modrinth_split": [
-    "mods/AstralSorcery-2.0.3.59.jar",
-    "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
-    "mods/Cca-2.3.jar",
-    "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
-    "mods/VanillaBackportXNET-1.21-v2.0.jar",
     "mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar",
+    "mods/as_jei_fix-neoforge-1.21.1-1.0.3.jar",
+    "mods/AstralSorcery-2.0.3.59.jar",
+    "mods/AstralSorceryKJS-2101.1.1-NeoForge.jar",
+    "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
     "mods/casters_gauntlet-1.21.1-1.3.0.jar",
     "mods/cbcaeronauticsmissiles-0.2.1.jar",
+    "mods/Cca-2.3.jar",
     "mods/createsky-0.1.2.jar",
+    "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
     "mods/sta-0.7.1.jar",
     "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
     "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
+    "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
+    "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar",
+    "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
     "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
     "mods/thaumicbases-3.6.023.5-1.21.1.jar",
     "mods/tryitout-neoforge-0.3.0-beta.jar",
+    "mods/VanillaBackportXNET-1.21-v2.0.jar",
     "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
+  ],
+  "modrinth_overrides": [
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special_vertical.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/supplies.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/vault/ominous/special_book.json",
+    "config/openloader/packs/minea-modrinth-fixes/pack.mcmeta",
+    "config/tmrv_plugins.json5"
+  ],
+  "modrinth_override_removals": [
+    "config/thaumaturge-common.toml"
   ]
 }

@@ -60,6 +60,27 @@ def validate_pins(pins):
     unknown = [path for path in split if path not in external_paths]
     if unknown:
         raise ValueError(f"modrinth_split entry is not an external pin: {unknown[0]!r}")
+    channel_entries = {}
+    for key in ("modrinth_overrides", "modrinth_override_removals"):
+        entries = pins.get(key, [])
+        if not isinstance(entries, list) or any(
+            not isinstance(path, str)
+            or not path
+            or path.startswith("/")
+            or any(part in ("", ".", "..") for part in path.split("/"))
+            or any(char in path for char in "\\:\x00")
+            for path in entries
+        ):
+            raise ValueError(f"export-pins.json {key} has an invalid override path")
+        if any(path.split("/", 1)[0].casefold() == "mods" for path in entries):
+            raise ValueError(f"export-pins.json {key} may not target mods/")
+        if len({path.casefold() for path in entries}) != len(entries):
+            raise ValueError(f"export-pins.json {key} has duplicate paths")
+        channel_entries[key] = set(entries)
+    if channel_entries["modrinth_overrides"] & channel_entries["modrinth_override_removals"]:
+        raise ValueError(
+            "export-pins.json modrinth_overrides and modrinth_override_removals overlap"
+        )
 
 
 def native_refs(index):
@@ -90,6 +111,16 @@ def project(source, native, output, modrinth_target=False):
         raise ValueError(f"invalid export-pins.json in {source}") from exc
     validate_pins(pins)
     split = set(pins.get("modrinth_split", [])) if modrinth_target else set()
+    modrinth_entries = {}
+    modrinth_removals = []
+    if modrinth_target:
+        for path in pins.get("modrinth_overrides", []):
+            source_file = source / ".pakku" / "modrinth-overrides" / path
+            try:
+                modrinth_entries[path] = source_file.read_bytes()
+            except OSError as exc:
+                raise ValueError(f"missing modrinth override: {path}") from exc
+        modrinth_removals = list(pins.get("modrinth_override_removals", []))
     try:
         with zipfile.ZipFile(native) as archive:
             names = [name for name in archive.namelist() if not name.endswith("/")]
@@ -132,6 +163,12 @@ def project(source, native, output, modrinth_target=False):
                     embedded[dest] = hashlib.sha512(data).hexdigest()
         if embedded != pins["embedded"]:
             raise ValueError(f"{side}: embedded JAR paths or hashes differ from approved pins")
+        if modrinth_target:
+            for path, data in modrinth_entries.items():
+                entries[path.casefold()] = (path, data)
+            for path in modrinth_removals:
+                if entries.pop(path.casefold(), None) is None:
+                    raise ValueError(f"modrinth override removal not found: {path}")
         results[side] = (dict(index, files=sorted(files, key=lambda f: str(f["path"]))), entries)
     output.mkdir()
     for side, (manifest, entries) in results.items():

@@ -1,0 +1,26 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics Modrinth-channel data fixes (drops references to omitted split mods)"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "minecraft",
+        "path": "^loot_table/chests/trial_chambers/special\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^loot_table/chests/trial_chambers/special_vertical\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^loot_table/chests/trial_chambers/supplies\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^loot_table/chests/trial_chambers/vault/ominous/special_book\\.json$"
+      }
+    ]
+  }
+}

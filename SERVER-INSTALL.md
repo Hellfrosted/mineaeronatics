@@ -398,9 +398,11 @@ This guide was followed in a clean directory on 2026-12-21 using a build of the 
 Java 21 and Java 25, all 576 referenced files were downloaded live from their publisher URLs and
 passed the SHA-512/size checks, all 914 overrides were applied and verified, the first start
 reached `Done (154.813s)` on Java 21 with a clean `save-all flush`/`stop`, and the restart
-reached `Done (82.840s)` on Java 25 with the world preserved. The Modrinth-channel projection
-from the same checkout has 560 of those mod entries (it omits the 16 split-out references) and
-the same 914 overrides; the steps are identical. Receipt and dated evidence are in
+reached `Done (82.840s)` on Java 25 with the world preserved. The current Modrinth-channel
+projection from this checkout has 555 of those mod entries (it omits the 21 split-out
+references) and 918 override files (base 914 less the removed `thaumaturge-common.toml` plus
+the channel-only `minea-modrinth-fixes` pack and projected `tmrv_plugins.json5`); the steps are
+identical. Receipt and dated evidence are in
 [issue #25](https://github.com/Hellfrosted/mineaeronatics/issues/25). A clean boot proves the
 install path starts and stops cleanly; it does not prove gameplay, terrain, client joins or
 performance.
@@ -410,9 +412,10 @@ performance.
 The release `server.mrpack` comes from the pack build pipeline
 ([snapshots and the pipeline](AGENTS.md#snapshots-and-the-pipeline)). The
 [`build-pakku.sh`](AGENTS.md#build-pakku.sh) script writes `client.mrpack` and `server.mrpack`;
-with `--modrinth-target` it produces the Modrinth-channel projection (it omits the 16 split-out
-pins, so the server MRPACK references 560 instead of 576 mods; the 914 override files are
-unchanged). The script only writes the archives: this manual guide is the supported server
+with `--modrinth-target` it produces the Modrinth-channel projection (it omits the 21 split-out
+pins, so the server MRPACK references 555 instead of 576 mods, and applies channel-only
+overrides: 918 server / 922 client override files instead of 914 / 918). The script only writes
+the archives: this manual guide is the supported server
 install path, and the private `server.zip` built by
 [`build-server-zip.py`](AGENTS.md#build-server-zip.py) remains a private boot-test artifact
 under the [distribution gate](AGENTS.md#distribution-gate).
