@@ -75,12 +75,30 @@
     "irons_spellbooks:summoned_skeleton",
     "dungeonsdelight:monster_yam",
     "dungeonsdelight:zombified_dryad",
-    "thaumaturge:eldritch_guardian",
-    "thaumaturge:inhabited_zombie",
-    "thaumaturge:brainy_zombie",
-    "thaumaturge:giant_brainy_zombie",
-    "thaumaturge:brainy_drowned",
-    "thaumaturge:brainy_husk",
+    {
+      "id": "thaumaturge:eldritch_guardian",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:inhabited_zombie",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:brainy_zombie",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:giant_brainy_zombie",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:brainy_drowned",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:brainy_husk",
+      "required": false
+    },
     "tombstone:spectral_wolf",
     "tombstone:grave_guardian",
     "valiant:arcanezombie"

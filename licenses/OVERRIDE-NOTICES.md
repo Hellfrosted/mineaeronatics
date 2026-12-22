@@ -118,7 +118,9 @@ receipts and staging paths cited in older history are not part of a clone.
 - **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 353 files; 104 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
   tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup`
-  tag (938 values, 15 contributors, `replace: true`), W-55 Create: Engineering Curios fixes, W-75
+  tag (938 values, 15 contributors, `replace: true`; the 7 `ca_ship_front_decorations:*` entries are
+  stored as optional `{"id": ..., "required": false}` objects so the tag loads cleanly when that
+  split mod is absent, while the full pack still resolves every entry), W-55 Create: Engineering Curios fixes, W-75
   stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
   filters hide the IDAS Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus
   Beyond Dimensions' `ars_source_pathway` loot table now that Ars Nouveau is removed. Source
@@ -217,7 +219,9 @@ receipts and staging paths cited in older history are not part of a clone.
   mod tag files (Galosphere 1.5.5, Jaden's Nether Expansion 2.4.1, L_Ender's Cataclysm 3.33,
   Quark 4.1-490, SkyLands Reimagined 0.9.6.1, Born in Chaos 1.7.6, Easy NPC 7.22.2, The Graveyard
   4.0.1, Iron's Spells 'n Spellbooks 3.16.4, Dungeons Delight 1.5.2, Thaumaturge 1.1.1, Tombstone
-  9.5.6) with `replace: true` and a path filter blocking lower-pack contributions.
+  9.5.6) with `replace: true` and a path filter blocking lower-pack contributions; the 6
+  `thaumaturge:*` entries are stored as optional (`"required": false`) objects so the tag loads
+  cleanly when Thaumaturge is split out of the Modrinth-target pack (full pack resolves them).
   `aero_additions-1.2.8.jar` (Modrinth `BIUbXz9g`, SHA-512
   `07b6ec26de94216afdc9e0ab3bebeea3eba28b8b8c30892ccda8d23314941c0302794bfdf6a795c1a94754f91050760a7d0ab6c7c0558217326204fa21ef074a`;
   metadata MIT) — adds `aero_additions:summoned_breeze` to vanilla `minecraft:deflects_projectiles`
@@ -405,7 +409,10 @@ receipts and staging paths cited in older history are not part of a clone.
   `ThaumaturgeJEIPlugin.onRuntimeAvailable` -> `AspectJeiSync` mixin `IllegalClassLoadError`
   (issue #21). Known trade-off: `AspectJeiSync.onRuntimeAvailable` no longer runs at runtime, so
   aspect-composition knowledge gating and stack page refresh are skipped. Private development
-  inclusion; distribution rights and notices remain under the blocked gate.
+  inclusion; distribution rights and notices remain under the blocked gate. The Modrinth-target
+  projection ships a channel variant (`modrinth-overrides/config/tmrv_plugins.json5`) with an empty
+  `pluginPhaseOverrides` object (generated-default layout) because Thaumaturge is split out there;
+  the full pack keeps the override above.
 
 ## W-75 CBC Going Ballistic and GeckoLib animation overrides (2026-12-20)
 
@@ -525,7 +532,9 @@ destination `path` keeps its prior filename.
 Remaining `edge.forgecdn.net` external pins after this commit: see the 2026-12-21 follow-up
 section below (28 permitted-licence pins moved to the owner-authorized public mirror release,
 two official GitHub release pins accepted, TMRV 0.9.4 moved to its mirror; 16
-All-Rights-Reserved/restricted/unknown-terms pins stay unchanged pending split-out).
+All-Rights-Reserved/restricted/unknown-terms pins stay unchanged on `edge.forgecdn.net` and are
+in the 21-pin `modrinth_split` list together with 5 dependent add-ons, see the 2026-12-22
+split-closure section below).
 
 ## External download pins: TMRV 0.9.4 allowed-host mirror (2026-12-21, #23)
 
@@ -687,15 +696,51 @@ AeroWarptics 1.4.0 is CC-BY-NC-SA-4.0 (attribution, non-commercial, share-alike 
   SHA-256 `ca8edf2f7677405cd279f8a072d38931a9d8699b167f85464a86076f557a0df2`. Registry rows:
   `source=github`, `project_id=''`, `version_pin='GH v1.0.5'`.
 
-### Pins not mirrored: split-out list (16, unchanged in `export-pins.json`)
+## Modrinth-channel split-closure overrides (2026-12-22, #25 owner decision)
 
-These pins declare All-Rights-Reserved, custom-restricted, unknown terms, or a licence whose
-source obligation cannot be met; they are **not** mirrored and stay on `edge.forgecdn.net`
-unchanged pending the split-out mechanism recorded in
-[research/distribution.md](../research/distribution.md). No publisher was contacted.
+- **Channel-only override mechanism:** `pakku/full-source/export-pins.json` adds
+  `modrinth_overrides` (game-relative paths whose tracked content lives in
+  `modrinth-overrides/`, mirrored privately at `.pakku/modrinth-overrides/` and checksummed in
+  `overrides.sha256`) and `modrinth_override_removals` (base override paths omitted from the
+  projected pair). `pakku/project-exports.py --modrinth-target` overlays the tracked files and
+  applies the removals to both projected MRPACKs only; the default full pair keeps every shared
+  override and the full mod set, so its content/behaviour is unchanged.
+- **Projected-only OpenLoader pack** (`modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/`,
+  5 files): `pack.mcmeta` (local, 48, 4 loot-table path filters) plus modified copies of 4
+  `data/minecraft/loot_table/chests/trial_chambers/` tables from pinned
+  `NotEnoughTrials-1.21-v7.1-Neoforge.jar` (Modrinth project `1W5PhsYU`, version `SNODe0Gr`,
+  11,005,100 bytes, SHA-512
+  `b631c35c035f41a397dac67f0a1446965f69608280c976a2e2638f4acf9edd6612d6ed1f56b9827f1964ace6dcdae3c7bf2227b675127c5db4fe44beed5284fb`;
+  mods.toml `All Rights Reserved`). The copies drop only references to 4 provider loot tables
+  supplied by the omitted split `VanillaBackportXNET` (`minecraft:providers/resin_clump` from
+  `special.json`/`special_vertical.json` — those dead pools are removed — and
+  `minecraft:providers/copper_axe`/`copper_pickaxe` from inline tables in `supplies.json` and
+  `minecraft:providers/razor_tip` from `vault/ominous/special_book.json`) so the projected pack
+  adds no unknown-loot-table validation warnings; every remaining table content matches the pinned
+  mod source. Modified ARR copies for private development only; restrictive terms need review
+  before publication.
+- **Projected TMRV config variant** (`modrinth-overrides/config/tmrv_plugins.json5`) — generated
+  default layout with empty `pluginPhaseOverrides` (no `thaumaturge:jei_plugin` override) as
+  recorded in the W-89 section above.
+- **Projected removal** (`modrinth_override_removals: ["config/thaumaturge-common.toml"]`) — the
+  non-default `energizedNodeVisPerPoint = 7.5` config (mod default 6.0) stays in the full pack,
+  where Thaumaturge is loaded; it is omitted only from the projected pair, where the mod is split
+  out.
 
+### Split-out list in `export-pins.json` `modrinth_split` (21 pins, owner decision 2026-12-22)
+
+The first 16 pins below declare All-Rights-Reserved, custom-restricted, unknown terms, or a licence
+whose source obligation cannot be met; they are **not** mirrored and stay on `edge.forgecdn.net`
+unchanged. The owner-approved 2026-12-22 split closure adds the 5 kept add-ons that declare hard
+required dependencies on split mods (`astralsorcery` or `thaumaturge`), preserving the minimal
+transitive loadability closure: 4 are GitHub-pinned and 1 is in the allowed-host pin mirror (not
+CF-only). All 21 are omitted only from the `--modrinth-target` projection; the full private pack
+keeps every pin unchanged. Mechanism and verification are recorded in
+[research/distribution.md](../research/distribution.md) and issue #25. No publisher was contacted.
 
 - `mods/AstralSorcery-2.0.3.59.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
+- `mods/AstralSorceryKJS-2101.1.1-NeoForge.jar` — GPL-3.0-only (KubeJS Astral Sorcery add-on, GitHub NadienDevMC release `v2101.1.1-build.10`); split because it hard-requires `astralsorcery`.
+- `mods/as_jei_fix-neoforge-1.21.1-1.0.3.jar` — MIT (Astral Sorcery JEI Fix, GitHub hydrogenfluoride233 release `v1.0.3`); split because it hard-requires `astralsorcery`.
 - `mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/Cca-2.3.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar` — All Rights Reserved (mods.toml `license="All Right Reserved"`).
@@ -706,6 +751,9 @@ unchanged pending the split-out mechanism recorded in
 - `mods/createsky-0.1.2.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/sta-0.7.1.jar` — Custom split license: code GPL-3.0, assets All Rights Reserved (embedded LICENSE splits code GPL-3.0 from ARR assets; binary redistribution of ARR assets not permitted).
 - `mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar` — Custom ARR (prohibits publishing/distributing builds) (embedded LICENSE: "All rights reserved"; summary forbids distributing builds).
+- `mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar` — Apache-2.0 (allowed-host pin mirror `pins-2026-12-21`); split because it hard-requires `thaumaturge`.
+- `mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Additions, GitHub Black-Moss release `v1.2.5-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
+- `mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Tweaks, GitHub Black-Moss release `v2.2.0-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
 - `mods/thaumaturge_tinkerer-1.21.1-0.5.jar` — All Rights Reserved + CC-BY-NC-3.0 legacy portions (mods.toml LGPL label mismatch) (mods.toml says LGPL v3 but embedded META-INF/LICENSE says All Rights Reserved + CC-BY-NC 3.0).
 - `mods/thaumic_aeronautics-1.21.1-1.1.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/thaumicbases-3.6.023.5-1.21.1.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).

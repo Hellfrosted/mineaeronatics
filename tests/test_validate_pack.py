@@ -161,5 +161,97 @@ class ValidatePackTest(unittest.TestCase):
         self.assertTrue(any('tracked defaultconfigs directory missing' in e for e in errors), errors)
 
 
+    def channel_fixture(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        source = root / 'source'
+        source.mkdir()
+        for path in ('overrides', 'side-overrides/client', 'side-overrides/server',
+                     'defaultconfigs', 'modrinth-overrides/config'):
+            (root / path).mkdir(parents=True)
+        policy = json.loads((pack.SOURCE / 'export-pins.json').read_text())
+        policy['modrinth_overrides'] = ['config/extra.toml']
+        policy['modrinth_override_removals'] = ['config/old.toml']
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        (root / 'modrinth-overrides/config/extra.toml').write_text('x\n')
+        digest = hashlib.sha256(b'x\n').hexdigest()
+        (source / 'overrides.sha256').write_text(
+            f'{digest}  .pakku/modrinth-overrides/config/extra.toml\n')
+        return root, source
+
+    def validate_channel(self, root, source):
+        return pack.validate(source, defaults_dir=root / 'defaultconfigs',
+                             overrides_dir=root / 'overrides',
+                             side_dir=root / 'side-overrides',
+                             modrinth_dir=root / 'modrinth-overrides')
+
+    def test_accepts_modrinth_channel_overrides(self):
+        root, source = self.channel_fixture()
+        self.assertEqual([], self.validate_channel(root, source))
+
+    def test_rejects_missing_tracked_modrinth_override(self):
+        root, source = self.channel_fixture()
+        (root / 'modrinth-overrides/config/extra.toml').unlink()
+        errors = self.validate_channel(root, source)
+        self.assertIn(
+            'modrinth_overrides entry missing tracked file: modrinth-overrides/config/extra.toml',
+            errors)
+
+    def test_rejects_untracked_modrinth_override_file(self):
+        root, source = self.channel_fixture()
+        (root / 'modrinth-overrides/config/stray.toml').write_text('y\n')
+        errors = self.validate_channel(root, source)
+        self.assertIn(
+            'tracked modrinth override missing from export-pins modrinth_overrides: '
+            'modrinth-overrides/config/stray.toml', errors)
+
+    def test_requires_and_verifies_modrinth_override_checksum(self):
+        root, source = self.channel_fixture()
+        (root / 'modrinth-overrides/config/extra.toml').write_text('changed\n')
+        errors = self.validate_channel(root, source)
+        self.assertIn(
+            'tracked override differs from reviewed hash: modrinth-overrides/config/extra.toml',
+            errors)
+        checksum = source / 'overrides.sha256'
+        checksum.write_text(
+            f'{hashlib.sha256(b"stale").hexdigest()}  '
+            '.pakku/modrinth-overrides/config/stale.toml\n')
+        errors = self.validate_channel(root, source)
+        for message in (
+            'tracked override missing from overrides.sha256: modrinth-overrides/config/extra.toml',
+            'checksum modrinth override missing tracked reference: config/stale.toml',
+        ):
+            with self.subTest(message=message):
+                self.assertIn(message, errors)
+
+    def test_rejects_bad_modrinth_channel_override_lists(self):
+        bad = (
+            ('modrinth_overrides', 'config/extra.toml'),
+            ('modrinth_overrides', ['../extra.toml']),
+            ('modrinth_overrides', ['/config/extra.toml']),
+            ('modrinth_overrides', ['mods/extra.jar']),
+            ('modrinth_overrides', ['config/extra.toml', 'config/extra.toml']),
+            ('modrinth_override_removals', ['config/old.toml', 'config/old.toml']),
+            ('modrinth_override_removals', ['mods/old.jar']),
+        )
+        for index, (key, value) in enumerate(bad):
+            with self.subTest(key=key, value=value):
+                root, source = self.channel_fixture()
+                policy = json.loads((source / 'export-pins.json').read_text())
+                policy[key] = value
+                (source / 'export-pins.json').write_text(json.dumps(policy))
+                errors = self.validate_channel(root, source)
+                self.assertTrue(any(key in error for error in errors), errors)
+
+    def test_rejects_overlapping_modrinth_override_lists(self):
+        root, source = self.channel_fixture()
+        policy = json.loads((source / 'export-pins.json').read_text())
+        policy['modrinth_override_removals'] = ['config/extra.toml']
+        (source / 'export-pins.json').write_text(json.dumps(policy))
+        errors = self.validate_channel(root, source)
+        self.assertTrue(any('overlap' in error for error in errors), errors)
+
+
 if __name__ == '__main__':
     unittest.main()

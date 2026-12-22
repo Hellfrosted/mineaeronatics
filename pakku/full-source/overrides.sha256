@@ -29,7 +29,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-ca673214144d78cf05d83ed6767bc7118965ca0a6a6d58bf98c55545aee03ba1  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+888a03dd62a034520b2dbf54c740bb0a9d12d560fc613243e3dabe311e00d800  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 2dbe7ae34755fa412755a7b9e4c7695735a5b13b5ce71c85dfc916e0c4e6b316  .pakku/overrides/mineaeronatics-licenses/SparseStructures-MIT.txt
@@ -325,7 +325,7 @@ bd749cb75bd7ddaac122e2a9342f6e91b7c49e22ddb59553bfd3706fe684d303  .pakku/overrid
 b4923a80a5cdc1c22a28250b09d14fe18be9afe6eb170ba9325c0a07b5d5a037  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/give_quest_trader_trade.json
 e7dc7ced944c80f68566c7dfbc5810a01157bdf37fbb1a3b92eb68e5a910d654  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/wander_add_map.json
 ee18ee69a2a391fd4a7d3faf6e34baf436aa62ea706ed97728e031bddf7cd139  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json
-138bc01d0505530d6388f34d5db970a5ce86ed473264454157f4e7ac154f66f4  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json
+355e815673dd11d4c875628f448a0ec009980ad6e70d998359f9d90475b917fc  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json
 53843520a6ac696227f8f83d2df081d76a15ea31b347563a3052b1a6ddae7134  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/slots/clipboardslot.json
 ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/tags/item/suit.json
 ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/curios/tags/item/suit.json
@@ -876,7 +876,7 @@ d8500eba83c3284ba1aaa0d934d39fb69c481b18b1a9f0c9c690ee4d49624d5f  .pakku/overrid
 f002a087f8fdbd033edb26a7cdfdf7e9d34862293618a9c5ebf6b5d028a76817  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/idas/tags/worldgen/biome/has_structure/bygredwood_biomes.json
 bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/damage_type/entity_type/deflects_projectiles.json
 2ca42e87abca7b7be5d5b1e9249a92bb5bde32f8478ccb63ead3ca8b6abe3512  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/entity_type/deflects_projectiles.json
-56e62be52066835f325825170d6223961e533b752b032c3d7ed85d42d031de60  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/entity_type/undead.json
+d255b52ac339950f0781702278a6fdcb362911b0eb6393c9e9ecd61308a30617  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/entity_type/undead.json
 ea82f0148e5098108d8ae233b063ed8855b4a7895ce7e2d50457351b2dbdf56d  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/item/genericstoneitem.json
 78915fb56fc8541c34de981330588608e9625fd1972e96f325f7d99c457f6d94  .pakku/overrides/config/openloader/packs/minea-tag-fixes/pack.mcmeta
 7cc5c11bd54751268fbacce2c0d5e455b66902785905f256890cac1a39886892  .pakku/overrides/config/doespotatotick-common.toml
@@ -903,7 +903,7 @@ d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  .pakku/overrid
 38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-ND-4.0.txt
 8812f83442fd0eca14eb0208988e190fdcbfebec58fa5459d3218edfdfdc5a32  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-3.0.txt
 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-4.0.txt
-175b8ebbb63f45cc0ef1dca83136c82398a89d820503325485b9c9efa8140cd6  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
+dac214a4a18bb905313f1354edae6d5e0cb012a3a63aa8c0946fcf4da1106612  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
 d438024c0254b8c3bf899e9405365202a56a22010c374b7cfc0530e98652ac19  .pakku/overrides/mineaeronatics-licenses/Create-Connected-SOURCE-OFFER.md
 2382116a50f4779cd338bcb8d8ab50363f2f72805f0bf1d69d169dfc781f3724  .pakku/overrides/mineaeronatics-licenses/Create-LICENSE.md
 a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrides/mineaeronatics-licenses/CreateEngineering-MIT.txt
@@ -916,3 +916,9 @@ a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrid
 d732dfd340eed8889e6ebbbad50f68edf822c38118aef5a8a2ba3e3c296cd6d1  .pakku/overrides/mineaeronatics-licenses/NomadicTents-NOTICE.txt
 0b6965aa77dd5fdaff5b7dbb1eed1cb9c7ab0e9fef8a3ea5714c2a880aa02a62  .pakku/overrides/mineaeronatics-licenses/SoundOfSteam-LICENSE.txt
 30cad91f73c3d315f1bbf473891d72c41917ad7e15095337860cb7721b7d2961  .pakku/overrides/mineaeronatics-licenses/Theurgy-MIT.txt
+6841782b4c30405f55b443812bdc1c58695a72b0985443a426effa7503d25a3a  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special.json
+c0ff3d7fadaea273a98e9348016daf15f0418ce6a7ac821cac627ca1ec030e05  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special_vertical.json
+4b84928c342e76cc7bc92aafe0e5dec5cc6b81e409a13aee5d1209c8c9139aee  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/supplies.json
+92829c61bfc56fa367087451b8c91a28b6696016c24ce2ae36ff5b413f8e4c26  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/vault/ominous/special_book.json
+8fb9270a630b5806c1875a645f13ae84a49cb5fcb4967aa0af1992b7605d3677  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/pack.mcmeta
+258db219e8ad6c78ce196e983f8c845c2809d1efef07a93b5273bb9a3f1a96b6  .pakku/modrinth-overrides/config/tmrv_plugins.json5

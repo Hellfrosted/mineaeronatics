@@ -150,9 +150,13 @@ text ships in this directory:
   `CA_Ship_Front_Decorations`, `Cca`, `aeronautical_explorations`,
   `thaumic_aeronautics`, `thaumaturge`, `casters_gauntlet`, `thaumaturge_tinkerer`,
   `thaumicbases`, `visual_keybinder`, `VanillaBackportXNET`, `FarmersStructures`,
-  `AstralSorcery`, `sta`, `tryitout`) out of the allowed-host mirror and
-  proposed their split-out from the Modrinth-target pack; they stay unchanged
-  on `edge.forgecdn.net` in the interim (see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)).
+  `AstralSorcery`, `sta`, `tryitout`) out of the allowed-host mirror; they stay
+  unchanged on `edge.forgecdn.net`. The owner-approved 2026-12-22 closure added
+  the 5 kept add-ons that hard-require split mods (`kubejsastralsorcery` /
+  `AstralSorceryKJS`, `as_jei_fix`; `thaumaturgeoptimization`,
+  `thaumaturgeadditions`, `thaumaturgetweaks`), making 21 `modrinth_split` pins
+  omitted only from the Modrinth-target projection; the full private pack keeps
+  all of them (see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)).
 - **Better Biome Blend 1.21.1-1.4.1**: JAR metadata LGPL with embedded LGPLv3
   text; Modrinth project label says Unlicense. Recorded as LGPLv3
   ([LGPL-3.0.txt](LGPL-3.0.txt)); label mismatch open.
