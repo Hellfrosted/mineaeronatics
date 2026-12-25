@@ -135,7 +135,9 @@ def tracked_modrinth_errors(policy, modrinth_dir):
     tracked_set = set(tracked)
     for path in declared_paths:
         if isinstance(path, str) and path not in tracked_set:
-            errors.append(f"modrinth_overrides entry missing tracked file: modrinth-overrides/{path}")
+            errors.append(
+                f"modrinth_overrides entry missing tracked file: modrinth-overrides/{path}"
+            )
     declared_set = {path for path in declared_paths if isinstance(path, str)}
     for path in tracked:
         if path not in declared_set:
