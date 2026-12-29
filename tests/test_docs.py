@@ -57,6 +57,7 @@ PINNED = {
         "simple-voice-chat-port-optional",
         "status-and-scope",
         "step-1-install-neoforge-211266",
+        "step-1-install-neoforge-211269",
         "step-2-get-the-packs-server-mrpack",
         "step-3-fetch-and-verify-the-referenced-server-mods",
         "step-4-apply-the-packs-overrides",

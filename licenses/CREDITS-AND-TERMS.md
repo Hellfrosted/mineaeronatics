@@ -34,10 +34,10 @@ Never upload or share the shader ZIP outside the platform system.
 
 ### Moonlight Lib and the Supplementaries family
 
-`moonlight` (Moonlight Lib 1.21.1-3.9.6), `supplementaries` (Supplementaries
-1.21.1-4.1.7), `amendments` (1.21-2.3.6), `fastpaintings`
-(1.21-1.3.2), `vista` (1.21.1-6.1.0), `dummmmmmy` (1.21-2.1.2), `labels`
-(Storage Labels 1.21-2.1.1) and `everycomp` (Every Compat 1.21-2.11.64) by
+`moonlight` (Moonlight Lib 1.21.1-3.9.12), `supplementaries` (Supplementaries
+1.21.1-4.1.10), `amendments` (1.21-2.3.8), `fastpaintings`
+(1.21-1.3.2), `vista` (1.21.1-7.1.7), `dummmmmmy` (1.21-2.1.2), `labels`
+(Storage Labels 1.21-2.1.1) and `everycomp` (Every Compat 1.21-2.11.66) by
 MehVahdJukaar, Plantkillable and contributors. These JARs embed the
 Supplementaries Team License v1.6, v1.5 or v1.1, which prohibit public
 redistribution and commercial use and require obtaining unmodified files from
@@ -81,7 +81,7 @@ text ships in this directory:
   reference, label mismatch recorded in
   [distribution.md](../research/distribution.md).
 - **Jade 15.11.0** by Snownee (CC-BY-NC-SA-4.0), **Patchouli 1.21.1-93** by
-  Vazkii (CC-BY-NC-SA-3.0) and **Quark 4.1-490** by Vazkii, WireSegal,
+  Vazkii (CC-BY-NC-SA-3.0) and **Quark 4.1-491** by Vazkii, WireSegal,
   MCVinnyq and Sully (CC-BY-NC-SA-3.0; license text
   [CC-BY-NC-SA-3.0.txt](CC-BY-NC-SA-3.0.txt)). Quark's generated config
   override was reduced to an empty file in W-74 cleanup (no copied comments or
@@ -90,7 +90,7 @@ text ships in this directory:
   Copyright 2022 klikli-dev). License texts:
   [Theurgy-MIT.txt](Theurgy-MIT.txt), [CC-BY-4.0.txt](CC-BY-4.0.txt); the
   modified GeckoLib animation JSON is private-only pending review.
-- **Modonomicon 1.21.1-1.123.4** (MIT AND CC-BY-4.0) and the other CC-family
+- **Modonomicon 1.21.1-1.124.1** (MIT AND CC-BY-4.0) and the other CC-family
   references recorded in `jar_inventory.tsv`: `aerowarptics`
   (CC-BY-NC-SA-4.0), `beekeeperhut`, `cristellib`, `EquipmentCompare`,
   `featurify`, `flowerymooblooms`, `friendsandfoes`, `structurify`, `t_and_t`,
@@ -133,7 +133,7 @@ text ships in this directory:
 - **Create: Sound of Steam 0.9.2.2** by FinchyMcFinch and Deanosaur75:
   referenced unmodified. The former particle-texture alias pack was deleted on
   2026-12-28; no copied assets remain.
-- **Sable 2.0.6** by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee, Kyan,
+- **Sable 2.0.7** by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee, Kyan,
   Cake, Rhyguy1): PolyForm Shield License 1.0.0
   ([Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt));
   referenced unmodified; the generated Sable config overrides were reduced to
@@ -168,11 +168,11 @@ text ships in this directory:
 - **Generated-config and schema sources** (config overrides derived from pinned mod
   defaults/comments; see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)): Adaptive Performance Tweaks
   12.10.0 by Markus Bordihn (MIT); Create: Fantasizing Again 1.2.1 by LD_Anvil (MIT); Create:
-  Propellers 0.4.0 by ufuk (MIT); Create Electro Energetics 1.1.4 by George VI (MIT); Sable Beyond
+  Propellers 0.4.0 by ufuk (MIT); Create Electro Energetics 1.1.5 by George VI (MIT); Sable Beyond
   0.5.0 by YassiGame (MIT); Create Aeronautics 1.3.3 by Simulated Team (code MIT, assets ARR);
-  ModernFix 5.28.0 by embeddedt (LGPL-3.0); spark 1.10.124 by Luck (GPL-3.0); Chunksmith 5.1.1 by
+  ModernFix 5.29.2 by embeddedt (LGPL-3.0); spark 1.10.124 by Luck (GPL-3.0); Chunksmith 5.2.0 by
   Kishku7 and pop4959 (GPL-3.0); YAMO 1.0.6 by Judiraal (LGPL); Mixin Helper 1.1.2 by TysonTheEmber
-  (GPL-3.0); KubeJS 2101.7.2 by latvian.dev (LGPL-3.0 schema); Epic Fight 21.17.3.1 by Yesman, Gui,
+  (GPL-3.0); KubeJS 2101.7.2 by latvian.dev (LGPL-3.0 schema); Epic Fight 21.18.0 by Yesman, Gui,
   Asan, Wayfarer, Fori and Ellet (code GPL-3.0, assets ARR); Create Offroad 1.3.3 by Simulated Team (bundled in Create Aeronautics;
   code MIT, assets ARR); Create: Cosmonautics 26.12.310 by webyep-art and M_W_K (GPL v3); and
   local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).

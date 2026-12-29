@@ -12,7 +12,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-ebd9a6cbf7631ea6b881fdb401b64ab5e8c271b7984273efe4c2c0c11348aa84  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+fa56742c26b1492e06a948c81fda2f16e3f7cf0cd12d0fe091805a186cd7a632  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 733b3ccfb4321e37c2485aeb6b864196235bd33e0e34f244c9c48d9456edc0da  .pakku/overrides/mineaeronatics-licenses/Tailcraft-BSD-3-Clause.txt
@@ -122,7 +122,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-4abd45ef23849fdf22bb74ee9b9b2ba96c7c34a2a199ebb4c618d511687b3d49  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+a7858e24a3a8c19361de9448f59abea1fbcb62f70ac84e1f4d598fadff007a04  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 e6235d9099ac04ddc672c7132922117afe39b6191e92e21f3d371e22b6873cbe  .pakku/overrides/config/mineaero_core-common.toml
 224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281  .pakku/overrides/mods/mineaero_core-0.1.3.jar
@@ -605,7 +605,7 @@ d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  .pakku/overrid
 38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-ND-4.0.txt
 8812f83442fd0eca14eb0208988e190fdcbfebec58fa5459d3218edfdfdc5a32  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-3.0.txt
 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-4.0.txt
-f194d01a5d63d01807c8bcf32a3860870d7abf7fc233362a3eef3130b1b1766f  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
+353322783e2494174e5091ec0972dbe500b8448431335240f2ba4151dc18b225  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
 2382116a50f4779cd338bcb8d8ab50363f2f72805f0bf1d69d169dfc781f3724  .pakku/overrides/mineaeronatics-licenses/Create-LICENSE.md
 a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrides/mineaeronatics-licenses/CreateEngineering-MIT.txt
 29898d011bfdf7a7ec84bd27c66cf95286f9a8079910c009bf1877bf44438e94  .pakku/overrides/mineaeronatics-licenses/CreateTreadmill-MIT.txt
@@ -624,4 +624,3 @@ c0ff3d7fadaea273a98e9348016daf15f0418ce6a7ac821cac627ca1ec030e05  .pakku/modrint
 0d665b4cb800b2cbe7c4bc032f364d751a8fcbcbf4c2c6a095e2d634d05bf25f  .pakku/overrides/kubejs/server_scripts/mineaeronatics_tags.js
 eedaecbba44711b2335bee5b8a2d9296a967c22060844020c2a8dc482a55c5d7  .pakku/overrides/defaultconfigs/create-server.toml
 77a898c32e9451cc33a48651128bc5fbd7d7d6d3831e135d67d041b83d612034  .pakku/overrides/defaultconfigs/create_submarine-server.toml
-ddc3d0dd56b604d914bedbf2f985a2f0b5f7374eac79aad668a8a2cfd7cc154c  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createdeco/recipe/placard.json

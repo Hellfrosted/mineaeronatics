@@ -42,7 +42,7 @@ The owner must designate an exact snapshot and channel, then:
   [OVERRIDE-NOTICES](../licenses/OVERRIDE-NOTICES.md) for pinned replacements).
 * **Public server deliverable (owner decision 2026-12-21):** manual, reference-based
   installation steps live in [SERVER-INSTALL.md](../SERVER-INSTALL.md) — server admins install
-  NeoForge 21.1.266 with the official installer, fetch the release `server.mrpack` references
+  NeoForge 21.1.269 with the official installer, fetch the release `server.mrpack` references
   from their publisher URLs with hash checks, and apply its `overrides/`. No bundled third-party
   or Mojang/NeoForge files go into a public artifact; the private `server.zip` stays a boot-test
   artifact only under this gate.

@@ -97,20 +97,20 @@ receipts and staging paths cited in older history are not part of a clone.
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
   is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and
   applicable grant remain under review; including the notice does not clear distribution.
-- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 103 files; 83 `pack.mcmeta`
+- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 102 files; 82 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
   tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-55 Create: Engineering Curios
   fixes, W-75 stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of
   Time templates below and four IDAS optional-compat data fixes; the W-53 merged
   `create:wrench_pickup` tag override was moved to the KubeJS tag delta below on 2026-12-28, the
-  `createdeco` placard recipe copy is retained because Create Deco 2.2.0 (which contains the fix)
-  requires NeoForge 21.1.268+ while the pack pins 21.1.266, and the
+  `createdeco` placard recipe copy was deleted on 2026-12-29 after the pack moved to NeoForge 21.1.269
+  and Create Deco 2.2.0 (which contains the fix), and the
   Nomadic Tents (137 advancement files) and Spelunkery (111 override-source copies) namespaces were
   removed on 2026-12-28. W-76 removal filters hide the IDAS Ars Nouveau `archmages_tower` spawner
   and Ars-dependent loot tables plus Beyond Dimensions' `ars_source_pathway` loot table now that Ars
   Nouveau is removed. Source namespaces and their declared JAR licenses as recorded at snapshot:
   `create` ("Read attached LICENSE.md"), `delightfulcreators` (All Rights Reserved),
-  `garnished` (MIT), `aether_ores` (Not specified), `createdeco` (ARR), `create_compressed` (ARR), `create_continuum`
+  `garnished` (MIT), `aether_ores` (Not specified), `create_compressed` (ARR), `create_continuum`
   (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR),
   `cbc_going_ballistic` (ARR), `minecraft` (vanilla/other), `create_creative_assembly` (ARR),
   `createengenieering` (MIT), `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush
@@ -155,7 +155,7 @@ receipts and staging paths cited in older history are not part of a clone.
   `integrated_structure_spawners/dread_citadel.json` is replaced with `{"mobs": []}`. These
   modified copies require permission or another reviewed arrangement before publication; revisit
   the spawner replacement if Ice and Fire is added.
-- **Geology fixes** (`overrides/openloader/minea-geology-fixes/`, 26 files) — 24 unchanged Create
+- **Geology fixes** (`overrides/openloader/minea-geology-fixes/`, 26 files) — 23 unchanged Create
   recipe JSON files under `data/create/recipe/` from Create 6.0.10 (Modrinth `UjX6dr61`) carry the
   MIT notice in embedded `CREATE-RECIPE-NOTICE.txt` (SHA-256 `ee4602d6…`);
   `data/create_geology/recipe/mixing/svack_ingot_alloying.json` is a locally modified copy
@@ -164,7 +164,7 @@ receipts and staging paths cited in older history are not part of a clone.
 - **Sable fixes** (`overrides/openloader/minea-sable-fixes/`, 1 file) — local `pack.mcmeta` only,
   filtering `sablephysicscompat`'s malformed `physics_block_properties/float.json` (trailing comma
   before `]`). The former `data/sable/tags/block/bouncy.json` tag override was moved to the KubeJS
-  tag delta below on 2026-12-28. Sable 2.0.6 by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee,
+  tag delta below on 2026-12-28. Sable 2.0.7 by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee,
   Kyan, Cake, Rhyguy1) declares PolyForm Shield License 1.0.0, preserved as
   [Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt); distribution and change
   terms remain to be reviewed for the selected channel. The generated `sable-common.toml` and
@@ -174,7 +174,7 @@ receipts and staging paths cited in older history are not part of a clone.
   authored `ServerEvents.tags` add/remove script replacing `minea-tag-fixes`, the Tombstone tag
   pack, the Sable tag override and the `create:wrench_pickup` JSON override on 2026-12-28. The
   deltas reference only mod ids and tag ids (no upstream files or text copied):
-  - `create_geology` 6.0.2 (`Not specified`): drop stale/typo ids from item/block/fluid tags
+  - `create_geology` 6.1.0 (`Not specified`): drop stale/typo ids from item/block/fluid tags
     (`titaniumongot` → `titaniumingot`, `heavymineralsdust` → `heavymineraldust`,
     `minecraft:schist` → `create_geology:schist`, remove unregistered `darkgneiss`,
     `deepgranite`, `deeplimestone`, `deepsandstone` from `c:genericstone`/`genericstoneitem` and
@@ -192,17 +192,19 @@ receipts and staging paths cited in older history are not part of a clone.
   - `create_delete_and_repeat` (ARR): remove the typo `create_delete_and_repeat:copper_coghweel`
     entry from `create:wrench_pickup` (the block is `copper_cogwheel`); all other
     `create:wrench_pickup` values come from the pinned mod tags.
-  - `sable` 2.0.6 (PolyForm Shield): add the seven optional block ids
+  - `sable` 2.0.7 (PolyForm Shield): add the seven optional block ids
     (`galosphere:stranded_membrane_block`, `the_bumblezone:royal_jelly_block`,
     `netherexp:magma_cream_block`, `ironfurnaces:million_furnace`, `alexscaves:sundrop`,
     `moresnifferflowers:corrupted_sludge`, `enderscape:drift_jelly_block`) to `sable:bouncy`
     (Sable's own tag provides `minecraft:slime_block`).
   - `tombstone` 9.5.6 (ARR): add the nested `#minecraft:village` tag to
     `tombstone:vanilla_village` (populated by pinned Integrated Villages 1.4.0).
-  Upstream re-check on 2026-12-28 found no fixing release: `create_geology` 6.1.0 (latest) still
+  Upstream re-check on 2026-12-28/29 found no fixing release: `create_geology` 6.1.0 (latest) still
   ships the same tags and recipe ids; `sable` 2.0.7+mc1.21.1 still ships the unmodified
   `bouncy` tag; `valiant` 0.0.1, `aero_additions` 1.2.8, `idas` 1.14.0 and `tombstone` 9.5.6 are
-  the latest 1.21.1 NeoForge releases. KubeJS 2101.7.2-build.381 runs these deltas on datapack
+  the latest 1.21.1 NeoForge releases. On 2026-12-29 the pack updated to NeoForge 21.1.269 and the
+  latest compatible mod releases (Create: Geology 6.1.0 and Sable 2.0.7 included); the deltas
+  above were re-verified against those jars and the server tag load (see #71). KubeJS 2101.7.2-build.381 runs these deltas on datapack
   reload after mod tags load.
 - **Create: Sound of Steam missing particle reference (no pack workaround)** — the texture alias
   pack `sound-of-steam-texture-alias` was deleted on 2026-12-28 (owner decision): its PNG sat at
@@ -212,10 +214,13 @@ receipts and staging paths cited in older history are not part of a clone.
   `assets/pipeorgans/textures/block/particle/haunted_whistle_particle.png`; no newer release was
   available on 2026-12-28. Informational upstream model-reference bug; no copied assets remain.
 - **AlmostUnified config** (`overrides/config/almostunified/unification/materials.json`) —
-  generated-default AlmostUnified 1.21.1-1.4.2 (`almostunified-neoforge-1.21.1-1.4.2.jar`,
-  Modrinth version `e8iYxxI3`) unification schema with `ignored_recipe_ids` populated with 16
-  Arcon recipe paths to work around AlmostUnified 1.4.2 rewriting Arcon's custom `arcon:material`
-  ingredient (`item` key removed) on unified inputs; every other key matches the generated default.
+  generated-default AlmostUnified 1.21.1-1.5.1 (`almostunified-neoforge-1.21.1-1.5.1.jar`,
+  Modrinth version `SVYZZ9Ia`, 297,140 bytes, SHA-512
+  `0ccbc2ccea982b2f50bdd0dda33f305b5587fb881a9497e0d2707bc47684656759519ea8b50d295c8c5002efdd897a79f11b4a415700df3dc8e70c9b9d1c5a38`, SHA-1 `1e0f808ab82cd4242aaf77f233adb30440faf2ec`) unification schema with
+  `ignored_recipe_ids` populated with 16 Arcon recipe paths to work around AlmostUnified
+  rewriting Arcon's custom `arcon:material` ingredient (`item` key removed) on unified inputs
+  (recorded at 1.4.2; the 1.5.1 changelog did not address it and the schema and ignored ids were
+  retained and boot-verified on 2026-12-29); every other key matches the generated default.
   JAR metadata declares All Rights Reserved; local configuration values only, no upstream comments
   or code copied.
 - **KubeJS web server config** (`overrides/kubejs/config/web_server.json`) — local JSON using the
@@ -232,7 +237,7 @@ receipts and staging paths cited in older history are not part of a clone.
   prompt is suppressed; all other values unchanged. Metadata declares GNU GPL v3 and the JAR embeds
   `META-INF/LICENSE.txt` and `META-INF/NOTICE.txt`; private-development copy, rights review W-74.
 - **Epic Fight client config** (`side-overrides/client/config/epicfight-client.toml`) —
-  generated-default 95-line client config for pinned `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar`
+  generated-default 95-line client config for pinned `epic-fight-21.18.0-mc1.21.1-neoforge.jar`
   (`ClientConfig` schema), with `[ingame] enable_cosmetics = false` to skip the offline
   `https://epic-fight.com` cosmetics request. Metadata declares Code GPL-3.0, Assets All Rights
   Reserved; copied schema/defaults for private development, reuse/distribution obligations W-74.

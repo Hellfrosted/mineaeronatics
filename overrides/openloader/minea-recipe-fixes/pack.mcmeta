@@ -138,10 +138,6 @@
         "path": "^recipe/creative_vector_thruster\\.json$"
       },
       {
-        "namespace": "createdeco",
-        "path": "^recipe/placard\\.json$"
-      },
-      {
         "namespace": "createengenieering",
         "path": "^curios/slots/clipboardslot\\.json$"
       },

@@ -23,12 +23,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote
 
-NEOFORGE_VERSION = "21.1.266"
+NEOFORGE_VERSION = "21.1.269"
 INSTALLER_URL = (
     f"https://maven.neoforged.net/releases/net/neoforged/neoforge/"
     f"{NEOFORGE_VERSION}/neoforge-{NEOFORGE_VERSION}-installer.jar"
 )
-INSTALLER_SHA256 = "4f312ec39ff935c661f4053ef398056a8f946057b04be1c1eebf0518a18b2ba2"
+INSTALLER_SHA256 = "055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c"
 
 # Paths the installer produces that must not be shipped: regenerated on the target, or local
 # state. `libraries/` is deliberately kept so the archive boots without a second network step;
@@ -151,7 +151,10 @@ def read_mrpack(path):
         names = archive.namelist()
         if len(names) != len(set(names)):
             fail(f"duplicate entries in {path}")
-        index = json.loads(archive.read("modrinth.index.json"))
+        try:
+            index = json.loads(archive.read("modrinth.index.json"))
+        except (KeyError, ValueError) as exc:
+            fail(f"invalid modrinth.index.json in {path}: {exc}")
         overrides = {}
         for name in names:
             if name.endswith("/") or name == "modrinth.index.json":
@@ -230,7 +233,10 @@ def build(args):
             for entry, name, target, cached in pool.map(download, jobs):
                 if cached.stat().st_size != entry["fileSize"]:
                     fail(f"size mismatch for {name}")
-                shutil.move(str(cached), str(target))
+                try:
+                    shutil.move(str(cached), str(target))
+                except OSError as exc:
+                    fail(f"could not stage {name}: {exc}")
 
         write_overrides(staged, overrides)
 

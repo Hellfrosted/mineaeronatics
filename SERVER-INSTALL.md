@@ -1,7 +1,7 @@
 # Install a Mineaeronatics dedicated server
 
 This is the manual, reference-based install guide for running a Mineaeronatics dedicated server.
-You install NeoForge 21.1.266 with the official NeoForge installer, download the exact mod files
+You install NeoForge 21.1.269 with the official NeoForge installer, download the exact mod files
 that the release's `server.mrpack` references from their publisher links, verify their hashes, and
 apply the pack's `overrides/`. No bundled server archive is used or published.
 
@@ -30,23 +30,24 @@ below; it never asks you to obtain or share a prebuilt server directory or ZIP.
 * Linux/macOS commands are shown in `sh` form. On Windows, use `run.bat` instead of `run.sh`,
   and WSL or a comparable shell for the download snippet.
 
-## Step 1 — Install NeoForge 21.1.266
+<a id="step-1-install-neoforge-211266"></a>
+## Step 1 — Install NeoForge 21.1.269
 
-The pack targets Minecraft 1.21.1 and NeoForge **21.1.266** (the `dependencies` in
+The pack targets Minecraft 1.21.1 and NeoForge **21.1.269** (the `dependencies` in
 `server.mrpack`). Use the official NeoForge installer from the NeoForge Maven repository.
 
 Download the installer and check its SHA-256:
 
 ```sh
-curl -fL -o neoforge-21.1.266-installer.jar \
-  https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.266/neoforge-21.1.266-installer.jar
-sha256sum neoforge-21.1.266-installer.jar
+curl -fL -o neoforge-21.1.269-installer.jar \
+  https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar
+sha256sum neoforge-21.1.269-installer.jar
 ```
 
 The SHA-256 must be:
 
 ```text
-4f312ec39ff935c661f4053ef398056a8f946057b04be1c1eebf0518a18b2ba2
+055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c
 ```
 
 If it differs, delete the download and get it from the URL above again; do not run an installer
@@ -57,7 +58,7 @@ Create and enter an empty directory for the server, then run the installer with
 
 ```sh
 mkdir -p /path/to/mineaeronatics-server
-java -jar neoforge-21.1.266-installer.jar --installServer /path/to/mineaeronatics-server
+java -jar neoforge-21.1.269-installer.jar --installServer /path/to/mineaeronatics-server
 ```
 
 The installer downloads the Minecraft/NeoForge libraries it needs and ends with
@@ -72,7 +73,7 @@ user_jvm_args.txt   JVM options; you will edit this in Step 5
 
 The installer does not create `server.properties`, does not create `eula.txt`, and does not
 accept the Minecraft EULA for you. If you use a hosting panel that offers a NeoForge installer,
-verify it installs exactly NeoForge 21.1.266, then continue with the next step; this project does
+verify it installs exactly NeoForge 21.1.269, then continue with the next step; this project does
 not provide a prebuilt server archive or one-click server package.
 
 ## Step 2 — Get the pack's server MRPACK
@@ -95,7 +96,7 @@ Check the pack version before continuing:
 unzip -p server.mrpack modrinth.index.json | jq '.dependencies'
 ```
 
-It must print `"neoforge": "21.1.266"` and `"minecraft": "1.21.1"`. If it does not, this guide
+It must print `"neoforge": "21.1.269"` and `"minecraft": "1.21.1"`. If it does not, this guide
 does not match that release; stop and use the release's own instructions.
 
 ## Step 3 — Fetch and verify the referenced server mods
@@ -289,12 +290,12 @@ cd /path/to/mineaeronatics-server
 ```
 
 On Windows, run `run.bat` from a Command Prompt in the server directory instead. Both scripts
-run `java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt` (or
+run `java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.269/unix_args.txt` (or
 `win_args.txt` on Windows), so `java` on your `PATH` must be Java 21 or 25. If you need a
 different Java, pass its full path in the equivalent direct command:
 
 ```sh
-/path/to/java-21/bin/java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.266/unix_args.txt nogui
+/path/to/java-21/bin/java @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.269/unix_args.txt nogui
 ```
 
 What to expect on the first start:
@@ -403,9 +404,16 @@ projection from this checkout has 555 of those mod entries (it omits the 21 spli
 references) and 918 override files (base 914 less the removed `thaumaturge-common.toml` plus
 the channel-only `minea-modrinth-fixes` pack and projected `tmrv_plugins.json5`); the steps are
 identical. Receipt and dated evidence are in
-[issue #25](https://github.com/Hellfrosted/mineaeronatics/issues/25). A clean boot proves the
-install path starts and stops cleanly; it does not prove gameplay, terrain, client joins or
-performance.
+[issue #25](https://github.com/Hellfrosted/mineaeronatics/issues/25).
+
+After the 2026-12-29 NeoForge 21.1.269 and mod update build (`server.mrpack` SHA-256
+`7be5ebb92bbb6e6ebe065ae130ce2f0917e42333786533a1325991f56f57d746`, 554 server references and
+616 override files) the dedicated-server path was verified again with the official NeoForge
+21.1.269 installer (SHA-256 verified): a fresh Java 21 boot reached `Done (151.356s)` and a clean
+`stop` (rc=0); the matching client build reached resource reload and `blocks.png-atlas`.
+Receipts are in [issue #71](https://github.com/Hellfrosted/mineaeronatics/issues/71). A clean
+boot proves the install path starts and stops cleanly; it does not prove gameplay, terrain, client
+joins or performance.
 
 ## For maintainers building the pack locally
 
