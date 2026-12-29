@@ -3724,6 +3724,49 @@
       ]
     },
     {
+      "pakku_id": "6SfbUYaWnfZQ8DyO",
+      "pakku_links": [
+        "3RDAuu5kKKvkXFeb"
+      ],
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "observable"
+      },
+      "name": {
+        "modrinth": "Observable"
+      },
+      "id": {
+        "modrinth": "VYRu7qmG"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "observable-5.4.4.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "beta",
+          "url": "https://cdn.modrinth.com/data/VYRu7qmG/versions/f8lSH3bs/observable-5.4.4.jar",
+          "id": "f8lSH3bs",
+          "parent_id": "VYRu7qmG",
+          "hashes": {
+            "sha512": "e594ed3a4a211158db1282202a48ded9b824d2f326e985d86116ad1709b6111cf41eba3f6ad9a4a84a8053bc8a641f955c1d4090b5776bfb9448580c26816185",
+            "sha1": "e17417eee213aac8291ff8bad1c6a5f710636b72"
+          },
+          "required_dependencies": [
+            "ordsPcFz",
+            "lhGA9TYQ"
+          ],
+          "size": 388133,
+          "date_published": "2025-06-26T08:09:27.230863Z"
+        }
+      ]
+    },
+    {
       "pakku_id": "cJ9slTTWIJtIXb8Y",
       "type": "MOD",
       "side": "BOTH",
@@ -6555,46 +6598,6 @@
           ],
           "size": 539658,
           "date_published": "2026-09-12T10:17:02.852430Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "T7zr5OwAgtLNaklC",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-aeroworks"
-      },
-      "name": {
-        "modrinth": "Create: Aeroworks"
-      },
-      "id": {
-        "modrinth": "P26k79kP"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "aeroworks-1.5.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/P26k79kP/versions/6kk7ruR3/aeroworks-1.5.0.jar",
-          "id": "6kk7ruR3",
-          "parent_id": "P26k79kP",
-          "hashes": {
-            "sha512": "d79435aaf9c8d8697d1cb5a95b2189ab00ac1387dcbcdc0fbd701a25a22678eba2107e55b8da47bf0089282280ee2b3ff36418d9d7bda744b210d5fa5f4ca697",
-            "sha1": "0dffcd74781e2f7d0495c4aad1165eb3473476ec"
-          },
-          "required_dependencies": [
-            "LNytGWDc",
-            "T9PomCSv"
-          ],
-          "size": 790152,
-          "date_published": "2026-08-27T00:05:18.607121Z"
         }
       ]
     },
@@ -14469,6 +14472,45 @@
           "required_dependencies": [],
           "size": 5861,
           "date_published": "2025-10-06T14:47:22.640837Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "6vefk1ISPZDFieXG",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "blocks-bogies"
+      },
+      "name": {
+        "modrinth": "Create: Blocks & Bogies"
+      },
+      "id": {
+        "modrinth": "j4ARnQwY"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "create_bb-1.0.8-1.21.1.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/j4ARnQwY/versions/nC19ZMKK/create_bb-1.0.8-1.21.1.jar",
+          "id": "nC19ZMKK",
+          "parent_id": "j4ARnQwY",
+          "hashes": {
+            "sha512": "9f40b8c13f3acad65c479ae763c9cb1d27edf8c391746719409b72f01b1d7396a0d39db907fb7e5c3d97b57b24a27b6b5e2f16cc454c3d73e874dd30ec548e1b",
+            "sha1": "59220d82cf962773e26778fc24c454e761368092"
+          },
+          "required_dependencies": [
+            "LNytGWDc"
+          ],
+          "size": 2618795,
+          "date_published": "2026-08-24T11:39:04.738695Z"
         }
       ]
     },

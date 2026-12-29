@@ -293,11 +293,11 @@ Content,,Data Anchor,data-anchor,z2XEADmE,modrinth,WwTx4TaQ,BOTH,yes,duplicate,r
 Content,,deep-aether,deep-aether,,,MSW5emg8,BOTH,yes,in-pack,row 9
 Content,,delightful-creators-forge,delightful-creators,,,xde79BbO,BOTH,yes,in-pack,row 149; receipt in candidate-trials.md
 Content,,Do a Barrel Roll,do-a-barrel-roll,,,Zj604q5O,CLIENT,yes,in-pack,row 293
-Content,,DoesPotatoTick,doespotatotick,,github,GH mirror pins-2026-12-21,BOTH,no,removed,user directive 2026-12-28: overlap trim round 2 (ServerCore (watch 60%))
+Content,,DoesPotatoTick,doespotatotick,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 294; receipt in candidate-trials.md
 Content,,Dragon Scale [More Magic Series],dragon-scale,6I7NK0fd,modrinth,P7TlzDDf,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Dragonsteel & Star Alloy [Magical Metallurgy Series],dragonsteel-more-magic-series,peuf5ER3,modrinth,b4lGaPAk,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Dungeon's Delight,dungeons_delight,qPfNr476,modrinth,VivvjN5p,BOTH,yes,in-pack,row 545; receipt in candidate-trials.md
-Content,,Duplicationless,duplicationless,,github,GH mirror pins-2026-12-21,BOTH,no,removed,user directive 2026-12-28: overlap trim round 2 (cascade: required only by removed doespotatotick)
+Content,,Duplicationless,duplicationless,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 297; receipt in candidate-trials.md
 Content,,Dynamic Surroundings,dynamicsurroundingsfabric,H7fshfpD,modrinth,zNd5ltFs,BOTH,yes,in-pack,row 299; receipt in candidate-trials.md
 Content,,Easy Anvils,easy-anvils,OZBR5JT5,modrinth,fSQSKhdF,BOTH,no,removed,2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild
 Content,,Easy Mob Farm,easy-mob-farm,crxsDbEo,modrinth,kD2icdGb,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
@@ -385,7 +385,7 @@ Content,,Mowzie's Mobs,mowzies-mobs,BFbX9xcm,modrinth,xgAXTl17,BOTH,yes,in-pack,
 Content,,Nature's Delight,nature's delight,18s8zHvJ,modrinth,hX9wpgmO,BOTH,no,removed,dependent of Nature's Spirit removal (hard-requires it)
 Content,,Nomadic Tents,nomadic tents,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 391; receipt in candidate-trials.md
 Content,,Not Enough Recipe Book,notenoughrecipebook,,,9sYOAhCu,BOTH,yes,in-pack,row 392
-Content,,observable,observable,,,f8lSH3bs,BOTH,no,removed,user directive 2026-12-28: overlap trim round 2 (spark (watch 60%))
+Content,,observable,observable,,,f8lSH3bs,BOTH,yes,in-pack,row 158
 Content,,observerlib-1.10.3.jar,observerlib,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,OctoLib,shatterbyte-lib,,,aIleBDMN,BOTH,yes,in-pack,row 393
 Content,,OverloadedArmorBar,overloadedarmorbar,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 396; receipt in candidate-trials.md
@@ -559,7 +559,7 @@ Content,KubeJS,KubeJS Astral Sorcery,kubejs astral sorcery,,github,GH v2101.1.1-
 Content,Sable,aeronautics-camera-sync,aero_cam_sync,,,UbgVQ0qd,CLIENT,yes,in-pack,row 33
 Content,Sable,create-avionics,create-avionics,,,5ONoEedX,BOTH,yes,in-pack,row 18
 Content,Sable,create-walking-steel,create-walking-steel,,,OmBephw6,BOTH,yes,in-pack,row 82
-Content,Sable,Create: Aeroworks,create-aeroworks,P26k79kP,modrinth,6kk7ruR3,BOTH,yes,in-pack,row 36; receipt in candidate-trials.md
+Content,Sable,Create: Aeroworks,create-aeroworks,P26k79kP,modrinth,6kk7ruR3,BOTH,no,removed,user directive 2026-12-28: user request 2026-12-28 (overlap trim)
 Content,Sable,IronSable (Create Aeronautics),ironsable,WB9oQ4EQ,modrinth,gJ94u27P,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Sable,Sable Photomancy,sable-schematic-tool,hNGBYvQN,modrinth,hwxjOCxE,BOTH,no,removed,user directive 2026-12-18: remove LDLib2 dependency closure (W-33)
 Content,Sable,sable-floaters,sable-floaters,,,PjmCUp0h,BOTH,yes,in-pack,row 77
@@ -621,7 +621,7 @@ Cosmetics & Visuals,Create,Create - Xaero's map,create-xaeros-map,hqI03twF,modri
 Cosmetics & Visuals,Create,Create Deco,create-deco,sMvUb4Rb,modrinth,qrcMVoBD,BOTH,yes,in-pack,row 120; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create Train Utilities (Create Train Doors),create-trainutilities,kVIxLqso,modrinth,MeF3ulWd,BOTH,no,removed,user directive 2026-12-16: train consolidation (overlapping passenger-stock addon)
 Cosmetics & Visuals,Create,Create: Bits 'n' Bobs,create-bits-n-bobs,T8bvmqVZ,modrinth,g9Lmjjc5,BOTH,yes,in-pack,row 12; receipt in candidate-trials.md
-Cosmetics & Visuals,Create,Create: Blocks & Bogies,blocks-bogies,j4ARnQwY,modrinth,nC19ZMKK,BOTH,no,removed,user directive 2026-12-28: overlap trim round 2 (Steam 'n' Rails (watch 62%))
+Cosmetics & Visuals,Create,Create: Blocks & Bogies,blocks-bogies,j4ARnQwY,modrinth,nC19ZMKK,BOTH,yes,in-pack,row 506; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Copyfoxes,create-copyfoxes,VmFTbxHn,modrinth,3p7AS7dV,BOTH,no,removed,0.1.5 user directive: copycat-only
 Cosmetics & Visuals,Create,Create: Design n' Decor,create-design-n-decor,x49wilh8,modrinth,uQsIRky8,BOTH,yes,in-pack,row 125; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Framed,create-framed,15fFZ3f4,modrinth,yioQUGiO,BOTH,yes,in-pack,row 526; receipt in candidate-trials.md

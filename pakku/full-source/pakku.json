@@ -415,6 +415,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "observable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "owo-lib": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -680,10 +684,6 @@
       "update_strategy": "NONE"
     },
     "coasters-engineered": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeroworks": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1468,6 +1468,10 @@
       "update_strategy": "NONE"
     },
     "big-contraptions": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "blocks-bogies": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

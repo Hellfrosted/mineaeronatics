@@ -225,9 +225,11 @@ Content,,Data Anchor,data-anchor,z2XEADmE,modrinth,WwTx4TaQ,BOTH,yes,duplicate,r
 Content,,deep-aether,deep-aether,,,MSW5emg8,BOTH,yes,in-pack,row 9
 Content,,delightful-creators-forge,delightful-creators,,,xde79BbO,BOTH,yes,in-pack,row 149; receipt in candidate-trials.md
 Content,,Do a Barrel Roll,do-a-barrel-roll,,,Zj604q5O,CLIENT,yes,in-pack,row 293
+Content,,DoesPotatoTick,doespotatotick,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 294; receipt in candidate-trials.md
 Content,,Dragon Scale [More Magic Series],dragon-scale,6I7NK0fd,modrinth,P7TlzDDf,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Dragonsteel & Star Alloy [Magical Metallurgy Series],dragonsteel-more-magic-series,peuf5ER3,modrinth,b4lGaPAk,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,Dungeon's Delight,dungeons_delight,qPfNr476,modrinth,VivvjN5p,BOTH,yes,in-pack,row 545; receipt in candidate-trials.md
+Content,,Duplicationless,duplicationless,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 297; receipt in candidate-trials.md
 Content,,Dynamic Surroundings,dynamicsurroundingsfabric,H7fshfpD,modrinth,zNd5ltFs,BOTH,yes,in-pack,row 299; receipt in candidate-trials.md
 Content,,Easy Mob Farm,easy-mob-farm,crxsDbEo,modrinth,kD2icdGb,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
 Content,,Easy NPC: Core,easy-npc-core,Epm6R3P2,modrinth,a2kHLUMF,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13 (Wicked Hands dep)
@@ -294,6 +296,7 @@ Content,,Mouse Tweaks,mouse-tweaks,,,9I21YYxf,CLIENT,yes,in-pack,row 386
 Content,,Mowzie's Mobs,mowzies-mobs,BFbX9xcm,modrinth,xgAXTl17,BOTH,yes,in-pack,row 594; receipt in candidate-trials.md
 Content,,Nomadic Tents,nomadic tents,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 391; receipt in candidate-trials.md
 Content,,Not Enough Recipe Book,notenoughrecipebook,,,9sYOAhCu,BOTH,yes,in-pack,row 392
+Content,,observable,observable,,,f8lSH3bs,BOTH,yes,in-pack,row 158
 Content,,observerlib-1.10.3.jar,observerlib,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,external pin (export-pins.json)
 Content,,OctoLib,shatterbyte-lib,,,aIleBDMN,BOTH,yes,in-pack,row 393
 Content,,OverloadedArmorBar,overloadedarmorbar,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 396; receipt in candidate-trials.md
@@ -427,7 +430,6 @@ Content,KubeJS,KubeJS Astral Sorcery,kubejs astral sorcery,,github,GH v2101.1.1-
 Content,Sable,aeronautics-camera-sync,aero_cam_sync,,,UbgVQ0qd,CLIENT,yes,in-pack,row 33
 Content,Sable,create-avionics,create-avionics,,,5ONoEedX,BOTH,yes,in-pack,row 18
 Content,Sable,create-walking-steel,create-walking-steel,,,OmBephw6,BOTH,yes,in-pack,row 82
-Content,Sable,Create: Aeroworks,create-aeroworks,P26k79kP,modrinth,6kk7ruR3,BOTH,yes,in-pack,row 36; receipt in candidate-trials.md
 Content,Sable,IronSable (Create Aeronautics),ironsable,WB9oQ4EQ,modrinth,gJ94u27P,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,Sable,sable-floaters,sable-floaters,,,PjmCUp0h,BOTH,yes,in-pack,row 77
 Cosmetics & Visuals,,[ETF] Entity Texture Features,entitytexturefeatures,BVzZfTc1,modrinth,kSvrfdXh,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -473,6 +475,7 @@ Cosmetics & Visuals,,Trash Cans,trash-cans,4QrnfueM,modrinth,kdPwqhAo,BOTH,yes,i
 Cosmetics & Visuals,,Traveler's Titles,travelers-titles,JtifUr64,modrinth,2y01mBUy,BOTH,yes,in-pack,row 474; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create Deco,create-deco,sMvUb4Rb,modrinth,qrcMVoBD,BOTH,yes,in-pack,row 120; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Bits 'n' Bobs,create-bits-n-bobs,T8bvmqVZ,modrinth,g9Lmjjc5,BOTH,yes,in-pack,row 12; receipt in candidate-trials.md
+Cosmetics & Visuals,Create,Create: Blocks & Bogies,blocks-bogies,j4ARnQwY,modrinth,nC19ZMKK,BOTH,yes,in-pack,row 506; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Design n' Decor,create-design-n-decor,x49wilh8,modrinth,uQsIRky8,BOTH,yes,in-pack,row 125; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Framed,create-framed,15fFZ3f4,modrinth,yioQUGiO,BOTH,yes,in-pack,row 526; receipt in candidate-trials.md
 Cosmetics & Visuals,Create,Create: Gears n' Kinetics,gears-n-kinetics,gEWECBVL,modrinth,qr9hMBnj,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row); direct add 2026-12-13
