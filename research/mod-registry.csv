@@ -4,7 +4,7 @@ Libraries & Core,,Apollib,apollib,VDI2Ytax,modrinth,zMAIdVwq,BOTH,yes,in-pack,pa
 Libraries & Core,,Armor Model API,armor-model-api,onz2NN2n,modrinth,QRkmKYGJ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Asphodel API,asphodel-api,ZLBHdIxU,modrinth,Q3EV0tXR,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,AzureLib,azurelib,7zlUOZvb,modrinth,yBDVqEzD,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,AzureLib Armor,azurelib-armor,pduQXSbl,modrinth,XMxzq2Fd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Libraries & Core,,AzureLib Armor,azurelib-armor,pduQXSbl,modrinth,XMxzq2Fd,BOTH,no,removed,user directive 2026-12-28: overlap trim (AzureLib covers >=75% of its features; code audit)
 Libraries & Core,,BCLib: New Dawn,bclib,7bdKEtKC,modrinth,OMgD6Y0C,BOTH,no,trial-passed,row 238; receipt in candidate-trials.md
 Libraries & Core,,Blueprint,blueprint,VsM5EDoI,modrinth,mXKFxfXV,BOTH,yes,in-pack,row 250; receipt in candidate-trials.md
 Libraries & Core,,CERBON's API,cerbons-api,GkIc6rRo,modrinth,5wbxkBQ1,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -66,7 +66,7 @@ Performance,,AsyncParticles,asyncparticles,c3onkd5k,modrinth,3Svh1w9H,CLIENT,yes
 Performance,,BadOptimizations,badoptimizations,g96Z4WVZ,modrinth,h1nLwl3v,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Better Biome Blend,better-biome-blend,Rs6c7WyL,modrinth,qmc1SklW,CLIENT,yes,in-pack,row 502; receipt in candidate-trials.md
 Performance,,Better Biome Reblend,bbrb,Xh8hkQmD,modrinth,HZlLCOct,CLIENT,no,removed,user directive 2026-12-19: swap Better Biome Reblend for newer Better Biome Blend 1.4.1 (W-84)
-Performance,,CreateBetterFps,createbetterfps,,,TBdhHzHS,CLIENT,yes,in-pack,row 283
+Performance,,CreateBetterFps,createbetterfps,,,TBdhHzHS,CLIENT,no,removed,user directive 2026-12-28: overlap trim (Reggadium covers >=75% of its features; code audit)
 Performance,,Cull Particles MultiLoader,cull-particles-multiloader,Z0uZlmbF,modrinth,4ilDItnE,CLIENT,no,hold,row 542
 Performance,,Distant Horizons,distant horizons,uCdwusMi,modrinth,9w34y8ai,BOTH,no,removed,user directive 2026-12-13: remove DH and addons
 Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials.md
@@ -158,7 +158,7 @@ World Generation,,Project: Vibrant Journeys,project: vibrant journeys,Z8Xbk4yv,m
 World Generation,,Regions Unexplored,regions unexplored,Tkikq67H,modrinth,M9SMxdTX,BOTH,no,removed,user directive 2026-12-13
 World Generation,,Repurposed Structures - Neoforge/Forge,repurposed-structures-forge,QDNS5oAT,modrinth,8duZuWci,BOTH,yes,in-pack,row 490; receipt in candidate-trials.md
 World Generation,,Ribbits,ribbits,8YcE8y4T,modrinth,XrUKaWrw,BOTH,yes,in-pack,row 472; receipt in candidate-trials.md
-World Generation,,SparseStructures,sparsestructures,,,MoJZpi20,SERVER,yes,in-pack,row 429
+World Generation,,SparseStructures,sparsestructures,,,MoJZpi20,SERVER,no,removed,user directive 2026-12-28: overlap trim (Structurify covers >=75% of its features; code audit)
 World Generation,,Spelunkery,spelunkery,krskFMfA,modrinth,A9ac6DN7,BOTH,yes,in-pack,row 625; receipt in candidate-trials.md
 World Generation,,Streams Reflowing,streams-reflowing,oLS8HdJ1,modrinth,9Phpmmh2,BOTH,yes,in-pack,row 431; receipt in candidate-trials.md
 World Generation,,Structory,structory,aKCwCJlY,modrinth,TUbwu7eG,BOTH,yes,in-pack,row 432; receipt in candidate-trials.md
@@ -206,7 +206,7 @@ World Generation,Create Aeronautics,planetary_expansion-1.0.5.jar,planetary_expa
 Content,,3D Maps,3d maps,,curseforge,CF 9058757,CLIENT,no,trial-passed,row 213; receipt in candidate-trials.md
 Content,,3d-Skin-Layers,3dskinlayers,,,GUkNsVmU,CLIENT,yes,in-pack,row 214
 Content,,[Let's Do] Farm & Charm,lets-do-farm-charm,HJetCzWo,modrinth,zCSLrizN,BOTH,yes,in-pack,row 577; receipt in candidate-trials.md
-Content,,absolute-kinematics,absolute-kinematics,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 47; receipt in candidate-trials.md
+Content,,absolute-kinematics,absolute-kinematics,,github,GH mirror pins-2026-12-21,BOTH,no,removed,user directive 2026-12-28: overlap trim (Create Step Up covers >=75% of its features; code audit)
 Content,,Accessories,accessories,jtmvUHXj,modrinth,dy9BbDEy,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,aeroengine,aeroengine,,,eqi1VZul,BOTH,yes,in-pack,row 53
 Content,,aeronautical-explorations,aeronautical-explorations,1556386,curseforge,CF 8251276,BOTH,yes,in-pack,row 106; receipt in candidate-trials.md
@@ -673,8 +673,8 @@ Quality of Life & Utility,,Double Doors,double-doors,JrvR9OHr,modrinth,nX4Yl6BD,
 Quality of Life & Utility,,Durability Tooltip,durability-tooltip,smUP7V3r,modrinth,lVrBx0o4,BOTH,yes,in-pack,row 298; receipt in candidate-trials.md
 Quality of Life & Utility,,Easy Magic,easy-magic,9hx3AbJM,modrinth,MxbfrOEv,BOTH,no,removed,2026-12-17 user directive after startup hot-path review: ModelEvents QoL trio rides PuzzlesLib model-location rebuild
 Quality of Life & Utility,,Easy Shulker Boxes,easy-shulker-boxes,gA5euN8S,modrinth,OBp8ltOS,BOTH,yes,in-pack,row 302; receipt in candidate-trials.md
-Quality of Life & Utility,,EMI Trades Reborn,emi-trades-reborn,jbECV090,modrinth,VPRhN8yf,BOTH,yes,in-pack,row 200; receipt in candidate-trials.md
-Quality of Life & Utility,,EMI++,emixx,AWMWYMwC,modrinth,AwvnugPB,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
+Quality of Life & Utility,,EMI Trades Reborn,emi-trades-reborn,jbECV090,modrinth,VPRhN8yf,BOTH,no,removed,user directive 2026-12-28: overlap trim (Just Enough Resources (JER) covers >=75% of its features; code audit)
+Quality of Life & Utility,,EMI++,emixx,AWMWYMwC,modrinth,AwvnugPB,CLIENT,no,removed,user directive 2026-12-28: overlap trim (Reliable EMI (REMI) covers >=75% of its features; code audit)
 Quality of Life & Utility,,Ender Storage,ender-storage,BbrHg80P,modrinth,iDxzdaLT,BOTH,no,removed,user direction 2026-12-18: remove Ender Storage logistics bypass (W-76)
 Quality of Life & Utility,,EnderChests,enderchests,gxSiDoVF,modrinth,h1wflNQi,BOTH,no,hold,row 552
 Quality of Life & Utility,,Equipment Compare,equipment-compare,CYSUVOdj,modrinth,efoMHHTh,BOTH,yes,in-pack,row 313; receipt in candidate-trials.md
@@ -728,11 +728,11 @@ Quality of Life & Utility,,Simple Datapacks,simple-datapacks,Re6xQ62Z,modrinth,l
 Quality of Life & Utility,,Simple Storage Network,simple-storage-network,cVIr8Vz1,modrinth,uD3jUj5S,BOTH,yes,in-pack,row 613; receipt in candidate-trials.md
 Quality of Life & Utility,,Simple Voice Chat,simple-voice-chat,9eGKb6K1,modrinth,nFXHndQz,BOTH,yes,in-pack,row 614; receipt in candidate-trials.md
 Quality of Life & Utility,,Sinytra Connector,sinytra connector,u58R1TMW,modrinth,IITF0PRC,BOTH,no,rejected,row 420
-Quality of Life & Utility,,Sophisticated Inventory Interactions,sophisticated-inventory-interactions,orgY0JIo,modrinth,RQf0ASCf,BOTH,yes,in-pack,row 616; receipt in candidate-trials.md
+Quality of Life & Utility,,Sophisticated Inventory Interactions,sophisticated-inventory-interactions,orgY0JIo,modrinth,RQf0ASCf,BOTH,no,removed,user directive 2026-12-28: overlap trim (Sophisticated Sorter covers >=75% of its features; code audit)
 Quality of Life & Utility,,Sophisticated JEI Index,sophisticated-jei-index,u7Rbf90L,modrinth,OOIuvsHV,BOTH,yes,in-pack,row 617; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Sorter,sophisticated-sorter,2LPywrDb,modrinth,NBVaQWhY,BOTH,yes,in-pack,row 618; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Storage in Motion,sophisticated-storage-in-motion,6vtFbyaJ,modrinth,f9uClJ0z,BOTH,yes,in-pack,row 427; receipt in candidate-trials.md
-Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,BOTH,yes,in-pack,row 619; receipt in candidate-trials.md
+Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,BOTH,no,removed,user directive 2026-12-28: overlap trim (Sophisticated Sorter covers >=75% of its features; code audit)
 Quality of Life & Utility,,Sound Physics Remastered,sound physics remastered,qyVF9oeo,modrinth,85fA7L1W,BOTH,no,removed,user directive 2026-12-20: remove from the biosphere/atmosphere consolidation set (W-85)
 Quality of Life & Utility,,Storage Drawers,storagedrawers,guitPqEi,modrinth,px0CCB06,BOTH,no,removed,"user direction 2026-12-18: remove Storage Drawers (redundant with Sophisticated Storage, W-76)"
 Quality of Life & Utility,,Storage Labels,labels,x6r7yhfi,modrinth,oQH8Om8c,BOTH,yes,in-pack,row 644; receipt in candidate-trials.md

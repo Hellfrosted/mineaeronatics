@@ -73,18 +73,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/absolute_kinematics-1.0.1.jar",
-      "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/absolute_kinematics-1.0.1.jar"
-      ],
-      "fileSize": 255396,
-      "hashes": {
-        "sha1": "fc502f4edfab93626a08d33aee45947323533623",
-        "sha512": "ff89f5e875e9a6c5e07ea03cd562b4f9942f4ce009f8b652c84748c19a9da48036e9acb4b6a778497655cb81d8efb9a20dd29fa82d5bd1577d160394c168b195"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/aerowarptics-1.4.0.jar",
       "downloads": [
         "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/aerowarptics-1.4.0.jar"

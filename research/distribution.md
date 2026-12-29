@@ -177,8 +177,7 @@ Per-artifact sources, hashes, license labels and modifications are recorded in
   config override was minimized to its 13 local non-default feature switches with no upstream
   comments.
 * **ServerCore** config comments come from an MIT binary; preserve the MIT notice and confirm
-  binary-to-source mapping. **Sparse Structures** config comments mix MIT (binary) and CC0
-  (upstream tag) evidence; the exact template grant is unresolved. W-74 minimised the
+  binary-to-source mapping. W-74 minimised the
   ARR/custom/AGPL generated configs (`aeronautics_military_structures`, `createnuclear`,
   `thaumaturge`, `sablefloaters`, `sable-common`/`sable-server`, `quark`, `create_connected`, both
   defaultconfigs) to changed keys or empty files checked against fresh pinned-mod defaults.

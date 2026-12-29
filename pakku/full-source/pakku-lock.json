@@ -2457,43 +2457,6 @@
       ]
     },
     {
-      "pakku_id": "Xbv2Uw4VY6L3kRBX",
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "createbetterfps"
-      },
-      "name": {
-        "modrinth": "CreateBetterFps"
-      },
-      "id": {
-        "modrinth": "lMYIHZNH"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "createbetterfps-1.21.1-1.1.6.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/lMYIHZNH/versions/Ky9tEdcm/createbetterfps-1.21.1-1.1.6.jar",
-          "id": "TBdhHzHS",
-          "parent_id": "lMYIHZNH",
-          "hashes": {
-            "sha1": "7e3a3d09e96f79c010b4ab168b2f95c5739f4a68",
-            "sha512": "538565f69192af407ccf63792c4c6adabafeae22dd61faa15090e835588122fb1cd735e2d81fb40e1d0648ff4d22b88717d701480b726c12faa983920264dc9f"
-          },
-          "required_dependencies": [],
-          "size": 26563,
-          "date_published": "2026-12-08T12:40:37.558631Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "fTBIouVVCnR3atCR",
       "pakku_links": [
         "SNcB1sC1C08AJTvV",
@@ -2862,50 +2825,6 @@
           ],
           "size": 62541,
           "date_published": "2026-09-22T13:34:34.233873Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "MAMSNf7F7zcR3921",
-      "pakku_links": [
-        "3Tpg2yUHDhozRbfr",
-        "3RDAuu5kKKvkXFeb"
-      ],
-      "type": "MOD",
-      "side": "CLIENT",
-      "slug": {
-        "modrinth": "emixx"
-      },
-      "name": {
-        "modrinth": "EMI++"
-      },
-      "id": {
-        "modrinth": "AWMWYMwC"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "emixx-2.1.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/AWMWYMwC/versions/AwvnugPB/emixx-2.1.0.jar",
-          "id": "AwvnugPB",
-          "parent_id": "AWMWYMwC",
-          "hashes": {
-            "sha512": "a44d9a9f3fd6a3112cafd84facbed8fc330ac7498f8be102d0ea1e12bb669b04728c8f89396d9225369bfe9141253429094c2bb23d548a0f7d79da0f24fd463a",
-            "sha1": "e7b9188675a1acfe6b7132cab2f941a3f2766208"
-          },
-          "required_dependencies": [
-            "ordsPcFz",
-            "fRiHVvU7"
-          ],
-          "size": 136465,
-          "date_published": "2026-07-19T13:53:55.172024Z"
         }
       ]
     },
@@ -4532,43 +4451,6 @@
           "required_dependencies": [],
           "size": 3642581,
           "date_published": "2025-02-23T11:40:14.945513Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "8s40aNyZiECCsUPW",
-      "type": "MOD",
-      "side": "SERVER",
-      "slug": {
-        "modrinth": "sparsestructures"
-      },
-      "name": {
-        "modrinth": "Sparse Structures"
-      },
-      "id": {
-        "modrinth": "qwvI41y9"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sparsestructures-neoforge-1.21.1-3.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/qwvI41y9/versions/MoJZpi20/sparsestructures-neoforge-1.21.1-3.0.jar",
-          "id": "MoJZpi20",
-          "parent_id": "qwvI41y9",
-          "hashes": {
-            "sha512": "adef915104fe7a010b7e3305f3bb85c3336cc764fb2b8c6dfec3b749e08d0d0b7d36b6ca470699ec85ba2474d6c726d96a2bb9c1952668202d9dfe0382fbdae9",
-            "sha1": "daa7235c52c822524e9a4edd8b382a68ec78b1f8"
-          },
-          "required_dependencies": [],
-          "size": 117743,
-          "date_published": "2025-04-23T18:42:46.515182Z"
         }
       ]
     },
@@ -9223,45 +9105,6 @@
           ],
           "size": 326714,
           "date_published": "2026-12-13T21:13:09.241250Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "xdiCa5w0zJHEPbK2",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "emi-trades-reborn"
-      },
-      "name": {
-        "modrinth": "EMI Trades Reborn"
-      },
-      "id": {
-        "modrinth": "jbECV090"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "emitrades-reborn-2.0.0+mc1.21.1-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/jbECV090/versions/VPRhN8yf/emitrades-reborn-2.0.0+mc1.21.1-neoforge.jar",
-          "id": "VPRhN8yf",
-          "parent_id": "jbECV090",
-          "hashes": {
-            "sha512": "680b6417a7043b5df2094630b1d779f5c3f15c4af718d73b1188c6544bddbb6afff5e1aa7e9701fd5e65c2e1e52267a8c16fe4681944c31df2092ab31482b716",
-            "sha1": "d9f465b94aaa07e67fdc2b88fdc52081a7f09dc9"
-          },
-          "required_dependencies": [
-            "fRiHVvU7"
-          ],
-          "size": 34297,
-          "date_published": "2026-07-29T22:50:21.348816Z"
         }
       ]
     },
@@ -18179,43 +18022,6 @@
       ]
     },
     {
-      "pakku_id": "h8t9RJ5rsA8fF0ou",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "azurelib-armor"
-      },
-      "name": {
-        "modrinth": "AzureLib Armor"
-      },
-      "id": {
-        "modrinth": "pduQXSbl"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "azurelibarmor-neo-1.21.1-3.1.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/pduQXSbl/versions/XMxzq2Fd/azurelibarmor-neo-1.21.1-3.1.3.jar",
-          "id": "XMxzq2Fd",
-          "parent_id": "pduQXSbl",
-          "hashes": {
-            "sha512": "d3eb26b72f3fe72e29083e56445744abd15ff656a709c4d4c2ae13200b971abf3678bf3e16d9540cb27a471ddfa29a2058798c01f8e31f6bb765d93df758eeff",
-            "sha1": "953b10bcad39f5932ed5f1a2621a070946bc4c13"
-          },
-          "required_dependencies": [],
-          "size": 574146,
-          "date_published": "2026-03-23T01:36:03.466023Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "jXpOCyGADzwzfGMQ",
       "type": "MOD",
       "side": "BOTH",
@@ -18993,45 +18799,6 @@
       ]
     },
     {
-      "pakku_id": "72aEUtykLRmQ1Hfb",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "sophisticated-inventory-interactions"
-      },
-      "name": {
-        "modrinth": "Sophisticated Inventory Interactions"
-      },
-      "id": {
-        "modrinth": "orgY0JIo"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sophisticatedinventoryinteractions-1.21.1-0.1.17.241.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/orgY0JIo/versions/CnsvPHk5/sophisticatedinventoryinteractions-1.21.1-0.1.17.241.jar",
-          "id": "RQf0ASCf",
-          "parent_id": "orgY0JIo",
-          "hashes": {
-            "sha512": "b23ff04e9daf99a653bcb1ee6e13fb33a6305d9f85e3a6deaabde36203281a070e02f03633ca83562dcd1c7b45afe48e036bf160e9a05362a98f13df045cc8d1",
-            "sha1": "ea5a86e1290bc77de212cbf4ab98268d2a37b82b"
-          },
-          "required_dependencies": [
-            "nmoqTijg"
-          ],
-          "size": 144180,
-          "date_published": "2026-12-06T19:19:58.364547Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "GNgGbT4sHauAZFkA",
       "type": "MOD",
       "side": "BOTH",
@@ -19102,46 +18869,6 @@
           "required_dependencies": [],
           "size": 164782,
           "date_published": "2026-09-14T14:15:26.833988Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "acrsd1kgrFAIch8X",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "sort-it-out"
-      },
-      "name": {
-        "modrinth": "Sort It Out!"
-      },
-      "id": {
-        "modrinth": "jcOSOvm1"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "sort_it_out-neoforge-1.5.1+1.21.1.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/jcOSOvm1/versions/68cXHM6v/sort_it_out-neoforge-1.5.1+1.21.1.jar",
-          "id": "8p73XU8B",
-          "parent_id": "jcOSOvm1",
-          "hashes": {
-            "sha512": "434e9542ba90b1c8ab76ebcb7158fe01bcee85a5a682613b142ec896391bb8ba2b814ab7b28348454ac9ce232616d951f6ffe2acdd435f9e6b54e55edd365e6f",
-            "sha1": "d50517807a45699143f39556b93c916a69ce7e36"
-          },
-          "required_dependencies": [
-            "IYY9Siz8"
-          ],
-          "size": 110340,
-          "date_published": "2026-12-09T12:42:57.645210Z"
         }
       ]
     },

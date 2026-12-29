@@ -275,10 +275,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "createbetterfps": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "create-smart-bounds": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -317,10 +313,6 @@
     },
     "emi-recipe-sharing": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emixx": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "enchantment-descriptions": {
@@ -496,10 +488,6 @@
       "update_strategy": "NONE"
     },
     "spark": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sparsestructures": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -944,10 +932,6 @@
       "update_strategy": "NONE"
     },
     "reliable-emi": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-trades-reborn": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1847,10 +1831,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "azurelib-armor": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "dragonsteel-more-magic-series": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1931,19 +1911,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "sophisticated-inventory-interactions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "sophisticated-jei-index": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
     "sophisticated-sorter": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sort-it-out": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

@@ -4,7 +4,6 @@ Libraries & Core,,Apollib,apollib,VDI2Ytax,modrinth,zMAIdVwq,BOTH,yes,in-pack,pa
 Libraries & Core,,Armor Model API,armor-model-api,onz2NN2n,modrinth,QRkmKYGJ,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Asphodel API,asphodel-api,ZLBHdIxU,modrinth,Q3EV0tXR,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,AzureLib,azurelib,7zlUOZvb,modrinth,yBDVqEzD,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
-Libraries & Core,,AzureLib Armor,azurelib-armor,pduQXSbl,modrinth,XMxzq2Fd,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,Blueprint,blueprint,VsM5EDoI,modrinth,mXKFxfXV,BOTH,yes,in-pack,row 250; receipt in candidate-trials.md
 Libraries & Core,,CERBON's API,cerbons-api,GkIc6rRo,modrinth,5wbxkBQ1,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Libraries & Core,,CodxLib,codxlib,6oyMM4yX,modrinth,MMcDASmX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
@@ -61,7 +60,6 @@ Performance,,Async Logger,asynclogger,zvNzKfGF,modrinth,z6QoWGKq,CLIENT,yes,in-p
 Performance,,AsyncParticles,asyncparticles,c3onkd5k,modrinth,3Svh1w9H,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,BadOptimizations,badoptimizations,g96Z4WVZ,modrinth,h1nLwl3v,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Performance,,Better Biome Blend,better-biome-blend,Rs6c7WyL,modrinth,qmc1SklW,CLIENT,yes,in-pack,row 502; receipt in candidate-trials.md
-Performance,,CreateBetterFps,createbetterfps,,,TBdhHzHS,CLIENT,yes,in-pack,row 283
 Performance,,Enhanced Celestials 2: Shader Support,enhanced-celestials-2-shader-support,6cEnKtmZ,modrinth,YySsQkKF,BOTH,yes,in-pack,row 310; receipt in candidate-trials.md
 Performance,,Fast Item Frames,fast-item-frames,FsoeTIV0,modrinth,gAkkWcSn,BOTH,yes,in-pack,row 558; receipt in candidate-trials.md
 Performance,,Fast Noise,zfastnoise,OnlVIpq5,modrinth,9vSFkDAr,BOTH,yes,in-pack,row 320; receipt in candidate-trials.md
@@ -124,7 +122,6 @@ World Generation,,Not Enough Trials,not-enough-trials,1W5PhsYU,modrinth,SNODe0Gr
 World Generation,,Nullscape,nullscape,LPjGiSO4,modrinth,3fv8O3xX,BOTH,yes,in-pack,row 599; receipt in candidate-trials.md
 World Generation,,Repurposed Structures - Neoforge/Forge,repurposed-structures-forge,QDNS5oAT,modrinth,8duZuWci,BOTH,yes,in-pack,row 490; receipt in candidate-trials.md
 World Generation,,Ribbits,ribbits,8YcE8y4T,modrinth,XrUKaWrw,BOTH,yes,in-pack,row 472; receipt in candidate-trials.md
-World Generation,,SparseStructures,sparsestructures,,,MoJZpi20,SERVER,yes,in-pack,row 429
 World Generation,,Spelunkery,spelunkery,krskFMfA,modrinth,A9ac6DN7,BOTH,yes,in-pack,row 625; receipt in candidate-trials.md
 World Generation,,Streams Reflowing,streams-reflowing,oLS8HdJ1,modrinth,9Phpmmh2,BOTH,yes,in-pack,row 431; receipt in candidate-trials.md
 World Generation,,Structory,structory,aKCwCJlY,modrinth,TUbwu7eG,BOTH,yes,in-pack,row 432; receipt in candidate-trials.md
@@ -166,7 +163,6 @@ World Generation,Create Aeronautics,Create Cosmonautics,create-cosmonatics,micg1
 World Generation,Create Aeronautics,planetary_expansion-1.0.5.jar,planetary_expansion,,github,GH v1.0.5,BOTH,yes,in-pack,direct add 2026-12-13 (CF beta); external pin; GitHub official 1.0.5 accepted 2026-12-21 (replaces CF beta 1.0.5.2)
 Content,,3d-Skin-Layers,3dskinlayers,,,GUkNsVmU,CLIENT,yes,in-pack,row 214
 Content,,[Let's Do] Farm & Charm,lets-do-farm-charm,HJetCzWo,modrinth,zCSLrizN,BOTH,yes,in-pack,row 577; receipt in candidate-trials.md
-Content,,absolute-kinematics,absolute-kinematics,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 47; receipt in candidate-trials.md
 Content,,Accessories,accessories,jtmvUHXj,modrinth,dy9BbDEy,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
 Content,,aeroengine,aeroengine,,,eqi1VZul,BOTH,yes,in-pack,row 53
 Content,,aeronautical-explorations,aeronautical-explorations,1556386,curseforge,CF 8251276,BOTH,yes,in-pack,row 106; receipt in candidate-trials.md
@@ -529,8 +525,6 @@ Quality of Life & Utility,,Create:Treadmill,createtreadmill,N705v2dC,modrinth,vs
 Quality of Life & Utility,,Double Doors,double-doors,JrvR9OHr,modrinth,nX4Yl6BD,BOTH,yes,in-pack,row 295; receipt in candidate-trials.md
 Quality of Life & Utility,,Durability Tooltip,durability-tooltip,smUP7V3r,modrinth,lVrBx0o4,BOTH,yes,in-pack,row 298; receipt in candidate-trials.md
 Quality of Life & Utility,,Easy Shulker Boxes,easy-shulker-boxes,gA5euN8S,modrinth,OBp8ltOS,BOTH,yes,in-pack,row 302; receipt in candidate-trials.md
-Quality of Life & Utility,,EMI Trades Reborn,emi-trades-reborn,jbECV090,modrinth,VPRhN8yf,BOTH,yes,in-pack,row 200; receipt in candidate-trials.md
-Quality of Life & Utility,,EMI++,emixx,AWMWYMwC,modrinth,AwvnugPB,CLIENT,yes,in-pack,pack dependency/core pin (not a candidate row)
 Quality of Life & Utility,,Equipment Compare,equipment-compare,CYSUVOdj,modrinth,efoMHHTh,BOTH,yes,in-pack,row 313; receipt in candidate-trials.md
 Quality of Life & Utility,,Every Compat (Wood Good),every-compat,eiktJyw1,modrinth,4HpI9x7u,BOTH,yes,in-pack,row 315; receipt in candidate-trials.md
 Quality of Life & Utility,,Explorer's Compass,explorers-compass,RV1qfVQ8,modrinth,hIJ2Ev1Q,BOTH,yes,in-pack,row 316; receipt in candidate-trials.md
@@ -574,11 +568,9 @@ Quality of Life & Utility,,Scholar,scholar,fX4dIQCo,modrinth,HyAU2rtB,BOTH,yes,i
 Quality of Life & Utility,,Simple Datapacks,simple-datapacks,Re6xQ62Z,modrinth,llXWb3Oq,BOTH,yes,in-pack,row 419; receipt in candidate-trials.md
 Quality of Life & Utility,,Simple Storage Network,simple-storage-network,cVIr8Vz1,modrinth,uD3jUj5S,BOTH,yes,in-pack,row 613; receipt in candidate-trials.md
 Quality of Life & Utility,,Simple Voice Chat,simple-voice-chat,9eGKb6K1,modrinth,nFXHndQz,BOTH,yes,in-pack,row 614; receipt in candidate-trials.md
-Quality of Life & Utility,,Sophisticated Inventory Interactions,sophisticated-inventory-interactions,orgY0JIo,modrinth,RQf0ASCf,BOTH,yes,in-pack,row 616; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated JEI Index,sophisticated-jei-index,u7Rbf90L,modrinth,OOIuvsHV,BOTH,yes,in-pack,row 617; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Sorter,sophisticated-sorter,2LPywrDb,modrinth,NBVaQWhY,BOTH,yes,in-pack,row 618; receipt in candidate-trials.md
 Quality of Life & Utility,,Sophisticated Storage in Motion,sophisticated-storage-in-motion,6vtFbyaJ,modrinth,f9uClJ0z,BOTH,yes,in-pack,row 427; receipt in candidate-trials.md
-Quality of Life & Utility,,Sort It Out!,sort-it-out,jcOSOvm1,modrinth,8p73XU8B,BOTH,yes,in-pack,row 619; receipt in candidate-trials.md
 Quality of Life & Utility,,Storage Labels,labels,x6r7yhfi,modrinth,oQH8Om8c,BOTH,yes,in-pack,row 644; receipt in candidate-trials.md
 Quality of Life & Utility,,TabTPS,tabtps,cUhi3iB2,modrinth,JkFbz8lE,BOTH,yes,in-pack,row 632; receipt in candidate-trials.md
 Quality of Life & Utility,,TCDCommons API,tcdcommons,Eldc1g37,modrinth,mro8KOYg,BOTH,yes,in-pack,row 437; receipt in candidate-trials.md

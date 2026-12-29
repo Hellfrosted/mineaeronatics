@@ -234,10 +234,8 @@ Full provenance, hashes and modifications are in
 - **SnackPirate's Aeromancy Additions 1.2.8** (MIT per JAR metadata;
   SnackPirate; no published project license file): 1 copied tag override;
   [AeroAdditions-MIT.txt](AeroAdditions-MIT.txt).
-- **ServerCore 1.5.19** (MIT; Wesley1808; [ServerCore-MIT.txt](ServerCore-MIT.txt))
-  and **Sparse Structures 3.0** (JAR MIT (c) 2023 Maxence, upstream tag CC0;
-  [SparseStructures-MIT.txt](SparseStructures-MIT.txt)): generated config
-  overrides with notices preserved.
+- **ServerCore 1.5.19** (MIT; Wesley1808; [ServerCore-MIT.txt](ServerCore-MIT.txt)):
+  generated config overrides with notices preserved.
 - **Create: Connected** (AGPL-3.0) and **Blooming Biosphere** (CC-BY-NC-SA-4.0)
   copied material as listed above. **IDAS**, **Delightful Creators**,
   **Create Compressed**, **CBC Advanced Technology**, **Create: Creative

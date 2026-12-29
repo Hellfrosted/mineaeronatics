@@ -94,22 +94,6 @@ receipts and staging paths cited in older history are not part of a clone.
   modification notice, exact local diffs and written corresponding-source offer ship as
   [Create-Connected-SOURCE-OFFER.md](Create-Connected-SOURCE-OFFER.md). Do not label this material
   solely as this project's LGPL work; remaining snapshot/channel approvals stay under the gate.
-- **Sparse Structures config** (`sparsestructures.json5`) — comments from
-  `sparse-structures-default-config.json5` inside the pinned Sparse Structures 3.0 binary, whose
-  `LICENSE_SparseStructures` says MIT (© 2023 Maxence), reproduced as
-  [SparseStructures-MIT.txt](SparseStructures-MIT.txt). The local config removes the mansion
-  example entry (numerically a no-op because its factor equals the default spreadFactor 2.0); no
-  other value differs from the pinned template. Upstream's [v3.0 tag default file](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/common/src/main/resources/sparse-structures-default-config.json5)
-  matches the packaged template but targets 1.21.5, not the pinned 1.21.1 JAR. Its
-  [root license](https://github.com/MaxenceDC/sparsestructures/blob/6cc5bf634f9571bf8f6934e3e3f4c57ca6d51989/LICENSE)
-  is CC0 1.0, unlike the binary and Modrinth MIT label; the JAR also labels itself MIT in NeoForge
-  metadata. The JAR and 1.21.5 tag templates share SHA-256
-  `75a830a8a005a44bbc21b51066d54558f6dd1fa61960e9fedd173ade24913725`; the older
-  [1.21](https://github.com/MaxenceDC/sparsestructures/tree/1.21) and
-  [unpublished 1.21.1](https://github.com/MaxenceDC/sparsestructures/tree/unpublished_1.21.1)
-  branch templates hash to `79b44bbbb8a87609d870ae2274d0d78d41e50e5922e32f644b6517d7053f7f8a`.
-  Those branch heads preserve the MIT notice but are not established as the 2025 JAR source;
-  preserve both pieces of evidence and treat the exact template grant as unresolved.
 - **ServerCore configuration** (`servercore/`) — comments also found in the pinned ServerCore
   1.5.19 binary, which labels itself MIT; the upstream
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
@@ -274,7 +258,7 @@ receipts and staging paths cited in older history are not part of a clone.
 - **Generated configuration and defaults** — 36 files under `overrides/config/` (20 top-level plus
   `adaptive_performance_tweaks/` 6, `sable_beyond/` 5, `servercore/` 2, `almostunified/` 1,
   `chunksmith/` 1, `spark/` 1) contain values and/or comments from pinned mod binaries; special
-  cases Create: Connected, Sparse Structures and ServerCore are above. W-74 generated-config
+  cases Create: Connected and ServerCore are above. W-74 generated-config
   minimisation (2026-12-21, owner-approved) checked every affected file against a fresh
   pinned-mod generated default and kept each non-default value identical while stripping copied
   comments/defaults: `aeronautics_military_structures-common.toml` now only
@@ -579,9 +563,6 @@ the CurseForge pin. All 28 registry rows now record `source=github`, `project_id
 `version_pin='GH mirror pins-2026-12-21'`.
 
 
-- `mods/absolute_kinematics-1.0.1.jar` — 255,396 bytes, SHA-512 `ff89f5e8…0394c168b195`; licence **MIT**; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/absolute_kinematics-1.0.1.jar`
-  (was `https://edge.forgecdn.net/files/8511/680/absolute_kinematics-1.0.1.jar`); source/upstream https://github.com/RCXcrafter/Absolute-Kinematics.
 - `mods/aerowarptics-1.4.0.jar` — 3,941,786 bytes, SHA-512 `cb21c517…f599bd99db3d`; licence **CC-BY-NC-SA-4.0**; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/aerowarptics-1.4.0.jar`
   (was `https://edge.forgecdn.net/files/9953/657/aerowarptics-1.4.0.jar`); source/upstream https://github.com/ICEconchy/Aerowarptics.
