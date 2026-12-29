@@ -10,10 +10,6 @@
         "path": "^recipe/ae_cable\\.json$"
       },
       {
-        "namespace": "aerocompact",
-        "path": "^recipe/small_airplane_engine\\.json$"
-      },
-      {
         "namespace": "aether_ores",
         "path": "^recipe/crushing/holystone_coal_ore\\.json$"
       },

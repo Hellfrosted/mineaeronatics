@@ -397,30 +397,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/doespotatotick-1.21.1-5.6.4.jar",
-      "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/doespotatotick-1.21.1-5.6.4.jar"
-      ],
-      "fileSize": 46635,
-      "hashes": {
-        "sha1": "d5fc5d18171da8465f5858550ed8b74e411e3131",
-        "sha512": "ca7c65dbba945e9aae8d8e4f3a0abdf234fb87a6bd77ff059c04ded84558eba82291493f3e5fab0f15ca19bd7ffb82e1c2e826f2d80cd0dffbfa1b5237361136"
-      },
-      "side": "BOTH"
-    },
-    {
-      "path": "mods/duplicationless-1.21.1-1.2.1.jar",
-      "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/duplicationless-1.21.1-1.2.1.jar"
-      ],
-      "fileSize": 230919,
-      "hashes": {
-        "sha1": "c3f8e32ee4239bb14c11940518085b66ca1cd5f5",
-        "sha512": "573d84a63c6187af04c74dc357bf7e46cd6e333fc63450783e6086ce87658bd3e00fda78d1decec482d35316bee471a1b3bb6665733bd30ce04ecd5e1caded8a"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
       "downloads": [
         "https://edge.forgecdn.net/files/8130/121/FarmersStructures-1.0.6-1.21.1_neoforge.jar"

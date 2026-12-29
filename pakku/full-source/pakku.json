@@ -331,19 +331,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ferrite-core": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "flerovium": {
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "forgified-fabric-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "functional-storage": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -416,10 +408,6 @@
       "update_strategy": "NONE"
     },
     "notenoughrecipebook": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "observable": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -504,10 +492,6 @@
       "update_strategy": "NONE"
     },
     "supplementaries": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "titanium": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -756,10 +740,6 @@
       "update_strategy": "NONE"
     },
     "schematicians-goggles": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-compact-controls": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1259,10 +1239,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "midnightlib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "mmmmmmmmmmmm": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1332,10 +1308,6 @@
       "update_strategy": "NONE"
     },
     "tree-giant": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "tidal-towns": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1495,10 +1467,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "blocks-bogies": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "bosses-of-mass-destruction-forge": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1544,10 +1512,6 @@
       "update_strategy": "NONE"
     },
     "create-big-pharma": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-ca": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1612,10 +1576,6 @@
       "update_strategy": "NONE"
     },
     "dark-doppelganger": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "displaycase": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1731,15 +1691,7 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "ironsable-x-winds-spellbooks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "ironsable": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "winds-spellbooks": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1855,10 +1807,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "nemos-inventory-sorting": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "nullscape": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1868,10 +1816,6 @@
       "update_strategy": "NONE"
     },
     "online-emotes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "put-a-plug-in-it": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

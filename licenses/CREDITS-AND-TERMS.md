@@ -168,8 +168,7 @@ text ships in this directory:
   ModernFix 5.28.0 by embeddedt (LGPL-3.0); spark 1.10.124 by Luck (GPL-3.0); Chunksmith 5.1.1 by
   Kishku7 and pop4959 (GPL-3.0); YAMO 1.0.6 by Judiraal (LGPL); Mixin Helper 1.1.2 by TysonTheEmber
   (GPL-3.0); KubeJS 2101.7.2 by latvian.dev (LGPL-3.0 schema); Epic Fight 21.17.3.1 by Yesman, Gui,
-  Asan, Wayfarer, Fori and Ellet (code GPL-3.0, assets ARR); DoesPotatoTick 1.21.1-5.6.4 by Kall
-  (MIT, no license file); Create Offroad 1.3.3 by Simulated Team (bundled in Create Aeronautics;
+  Asan, Wayfarer, Fori and Ellet (code GPL-3.0, assets ARR); Create Offroad 1.3.3 by Simulated Team (bundled in Create Aeronautics;
   code MIT, assets ARR); Create: Cosmonautics 26.12.310 by webyep-art and M_W_K (GPL v3); and
   local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).
 - **Permitted-licence CurseForge mirror (2026-12-21):** 28 permissive-licence
@@ -222,9 +221,6 @@ Full provenance, hashes and modifications are in
   gly091020, N44): 2 copied recipes; [CreateTreadmill-MIT.txt](CreateTreadmill-MIT.txt).
 - **Create: Aero Cables 0.4.0** (MIT, Copyright (c) 2026 tom5454): 1 copied
   recipe; [AeroCables-MIT.txt](AeroCables-MIT.txt).
-- **Create Aeronautics: Compact Controls 1.0-beta** (MIT per JAR metadata;
-  Brizz.inc / _L12; no published license file): 1 copied recipe;
-  [AeroCompact-MIT.txt](AeroCompact-MIT.txt).
 - **Big Tires 1.0.0-beta3** (MIT, Copyright (c) 2026 Ughdhdh): 1 copied
   recipe; [BigTires-MIT.txt](BigTires-MIT.txt).
 - **Just Enough Breeding 3.3.1** (MIT, Copyright (c) 2026 Christofmeg): 1
@@ -270,8 +266,8 @@ Full provenance, hashes and modifications are in
 > Creation, GPL-3.0-or-later); hlysine (Create: Connected, AGPL-3.0 with notice
 > and source offer); the Spelunkery, Nomadic Tents, Create: Cosmonautics,
 > MoreTraffic, Curios, Create, Dawn of Time, Garnished, CreateTreadmill, Aero
-> Cables, Compact Controls, Big Tires, Just Enough Breeding, Create:
-> Engineering and Aeromancy Additions authors for copied recipe data under
+> Cables, Big Tires, Just Enough Breeding, Create: Engineering and
+> Aeromancy Additions authors for copied recipe data under
 > their respective GPL/LGPL/MIT/CC licenses; and the embedded-JAR authors
 > mineaero-core (LGPL-3.0-or-later), Space Walker / Alternate Current (MIT),
 > Hendrix-Shen and Plusls / MagicLib (LGPL-3.0 repack with corresponding-source

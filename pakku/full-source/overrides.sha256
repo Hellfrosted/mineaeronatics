@@ -29,7 +29,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-09520aa273f070cf79333b64d913446b2fa184fd3d9119a7edc15d80f03da95b  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+d08a12059c742e92529b2747ccad9a9aecc0407e8636e5007d86a220e5fc9afa  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 733b3ccfb4321e37c2485aeb6b864196235bd33e0e34f244c9c48d9456edc0da  .pakku/overrides/mineaeronatics-licenses/Tailcraft-BSD-3-Clause.txt
@@ -206,7 +206,6 @@ fa29247f1d992e3d82a0f298124c969389bfc67fd7abf2666460c9b3538789e8  .pakku/overrid
 9d0975d91d88b0d3b56f74d4eaf41f91ba47b36118ca81d2384c6fa8481bdfc9  .pakku/overrides/config/sable_beyond/neoforge-compatibility.json
 fa7c17a7e47b1f4624c38751d6a680ba78cb8c155521aa455188b71c474a5072  .pakku/overrides/config/sable_beyond/other.json
 0258c2baf74d8cf3b7c6c659c2dc97f3e1bacaa475149f57e623d449afaddce9  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aerocables/recipe/ae_cable.json
-bccef0902428bc7f78a219b7c070ec36d2d58d8ef61926490c7637190ec4ee05  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aerocompact/recipe/small_airplane_engine.json
 388f5195274e81494a697f9f0e731449e3de71331a21a3021faf8fdb20b0fb97  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_coal_ore.json
 4ff2cc6e5858bc1075fc510100fb3e45c06d42ad987770d46a9d469fd4e7116f  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_copper_ore.json
 bea1241e360a22abc343278399f9c80a770a2b03684d3be588d0d187f15f7327  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/aether_ores/recipe/crushing/holystone_diamond_ore.json
@@ -282,7 +281,7 @@ b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrid
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-6cc8df0f5d00fa191f2d193fc69d9eb3637b605c909074a8efe48fdaef3c185c  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+2036b18569015673b619c9ad958deabf95489c0f59b99711ee78f3829f962eda  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 608ed205b6222704c2b1a44988af22fa39959d0b7c1e06776ddc46e1739fa082  .pakku/overrides/config/mixinhelper.json
 0653d253c32bee3084b4e9ff27a6c67779515efbc5b9e71bf83e962e17bd985a  .pakku/overrides/config/mineaero_core-common.toml
 224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281  .pakku/overrides/mods/mineaero_core-0.1.3.jar
@@ -324,7 +323,7 @@ bd749cb75bd7ddaac122e2a9342f6e91b7c49e22ddb59553bfd3706fe684d303  .pakku/overrid
 b4923a80a5cdc1c22a28250b09d14fe18be9afe6eb170ba9325c0a07b5d5a037  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/give_quest_trader_trade.json
 e7dc7ced944c80f68566c7dfbc5810a01157bdf37fbb1a3b92eb68e5a910d654  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/advancement/wander_add_map.json
 ee18ee69a2a391fd4a7d3faf6e34baf436aa62ea706ed97728e031bddf7cd139  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/advancement/nether/soul_sand_valley/big_brain_time.json
-355e815673dd11d4c875628f448a0ec009980ad6e70d998359f9d90475b917fc  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json
+d1b374c748527a55a39ad54584fd4da14277fc3d4be5a082d850471ec5c3c048  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/create/tags/block/wrench_pickup.json
 53843520a6ac696227f8f83d2df081d76a15ea31b347563a3052b1a6ddae7134  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/slots/clipboardslot.json
 ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/createengenieering/curios/tags/item/suit.json
 ea44a1b2f1af72c3d51cc4b48db58a7b14eca202d37cc945ea5040442b39e81b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/curios/tags/item/suit.json
@@ -878,7 +877,6 @@ bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e  .pakku/overrid
 d255b52ac339950f0781702278a6fdcb362911b0eb6393c9e9ecd61308a30617  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/entity_type/undead.json
 ea82f0148e5098108d8ae233b063ed8855b4a7895ce7e2d50457351b2dbdf56d  .pakku/overrides/config/openloader/packs/minea-tag-fixes/data/minecraft/tags/item/genericstoneitem.json
 78915fb56fc8541c34de981330588608e9625fd1972e96f325f7d99c457f6d94  .pakku/overrides/config/openloader/packs/minea-tag-fixes/pack.mcmeta
-7cc5c11bd54751268fbacce2c0d5e455b66902785905f256890cac1a39886892  .pakku/overrides/config/doespotatotick-common.toml
 ef26be19d3490e7eb2c8296315fa8f429048ddf4bd07fbe3778a100bdf35a039  .pakku/overrides/config/openloader/packs/minea-tombstone-fixes/pack.mcmeta
 2ddac88c5b5d61e1109ec59334344a957ca5b9f242052e4f7dfe1cf536c49612  .pakku/overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json
 255540bb2f71bacf592905a61e41c662d39b7092e4547eee11a7944db9c79a33  .pakku/overrides/config/exmi/enable_config.json
@@ -896,13 +894,12 @@ dd065a60e9934eac4991eb352937298feea4a161508ec694a8b7c95ca8eb234d  .pakku/overrid
 ad5c03baba4af82901ad6fe3e22186ed14226c1d44d717b4a7533c705b7edbf3  .pakku/overrides/config/openloader/packs/minea-geckolib-animation-fixes/pack.mcmeta
 fce212d200dee97a7862760dcc18d77df8405608fa44f9de8fac9c1c0d5e9b17  .pakku/overrides/mineaeronatics-licenses/AeroAdditions-MIT.txt
 c01de7d023d0349a645fcd7d21876c2911da6f73615ec09eaf0319c02859d09b  .pakku/overrides/mineaeronatics-licenses/AeroCables-MIT.txt
-5704968cbe487c400bafe02dfd90fd4b30f0f1cc0a226589ec48aa9e525cafae  .pakku/overrides/mineaeronatics-licenses/AeroCompact-MIT.txt
 c5a307d95f28eb07c38edbcf09cd2bf8b409e536e095eacc88c7e86bf9f4c92d  .pakku/overrides/mineaeronatics-licenses/BigTires-MIT.txt
 d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  .pakku/overrides/mineaeronatics-licenses/CC-BY-4.0.txt
 38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-ND-4.0.txt
 8812f83442fd0eca14eb0208988e190fdcbfebec58fa5459d3218edfdfdc5a32  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-3.0.txt
 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-4.0.txt
-43a1079922d5dbb846473d0ec7814550a0878a684c9325aeecf6b12869f8cee3  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
+39d81fecd81fda462bd8ab5ad16dd51f477a097eae0d680c15db303031ba2045  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
 d438024c0254b8c3bf899e9405365202a56a22010c374b7cfc0530e98652ac19  .pakku/overrides/mineaeronatics-licenses/Create-Connected-SOURCE-OFFER.md
 2382116a50f4779cd338bcb8d8ab50363f2f72805f0bf1d69d169dfc781f3724  .pakku/overrides/mineaeronatics-licenses/Create-LICENSE.md
 a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrides/mineaeronatics-licenses/CreateEngineering-MIT.txt

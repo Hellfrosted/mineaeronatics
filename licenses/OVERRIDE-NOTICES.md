@@ -99,10 +99,10 @@ receipts and staging paths cited in older history are not part of a clone.
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
   is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and
   applicable grant remain under review; including the notice does not clear distribution.
-- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 353 files; 104 `pack.mcmeta`
+- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 352 files; 103 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
   tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup`
-  tag (938 values, 15 contributors, `replace: true`; the 7 `ca_ship_front_decorations:*` entries are
+  tag (907 values, 17 namespaces, `replace: true`; the 7 `ca_ship_front_decorations:*` entries are
   stored as optional `{"id": ..., "required": false}` objects so the tag loads cleanly when that
   split mod is absent, while the full pack still resolves every entry), W-55 Create: Engineering Curios fixes, W-75
   stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
@@ -114,7 +114,7 @@ receipts and staging paths cited in older history are not part of a clone.
   `create_continuum` (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR), `cbc_going_ballistic` (ARR),
   `minecraft` (vanilla/other), `create_creative_assembly` (ARR), `createengenieering` (MIT),
   `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush License),
-  `aerocables`/`aerocompact`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
+  `aerocables`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
   `cmpackagecouriers` (Lambda License), `createdeco` (ARR), `curios` (LGPL-3.0-or-later),
   `dungeonsdelight` (AZURUNE License), `integrated_api` (ARR), `justenoughbreeding` (MIT),
   `moretraffic` (LGPL-2.1), `rocketnautics` (GPL v3), plus the separately detailed `dawnoftimebuilder`
@@ -124,7 +124,6 @@ receipts and staging paths cited in older history are not part of a clone.
   DakotaPride), `CreateTreadmill-MIT.txt` (© 2025 gly091020), `AeroCables-MIT.txt` (© 2026
   tom5454), `BigTires-MIT.txt` (© 2026 Ughdhdh), `JustEnoughBreeding-MIT.txt` (© 2026 Christofmeg),
   `CreateEngineering-MIT.txt` (AGenius; MIT label only, no published license file),
-  `AeroCompact-MIT.txt` (Brizz.inc / _L12; MIT label only, no published license file),
   `AeroAdditions-MIT.txt` (SnackPirate; MIT label only, no project license file),
   `LGPL-2.1.txt` (MoreTraffic; author Tomi65107; JAR/repository LGPL-2.1 vs Modrinth GPL-2.0-only
   label recorded), `Curios-LICENSE.txt` (Copyright (C) 2018-2024 C4, LGPL-3.0-or-later),
@@ -255,7 +254,7 @@ receipts and staging paths cited in older history are not part of a clone.
   (`ClientConfig` schema), with `[ingame] enable_cosmetics = false` to skip the offline
   `https://epic-fight.com` cosmetics request. Metadata declares Code GPL-3.0, Assets All Rights
   Reserved; copied schema/defaults for private development, reuse/distribution obligations W-74.
-- **Generated configuration and defaults** — 36 files under `overrides/config/` (20 top-level plus
+- **Generated configuration and defaults** — 35 files under `overrides/config/` (19 top-level plus
   `adaptive_performance_tweaks/` 6, `sable_beyond/` 5, `servercore/` 2, `almostunified/` 1,
   `chunksmith/` 1, `spark/` 1) contain values and/or comments from pinned mod binaries; special
   cases Create: Connected and ServerCore are above. W-74 generated-config
@@ -273,16 +272,20 @@ receipts and staging paths cited in older history are not part of a clone.
   `sablefloaters-common.toml` (ARR), `sable-common.toml` and `sable-server.toml` (PolyForm
   Shield) and `quark-common.toml` (Quark CC-BY-NC-SA-3.0) matched their pinned generated defaults
   byte-for-byte, so minimization reduced them to empty override files: no non-default values and
-  no copied comments remain, and the mods regenerate their full defaults at runtime. The other
+  no copied comments remain, and the mods regenerate their full defaults at runtime.
+  `structurify.json` (Structurify 2.0.43) is the generated default with only the two local
+  non-default `general` keys `enable_global_spacing_and_separation_modifier = true` and
+  `global_spacing_and_separation_modifier = 2.0` (replaces the removed Sparse Structures config).
+  The other
   generated configs (`adaptive_performance_tweaks/`, `sable_beyond/`, `servercore/`,
   `almostunified/`, `chunksmith/`, `spark/`, `mixinhelper.json`, `modernfix-mixins.properties`,
   `aeronautics-server.toml`, `simulated-server.toml`, `create_fantasizing-server.toml`,
   `createpropellers-server.toml`, `electroenergetics-server.toml`, `offroad-server.toml`,
-  `doespotatotick-common.toml`, `yammo-common.toml`, `mineaero_core-common.toml`) retain their
+  `yammo-common.toml`, `mineaero_core-common.toml`) retain their
   generated schema/values; their MIT/LGPL/GPL/Quark/Create notices and attributions are in
   [CREDITS-AND-TERMS.md](CREDITS-AND-TERMS.md) and the corresponding license files. The W-92
   `mods_optimizer/mods-database-override.json` is now a tracked local override
-  (`overrides/config/mods_optimizer/mods-database-override.json`; locally authored JSON with 12
+  (`overrides/config/mods_optimizer/mods-database-override.json`; locally authored JSON with 11
   BOTH-side mod ids, no upstream text) so tracked and private inputs match.
   `side-overrides/client/options.txt`, `config/immediatelyfast.json`, `config/epicfight-client.toml`
   and `config/rocketnautics-client.toml` are client-side references not in the server ZIP. Confirm
@@ -327,23 +330,6 @@ receipts and staging paths cited in older history are not part of a clone.
   W-92). W-74 cleanup minimized the file to the single local line `isAssembled = false`; copied
   comments and other default keys were removed. Private development inclusion; distribution
   rights and notices remain under the blocked gate.
-- **W-95 DoesPotatoTick config** — `overrides/config/doespotatotick-common.toml` is the generated
-  default config of pinned `doespotatotick-1.21.1-5.6.4.jar` (CurseForge project 825355, file
-  8405504, 46,635 bytes, SHA-512
-  `ca7c65dbba945e9aae8d8e4f3a0abdf234fb87a6bd77ff059c04ded84558eba82291493f3e5fab0f15ca19bd7ffb82e1c2e826f2d80cd0dffbfa1b5237361136`;
-  metadata MIT, no license-named file) with only `ItemEntitiesAlwaysTick` changed from default
-  `false` to `true`, under
-  `[DoesPotatoTickConfig."Entity Ticking Settings"."Always Tick Settings".Entities."Fast Ignore"]`.
-  The generated default was byte-identical across two independent first-boot configs (2026-12-16
-  test server and local MMT instance; SHA-256
-  `84e06f1d7ba7a78938cb564f89aa40f67a601c98f2188b552369d3a8a33cb072`). DoesPotatoTick 5.6.4 cancels
-  `EntityTickEvent.Pre` for entities outside an active-chunk box computed only on player
-  login/dimension change and never refreshed; item entities caught in a hungry-node pull
-  (Thaumaturge `NodeHunger.drag`) therefore never tick, age, despawn or swallow while the node
-  block entity keeps adding velocity, producing the giant-Motion items behind the 2026-12-16 Sable
-  stall (issue #50, W-95). `ItemEntitiesAlwaysTick = true` restores vanilla item ticking/despawn;
-  all other keys, comments and defaults come from the pinned binary; local value only. Private
-  development inclusion; rights and notices remain under the blocked gate.
 - **W-97 Tombstone village tag** —
   `overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json`
   replaces the `tombstone:vanilla_village` tag shipped in pinned
@@ -599,12 +585,6 @@ the CurseForge pin. All 28 registry rows now record `source=github`, `project_id
 - `mods/Delightful-Backport-1.0-1.21.1-neoforge.jar` — 28,449 bytes, SHA-512 `6b172a56…46278d8ebfbc`; licence **MIT**; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Delightful-Backport-1.0-1.21.1-neoforge.jar`
   (was `https://edge.forgecdn.net/files/8392/795/Delightful-Backport-1.0-1.21.1-neoforge.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/vanillabackport-x-farmers-delight-compat.
-- `mods/doespotatotick-1.21.1-5.6.4.jar` — 46,635 bytes, SHA-512 `ca7c65db…1b5237361136`; licence **MIT**; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/doespotatotick-1.21.1-5.6.4.jar`
-  (was `https://edge.forgecdn.net/files/8405/504/doespotatotick-1.21.1-5.6.4.jar`); source/upstream https://github.com/MCTeamPotato/DoesPotatoTick.
-- `mods/duplicationless-1.21.1-1.2.1.jar` — 230,919 bytes, SHA-512 `573d84a6…cd5e1caded8a`; licence **MIT**; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/duplicationless-1.21.1-1.2.1.jar`
-  (was `https://edge.forgecdn.net/files/8646/414/duplicationless-1.21.1-1.2.1.jar`); source/upstream https://github.com/MCTeamPotato/Duplicationless.
 - `mods/expandability-12.0.0.jar` — 44,765 bytes, SHA-512 `f6a13c85…56a7ee1a806b`; licence **MIT**; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/expandability-12.0.0.jar`
   (was `https://edge.forgecdn.net/files/5428/824/expandability-12.0.0.jar`); source/upstream https://github.com/florensie/ExpandAbility.

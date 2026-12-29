@@ -164,7 +164,7 @@ Per-artifact sources, hashes, license labels and modifications are recorded in
   and `minea-geology-fixes/`: a source mod's platform listing does not clear restrictive,
   unspecified or custom terms; exact permission or source review is needed. W-74 cleanup added
   the missing MIT/LGPL/CC notice and attribution files (Garnished, CreateTreadmill, Aero Cables,
-  Big Tires, Just Enough Breeding, Create: Engineering, Compact Controls, Aeromancy Additions,
+  Big Tires, Just Enough Breeding, Create: Engineering, Aeromancy Additions,
   MoreTraffic LGPL-2.1, Curios, Nomadic Tents, Cosmonautics/GPL, Create, Dawn of Time, Spelunkery,
   Blooming Biosphere, Jaden's Nether Expansion, Theurgy, Quark, Sound of Steam) listed in
   [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). Restrictive/unspecified copied

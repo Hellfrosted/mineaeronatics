@@ -2983,43 +2983,6 @@
       ]
     },
     {
-      "pakku_id": "OjzxYEpDswy1pCws",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ferrite-core"
-      },
-      "name": {
-        "modrinth": "FerriteCore"
-      },
-      "id": {
-        "modrinth": "uXXizFIs"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "ferritecore-7.0.3-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
-          "id": "x7kQWVju",
-          "parent_id": "uXXizFIs",
-          "hashes": {
-            "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
-            "sha1": "9563692efb708b6b568df27a01ec52f6311928ef"
-          },
-          "required_dependencies": [],
-          "size": 121559,
-          "date_published": "2026-01-25T12:59:45.271417Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "t8nxVXvmYHOeWkCM",
       "type": "MOD",
       "side": "CLIENT",
@@ -3100,46 +3063,6 @@
           "required_dependencies": [],
           "size": 5612888,
           "date_published": "2026-10-15T18:07:10.250988Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "eBrufmlxMcT2sTll",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "functional-storage"
-      },
-      "name": {
-        "modrinth": "Functional Storage"
-      },
-      "id": {
-        "modrinth": "cO40ZIg3"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "functionalstorage-1.21.1-1.5.7.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/cO40ZIg3/versions/FWnouoF2/functionalstorage-1.21.1-1.5.7.jar",
-          "id": "FWnouoF2",
-          "parent_id": "cO40ZIg3",
-          "hashes": {
-            "sha512": "703292eb514d09ed34fb4cc889fc424a9816be145a931c29069a24ed6d21f5d9b46f4d8b3b1e224dabbdb95ecafe0fad32ad034debccf6545d89dd17cda634ce",
-            "sha1": "19ed7ed8edfddf26c5fc29fe66084b2c3b313981"
-          },
-          "required_dependencies": [
-            "1Ro7m06l"
-          ],
-          "size": 776635,
-          "date_published": "2026-06-01T09:33:33.656572Z"
         }
       ]
     },
@@ -3760,49 +3683,6 @@
           ],
           "size": 50018,
           "date_published": "2026-12-07T18:09:30.608529Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "6SfbUYaWnfZQ8DyO",
-      "pakku_links": [
-        "3RDAuu5kKKvkXFeb"
-      ],
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "observable"
-      },
-      "name": {
-        "modrinth": "Observable"
-      },
-      "id": {
-        "modrinth": "VYRu7qmG"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "observable-5.4.4.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/VYRu7qmG/versions/f8lSH3bs/observable-5.4.4.jar",
-          "id": "f8lSH3bs",
-          "parent_id": "VYRu7qmG",
-          "hashes": {
-            "sha512": "e594ed3a4a211158db1282202a48ded9b824d2f326e985d86116ad1709b6111cf41eba3f6ad9a4a84a8053bc8a641f955c1d4090b5776bfb9448580c26816185",
-            "sha1": "e17417eee213aac8291ff8bad1c6a5f710636b72"
-          },
-          "required_dependencies": [
-            "ordsPcFz",
-            "lhGA9TYQ"
-          ],
-          "size": 388133,
-          "date_published": "2025-06-26T08:09:27.230863Z"
         }
       ]
     },
@@ -4673,44 +4553,6 @@
           ],
           "size": 1178986,
           "date_published": "2026-11-10T13:05:56.735465Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "HD9c5WOQfyBlyW4S",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "titanium"
-      },
-      "name": {
-        "modrinth": "Titanium"
-      },
-      "id": {
-        "modrinth": "1Ro7m06l"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "titanium-1.21-4.0.57.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/1Ro7m06l/versions/fsFYHbBa/titanium-1.21-4.0.57.jar",
-          "id": "cIAqzs0n",
-          "parent_id": "1Ro7m06l",
-          "hashes": {
-            "sha512": "45f70415737aa9da9c7d5c5975c020c041a549f3112fb7c454772ceaf9de738981ca242438734164fde92ed45104b77f71c2a93cb9c838932d1f2f3e486943c2",
-            "sha1": "995f2fbd37ca63161a44f1683fa389675417e09a"
-          },
-          "required_dependencies": [],
-          "size": 613262,
-          "date_published": "2026-11-29T18:53:54.346405Z"
         }
       ]
     },
@@ -7329,43 +7171,6 @@
           ],
           "size": 87262,
           "date_published": "2026-12-15T19:18:34.821278Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "86XhGIm5OZPvK48N",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-aeronautics-compact-controls"
-      },
-      "name": {
-        "modrinth": "Create Aeronautics: Compact Controls"
-      },
-      "id": {
-        "modrinth": "Se3H3xEe"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "aerocompact-1.0-pre-release.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/Se3H3xEe/versions/o6WSuJTg/aerocompact-1.0-pre-release.jar",
-          "id": "o6WSuJTg",
-          "parent_id": "Se3H3xEe",
-          "hashes": {
-            "sha512": "7d12b68b134b00420fa991243d0b1c016f26fd54a626a60d6ab73af620b4e66921e4838399d725bc96328d82bd2cb3d93713524c5a6606e8ae8b254fc2725989",
-            "sha1": "a697dbb62267ae6f0fa1696b4b263d867e7d7afa"
-          },
-          "required_dependencies": [],
-          "size": 313851,
-          "date_published": "2026-09-13T12:18:55.332003Z"
         }
       ]
     },
@@ -12334,44 +12139,6 @@
       ]
     },
     {
-      "pakku_id": "CKBsQSmULoVdPUSU",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "midnightlib"
-      },
-      "name": {
-        "modrinth": "MidnightLib"
-      },
-      "id": {
-        "modrinth": "codAaoxh"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "midnightlib-neoforge-1.10.1+1.21.1.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/codAaoxh/versions/BnYxyl21/midnightlib-neoforge-1.10.1+1.21.1.jar",
-          "id": "BnYxyl21",
-          "parent_id": "codAaoxh",
-          "hashes": {
-            "sha512": "8f41256e67c5dbe444bd03a6ee5ab0870105cefab3b4d0492e5418d68cffe6607770075a6acb81b6ac717ef4cf93c1aa29ef19e6b901f35831d1225a798092e2",
-            "sha1": "eb26850cc237b58cc7ff8802673f5058b2f1c5f1"
-          },
-          "required_dependencies": [],
-          "size": 65542,
-          "date_published": "2026-12-14T13:04:54.927249Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "LsxBih0xxYoBMn1j",
       "type": "MOD",
       "side": "BOTH",
@@ -13081,69 +12848,6 @@
           "required_dependencies": [],
           "size": 1247008,
           "date_published": "2025-02-24T00:29:01.957658Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "GwWCnWALem0n96p3",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "tidal-towns"
-      },
-      "name": {
-        "modrinth": "Tidal Towns"
-      },
-      "id": {
-        "modrinth": "EEIwvQVo"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "tidal-towns-2.0.jar",
-          "mc_versions": [
-            "1.20",
-            "1.20.1",
-            "1.20.2",
-            "1.20.3",
-            "1.20.4",
-            "1.20.5",
-            "1.20.6",
-            "1.21",
-            "1.21.1",
-            "1.21.10",
-            "1.21.11",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
-            "1.21.8",
-            "1.21.9",
-            "26.1",
-            "26.1.1",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ],
-          "loaders": [
-            "fabric",
-            "forge",
-            "neoforge",
-            "quilt"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/EEIwvQVo/versions/ahvrY85Y/tidal-towns-2.0.jar",
-          "id": "ahvrY85Y",
-          "parent_id": "EEIwvQVo",
-          "hashes": {
-            "sha512": "05381c776c16a535cb2500ad062b2acd4261a0069a84c654fe2257f08adf549db198b7fe9d9cc9cf8a375e32f48108d5e3bb5691f80c57be1384f9b3d368e013",
-            "sha1": "f48816fb1b0759350b60e96cd595512fe2b24baf"
-          },
-          "required_dependencies": [],
-          "size": 586133,
-          "date_published": "2026-09-20T01:18:52.442938Z"
         }
       ]
     },
@@ -14732,45 +14436,6 @@
       ]
     },
     {
-      "pakku_id": "6vefk1ISPZDFieXG",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "blocks-bogies"
-      },
-      "name": {
-        "modrinth": "Create: Blocks & Bogies"
-      },
-      "id": {
-        "modrinth": "j4ARnQwY"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "create_bb-1.0.8-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/j4ARnQwY/versions/nC19ZMKK/create_bb-1.0.8-1.21.1.jar",
-          "id": "nC19ZMKK",
-          "parent_id": "j4ARnQwY",
-          "hashes": {
-            "sha512": "9f40b8c13f3acad65c479ae763c9cb1d27edf8c391746719409b72f01b1d7396a0d39db907fb7e5c3d97b57b24a27b6b5e2f16cc454c3d73e874dd30ec548e1b",
-            "sha1": "59220d82cf962773e26778fc24c454e761368092"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 2618795,
-          "date_published": "2026-08-24T11:39:04.738695Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "Nz7ojp4wJ6aY2MJe",
       "type": "MOD",
       "side": "BOTH",
@@ -15234,45 +14899,6 @@
           ],
           "size": 927253,
           "date_published": "2026-07-25T23:38:39.853477Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "Vfx2a0vMsfbSjDJ2",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-ca"
-      },
-      "name": {
-        "modrinth": "Create: Components and Additions"
-      },
-      "id": {
-        "modrinth": "exLPXAoq"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "Create Components and Additions 2.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/exLPXAoq/versions/6SvDFvET/Create Components and Additions 2.3.jar",
-          "id": "6SvDFvET",
-          "parent_id": "exLPXAoq",
-          "hashes": {
-            "sha512": "1f49614244f07653797f43a4b78b23954bafafa07a01255490504a8a942a14a21f6961ed2afa7836e31c5624b215fd8eacaa3b9ada5aa9955ffeb6c5ba2f91cd",
-            "sha1": "70ae0f497c282a5a2392596004be9afd1c25297d"
-          },
-          "required_dependencies": [
-            "LNytGWDc"
-          ],
-          "size": 1124993,
-          "date_published": "2026-06-12T21:05:38.990679Z"
         }
       ]
     },
@@ -15899,43 +15525,6 @@
           ],
           "size": 4798195,
           "date_published": "2026-11-18T01:47:16.450806Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "AiqjPM1RjV7E6bs0",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "displaycase"
-      },
-      "name": {
-        "modrinth": "Display Case"
-      },
-      "id": {
-        "modrinth": "cSIsh4gX"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "display_case-neoforge-1.21.1-1.2.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/cSIsh4gX/versions/RvZYsas0/display_case-neoforge-1.21.1-1.2.jar",
-          "id": "RvZYsas0",
-          "parent_id": "cSIsh4gX",
-          "hashes": {
-            "sha512": "d089b578c0450d08a3dea47b9a1a6d3df1ad4013291816eb564ca949ddfbec2200fbdcec87a6d30ebdfc33c5b9adedab342c6fa29682ba2ce272f29507dc6b7e",
-            "sha1": "be5c53a70ea70f8f6ea1a861d68b99a15a2de8ae"
-          },
-          "required_dependencies": [],
-          "size": 52914,
-          "date_published": "2025-03-28T21:05:30.905363Z"
         }
       ]
     },
@@ -17059,48 +16648,6 @@
       ]
     },
     {
-      "pakku_id": "0Ei0T6KUxubnGXAb",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "ironsable-x-winds-spellbooks"
-      },
-      "name": {
-        "modrinth": "IronSable X Wind's Spellbooks (Create Aeronautics)"
-      },
-      "id": {
-        "modrinth": "G2UprrXK"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "ironsable-wind-1.0.0.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/G2UprrXK/versions/hygv0Cx2/ironsable-wind-1.0.0.jar",
-          "id": "hygv0Cx2",
-          "parent_id": "G2UprrXK",
-          "hashes": {
-            "sha512": "007627a738974ce3768c9709f22c4773241ef5eb45d029f447d9c6f5aa2f3d59c76ef74731267bea21afaffcc40d30a9e75e2321345d4ceec3ad436ece284f64",
-            "sha1": "c09c73a83deaf6439f2d33652898eb610dbfa4f3"
-          },
-          "required_dependencies": [
-            "s4OWxYQQ",
-            "oWaK0Q19",
-            "WB9oQ4EQ",
-            "nTApwmMc"
-          ],
-          "size": 24366,
-          "date_published": "2026-08-07T23:07:18.562153Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "gLEQXU8tqJaVubkH",
       "type": "MOD",
       "side": "BOTH",
@@ -17137,45 +16684,6 @@
           ],
           "size": 274437,
           "date_published": "2026-12-07T20:41:33.040263Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "sjF2qll25VU5lv8D",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "winds-spellbooks"
-      },
-      "name": {
-        "modrinth": "Wind's Spellbooks : Iron's Spells 'n Spellbooks Addon"
-      },
-      "id": {
-        "modrinth": "nTApwmMc"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "wind_spellbooks-1.0.1.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1",
-            "1.21.2"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/nTApwmMc/versions/hOrukM8m/wind_spellbooks-1.0.1.jar",
-          "id": "hOrukM8m",
-          "parent_id": "nTApwmMc",
-          "hashes": {
-            "sha512": "745111739ad0e64cdfbeaa7ad1e3d9a39c85aea69d31e10137673e3dbfb9bce861fbbcd819b9b8c8d6b111ba4ab6d55302967c2b081755a211239823d926feef",
-            "sha1": "84fec13f30dc9646625ecc7f009c6592fc65d21b"
-          },
-          "required_dependencies": [],
-          "size": 443474,
-          "date_published": "2026-04-20T13:06:56.378133Z"
         }
       ]
     },
@@ -18253,47 +17761,6 @@
       ]
     },
     {
-      "pakku_id": "6BxqEI30eEr7kQIZ",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "nemos-inventory-sorting"
-      },
-      "name": {
-        "modrinth": "Nemo's Inventory Sorting"
-      },
-      "id": {
-        "modrinth": "JHgf35QL"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "nemos-inventory-sorting-NeoForge-1.21.1-1.8.2.1.jar",
-          "mc_versions": [
-            "1.21.1",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/JHgf35QL/versions/Foc0173y/nemos-inventory-sorting-NeoForge-1.21.1-1.8.2.1.jar",
-          "id": "Foc0173y",
-          "parent_id": "JHgf35QL",
-          "hashes": {
-            "sha512": "8e9318f92c82adc19ba6897e327fb17c60473d161c9d40cd70a672e928964d526bb9f39dd8e043d34a16c03f76a68a43df39ab579609dc0efeee8597307a06bd",
-            "sha1": "7da5cfba7dc968ee0587b375328acb124f655776"
-          },
-          "required_dependencies": [],
-          "size": 81559,
-          "date_published": "2025-05-02T14:15:22.567258Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "owNjfXv2NZYIZJb4",
       "type": "MOD",
       "side": "BOTH",
@@ -18417,44 +17884,6 @@
           ],
           "size": 1016691,
           "date_published": "2025-03-09T00:20:41.066789Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "wmeMb1soRmQSUGNl",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "put-a-plug-in-it"
-      },
-      "name": {
-        "modrinth": "Put A Plug In it! (PAPI)"
-      },
-      "id": {
-        "modrinth": "xedaBnSm"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "papi-neoforge-1.21.1-1.4.0.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/xedaBnSm/versions/catqAAae/papi-neoforge-1.21.1-1.4.0.jar",
-          "id": "catqAAae",
-          "parent_id": "xedaBnSm",
-          "hashes": {
-            "sha512": "9e0e37131b11681c450a8f3875ed0151333bf2d3d3c3fea9fa2820020cac97cdb80ddee9b80129a74d0e0dce2dc58749bb245289eaeb04d8e92074e84cfeb0a3",
-            "sha1": "99013a2fb7ac68237bb949cd16282cf8d039c193"
-          },
-          "required_dependencies": [],
-          "size": 193560,
-          "date_published": "2026-12-14T19:06:29.879554Z"
         }
       ]
     },
