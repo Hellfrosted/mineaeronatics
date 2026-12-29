@@ -63,6 +63,18 @@ SCHEMAS = {
         "status",
         "detail",
     ),
+    "research/platform-links.csv": (
+        "row",
+        "name",
+        "pack_source",
+        "pack_ref",
+        "modrinth_id",
+        "modrinth_url",
+        "curseforge_id",
+        "curseforge_url",
+        "listing",
+        "evidence",
+    ),
     "research/power-generation.csv": (
         "method",
         "mod",
