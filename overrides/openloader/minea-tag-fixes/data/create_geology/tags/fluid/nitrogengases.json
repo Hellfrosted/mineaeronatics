@@ -1,7 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "create_geology:nitrogendioxide",
-    "create_geology:nitrogenoxide"
-  ]
-}

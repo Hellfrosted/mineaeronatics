@@ -160,22 +160,25 @@ Per-artifact sources, hashes, license labels and modifications are recorded in
 [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). Open before publication:
 
 * **Copied/adapted mod data** under `overrides/openloader/minea-recipe-fixes/` (including
-  Spelunkery copies, Create: Connected loot tables, Dawn of Time recipe templates, IDAS tables)
-  and `minea-geology-fixes/`: a source mod's platform listing does not clear restrictive,
-  unspecified or custom terms; exact permission or source review is needed. W-74 cleanup added
-  the missing MIT/LGPL/CC notice and attribution files (Garnished, CreateTreadmill, Aero Cables,
-  Big Tires, Just Enough Breeding, Create: Engineering, Aeromancy Additions,
-  MoreTraffic LGPL-2.1, Curios, Nomadic Tents, Cosmonautics/GPL, Create, Dawn of Time, Spelunkery,
-  Blooming Biosphere, Jaden's Nether Expansion, Theurgy, Quark, Sound of Steam) listed in
+  Dawn of Time recipe templates, IDAS tables) and `minea-geology-fixes/`: a source mod's platform
+  listing does not clear restrictive, unspecified or custom terms; exact permission or source
+  review is needed. On 2026-12-28 the owner removed Nomadic Tents and Spelunkery with their copied
+  overrides and deleted the Create: Connected loot-table copies; local KubeJS tag deltas now carry
+  the former tag workarounds. W-74 cleanup added the missing MIT/LGPL/CC notice and attribution
+  files (Garnished, CreateTreadmill, Aero Cables, Big Tires, Just Enough Breeding,
+  Create: Engineering, Aeromancy Additions, MoreTraffic LGPL-2.1, Curios, Cosmonautics/GPL, Create,
+  Dawn of Time, Blooming Biosphere, Jaden's Nether Expansion, Theurgy, Quark) listed in
   [licenses/OVERRIDE-NOTICES.md](../licenses/OVERRIDE-NOTICES.md). Restrictive/unspecified copied
   namespaces stay private-only until permissions/terms are settled (owner decision 2026-12-21,
   no P0 removals).
 * **Create: Connected** code and generated config are AGPL-3.0 (or-later label recorded); the
-  owner accepted AGPL scope on 2026-12-21. The 16 adapted loot tables stay with the AGPL notice
-  and corresponding-source offer in
-  [licenses/Create-Connected-SOURCE-OFFER.md](../licenses/Create-Connected-SOURCE-OFFER.md); the
-  config override was minimized to its 13 local non-default feature switches with no upstream
-  comments.
+  owner accepted AGPL scope on 2026-12-21. The config override was minimized to its 13 local
+  non-default feature switches with no upstream comments; the former 16 adapted loot tables and
+  `Create-Connected-SOURCE-OFFER.md` were removed on 2026-12-28 after Dye Depot 2.1.3 was added.
+* **Dye Depot 2.1.3** (Modrinth `dl88rsIq`) is a normal unmodified Modrinth reference added
+  2026-12-28; Modrinth labels ARR, `mods.toml` says CC0-1.0 while the embedded
+  `LICENSE_Dye Depot` states ARR © 2024 Ninni; treated as All Rights Reserved. Dye Depot's `DyeColor` enum extension is incompatible with `aeronautics-dyeable-components`
+  1.0.4 on the client (open upstream issue #5); that addon was removed 2026-12-28.
 * **ServerCore** config comments come from an MIT binary; preserve the MIT notice and confirm
   binary-to-source mapping. W-74 minimised the
   ARR/custom/AGPL generated configs (`aeronautics_military_structures`, `createnuclear`,

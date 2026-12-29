@@ -58,10 +58,6 @@
         "path": "^recipe/motorcycle_wheel_mount\\.json$"
       },
       {
-        "namespace": "bountifulfares",
-        "path": "^recipe/rice_from_rice_panicle_milling\\.json$"
-      },
-      {
         "namespace": "cbc_at",
         "path": "^recipe/cutting/rocket_pod_breech_cast_mould\\.json$"
       },
@@ -88,10 +84,6 @@
       {
         "namespace": "cmpackagecouriers",
         "path": "^recipe/deploying/jar_plane\\.json$"
-      },
-      {
-        "namespace": "create",
-        "path": "^tags/block/wrench_pickup\\.json$"
       },
       {
         "namespace": "create_compressed",
@@ -164,74 +156,6 @@
       {
         "namespace": "createtreadmill",
         "path": "^recipe/maid_motor\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/cherry_cream_soda\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/escargot\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/passion_aloe_nectar\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/pickerelweed_juice\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/pike_with_beetroot\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/abnormals_delight/cooking/slabdish\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/autumnity/cooking/foul_soup\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/culturaldelights/cooking/eggplant_parmesan_block\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/culturaldelights/cooking/poached_eggplants\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/liveroot_beer\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/drinks/trollber_chutney\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/meals/aurora_ice_cream\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/dungeonsdelight/integration/twilightforest/cooking/misc/meef_wellington\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/farmersdelight/corn_chowder\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/farmersdelight/melon_lime_glazed_chicken\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/neapolitan/cooking/adzuki_curry\\.json$"
-      },
-      {
-        "namespace": "delightfulcreators",
-        "path": "^recipe/cooking_fallback/neapolitan/cooking/adzuki_stew\\.json$"
       },
       {
         "namespace": "dndecor",
@@ -380,10 +304,6 @@
       {
         "namespace": "minecraft",
         "path": "^advancement/wander_add_map\\.json$"
-      },
-      {
-        "namespace": "minecraft",
-        "path": "^recipe/dough\\.json$"
       },
       {
         "namespace": "moretraffic",

@@ -3,123 +3,11 @@
   "version": "0.1.0",
   "export_server_side_projects_to_client": false,
   "projects": {
-    "aeroengine": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "asyncparticles": {
+    "3dskinlayers": {
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "badoptimizations": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "better-advancements": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "bettergrassify": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "better-third-person": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "clumps": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "controlling": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "craftpresence": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "create-dragons-plus": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "item-descriptions": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "numismatics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "farmers-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "iceberg": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "immediatelyfast": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "ixeris": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "jade": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "legendary-tooltips": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "mouse-tweaks": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "moremousetweaks": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "reckless-trial-spawners": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "shatterbyte-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "open-loader": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "patchouli": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "prism-lib": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "resourcify": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "searchables": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "unilib": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "veil-bonk": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "vs-hose-connectors": {
+    "abnormals-delight": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -127,255 +15,35 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "aces-spell-utils": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "achievements-optimizer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "adaptive-performance-tweaks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "advancedperipherals": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "aero_cam_sync": {
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "create-aeronautics-compatability": {
+    "aeroclaims": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "aether": {
+    "aeroengine": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "another-furniture": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "appleskin": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "architectury-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "artifacts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "asynclogger": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "balm": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "better-modlist": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "bookshelf-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bountiful": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "c2me-neoforge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "caelus": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "carry-on": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cc-tweaked": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "charm-of-undying": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "chunksmith": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "citadel": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cleancut": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "cloth-config": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "comforts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "crafting-tweaks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-enchantment-industry": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-geology": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "tfmg-community-edition": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-automated-logistics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-throwable-rope-connector": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-avionics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-connected": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-cyber-goggles": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "create-pattern-schematics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-deep-seas": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-tilting-controls": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-walking-steel": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-smart-bounds": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "create-train-lights": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "curios": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "deep-aether": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "do-a-barrel-roll": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "elytra-slot": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-ores": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emiffect": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "emi-recipe-sharing": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "enchantment-descriptions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "entityculling": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "etched": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "exposure": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ferrite-core": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "flerovium": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "forgified-fabric-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "geckolib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "gnetum": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "guard-villagers": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "diegesis-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "handson-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "immersive-optimization": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "inventory-essentials": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irons-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irons-spells-n-spellbooks": {
+    "aeromancy-additions": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -383,411 +51,7 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "kambrik": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "kotlin-for-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "krypton-fnp": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lithium": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lithostitched": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "modernfix": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "moonlight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "notenoughrecipebook": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "observable": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "owo-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-sound-of-steam": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "playeranimator": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "polymorph": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "prickle": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "puzzles-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "resourceful-config": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "resourceful-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sable": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sable-floaters": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "servercore": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "3dskinlayers": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "sodium": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "sophisticated-backpacks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sophisticated-core": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sophisticated-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "spark": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "structure-layout-optimizer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeronautics-structures": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-deep-seas-lava-fix": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "supplementaries": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-towed": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "trashslot": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-x-curios-api-compat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "simulated-gauges": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "deployer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-discovery": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-offroad-addon-stickywheels": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-offroad-narrow-roads": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-burner-fuel": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "linear-bearing": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-structures": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeronautics-dyeable-components": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "big-tires": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-wings-plus": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-docking-connectors-plus": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-deco": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-design-n-decor": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-alloyed": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-vibrant-vaults": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "torchmaster": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "slice-and-dice": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-more-girder": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "trash-cans": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "borninchaos": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lmd": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "linear-bearings-fix": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "supermartijn642s-config-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "supermartijn642s-core-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "strut-your-stuff": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "almanac": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "loconautics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ssrd": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aether-basic-ores": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-bits-n-bobs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "azimuth-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bits-n-tracks-ce": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-ccbr": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sable_beyond": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "aeronautics-military-structures": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "hots-aerostuff": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-blueprinted": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-schematic-preview": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "kubejs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "rhino": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-coasters-simulated": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "coasters-engineered": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeroclaims": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-big-cannons": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "rpl": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-rolling-tones": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "snassets-library-general": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeronautics-wind-sound": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-radars": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-cosmonatics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cgs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ntgl": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-the-air-war": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aero-cables": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeronautics-propeller-blur": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-hostile-skies": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "schematicians-goggles": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-covers": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cable-facades": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-climbable-rope": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "crafting-station-jei-edition-updated": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-create-schematics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aether-emissivity": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-assembly-animations": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-manned-cannons-an-ambush-addon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ambush": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "parcoolxsable": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "parcool": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -795,127 +59,27 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-big-cannons-going-ballistic": {
+    "aeronautics-propeller-blur": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "dragonlib": {
+    "aeronautics-structures": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-steam-n-rails-1.21.1": {
+    "aeronautics-wind-sound": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-big-cannons-advanced-technologies": {
+    "aether": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "connected-glass": {
+    "aether-basic-ores": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "fusion-connected-textures": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "diagonal-fences": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "rolled-homongenous-forked": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-tweaked-controllers": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-armored-constructs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cooking-for-blockheads": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "delightful-creators": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "farmers-delight-extended": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-fantasizing-again": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "yacl": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "platform": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "geophilic-backport": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "vanillabackport": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "not-enough-trials": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "yungs-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-continuum-vanilla-backport-integration": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aces-spell-utils": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "azurelib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-tournament": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "extra-mod-integrations": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "vista_tv": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "jade-addons-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "chat-heads": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "crawl": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emojiful": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "reliable-emi": {
+    "aether-emissivity": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -923,15 +87,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "abnormals-delight": {
+    "almanac": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "blueprint": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "codxlib": {
+    "almostunified": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -939,7 +99,15 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "ambush": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "amendments": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "amplified-nether": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -947,11 +115,15 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "apotheosis": {
+    "another-furniture": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "placebo": {
+    "apollib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "apotheosis": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -967,27 +139,127 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "appleskin": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "apprentices-codex": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "architectury-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "armor-model-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "artifacts": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "asphodel-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "asynclogger": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "asyncparticles": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "attributefix": {
       "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "autochefs-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "azimuth-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "azurelib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "badoptimizations": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "balm": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bathymetry": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "better-advancements": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "better-archeology": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "better-biome-blend": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "better-combat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "better-modlist": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "better-stats": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "tcdcommons": {
+    "better-third-person": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "bettergrassify": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "beyond_storage_addon": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "hybrid-birds": {
+    "beyonddimensions": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "hybrid-api": {
+    "big-contraptions": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "big-tires": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "biolith": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bits-n-tracks-ce": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "blocks-bogies": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "blueprint": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -995,11 +267,163 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "bookshelf-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "borninchaos": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bosses-of-mass-destruction-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bountiful": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bountiful-fares": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "brewin-and-chewin": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "bundle-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "c2me-neoforge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cable-facades": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "caelus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "carry-on": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cc-graphics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cc-hud-glasses": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cc-terminals": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cc-tweaked": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cc-tweaked-unicode-support": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cerbons-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cgs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "chalk-chars": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "chalk-mod": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "charm-of-undying": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "chat-heads": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "chefs-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "cherished-worlds": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "chunksmith": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "citadel": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cleancut": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "clientsort": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "cloth-config": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "clumps": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "coasters-engineered": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "codxlib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "collective": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "colorwheel": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "combat-roll": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "comforts": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "complementary-reimagined": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "connected-glass": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "controlling": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "cooking-for-blockheads": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1015,11 +439,359 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "crafting-station-jei-edition-updated": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "crafting-tweaks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "craftpresence": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "crash-assistant": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "dynamic-village": {
+    "crate-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "crawl": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aero-cables": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-automated-logistics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-burner-fuel": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-climbable-rope": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-compatability": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-covers": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-discovery": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-encased-fluid-pipes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-offroad-addon-stickywheels": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-structures": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-throwable-rope-connector": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-tournament": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-aeronautics-x-curios-api-compat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-alloyed": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-armored-constructs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-assembly-animations": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-avionics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-big-cannons": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-big-cannons-advanced-technologies": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-big-cannons-going-ballistic": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-big-pharma": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-bits-n-bobs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-blueprinted": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-ccbr": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-coasters-simulated": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-compatible-storage": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-compressed": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-connected": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-continuum-vanilla-backport-integration": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-contraption-terminals": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-copper-zinc": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-cosmonatics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-cyber-goggles": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "create-deco": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-deep-seas": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-deep-seas-lava-fix": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-delete-and-repeat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-design-n-decor": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-docking-connectors-plus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-dragons-plus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-electro-energetics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-enchantment-industry": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-fantasizing-again": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-fast-schematic-cannon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-framed": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-garnished": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-geology": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-hostile-skies": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-let-the-adventure-begin": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-manned-cannons-an-ambush-addon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-metalwork": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-mixed-casing": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-more-girder": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-more-package-couriers": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-offroad-narrow-roads": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-pattern-schematics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-radars": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-rail-grinding": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-rolling-tones": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-schematic-preview": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-smart-bounds": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "create-sound-of-steam": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-steam-n-rails-1.21.1": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-storage-neo-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-the-air-war": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-tilting-controls": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-towed": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-train-lights": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-train-parts": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-tweaked-controllers": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-upsizing": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-vibrant-vaults": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-walking-steel": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-wings-plus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create-wizardry": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "create_oxidized": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "createengenieering": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "createnuclear": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "createschematicchecker": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "createtreadmill": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "creativecore": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1031,6 +803,14 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "curios": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dark-doppelganger": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "data-anchor": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1039,7 +819,47 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "deep-aether": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "delightful-creators": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "deployer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "diagonal-fences": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "diegesis-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "display-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "do-a-barrel-roll": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "double-doors": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dragon-scale": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dragonlib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dragonsteel-more-magic-series": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1047,7 +867,19 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "dungeons_delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "durability-tooltip": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dye-depot": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "dynamic-village": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1055,11 +887,75 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "easy-arcane-an-irons-spells-spellbooks-addon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "easy-mob-farm": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "easy-model-entities": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "easy-npc-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "easy-shulker-boxes": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "edivadlib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "elemental-metals-magical-metallurgy-series": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "elemental-wizards-rpg": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "elysium-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "elytra-slot": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emi": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emi-create-schematics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emi-ores": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emi-recipe-sharing": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emiffect": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "emojiful": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "emotecraft": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "enchantment-descriptions": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1075,8 +971,40 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "enhanced-celestials-2-shader-support": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "entity-model-features": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "entityculling": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "entitytexturefeatures": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "epic-fight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "equipment-compare": {
       "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "etcetera": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "etched": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "euphoria-patches": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "every-compat": {
@@ -1087,15 +1015,43 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "zfastnoise": {
+    "exposure": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "fastsuite": {
+    "exposure-polaroid": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "fastworkbench": {
+    "extra-mod-integrations": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "extrastorage": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "fa-player-extension": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "farmers-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "farmers-delight-extended": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "farmers-pizzeria": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "fast-item-frames": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "fast-paintings": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1107,7 +1063,47 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "valhelsia-core": {
+    "fastsuite": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "fastworkbench": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "featurify": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "ferrite-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "field-guide": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "first-person-model": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "flerovium": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "flib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "forcemaster-rpg-class": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "forge-config-api-port": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "forgified-fabric-api": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1115,8 +1111,12 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "friends-and-foes-forge": {
-      "side": "BOTH",
+    "fresh-animations": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "fresh-animations-extensions": {
+      "side": "CLIENT",
       "update_strategy": "NONE"
     },
     "friends-and-foes-beekeeper-hut-forge": {
@@ -1124,6 +1124,14 @@
       "update_strategy": "NONE"
     },
     "friends-and-foes-flowery-mooblooms-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "friends-and-foes-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "fusion-connected-textures": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1139,7 +1147,79 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "gears-n-kinetics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "geckolib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "geophilic-backport": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "glow-sticks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "gnetum": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "gputape": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "guard-villagers": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "handson-delight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "highlight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "horseman": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "hots-aerostuff": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "hybrid-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "hybrid-birds": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "iceberg": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "idas": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "immediatelyfast": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "immersive-armors": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "immersive-optimization": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "immersive-overlays": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1152,18 +1232,6 @@
       "update_strategy": "NONE"
     },
     "integrated-dungeons-arise": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "biolith": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lootr": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "idas": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1183,7 +1251,47 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "inventory-essentials": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "iris": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "irisbonk": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "iron-ender-chests": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irons-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irons-spellbooks-arcane-essence-blocks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irons-spells-n-spellbooks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irons-spells-n-spellbooks-restricitons": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "irons-spells-n-spellbooks-unstable-magic": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "ironsable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "iss-food-spelling": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1191,11 +1299,23 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "jadens-nether-expansion": {
+    "item-descriptions": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "ixeris": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "jade": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "lodestonelib": {
+    "jade-addons-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "jadens-nether-expansion": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1203,7 +1323,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "justenoughbreeding": {
+    "jaopca": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "jinxedlib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1223,7 +1347,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "konkrete": {
+    "justenoughbreeding": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "kambrik": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1231,7 +1359,123 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "konkrete": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "kotlin-for-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "krypton-fnp": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "kubejs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "l_enders-cataclysm": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "labels": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "leaves-be-gone": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "legendary-tooltips": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "lets-do-camping": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lets-do-farm-charm": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lets-do-foundation": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lets-do-herbalbrews": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "libipn": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "linear-bearing": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "linear-bearings-fix": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lionfish-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lithium": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lithosphere": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lithostitched": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "littletiles": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lmd": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "lmft": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "loconautics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lodestonelib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "lootr": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "macaws-bridges": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "macaws-fences-and-walls": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "macaws-roofs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "macaws-windows": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "mafglib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1243,11 +1487,75 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "mixin-helper": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "mmmmmmmmmmmm": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
     "modelfix": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "modernfix": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "modonomicon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "mods-optimizer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "monolib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "moonlight": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "more-bows-and-arrows": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "more-craftings-of-runes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "more-rpg-library": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "more-runes-more-magic-series": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "moremousetweaks": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "moretraffic": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "mossylib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "mouse-tweaks": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "mowzies-mobs": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "mythic-upgrades": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1259,7 +1567,83 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "nexuslib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "not-enough-trials": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "notenoughrecipebook": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "nowheel": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "ntgl": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "nullscape": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "numismatics": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "obe": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "observable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "online-emotes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "open-loader": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "open-parties-and-claims": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "or-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "owo-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "packet-fixer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "parcool": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "parcoolxsable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "patchouli": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "paxi": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "pehkui": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1267,7 +1651,55 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "placebo": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "platform": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "playeranimator": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "polymorph": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "prickle": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "prism-lib": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "put-a-plug-in-it": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "puzzles-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "quark": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "random-optimization": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "ranged-weapon-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "reckless-trial-spawners": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "redirected": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1275,7 +1707,15 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "apollib": {
+    "refined-cooking": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "refined-storage": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "reliable-emi": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1283,11 +1723,143 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "reliquified-artifacts": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "repurposed-structures-forge": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "resourceful-config": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "resourceful-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "resourcify": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "rhino": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "ribbits": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "rightclickharvest": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "rolled-homongenous-forked": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "rpl": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "runes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "runiclib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sable-floaters": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sable_beyond": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sablecompat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "saturn": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "schematicians-goggles": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "scholar": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "searchables": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "servercore": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "shatterbyte-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "simple-datapacks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "simple-storage-network": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "simple-voice-chat": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "simulated-gauges": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "slice-and-dice": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "snassets-library-general": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sodium": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "sooty-chimneys": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sophisticated-backpacks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sophisticated-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sophisticated-jei-index": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sophisticated-sorter": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "sophisticated-storage": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1296,6 +1868,38 @@
       "update_strategy": "NONE"
     },
     "sophisticated-storage-in-motion": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "spark": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "spell-engine": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "spell-power": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "spells-gone-wrong": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "ssrd": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "stackable127": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "stacked-blocks": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "storage-delight": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1311,7 +1915,75 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "tree-giant": {
+    "structure-layout-optimizer": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "structure-pool-api": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "structurify": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "strut-your-stuff": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "supermartijn642s-config-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "supermartijn642s-core-lib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "supplementaries": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "tabtps": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "tcdcommons": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "terrablender": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "tfmg-community-edition": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "thaumon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "the-ancient-trinkets-index": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "the-graveyard-fabric": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "the-magic-mirror": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "the-roads-more-travelled": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "theurgy": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "thief": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1319,11 +1991,83 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "toadlib": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "toast-control": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "toms-storage": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "torchmaster": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "towns-and-towers": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "trafficcraft": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "trash-cans": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "trashslot": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "travelers-titles": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "tree-giant": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "txnilib": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "unilib": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "valhelsia-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "valiant-irons-spells-n-spellbooks-addon": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "vanillabackport": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "veil-bonk": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
+    "villagerstradingplus": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "villages-and-pillages": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "vista_tv": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "vs-hose-connectors": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1335,7 +2079,15 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "wicked-hands": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "wits": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "wizards": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1347,23 +2099,11 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "zeta": {
+    "yacl": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "reliquified-artifacts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "paxi": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ribbits": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "travelers-titles": {
+    "yungs-api": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1411,10 +2151,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "terrablender": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "yungs-extras": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1423,756 +2159,16 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "repurposed-structures-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "achievements-optimizer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "adaptive-performance-tweaks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aeromancy-additions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "amplified-nether": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "apprentices-codex": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "autochefs-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "better-combat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "beyond_storage_addon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "beyonddimensions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "big-contraptions": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "blocks-bogies": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bosses-of-mass-destruction-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cerbons-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bountiful-fares": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "nexuslib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "brewin-and-chewin": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "bundle-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "chefs-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "clientsort": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "combat-roll": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "crate-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-aeronautics-encased-fluid-pipes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-big-pharma": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-compatible-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-compressed": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-contraption-terminals": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "toms-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-copper-zinc": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-fast-schematic-cannon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-framed": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-garnished": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-let-the-adventure-begin": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-rail-grinding": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-storage-neo-forge": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-train-parts": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-wizardry": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create_oxidized": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "createschematicchecker": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "dark-doppelganger": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "dungeons_delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "runiclib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "easy-arcane-an-irons-spells-spellbooks-addon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "elemental-metals-magical-metallurgy-series": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "elemental-wizards-rpg": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "armor-model-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "more-rpg-library": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "wizards": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "spell-engine": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "spell-power": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "structure-pool-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "runes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emotecraft": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "epic-fight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "etcetera": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "extrastorage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "refined-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "edivadlib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "farmers-pizzeria": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "fast-item-frames": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "fast-paintings": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "forcemaster-rpg-class": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "forge-config-api-port": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "immersive-armors": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "mossylib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irons-spellbooks-arcane-essence-blocks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irons-spells-n-spellbooks-restricitons": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irons-spells-n-spellbooks-unstable-magic": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ironsable": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "iss-food-spelling": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "l_enders-cataclysm": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lionfish-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "leaves-be-gone": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lets-do-foundation": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lets-do-camping": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lets-do-farm-charm": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lets-do-herbalbrews": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "libipn": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "littletiles": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "creativecore": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "macaws-bridges": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "macaws-fences-and-walls": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "macaws-roofs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "macaws-windows": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "mafglib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "modonomicon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "mods-optimizer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "more-bows-and-arrows": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "monolib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "more-craftings-of-runes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "more-runes-more-magic-series": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "dragonsteel-more-magic-series": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "dragon-scale": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "moretraffic": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "trafficcraft": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "mowzies-mobs": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "mythic-upgrades": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "nullscape": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "obe": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "online-emotes": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "put-a-plug-in-it": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "random-optimization": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "redirected": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "txnilib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "refined-cooking": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sablecompat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "saturn": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "simple-storage-network": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "flib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "simple-voice-chat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sophisticated-jei-index": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sophisticated-sorter": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "spells-gone-wrong": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "jinxedlib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "spelunkery": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "stacked-blocks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "storage-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "structurify": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "tabtps": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "thaumon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "the-ancient-trinkets-index": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "or-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "ranged-weapon-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "the-graveyard-fabric": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "villagerstradingplus": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "the-magic-mirror": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "the-roads-more-travelled": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "theurgy": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "almostunified": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "valiant-irons-spells-n-spellbooks-addon": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "labels": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "zerocore": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "create-metalwork": {
+    "zeta": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "createengenieering": {
+    "zfastnoise": {
       "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "stackable127": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "display-delight": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "field-guide": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "immersive-overlays": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "asphodel-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "jaopca": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "featurify": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "villages-and-pillages": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-electro-energetics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-more-package-couriers": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "gears-n-kinetics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-mixed-casing": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-upsizing": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "pehkui": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "create-delete-and-repeat": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "createtreadmill": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "createnuclear": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cc-graphics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cc-tweaked-unicode-support": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "advancedperipherals": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cc-hud-glasses": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "cc-terminals": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "easy-mob-farm": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "glow-sticks": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "wicked-hands": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "easy-npc-core": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "easy-model-entities": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "first-person-model": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "bathymetry": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "entitytexturefeatures": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "entity-model-features": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "fresh-animations": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "fresh-animations-extensions": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "fa-player-extension": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "mixin-helper": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "packet-fixer": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "gputape": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "toadlib": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "chalk-chars": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "chalk-mod": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "exposure-polaroid": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "horseman": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "scholar": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "sooty-chimneys": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "thief": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "lithosphere": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "better-biome-blend": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "iris": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "colorwheel": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "complementary-reimagined": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "euphoria-patches": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "enhanced-celestials-2-shader-support": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "irisbonk": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
-    "nowheel": {
-      "side": "CLIENT",
       "update_strategy": "NONE"
     }
   }

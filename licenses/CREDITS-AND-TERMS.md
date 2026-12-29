@@ -125,20 +125,25 @@ text ships in this directory:
   `Hellfrosted/tmrv-0.9.4-mirror` tag `tmrv-0.9.4` together with the OSL-3.0
   source archive (`release/0.9.4` = `9b5610c9…`), licence text and written
   source offer/component notices; see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
-- **Create: Connected 1.3.4** by hlysine: AGPL-3.0; the 16 adapted loot tables
-  and minimized config ship with the AGPL notice and corresponding-source offer
-  in [Create-Connected-SOURCE-OFFER.md](Create-Connected-SOURCE-OFFER.md) and
-  [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt).
+- **Create: Connected 1.3.4** by hlysine: AGPL-3.0; the minimized feature
+  config override ships with the AGPL notice and license text in
+  [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt). The former
+  16 adapted dye-depot catalyst loot tables and their source offer were
+  removed on 2026-12-28 after Dye Depot 2.1.3 was added.
 - **Create: Sound of Steam 0.9.2.2** by FinchyMcFinch and Deanosaur75:
-  upstream license [SoundOfSteam-LICENSE.txt](SoundOfSteam-LICENSE.txt) has
-  code MIT and assets All Rights Reserved (Copyright The Sound of Steam
-  Development Team). The copied particle-texture alias is an assets-directory
-  file and remains private-only pending permission/removal.
+  referenced unmodified. The former particle-texture alias pack was deleted on
+  2026-12-28; no copied assets remain.
 - **Sable 2.0.6** by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee, Kyan,
   Cake, Rhyguy1): PolyForm Shield License 1.0.0
   ([Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt));
   referenced unmodified; the generated Sable config overrides were reduced to
-  empty files and the adapted tag remains private-only pending review.
+  empty files and the `sable:bouncy` additions ship as a KubeJS tag delta
+  (private-only pending review).
+- **Dye Depot 2.1.3** by Yapetto, Ninni and possible_triangle (Modrinth
+  `dl88rsIq`): Modrinth labels the project `LicenseRef-All-Rights-Reserved`;
+  `META-INF/neoforge.mods.toml` says `CC0-1.0` while the embedded
+  `LICENSE_Dye Depot` states `The ARR License (ARR) Copyright (c) 2024 Ninni`;
+  treated as All Rights Reserved, referenced unmodified (not rehosted).
 - **The Aether 1.5.10** (assets ARR, code LGPL-3.0), **Sodium**,
   **Lithosphere 1.9** (All Rights Reserved), **Iron's Lib** /
   **Iron's Spells 'n Spellbooks** (ARR), **Create: Tournament** (ARR),
@@ -196,11 +201,6 @@ text ships in this directory:
 Full provenance, hashes and modifications are in
 [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md). Required credits:
 
-- **Spelunkery 0.4.5** (LGPL-3.0-only; authors Ordana, Keybounce, eldabys):
-  111 byte-identical override-source copies; [LGPL-3.0.txt](LGPL-3.0.txt).
-- **Nomadic Tents 21.1.0** (GPL-3.0-or-later; Copyright (C) 2025 Skyler James;
-  authors skyjay1, Chanicle, KiriCattus): 137 copied files;
-  [NomadicTents-NOTICE.txt](NomadicTents-NOTICE.txt), [GPL-3.0.txt](GPL-3.0.txt).
 - **Create: Cosmonautics 26.12.310** (`rocketnautics`; GPL-3.0-or-later;
   authors webyep-art, M_W_K): one copied recipe file; [GPL-3.0.txt](GPL-3.0.txt).
 - **MoreTraffic 0.2.7-beta** (JAR and repository LGPL-2.1; author Tomi65107;
@@ -210,7 +210,7 @@ Full provenance, hashes and modifications are in
   slot/tag file; [Curios-LICENSE.txt](Curios-LICENSE.txt),
   [LGPL-3.0.txt](LGPL-3.0.txt).
 - **Create 6.0.10** (code MIT, Copyright The Create Team / The Creators of
-  Create; assets ARR): 23 unchanged geology recipes and 1 tag override;
+  Create; assets ARR): 23 unchanged geology recipes;
   recipe notice embedded at `overrides/openloader/minea-geology-fixes/CREATE-RECIPE-NOTICE.txt`,
   [Create-LICENSE.md](Create-LICENSE.md).
 - **Dawn of Time 1.6.8** (MIT, Copyright (c) 2023 Pierre C): 8 adapted recipe
@@ -263,11 +263,11 @@ Full provenance, hashes and modifications are in
 > GoldskinMC (Create: Lightworks Required Notice, Copyright (c) 2026
 > GoldskinMC); the Create Team / Creators of Create and Simulated Project
 > (code MIT, assets All Rights Reserved); Multyfora and contributors (Joy of
-> Creation, GPL-3.0-or-later); hlysine (Create: Connected, AGPL-3.0 with notice
-> and source offer); the Spelunkery, Nomadic Tents, Create: Cosmonautics,
-> MoreTraffic, Curios, Create, Dawn of Time, Garnished, CreateTreadmill, Aero
-> Cables, Big Tires, Just Enough Breeding, Create: Engineering and
-> Aeromancy Additions authors for copied recipe data under
+> Creation, GPL-3.0-or-later); hlysine (Create: Connected, AGPL-3.0 notice);
+> the Create: Cosmonautics, MoreTraffic, Curios, Create, Dawn of Time,
+> Garnished, CreateTreadmill, Aero Cables, Big Tires, Just Enough Breeding,
+> Create: Engineering and Aeromancy Additions authors for copied recipe data
+> under
 > their respective GPL/LGPL/MIT/CC licenses; and the embedded-JAR authors
 > mineaero-core (LGPL-3.0-or-later), Space Walker / Alternate Current (MIT),
 > Hendrix-Shen and Plusls / MagicLib (LGPL-3.0 repack with corresponding-source

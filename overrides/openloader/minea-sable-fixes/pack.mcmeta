@@ -7,10 +7,6 @@
     "block": [
       {
         "namespace": "sable",
-        "path": "^tags/block/bouncy\\.json$"
-      },
-      {
-        "namespace": "sable",
         "path": "^physics_block_properties/float\\.json$"
       }
     ]

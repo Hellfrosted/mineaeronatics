@@ -159,7 +159,7 @@ World Generation,,Regions Unexplored,regions unexplored,Tkikq67H,modrinth,M9SMxd
 World Generation,,Repurposed Structures - Neoforge/Forge,repurposed-structures-forge,QDNS5oAT,modrinth,8duZuWci,BOTH,yes,in-pack,row 490; receipt in candidate-trials.md
 World Generation,,Ribbits,ribbits,8YcE8y4T,modrinth,XrUKaWrw,BOTH,yes,in-pack,row 472; receipt in candidate-trials.md
 World Generation,,SparseStructures,sparsestructures,,,MoJZpi20,SERVER,no,removed,user directive 2026-12-28: overlap trim (Structurify covers >=75% of its features; code audit)
-World Generation,,Spelunkery,spelunkery,krskFMfA,modrinth,A9ac6DN7,BOTH,yes,in-pack,row 625; receipt in candidate-trials.md
+World Generation,,Spelunkery,spelunkery,krskFMfA,modrinth,A9ac6DN7,BOTH,no,removed,user directive 2026-12-28: remove mod (Spelunkery override copies unnecessary; LGPL copies removed)
 World Generation,,Streams Reflowing,streams-reflowing,oLS8HdJ1,modrinth,9Phpmmh2,BOTH,yes,in-pack,row 431; receipt in candidate-trials.md
 World Generation,,Structory,structory,aKCwCJlY,modrinth,TUbwu7eG,BOTH,yes,in-pack,row 432; receipt in candidate-trials.md
 World Generation,,Structure Essentials mod,structure essentials mod,832882,curseforge,CF 9278578,SERVER,no,trial-passed,row 433; receipt in candidate-trials.md
@@ -383,7 +383,7 @@ Content,,More Wizards [More Magic Series],more-wizards-more-magic-series,oJkZIwJ
 Content,,Mouse Tweaks,mouse-tweaks,,,9I21YYxf,CLIENT,yes,in-pack,row 386
 Content,,Mowzie's Mobs,mowzies-mobs,BFbX9xcm,modrinth,xgAXTl17,BOTH,yes,in-pack,row 594; receipt in candidate-trials.md
 Content,,Nature's Delight,nature's delight,18s8zHvJ,modrinth,hX9wpgmO,BOTH,no,removed,dependent of Nature's Spirit removal (hard-requires it)
-Content,,Nomadic Tents,nomadic tents,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,row 391; receipt in candidate-trials.md
+Content,,Nomadic Tents,nomadic tents,,github,GH mirror pins-2026-12-21,BOTH,no,removed,user directive 2026-12-28: remove mod (broken advancement requirements workaround removed)
 Content,,Not Enough Recipe Book,notenoughrecipebook,,,9sYOAhCu,BOTH,yes,in-pack,row 392
 Content,,observable,observable,,,f8lSH3bs,BOTH,yes,in-pack,row 158
 Content,,observerlib-1.10.3.jar,observerlib,,github,GH mirror pins-2026-12-21,BOTH,yes,in-pack,external pin (export-pins.json)
@@ -635,7 +635,7 @@ Cosmetics & Visuals,Create,Modern Train Parts,create-modern-train-parts,YlOA6mdQ
 Cosmetics & Visuals,Create,Steam 'n' Rails Neoforge,create-steam-n-rails-1.21.1,L3Jv0QZI,modrinth,czVeSmZo,BOTH,yes,in-pack,row 182; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Propeller Blur,aeronautics-propeller-blur,uKFK3MBp,modrinth,27nROiTP,BOTH,yes,in-pack,row 64; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Aeronautics Wind Sound,aeronautics-wind-sound,XU9MYvTx,modrinth,9p7pjRKb,BOTH,yes,in-pack,row 45; receipt in candidate-trials.md
-Cosmetics & Visuals,Create Aeronautics,Create Aeronautics: Dyeable Components,aeronautics-dyeable-components,LBYQlFkX,modrinth,kOW3VwPl,BOTH,yes,in-pack,row 86; receipt in candidate-trials.md
+Cosmetics & Visuals,Create Aeronautics,Create Aeronautics: Dyeable Components,aeronautics-dyeable-components,LBYQlFkX,modrinth,kOW3VwPl,BOTH,no,removed,"owner directive 2026-12-28: removed after adding Dye Depot 2.1.3 (client NPE in DyeableComponentsClient.onInit from Dye Depot DyeColor enum extension; upstream issue #5 open, 1.0.4 latest)"
 Cosmetics & Visuals,Create Aeronautics,Create Aeronautics: Encased Fluid Pipes,create-aeronautics-encased-fluid-pipes,DdAlVT8M,modrinth,sTW1HNzB,BOTH,yes,in-pack,row 518; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Create: Assembly Animations,create-assembly-animations,6zLtAhej,modrinth,QVPVH42p,BOTH,yes,in-pack,row 95; receipt in candidate-trials.md
 Cosmetics & Visuals,Create Aeronautics,Create: Wings Plus,create-wings-plus,Nrxm0WXj,modrinth,NmJER9Ru,BOTH,yes,in-pack,row 92; receipt in candidate-trials.md
@@ -799,3 +799,4 @@ Compatibility & Patches,Create Aeronautics,Create Aeronautics x Curios API Compa
 Compatibility & Patches,Sable,create-aeronautics-compatability,create-aeronautics-compatability,,,j10zlI9h,BOTH,yes,in-pack,row 14
 Compatibility & Patches,Sable,Sable VMP Compatibility,sable-vmp-compatibility,RuZTms4v,modrinth,UD1oU2dl,BOTH,no,removed,user directive 2026-12-16: remove VMP + Sable VMP Compatibility
 Compatibility & Patches,Sable,Sable: Physics Compat,sablecompat,sZbcIrJb,modrinth,Ucq7afTi,BOTH,yes,in-pack,row 610; receipt in candidate-trials.md
+Content,,Dye Depot,dye-depot,dl88rsIq,modrinth,CLaWmYU6,BOTH,yes,in-pack,row 631; owner directive 2026-12-28: add mod (replaces deleted minea-connected catalyst loot tables)

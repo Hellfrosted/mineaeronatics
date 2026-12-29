@@ -5,8 +5,7 @@ grant, legal determination or release clearance; the [distribution gate](../rese
 stays blocked. License texts are in this directory; per-file paths and SHA-256 digests for tracked
 overrides and configs are in [pakku/full-source/overrides.sha256](../pakku/full-source/overrides.sha256).
 Required credits and the draft listing credit/terms block are in
-[CREDITS-AND-TERMS.md](CREDITS-AND-TERMS.md); the AGPL and LGPL corresponding-source offers are in
-[Create-Connected-SOURCE-OFFER.md](Create-Connected-SOURCE-OFFER.md) and
+[CREDITS-AND-TERMS.md](CREDITS-AND-TERMS.md); the LGPL corresponding-source offer is in
 [MagicLib-CORRESPONDING-SOURCE.md](MagicLib-CORRESPONDING-SOURCE.md). Agent-machine snapshot
 receipts and staging paths cited in older history are not part of a clone.
 
@@ -74,12 +73,11 @@ receipts and staging paths cited in older history are not part of a clone.
 
 ## Copied or adapted data and generated configuration
 
-- **Create: Connected AGPL-3.0 material** (`config/create_connected-common.toml` and 16 loot
-  tables under `overrides/config/openloader/packs/minea-connected/`) — owner decision 2026-12-21:
-  accept AGPL-3.0 scope, keep the material and ship the required license, modification notice and
-  corresponding-source offer. Pinned Create: Connected 1.3.4 `create_connected-1.3.4-mc1.21.1.jar`
-  (Modrinth `Vg5TIO6d` version `nu0SRAzo`, SHA-256
-  `3b270005503a0bad5912d20e58414e1e627cc394bb0bf34f9dd07c4bc2116ffe`, SHA-512
+- **Create: Connected AGPL-3.0 config override** (`config/create_connected-common.toml`) — owner
+  decision 2026-12-21: accept AGPL-3.0 scope and ship the required license. Pinned Create:
+  Connected 1.3.4 `create_connected-1.3.4-mc1.21.1.jar` (Modrinth `Vg5TIO6d` version `nu0SRAzo`
+  per its CDN URL, SHA-256 `3b270005503a0bad5912d20e58414e1e627cc394bb0bf34f9dd07c4bc2116ffe`,
+  SHA-512
   `05dd0871ae5813b4cc395be5a667e93ffd85e50a86543744331257dd65ea9ba3b801486c557d1687bf114fe446e5265ab10fce606c499f25b313d8af561641f4`);
   metadata and [versioned source](https://github.com/hlysine/create_connected/blob/741c951e7207db902ea18c83af9aa75870a2d833/gradle.properties)
   label GNU Affero General Public License v3.0 while Modrinth reports AGPL-3.0-or-later; the
@@ -87,70 +85,55 @@ receipts and staging paths cited in older history are not part of a clone.
   is preserved as [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt) and packaged in
   `mineaeronatics-licenses/`. The config override was originally the generated default with
   comments from `CCommon$Comments.class`; it is now reduced to the 13 local non-default feature
-  switches only (12 `[features]` booleans and `[feature_categories] copycats`, all `false`;
-  no upstream comments remain). The 16 loot tables each come from the matching upstream generated
-  resource at the source tag with only a top-level `neoforge:conditions` `neoforge:item_exists`
-  gate added; all other JSON values match the JAR, and local `pack.mcmeta` is authored here. The
-  modification notice, exact local diffs and written corresponding-source offer ship as
-  [Create-Connected-SOURCE-OFFER.md](Create-Connected-SOURCE-OFFER.md). Do not label this material
-  solely as this project's LGPL work; remaining snapshot/channel approvals stay under the gate.
+  switches only (12 `[features]` booleans and `[feature_categories] copycats`, all `false`; no
+  upstream comments remain). Owner decision 2026-12-28 added Dye Depot 2.1.3 and deleted the former
+  16 conditional `dye_depot_*_fan_dyeing_catalyst` loot-table copies
+  (`overrides/config/openloader/packs/minea-connected/`) and their
+  `Create-Connected-SOURCE-OFFER.md`: pinned Create: Connected registers those catalyst blocks and
+  loot tables normally when Dye Depot is installed. Only the local boolean config values remain;
+  no upstream code or copied data ships in this override.
 - **ServerCore configuration** (`servercore/`) — comments also found in the pinned ServerCore
   1.5.19 binary, which labels itself MIT; the upstream
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
   is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt). The exact binary-to-source mapping and
   applicable grant remain under review; including the notice does not clear distribution.
-- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 352 files; 103 `pack.mcmeta`
+- **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 103 files; 83 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags, loot
-  tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-53 merged `create:wrench_pickup`
-  tag (907 values, 17 namespaces, `replace: true`; the 7 `ca_ship_front_decorations:*` entries are
-  stored as optional `{"id": ..., "required": false}` objects so the tag loads cleanly when that
-  split mod is absent, while the full pack still resolves every entry), W-55 Create: Engineering Curios fixes, W-75
-  stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of Time templates and 111 Spelunkery copies below. W-76 removal
-  filters hide the IDAS Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus
-  Beyond Dimensions' `ars_source_pathway` loot table now that Ars Nouveau is removed. Source
-  namespaces and their declared JAR licenses as recorded at snapshot: `nomadictents` (GNU GPL v3),
-  `create` ("Read attached LICENSE.md"), `delightfulcreators` (All Rights Reserved), `create_connected`
-  (AGPL-3.0, above), `garnished` (MIT), `aether_ores` (Not specified), `create_compressed` (ARR),
-  `create_continuum` (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR), `cbc_going_ballistic` (ARR),
-  `minecraft` (vanilla/other), `create_creative_assembly` (ARR), `createengenieering` (MIT),
-  `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush License),
-  `aerocables`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
-  `cmpackagecouriers` (Lambda License), `createdeco` (ARR), `curios` (LGPL-3.0-or-later),
-  `dungeonsdelight` (AZURUNE License), `integrated_api` (ARR), `justenoughbreeding` (MIT),
-  `moretraffic` (LGPL-2.1), `rocketnautics` (GPL v3), plus the separately detailed `dawnoftimebuilder`
-  and `spelunkery` namespaces. These copied or modified files are not cleared by the source mod's
-  platform listing; restrictive, unspecified and custom terms need exact permission/source review.
-  Attribution and notice files added 2026-12-21 (W-74 cleanup): `Garnished-MIT.txt` (© 2025
-  DakotaPride), `CreateTreadmill-MIT.txt` (© 2025 gly091020), `AeroCables-MIT.txt` (© 2026
-  tom5454), `BigTires-MIT.txt` (© 2026 Ughdhdh), `JustEnoughBreeding-MIT.txt` (© 2026 Christofmeg),
+  tables), including W-52 Bountiful Fares/IDA/advancement fixes, W-55 Create: Engineering Curios
+  fixes, W-75 stray mod-data fixes, CBC Going Ballistic mapping corrections below, the 8 Dawn of
+  Time templates below and four IDAS optional-compat data fixes; the W-53 merged
+  `create:wrench_pickup` tag override was moved to the KubeJS tag delta below on 2026-12-28, the
+  `createdeco` placard recipe copy is retained because Create Deco 2.2.0 (which contains the fix)
+  requires NeoForge 21.1.268+ while the pack pins 21.1.266, and the
+  Nomadic Tents (137 advancement files) and Spelunkery (111 override-source copies) namespaces were
+  removed on 2026-12-28. W-76 removal filters hide the IDAS Ars Nouveau `archmages_tower` spawner
+  and Ars-dependent loot tables plus Beyond Dimensions' `ars_source_pathway` loot table now that Ars
+  Nouveau is removed. Source namespaces and their declared JAR licenses as recorded at snapshot:
+  `create` ("Read attached LICENSE.md"), `delightfulcreators` (All Rights Reserved),
+  `garnished` (MIT), `aether_ores` (Not specified), `createdeco` (ARR), `create_compressed` (ARR), `create_continuum`
+  (Not specified), `idas` (ARR), `netherexp` (CC BY-NC-ND 4.0), `cbc_at` (ARR),
+  `cbc_going_ballistic` (ARR), `minecraft` (vanilla/other), `create_creative_assembly` (ARR),
+  `createengenieering` (MIT), `dragonsteel` (ARR), `dungeons_arise` (ARR), `ambush` (Ambush
+  License), `aerocables`/`bigtires`/`createtreadmill` (MIT), `bountifulfares` (ARR, modified),
+  `cmpackagecouriers` (Lambda License), `curios` (LGPL-3.0-or-later), `dungeonsdelight` (AZURUNE
+  License), `integrated_api` (ARR), `justenoughbreeding` (MIT), `moretraffic` (LGPL-2.1),
+  `rocketnautics` (GPL v3), plus the separately detailed `dawnoftimebuilder` namespace. These copied
+  or modified files are not cleared by the source mod's platform listing; restrictive, unspecified
+  and custom terms need exact permission/source review. Attribution and notice files added
+  2026-12-21 (W-74 cleanup): `Garnished-MIT.txt` (© 2025 DakotaPride),
+  `CreateTreadmill-MIT.txt` (© 2025 gly091020), `AeroCables-MIT.txt` (© 2026 tom5454),
+  `BigTires-MIT.txt` (© 2026 Ughdhdh), `JustEnoughBreeding-MIT.txt` (© 2026 Christofmeg),
   `CreateEngineering-MIT.txt` (AGenius; MIT label only, no published license file),
   `AeroAdditions-MIT.txt` (SnackPirate; MIT label only, no project license file),
   `LGPL-2.1.txt` (MoreTraffic; author Tomi65107; JAR/repository LGPL-2.1 vs Modrinth GPL-2.0-only
   label recorded), `Curios-LICENSE.txt` (Copyright (C) 2018-2024 C4, LGPL-3.0-or-later),
-  `NomadicTents-NOTICE.txt` (Copyright (C) 2025 Skyler James, GPL-3.0-or-later, authors skyjay1,
-  Chanicle, KiriCattus), `Create-LICENSE.md` (code MIT, assets All Rights Reserved; Copyright The
-  Create Team / The Creators of Create), `CC-BY-NC-SA-4.0.txt`, `CC-BY-NC-ND-4.0.txt`
-  (Jaden's Nether Expansion; authors ThatJadenXgamer/ThatMaidenJaden and credited contributors),
-  `CC-BY-NC-SA-3.0.txt` (Quark credit), `CC-BY-4.0.txt` + `Theurgy-MIT.txt` (Copyright 2022
-  klikli-dev), and `SoundOfSteam-LICENSE.txt` (see below). Spelunkery is attributed to its authors
-  Ordana, Keybounce and eldabys under [LGPL-3.0.txt](LGPL-3.0.txt); Create: Cosmonautics
+  `Create-LICENSE.md` (code MIT, assets All Rights Reserved; Copyright The Create Team / The
+  Creators of Create), `CC-BY-NC-SA-4.0.txt`, `CC-BY-NC-ND-4.0.txt` (Jaden's Nether Expansion;
+  authors ThatJadenXgamer/ThatMaidenJaden and credited contributors), `CC-BY-NC-SA-3.0.txt` (Quark
+  credit), `CC-BY-4.0.txt` + `Theurgy-MIT.txt` (Copyright 2022 klikli-dev). Create: Cosmonautics
   (`rocketnautics` GPL-3.0-or-later, authors webyep-art and M_W_K) and MoreTraffic attribution and
   source links sit beside the GPL/LGPL texts. Restrictive/unspecified copied namespaces remain
   private-only until permissions/terms are settled.
-- **Spelunkery 0.4.5 override-source copies** — 111 files under
-  `overrides/openloader/minea-recipe-fixes/data/spelunkery/overrides/`: byte-identical copies of
-  matching data resources inside pinned `spelunkery-1.21.1-0.4.5-neoforge.jar` (Modrinth
-  `A9ac6DN7`, SHA-512 `fa5c0d8a537bb5c44e49a789f0106ae5c4929aeda08b94066568248d239fb4f5d594457d04073ea3c7a60b0562db008d548ca40518dc233415826009ab6f45bb`),
-  at the `spelunkery:overrides/*` paths its `ModLootOverrides` provider expects. They cover 43
-  loot tables, 42 Create recipes and 26 worldgen feature overrides, using the JAR's current
-  `recipe/`/`loot_table/` data so the provider emits the target namespaces/paths (including Create
-  `recipe/` singular); no JSON content was edited. JAR metadata declares `LGPLv3`; Modrinth labels
-  `LGPL-3.0-only`; upstream
-  [LICENSE at 3e7ad9f](https://github.com/Silversmith-Mods/Spelunkery/blob/3e7ad9f9bfd1da58161ac4ae81b99336f936f427/LICENSE)
-  is GNU LGPL v3, preserved as [LGPL-3.0.txt](LGPL-3.0.txt). Works around open upstream
-  [issue #419](https://github.com/Silversmith-Mods/Spelunkery/issues/419) and Create
-  recipe-compatibility [issue #423](https://github.com/Silversmith-Mods/Spelunkery/issues/423);
-  private inclusion only, with reuse/distribution terms and notices to review before release.
 - **Dawn of Time 1.6.8 recipe templates** — 8 files under
   `overrides/openloader/minea-recipe-fixes/data/dawnoftimebuilder/recipe/`: locally authored
   `oak_planks_plate`, `oak_planks_edge`, `oak_pergola`, `oak_lattice`, `oak_beam`, `oak_wall`,
@@ -178,57 +161,56 @@ receipts and staging paths cited in older history are not part of a clone.
   `data/create_geology/recipe/mixing/svack_ingot_alloying.json` is a locally modified copy
   correcting the result id from `create_geology:OFFsvackingot` to `create_geology:svackingot`, from
   a source JAR whose metadata says `Not specified` (exact grant unresolved); `pack.mcmeta` is local.
-- **Sable fixes** (`overrides/openloader/minea-sable-fixes/`, 2 files) —
-  `data/sable/tags/block/bouncy.json` adapts Sable 2.0.6's tag slightly (adds optional entries),
-  plus local `pack.mcmeta`. Sable 2.0.6 by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee, Kyan,
-  Cake, Rhyguy1) declares PolyForm Shield License 1.0.0, preserved as
+- **Sable fixes** (`overrides/openloader/minea-sable-fixes/`, 1 file) — local `pack.mcmeta` only,
+  filtering `sablephysicscompat`'s malformed `physics_block_properties/float.json` (trailing comma
+  before `]`). The former `data/sable/tags/block/bouncy.json` tag override was moved to the KubeJS
+  tag delta below on 2026-12-28. Sable 2.0.6 by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee,
+  Kyan, Cake, Rhyguy1) declares PolyForm Shield License 1.0.0, preserved as
   [Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt); distribution and change
   terms remain to be reviewed for the selected channel. The generated `sable-common.toml` and
   `sable-server.toml` overrides were default-only and are now empty (no copied PolyForm config
   text).
-- **Tag fixes** (`overrides/openloader/minea-tag-fixes/`, 20 files, W-90) — local tag fixes adapted
-  from pinned mod JARs to remove invalid or typo'd tag references:
-  `create_geology-6.0.2-neoforge-1.21.1.jar` (Modrinth `fEowlQGd`, SHA-512
-  `daed3c9215bbaee9b44db4c23b9edc689cc96232eb7bab003a47c0d4ac1f761406f68f1d131eed2da1283c7d59eae9b97b2b500b8adc77d0e59fbd90615c030c`;
-  metadata `Not specified`) — eight item/block tags with typo or stale ids (`metamorphic_rocks`,
-  `alloy_temphighener`, `nitrogengases`, `building_blocks`, `iron_host`, `c:genericstone`,
-  `c:building_blocks`, `minecraft:genericstoneitem`); nitrogen gas ids are re-declared in a new
-  `create_geology:tags/fluid/nitrogengases.json` fluid tag because no nitrogen gas bucket items
-  are registered, leaving the item tag empty.
-  `valiant-0.0.1.jar` (Modrinth `KLiRy3iX`, SHA-512
-  `50064377080bcce88cfa6f412837a18e475bbaf5a86843e01d3ef18fdc50430e3800cafb2787ec4aba0ec09bdb34acafa6d5c587bcb13078d22438b2e234fc57`;
-  metadata ARR) — `minecraft:undead` full merged values replacing stale `valiant:spectralzombie`
-  with registered `valiant:arcanezombie`, capturing the 83-entry union of vanilla plus 12 pinned
-  mod tag files (Galosphere 1.5.5, Jaden's Nether Expansion 2.4.1, L_Ender's Cataclysm 3.33,
-  Quark 4.1-490, SkyLands Reimagined 0.9.6.1, Born in Chaos 1.7.6, Easy NPC 7.22.2, The Graveyard
-  4.0.1, Iron's Spells 'n Spellbooks 3.16.4, Dungeons Delight 1.5.2, Thaumaturge 1.1.1, Tombstone
-  9.5.6) with `replace: true` and a path filter blocking lower-pack contributions; the 6
-  `thaumaturge:*` entries are stored as optional (`"required": false`) objects so the tag loads
-  cleanly when Thaumaturge is split out of the Modrinth-target pack (full pack resolves them).
-  `aero_additions-1.2.8.jar` (Modrinth `BIUbXz9g`, SHA-512
-  `07b6ec26de94216afdc9e0ab3bebeea3eba28b8b8c30892ccda8d23314941c0302794bfdf6a795c1a94754f91050760a7d0ab6c7c0558217326204fa21ef074a`;
-  metadata MIT) — adds `aero_additions:summoned_breeze` to vanilla `minecraft:deflects_projectiles`
-  and replaces the mis-nested `data/minecraft/tags/damage_type/entity_type/deflects_projectiles.json`
-  with an empty tag. `idas-1.14.0+1.21.1-neoforge.jar` (Modrinth `AIc4TkZo`, SHA-512
-  `140b1050b08938a2edf6fdd47d592b457cd9acce26ee2b2f69ee84bfb316caeab696f85c504e414f5187d42bed6e506e9e9253dc27c17df052c4e6730163def6`;
-  metadata ARR) — four `idas:has_structure/*` BYG/BoP biome tags rewritten with `required: false`
-  optional entries plus three locally authored alias tags (`bygredwood_biomes`, `bygmahogany_biomes`,
-  `bopmahogany_biomes`) matching ids referenced by `lumber_camp_*` structures. `pack.mcmeta` is
-  local. Path filters block future lower-pack contributions to these tag paths (notably
-  `minecraft:undead`, `c:building_blocks`, `c:genericstone`, `minecraft:genericstoneitem` and the
-  `idas` biome tags); revisit captured values whenever mods are added or updated. Modified copies
-  for private development only; restrictive/unspecified source terms need review before publication.
-- **Sound of Steam texture alias** (`overrides/config/openloader/packs/sound-of-steam-texture-alias/`,
-  2 files) — `haunted_whistle_particle.png` (SHA-256
-  `43c4e66d7f79c8541ab570385cdcbc459ef4d2422fb61a1009a342917c12850a`) is byte-identical to
-  `assets/pipeorgans/textures/block/particle/haunted_whistle_particle.png` in pinned Create: Sound
-  of Steam (`pipeorgans-0.9.2.2+1.21.1.jar`, authors FinchyMcFinch and Deanosaur75; metadata says
-  MIT but the JAR has no license-named file). The upstream repository `CSOS-Team/SoundOfSteam`
-  `LICENSE.txt` (preserved as [SoundOfSteam-LICENSE.txt](SoundOfSteam-LICENSE.txt)) splits the
-  project: code is MIT © The Sound of Steam Development Team, while `src/main/resources/assets/`
-  and `src/generated/resources/assets/` are All Rights Reserved. The copied particle texture is
-  an assets-directory file, so it is not covered by the MIT code grant and remains private-only
-  pending permission or removal (P0-9); `pack.mcmeta` is local.
+- **KubeJS tag deltas** (`overrides/kubejs/server_scripts/mineaeronatics_tags.js`) — locally
+  authored `ServerEvents.tags` add/remove script replacing `minea-tag-fixes`, the Tombstone tag
+  pack, the Sable tag override and the `create:wrench_pickup` JSON override on 2026-12-28. The
+  deltas reference only mod ids and tag ids (no upstream files or text copied):
+  - `create_geology` 6.0.2 (`Not specified`): drop stale/typo ids from item/block/fluid tags
+    (`titaniumongot` → `titaniumingot`, `heavymineralsdust` → `heavymineraldust`,
+    `minecraft:schist` → `create_geology:schist`, remove unregistered `darkgneiss`,
+    `deepgranite`, `deeplimestone`, `deepsandstone` from `c:genericstone`/`genericstoneitem` and
+    `deepgranite` from `iron_host`, empty the item `nitrogengases` tag and declare
+    `nitrogengases` on the fluid registry).
+  - `valiant` 0.0.1 (ARR): replace stale `minecraft:undead` `valiant:spectralzombie` with
+    `valiant:arcanezombie`.
+  - `aero_additions` 1.2.8 (MIT): add `aero_additions:summoned_breeze` to
+    `minecraft:deflects_projectiles` and empty the mis-nested damage_type tag it ships at
+    `damage_type/entity_type/deflects_projectiles`.
+  - `idas` 1.14.0 (ARR): drop the plain BYG/Biomes O' Plenty biome entries from four
+    `has_structure/*` biome tags and re-add them as registry-resolved optional entries, and create
+    the three alias tags (`bygredwood_biomes`, `bygmahogany_biomes`, `bopmahogany_biomes`)
+    referenced by `lumber_camp_*` structures.
+  - `create_delete_and_repeat` (ARR): remove the typo `create_delete_and_repeat:copper_coghweel`
+    entry from `create:wrench_pickup` (the block is `copper_cogwheel`); all other
+    `create:wrench_pickup` values come from the pinned mod tags.
+  - `sable` 2.0.6 (PolyForm Shield): add the seven optional block ids
+    (`galosphere:stranded_membrane_block`, `the_bumblezone:royal_jelly_block`,
+    `netherexp:magma_cream_block`, `ironfurnaces:million_furnace`, `alexscaves:sundrop`,
+    `moresnifferflowers:corrupted_sludge`, `enderscape:drift_jelly_block`) to `sable:bouncy`
+    (Sable's own tag provides `minecraft:slime_block`).
+  - `tombstone` 9.5.6 (ARR): add the nested `#minecraft:village` tag to
+    `tombstone:vanilla_village` (populated by pinned Integrated Villages 1.4.0).
+  Upstream re-check on 2026-12-28 found no fixing release: `create_geology` 6.1.0 (latest) still
+  ships the same tags and recipe ids; `sable` 2.0.7+mc1.21.1 still ships the unmodified
+  `bouncy` tag; `valiant` 0.0.1, `aero_additions` 1.2.8, `idas` 1.14.0 and `tombstone` 9.5.6 are
+  the latest 1.21.1 NeoForge releases. KubeJS 2101.7.2-build.381 runs these deltas on datapack
+  reload after mod tags load.
+- **Create: Sound of Steam missing particle reference (no pack workaround)** — the texture alias
+  pack `sound-of-steam-texture-alias` was deleted on 2026-12-28 (owner decision): its PNG sat at
+  pack root and never resolved. Pinned `pipeorgans-0.9.2.2+1.21.1.jar` (Modrinth `yGttHo06`,
+  latest 1.21.1 NeoForge release) references `pipeorgans:block/haunted_whistle_particle` from
+  `assets/pipeorgans/models/block/haunted_whistle/item.json` while the texture ships only at
+  `assets/pipeorgans/textures/block/particle/haunted_whistle_particle.png`; no newer release was
+  available on 2026-12-28. Informational upstream model-reference bug; no copied assets remain.
 - **AlmostUnified config** (`overrides/config/almostunified/unification/materials.json`) —
   generated-default AlmostUnified 1.21.1-1.4.2 (`almostunified-neoforge-1.21.1-1.4.2.jar`,
   Modrinth version `e8iYxxI3`) unification schema with `ignored_recipe_ids` populated with 16
@@ -254,6 +236,19 @@ receipts and staging paths cited in older history are not part of a clone.
   (`ClientConfig` schema), with `[ingame] enable_cosmetics = false` to skip the offline
   `https://epic-fight.com` cosmetics request. Metadata declares Code GPL-3.0, Assets All Rights
   Reserved; copied schema/defaults for private development, reuse/distribution obligations W-74.
+- **Dye Depot 2.1.3 pin** — `dye-depot-1.21.1-neoforge-2.1.3.jar` (Modrinth project `dl88rsIq`,
+  version `CLaWmYU6`, 1,624,537 bytes, SHA-1 `30ba518ebe5bc7285ad269ca24d27b3f305bc357`, SHA-512
+  `94e04613e5b46fd57cc977d2ed646a834d6f69b137ab5ea6ae301c1b55956f5c430d207ba11857fae32fda09e605eec477f32ad7b86759dbd64c6080f2b25c5f`)
+  by authors Yapetto, Ninni and possible_triangle. Modrinth labels the project
+  `LicenseRef-All-Rights-Reserved`; `META-INF/neoforge.mods.toml` declares `CC0-1.0` while the
+  embedded `LICENSE_Dye Depot` states `The ARR License (ARR) Copyright (c) 2024 Ninni`; treated as
+  All Rights Reserved (unmodified Modrinth reference, not rehosted). Added 2026-12-28 to restore
+  Create: Connected's dye-depot catalyst blocks/loot tables natively. Dye Depot's `DyeColor`
+  enum extension makes `Create Aeronautics: Dyeable Components` 1.0.4 throw a client-side NPE
+  in `DyeableComponentsClient.onInit` (its colour map covers only the 16 vanilla colours;
+  [Fusion-Flux/Aeronautics-Dyeable-Components#5](https://github.com/Fusion-Flux/Aeronautics-Dyeable-Components/issues/5)
+  is open and 1.0.4 is the latest 1.21.1 release), so that addon was removed on 2026-12-28
+  when Dye Depot was added.
 - **Generated configuration and defaults** — 35 files under `overrides/config/` (19 top-level plus
   `adaptive_performance_tweaks/` 6, `sable_beyond/` 5, `servercore/` 2, `almostunified/` 1,
   `chunksmith/` 1, `spark/` 1) contain values and/or comments from pinned mod binaries; special
@@ -330,26 +325,20 @@ receipts and staging paths cited in older history are not part of a clone.
   W-92). W-74 cleanup minimized the file to the single local line `isAssembled = false`; copied
   comments and other default keys were removed. Private development inclusion; distribution
   rights and notices remain under the blocked gate.
-- **W-97 Tombstone village tag** —
-  `overrides/config/openloader/packs/minea-tombstone-fixes/data/tombstone/tags/worldgen/structure/vanilla_village.json`
-  replaces the `tombstone:vanilla_village` tag shipped in pinned
-  `tombstone-neoforge-1.21.1-9.5.6.jar` (Modrinth `YT5K34AB`, version `e68NhQJm`, 2,520,705 bytes,
-  SHA-512
-  `c987d0321bf9c38107c33882c23761963c2a76bd6b24baf24b83ae846efd56d8f29ecb9bec8a80092f1624910ed10d2b7e3d07cf2dde3984524fb65d894a539c`;
-  metadata All Rights Reserved), whose shipped values are the five vanilla village structures
-  (`minecraft:village_desert`, `village_plains`, `village_savanna`, `village_snowy`,
-  `village_taiga`), with nested tag `#minecraft:village`. `#minecraft:village` is populated by
-  pinned `integrated_villages-1.4.0+1.21.1-neoforge.jar` (Modrinth `o1qh5qIF`, version `1UONxxCq`,
-  4,882,325 bytes, SHA-512
+- **W-97 Tombstone village tag** — the `tombstone:vanilla_village` tag fix moved from the removed
+  `minea-tombstone-fixes` OpenLoader pack to the KubeJS tag delta on 2026-12-28; the KubeJS delta
+  adds the nested `#minecraft:village` tag to pinned Tombstone 9.5.6's tag. `#minecraft:village` is
+  populated by pinned `integrated_villages-1.4.0+1.21.1-neoforge.jar` (Modrinth `o1qh5qIF`, version
+  `1UONxxCq`, 4,882,325 bytes, SHA-512
   `f58e5b86b12503b29aa24e2b75ba24fa00343ecbba116b9e2b19137b16d44969f9602c8ae97c3dc728c1b3fbd612f2db35d127fed7bd462f0c422385ca2fa50a`)
   with the pack's integrated village structures, which replace vanilla villages because Integrated
   Villages sets `Disable Vanilla Villages = true` in its generated config. Tombstone 9.5.6
   `ItemSearchable.inventoryTick` runs `WorldHelper.findNearestStructure` synchronously on the
   server thread for the Villager Gift (`tombstone:villager_gift`) and Seeker Rod
   (`tombstone:seeker_rod`); searching the disabled vanilla structures never succeeds and stalls
-  the tick past the watchdog (issue #53, W-97). Only the tag reference is overridden; no upstream
-  code or text is bundled. Private development inclusion; rights and notices remain under the
-  blocked gate.
+  the tick past the watchdog (issue #53, W-97). Only the tag reference is added; no upstream code
+  or text is bundled. Upstream Tombstone 9.5.6 is the latest 1.21.1 NeoForge release (2026-12-28
+  check).
 
 - **W-89 TMRV / EXMI recipe-viewer workarounds** —
   `overrides/config/exmi/enable_config.json` is a minimal local EXMI switch using the pinned Extra
@@ -597,9 +586,6 @@ the CurseForge pin. All 28 registry rows now record `source=github`, `project_id
 - `mods/MecanumWheels-1.21.1-1.0.2.jar` — 3,191,896 bytes, SHA-512 `9231c973…198f8e494e20`; licence **MIT**; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/MecanumWheels-1.21.1-1.0.2.jar`
   (was `https://edge.forgecdn.net/files/9373/137/MecanumWheels-1.21.1-1.0.2.jar`); upstream https://www.curseforge.com/minecraft/mc-mods/aeronautics-mecanumwheels.
-- `mods/nomadictents-21.1.0.jar` — 702,008 bytes, SHA-512 `a1d48bb3…9e8e25491f47`; licence **GPL-3.0-or-later**; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/nomadictents-21.1.0.jar`
-  (was `https://edge.forgecdn.net/files/7401/669/nomadictents-21.1.0.jar`); source/upstream https://github.com/skyjay1/Nomadic-Tents; Infiniverse 1.21-2.0.1.0 (`META-INF/jarjar/infiniverse-1.21-2.0.1.0.jar`) — MIT License..
 - `mods/observerlib-1.10.3.jar` — 114,651 bytes, SHA-512 `64c4f94f…f5c52dafcd34`; licence **LGPL-3.0**; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/observerlib-1.10.3.jar`
   (was `https://edge.forgecdn.net/files/8726/128/observerlib-1.10.3.jar`); source/upstream https://github.com/HellFirePvP/ObserverLib.
@@ -628,10 +614,9 @@ the CurseForge pin. All 28 registry rows now record `source=github`, `project_id
 Nested third-party components inside these unmodified JARs and their notices: MixinSquared 0.3.3
 (MIT; AllTheLeaks, KubeJS Tweaks); Sable Companion Common 1.21.1-1.6.0 (MIT; Create: Gunsmithing
 Aeronautics Combat) and 1.21.1-1.4.2 (Sable PolyForm Shield 1.0.0; Create: Lightworks, Required
-Notice `Copyright (c) 2026 GoldskinMC`); Infiniverse 1.21-2.0.1.0 (MIT; Nomadic Tents); Apache
+Notice `Copyright (c) 2026 GoldskinMC`); Apache
 Commons Imaging 3.12.0 modules (Apache-2.0; Create: Easy Schematics). Copyleft written source
-offers (Nomadic Tents GPL-3.0-or-later, Ruminate GPL-3.0-only, Spice of Life LGPL-2.1, ObserverLib
-LGPL-3.0, YAMO LGPL-3.0) are recorded per item in the release `SOURCE-OFFER.md` and point at the
+offers (Ruminate GPL-3.0-only, Spice of Life LGPL-2.1, ObserverLib LGPL-3.0, YAMO LGPL-3.0) are recorded per item in the release `SOURCE-OFFER.md` and point at the
 public upstream repositories. Create: Lightworks 1.3.0 is PolyForm Shield 1.0.0 with the upstream
 Required Notice and Additional Permission 1 (unmodified distribution inside public/private
 modpacks and on servers); it is mirrored unchanged with the notice and full licence text.
