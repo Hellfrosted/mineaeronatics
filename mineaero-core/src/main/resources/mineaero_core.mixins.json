@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.mineaero.core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "StructurePlacementMixin",
+    "C2meGenDumperMixin",
+    "NtglConfigUtilsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

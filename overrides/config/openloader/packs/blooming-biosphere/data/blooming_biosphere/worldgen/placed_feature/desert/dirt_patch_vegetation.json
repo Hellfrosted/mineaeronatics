@@ -1,0 +1,23 @@
+{
+  "feature": "blooming_biosphere:desert/dirt_patch_vegetation",
+  "placement": [
+		{
+			"type": "minecraft:count",
+			"count": 2
+
+
+
+			
+		},
+		{
+			"type": "minecraft:in_square"
+		},
+		{
+			"type": "heightmap",
+			"heightmap": "WORLD_SURFACE_WG"
+		},
+		{
+			"type": "minecraft:biome"
+		}
+	]
+}

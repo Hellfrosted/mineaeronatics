@@ -1,0 +1,764 @@
+{
+  "external_refs": [
+    {
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/alltheleaks-1.1.16-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 573753,
+      "hashes": {
+        "sha1": "216772b6278e0d99208517a9207721318903f1e5",
+        "sha512": "75e89a56bf0d6f2a61e83ceb31d5ebf40d3d7f7b9be342074fadf5c9b5de62d4b50c4c47801baec6598ff8384435e5eee8e72b5361eb8d6c996d5b39b086faa9"
+      },
+      "path": "mods/alltheleaks-1.1.16-1.21.1-neoforge.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create_more_envelopes-10.0.0-neoforge-1.21.1.jar"
+      ],
+      "fileSize": 172851,
+      "hashes": {
+        "sha1": "b7c0c5cb654e7df8b6d5c0eb692e5df100ff03df",
+        "sha512": "6c808a6834cc38931145d20f9c2bfd9c8fb083a477e1b126e1e7052185f100c8deac6cc9a76bf11a1ed5967a32dc02eabe57ff0eb5aa69b50f29635fd612621b"
+      },
+      "path": "mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://edge.forgecdn.net/files/9772/735/createsky-0.1.2.jar"
+      ],
+      "fileSize": 128209,
+      "hashes": {
+        "sha1": "f63505a620ea2ff05e9eddc1f57a9dd66ce8f7ce",
+        "sha512": "90f20712f7e1b301bf8f8338497ab88e45fa79fba1235e6fe51881b5ece6dcd169099b190b54012690ca0d8016e19416ad3a517594b9b8e0d1f07bcb98502185"
+      },
+      "path": "mods/createsky-0.1.2.jar",
+      "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/download/tmrv-0.9.4/toomanyrecipeviewers-0.9.4-mc.21.1.jar"
+      ],
+      "fileSize": 1843232,
+      "hashes": {
+        "sha1": "b0f5b0a8defeb63528f048c9071d1e8e628acdc0",
+        "sha512": "09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab"
+      },
+      "path": "mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar",
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/KineticGrip-1.21.1-1.0.5.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/6u6JD0DQ/versions/8cMJMOuM/KineticGrip-1.21.1-1.0.5.jar"
+      ],
+      "fileSize": 249838,
+      "hashes": {
+        "sha1": "c3363b8e398ea87f548547aaccb4739f0226a75c",
+        "sha512": "2a7b40f9f3e385b9aecf306896c88d3ab82a7d9e2bdb577ae912774d2f201a1deb5f96ed3676271306a7be4c7329267e2076c27be7e0be8ba7700b2ea5d8bd6f"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cbcaeronauticsmissiles-0.2.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10098/316/cbcaeronauticsmissiles-0.2.1.jar"
+      ],
+      "fileSize": 1112855,
+      "hashes": {
+        "sha1": "cb4864f457b8b03a3e5ba25f845b130738571893",
+        "sha512": "9c1794c29475f54417252cabbf9181b76c5d9ee7a3319a17d45137743836c9a8be4a02d171dbb9e93c841a5934c883e6bd66ed04e9d34f14c10ac82806835fc0"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/aerowarptics-1.4.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/aerowarptics-1.4.0.jar"
+      ],
+      "fileSize": 3941786,
+      "hashes": {
+        "sha1": "1a154624d2e0ae73d1ad33c6a3b1b8ce4b2570b6",
+        "sha512": "cb21c517c5fc5adcc8ac64a0d9e1407a6232bc0f51187aebc29550eb6a968e0db998564ffb0757a8f41ef18b1b57d053ea807572ee6dafb6c104f599bd99db3d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create-odometer-neoforge-1.21.1-1.2.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-odometer-neoforge-1.21.1-1.2.0.jar"
+      ],
+      "fileSize": 121952,
+      "hashes": {
+        "sha1": "be0e3158470d636dc7f36f049d3ddaeb2630189c",
+        "sha512": "5df36464abd0da54c9d0ad87354a50cd6bda50f8b539348ad024f24b082789237a4d68ec996d8a2df6aa38e7a79ba8e51af628143c3a718afc23b04a9220f863"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cgs-aeronautics-compat-1.1.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/cgs-aeronautics-compat-1.1.0.jar"
+      ],
+      "fileSize": 57555,
+      "hashes": {
+        "sha1": "145e837b7c934cc5e079c84ef9fe1e4b90272046",
+        "sha512": "665579da0e5d76f48100062c46247bd4afb347501d2360c1c3810601ef940fca2ba4e6ed4cde4d94c45d0ab0985f96b51e0fdbd9d54a258d0c043b14be3580dc"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8714/199/CA_Ship_Front_Decorations_1.21.1%28v.1.2%29.jar"
+      ],
+      "fileSize": 268025,
+      "hashes": {
+        "sha1": "a2c6faa2467caec40494c8e7326c1210be455663",
+        "sha512": "eb3b64f427941ed4721ed72046a0d9764bb81da44b7faaf61815e045a8153eef938479adedd7c54f2a3f206e3117503de8ffc54860d9cac2bc3c226d5dee0d14"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/Cca-2.3.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9023/407/Cca-2.3.jar"
+      ],
+      "fileSize": 5875882,
+      "hashes": {
+        "sha1": "ef5400da147febf14d86d0886d554622403f0d95",
+        "sha512": "7133d9f73c4d33818a69541294bbf49b5ddc2efe2d26e54fd1b1c91d8c0a5a7d548a777d08e7e1758a03597194095c841f858ff6d49602122752d35eed50ec9d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar"
+      ],
+      "fileSize": 25872399,
+      "hashes": {
+        "sha1": "c33398469b217acb36cd140045078c533526833a",
+        "sha512": "fb241753cc222abb1575b000af387e0436784a9ec4b0c12d9f17216bb1ce756e5010f888b4b0a3a7590956e58bd10e1d9c5825bfeb24b5b6b4a16899bf1dc72f"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/Create_Step_Up-1.21.1-0.3.4.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Create_Step_Up-1.21.1-0.3.4.jar"
+      ],
+      "fileSize": 1756393,
+      "hashes": {
+        "sha1": "40348ab387dd3dceb83466f7ff7fdb72a04f6695",
+        "sha512": "d1c5eb5c5619db58ef2d35128209d7c3ed25b4a4c7d279909e76f47398ad2360b7b5f54dab3b207b014fe31ccedc9d87aff3acac0efca9ba586c8e7cedd2e832"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/createpropellers-0.4.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createpropellers-0.4.0.jar"
+      ],
+      "fileSize": 620382,
+      "hashes": {
+        "sha1": "dc69aba62b958f2fd8606808ebf861d9efc2ffaa",
+        "sha512": "c4960c5101cd80681f7e8095309a2f7e58075dbe9f61a57a71d37dc44ac676348e03faaf897210a889ee0a66805de3a3243916112de44c1b95f6426430408a8c"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8251/276/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar"
+      ],
+      "fileSize": 53421,
+      "hashes": {
+        "sha1": "f8a22281b8e0f22eb80dbcb0548d9454e698c025",
+        "sha512": "130e4337c72216a78be9808fcf9e0aba05cf640cc10560475fa13b19edf49ff83c3ab2127f9790ca665720c2503a976b07866dbaf1d5d44385c7369839906156"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10156/669/thaumic_aeronautics-1.21.1-1.1.0.jar"
+      ],
+      "fileSize": 743516,
+      "hashes": {
+        "sha1": "fb0ee11553fc915fa3fecb8347bdcfc4126096a5",
+        "sha512": "e6b253863a5a34102828a8f2355e280a81c1f5e2b7d11cc0532891243d9891f5428bba792f751c684cef7f9ea3395723588ef272b61a13fa9b3935e4e6a78e19"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9815/157/thaumaturge-1.21.1-NeoForge-1.1.1.jar"
+      ],
+      "fileSize": 34016795,
+      "hashes": {
+        "sha1": "4709549ec4f0dc3b185095a8f4f7d30bd8108675",
+        "sha512": "182f280b0efc2ec3b97dab0923e6e8b6cfc62db5c502becaec9983701affee78c4aade417c36db14b5117ea8e3f70733899a61ffa080a557c0d1ba66a11b072e"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/casters_gauntlet-1.21.1-1.3.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9817/629/casters_gauntlet-1.21.1-1.3.0.jar"
+      ],
+      "fileSize": 140803,
+      "hashes": {
+        "sha1": "e4f8df8c50adfa93c1ba9e5102b9de0ccd43b087",
+        "sha512": "7928c8a810c056b534ba9426958db86a86762f1a419d9b9d63b6d959eea1c7c86a18757c1ca5fab21368da1c7c7b630871e6a9d4fdf889fb7b393fce41a89b46"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9905/587/thaumaturge_tinkerer-1.21.1-0.5.jar"
+      ],
+      "fileSize": 2575853,
+      "hashes": {
+        "sha1": "9d7058c4ef6d6974d8b6f5e677d451b1a25ff29c",
+        "sha512": "eded689d80b19c543c21e98306f6aaa03ca02fde6eeccf18b359c531efe7b69cedebc041f6290cdaa44f04b5a861c1769708691a531c44779f0fbabe2748e3bd"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumicbases-3.6.023.5-1.21.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9586/82/thaumicbases-3.6.023.5-1.21.1.jar"
+      ],
+      "fileSize": 4000379,
+      "hashes": {
+        "sha1": "f420e619a4f149887a324980acc73ad7c473f661",
+        "sha512": "c7bc42d40eed02ec4991d0f64dada84a80cd4350ee379ebf1e1e8757e553a45b4ff559b66e73f7d6cc3058ad2dbf5acf92e6da74493ac92f88bcf344c92d6cae"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar"
+      ],
+      "fileSize": 527044,
+      "hashes": {
+        "sha1": "df412d7b435b34631840e804204f1b249a2df238",
+        "sha512": "da21cc4fca85b7fc9625cb91bd685673edd6486249cedaf6a05b6f93e23ef74f9aa52e39b20c8fd0d2468b603ffe26432d4ff9791fe8c363fd940fbfacbd62d9"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/MecanumWheels-1.21.1-1.0.2.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/MecanumWheels-1.21.1-1.0.2.jar"
+      ],
+      "fileSize": 3191896,
+      "hashes": {
+        "sha1": "ba2eff310cefb555a043cdeec8ba2d3c419638c7",
+        "sha512": "9231c973a970b3dc5dabc9986d4e8523597c444ba9ac57b8c5365c53d2389e9dfc5df22199ccc39e079e82d442756e7965fd918c212fbad975cf198f8e494e20"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ballastmod-0.1.1.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/5ypXYrfG/versions/XzlV3NlT/ballastmod-0.1.1.jar"
+      ],
+      "fileSize": 30381,
+      "hashes": {
+        "sha1": "dc7a83667104c1307e40de01468f0deb6702b400",
+        "sha512": "9b1aede6db9667d96f04efe0ee443d74fc56f7b1d336c73ee3d894bc31e850aae30ea816083e131e00a3be8690e99a7567bf36defed83d6772faf8c63bf18acb"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8055/151/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
+      ],
+      "fileSize": 353558,
+      "hashes": {
+        "sha1": "58204c60c8f8b983dcb184b6104193ebf488b79f",
+        "sha512": "821cee0ee2935debba7af392bb65b576252451076ea12d4a86bb9e245bceb0f68fbe4d2e609d2d638b9e0336c3623bc50ec5b7af682b38c0d6bc0d253ab93b84"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/shtreimel-neoforge-1.21.1-0.7.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/shtreimel-neoforge-1.21.1-0.7.0.jar"
+      ],
+      "fileSize": 494360,
+      "hashes": {
+        "sha1": "ba970c5e90677756bd03d7165e04ffa630149d8a",
+        "sha512": "8707a536c3d28d8f15b6c5fe201ae3eb720ea3522c63cb0db33b4d526cf0bb1efaa16623352e529dc26c79fdf4a50c63e39e943c22f820d1ab3481d1567eb71d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/Delightful-Backport-1.0-1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Delightful-Backport-1.0-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 28449,
+      "hashes": {
+        "sha1": "2ab7909dcde4adc69586ca4a6030fecaa86b2598",
+        "sha512": "6b172a568c02a9e763c973e558c9905355f7ffb086f4f83837267b4bf570f8634bdd727ee7d5f8ea6a18fef4772e9c19fd2c19452bb1dc730bd246278d8ebfbc"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/VanillaBackportXNET-1.21-v2.0.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9930/873/VanillaBackportXNET-1.21-v2.0.jar"
+      ],
+      "fileSize": 203605,
+      "hashes": {
+        "sha1": "5623e1d2895e0a1c2c6c457de3a7f5d34e652ad1",
+        "sha512": "a81ea9681b2a13c41ad9291e9bdfbe08a39b36e44d08dc89dd9332e1d785e34cc5fed37e70792a8d2da6f4351c0aea6b9bdac823c154eb8513859348c904d17b"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/5IIKsxiL/versions/KM1ZKFXI/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 223299,
+      "hashes": {
+        "sha1": "0d2e6049fd1e4c3ae298754cd9cd63a35682e9f2",
+        "sha512": "3f88a8f19e52bfb5a2be4a05209836ec796443354b939d45c3b5ba2d6659a514a633923d9e678fea5b43aae37f9ff1e437caf4e331b56d21f0c88504887407cd"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/maps3d_1.2.5-1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/maps3d_1.2.5-1.21.1-neoforge.jar"
+      ],
+      "fileSize": 198869,
+      "hashes": {
+        "sha1": "0ff75e23c279d3c8a8f453ca13260af01175c4d6",
+        "sha512": "e962ad246a918894da92e72ad5b0dbecdf6de070d325eeb5ec72e779b9cb58ecd638c73dea3319ab2ac765d73686d00375c8d30494474e424c2c658054de96ac"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/boids-1.21.1-NeoForge-2.0.1.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/boids-1.21.1-NeoForge-2.0.1.jar"
+      ],
+      "fileSize": 72170,
+      "hashes": {
+        "sha1": "c75befa81079f6b2248f969077192dd0e56a6f7c",
+        "sha512": "33f9a103af0b150b6e39745bad4fbbcf0fddda8a10553cb7f68d562387bf81ce78a9a26249f7163fdada7895d3daece2d403b7cb6479fdf06a73a16b01dc667d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/configured-neoforge-1.21.1-2.6.3.jar",
+      "downloads": [
+        "https://github.com/MrCrayfish/Configured/releases/download/v1.21.1-2.6.3/configured-neoforge-1.21.1-2.6.3-signed.jar"
+      ],
+      "fileSize": 428793,
+      "hashes": {
+        "sha1": "e977d86eec39d49295df4e2c4265d6710ae065e8",
+        "sha512": "1e5037fc7aa998d372ee22868f422e78f375a199307114493bc0a3cbd198e3c171c3d086f4f4bd063763cb35304f72f0d72867f2cd28ec83e8e27b55c8dea203"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/framework-neoforge-1.21.1-0.13.11.jar",
+      "downloads": [
+        "https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.11/framework-neoforge-1.21.1-0.13.11-signed.jar"
+      ],
+      "fileSize": 387334,
+      "hashes": {
+        "sha1": "e46eb138fbb13a12f37154fb4ec407d64b326475",
+        "sha512": "bcc662c5588d0bd898f0878913b6d94d13e8fe7d58b54ae4fa15cf584a6ed5a4d202533f71f7ca40affcbd221da3d29d8b3af06329ae84faf75c68da99f27551"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "downloads": [
+        "https://github.com/zlainsama/CosmeticArmorReworked/releases/download/1.21.1-v1-neoforge/cosmeticarmorreworked-1.21.1-v1-neoforge.jar"
+      ],
+      "fileSize": 92722,
+      "hashes": {
+        "sha1": "5f1e699cd0888b857ec63f01adaeb3571848bfea",
+        "sha512": "0bfae4647f98b172edc8029b782b4d812eb9a439decfb9f30460890e565f5c684b64e2377e1b8a1b820e9dc69f65e6cd48fee5d1d9fcebb8cd3278e9a4b8b318"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/8130/121/FarmersStructures-1.0.6-1.21.1_neoforge.jar"
+      ],
+      "fileSize": 558909,
+      "hashes": {
+        "sha1": "94262398153d7ca5dc9ffb93e49acdbad85af223",
+        "sha512": "4784545886bcde8c46934136cf8c626e8621a6b8cdeb54e23865c2b7c7fb11010845f31c12ef0a40e365d96e47c14ac38bd324d18399ef223be32cb07fc1b71d"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/goblintraders-neoforge-1.21.1-1.11.2.jar",
+      "downloads": [
+        "https://github.com/MrCrayfish/GoblinTraders/releases/download/v1.21.1-1.11.2/goblintraders-neoforge-1.21.1-1.11.2-signed.jar"
+      ],
+      "fileSize": 462245,
+      "hashes": {
+        "sha1": "4507faefb977321b598daa3fb35d7e1a9a03eb80",
+        "sha512": "020a4c812b83edf4c5bbd6cf1dee61ada945792632571e5814ad31f254e4fe1bd7e20e64c195d2997949711888f18f7ae96f0375a1e19262ec0284015ac27d83"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/overloadedarmorbar-neoforge-1.21-2.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/overloadedarmorbar-neoforge-1.21-2.jar"
+      ],
+      "fileSize": 22307,
+      "hashes": {
+        "sha1": "250b3f1a34bcaee383545761f102834475e86819",
+        "sha512": "c68b66a2043354b7563509d9da6992b85d287cfeee0bf84c296d4af3d349dad053c481a95d49a80cae1e6ad566c95bdd1b4c063cbc1fee989ff781d75e0a8f57"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/solcarrot-1.21.1-1.16.6.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/solcarrot-1.21.1-1.16.6.jar"
+      ],
+      "fileSize": 105355,
+      "hashes": {
+        "sha1": "32e9bbe18ae1f2f7f672ce08af51ec1928599182",
+        "sha512": "41a98cbc3bce02d66c448496af853c351cb669e97ffb31b12d52c7ef84cbf8aa5a85d59e100b49d4c939d2ca093d96f413d8a6a155db43ab1d6f62f41f7289b3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/createoxidized-neoforge-1.21.1-1.0.0.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/UPyGFGkG/versions/DwIGzdFq/createoxidized-neoforge-1.21.1-1.0.0.jar"
+      ],
+      "fileSize": 819014,
+      "hashes": {
+        "sha1": "bfe8d72417ac2269f328c19e000993b8768069c7",
+        "sha512": "d3f01a3bbaa7ef1e29c2d6242fd70115703a5c8f3a9bb6353f5f3ef96c14c56f75d7dd570f2ac2dd7e588c0da270b107b951af452e781985636bebb151d8ddc3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/AstralSorcery-2.0.3.59.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/9281/073/AstralSorcery-2.0.3.59.jar"
+      ],
+      "fileSize": 18168322,
+      "hashes": {
+        "sha1": "66f36655eae7cb404c9c16da6f33db31dff6ed9a",
+        "sha512": "aa3f130e1e61dccd199373b6ee39563faf7d2573090e25c36f305f247a8102338371da25a79dcf1518909b5d48de0d825c94dbcfb8a5534667906fa5b61cfb93"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/observerlib-1.10.3.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/observerlib-1.10.3.jar"
+      ],
+      "fileSize": 114651,
+      "hashes": {
+        "sha1": "f8b357513c22b62f0cdbe0259305620541a45fa2",
+        "sha512": "64c4f94f01c98c8ea039fc079ffc68ca25894c9de6c97a0e298a81779668dcc2c4e4ec751dc830ab6879d4ac92fd753d09fea20f3feaede33b1ff5c52dafcd34"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/sta-0.7.1.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10309/927/sta-0.7.1.jar"
+      ],
+      "fileSize": 12168667,
+      "hashes": {
+        "sha1": "06f9c298b34c38c1b6d8c2efe9427d4a77ca3b1b",
+        "sha512": "9deb0efcbe566fc73b561ba79c36ea02d7db236451945dba2122374260fadd023ab3daf32a89e00297417afe65c70851be26d61ee0142a5ceff36900e562d387"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/ruminate-0.7.1.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/ruminate-0.7.1.jar"
+      ],
+      "fileSize": 138355,
+      "hashes": {
+        "sha1": "ba0eb992acf8a3314e1248ce1e4dfeac8e42a354",
+        "sha512": "d656b95955b5785ef130162b07b6592deb5177452a2b89fdb2967dcfbfa20597aa369142b74bdd1538978e802d75c67549154b9a2e7467dc104561559b496943"
+      },
+      "side": "CLIENT"
+    },
+    {
+      "path": "mods/planetary_expansion-1.0.5.jar",
+      "downloads": [
+        "https://github.com/Antme08s/planetary_expansion/releases/download/v1.0.5/planetary_expansion-1.0.5.jar"
+      ],
+      "fileSize": 7260994,
+      "hashes": {
+        "sha1": "1b644bed087677b97758e9c2e63327f0b2f7b213",
+        "sha512": "dc01c2b5e0702ca2b27b0cf707899730fc12bc3a63da51f112ace8862b3b3e0608de1131f580f090105dffb8c8dbeadb9200fe89d7440aef8c44efd661729630"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/cosmonautics-asteroid-config-1.2.1.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/cosmonautics-asteroid-config-1.2.1.jar"
+      ],
+      "fileSize": 37402,
+      "hashes": {
+        "sha1": "3f8c1c081906fd37d4fe513fc2737ceec97de9e7",
+        "sha512": "99750e24f1fa0b6509a3ce9efbfd5b6b2bf24022ea86f10b8774012ae9aa85326eea10ff598b55bd41a68f31b9a3db96a6a9dc8f4eef16d8c6cc890cd16db926"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/kubejstweaks-1.0.7.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/kubejstweaks-1.0.7.jar"
+      ],
+      "fileSize": 421343,
+      "hashes": {
+        "sha1": "c5d664b4c1e109c1e1c8c3a74c950acba14c059f",
+        "sha512": "731b649d511ffc6217d6bf7321664af022a55db7200375654c850b771d83f96a3270b45c0e3409cb80924923b424e98cafe43751179b7530dca98948de9964a8"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.2.5-NeoForge-1.21.1/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 270650,
+      "hashes": {
+        "sha1": "3a8e5cc85f9fe7f69281304f3856634efeb6f5ff",
+        "sha512": "245add01708adb5869034a6c466bdc1031a138d85903b0ee92c589cd0bae1f5636cb23a5604f30945f220f8a96f8efa6a2cf967b805087bdfd5e9f497f7b2c44"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/lazycat-1.4.5-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Lazy-Cat/releases/download/v1.4.5-NeoForge-1.21.1/lazycat-1.4.5-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 683724,
+      "hashes": {
+        "sha1": "35595e6ea99604271dd9cdcbc31d7178f7ede930",
+        "sha512": "e812452751861ca4377f5d78f0c37f95f06d91ce9540fe303b5af2ca3864ebfbf99b6a5c8af6e1da16a0c6c7feab0a905c8bcb3c36077bc14381bf30c4a6b65b"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/expandability-12.0.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/expandability-12.0.0.jar"
+      ],
+      "fileSize": 44765,
+      "hashes": {
+        "sha1": "70cf454b1217a350f1789fabb39b6622aac8be12",
+        "sha512": "f6a13c859ce5ccb025e4af3a8ed71733e20159d510d3e9f344520e6fe8b3827cdc52bfbe02f996d97eb27c9f5c9fc65d8bf82fe72c976aab702b56a7ee1a806b"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/greenhouseconfig-2.2.3+1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/GreenhouseModding/greenhouse-config/releases/download/2.2.3%2B1.21.1/greenhouseconfig-2.2.3%2B1.21.1-neoforge.jar"
+      ],
+      "fileSize": 88826,
+      "hashes": {
+        "sha1": "34fec3f83399b0c34e7b750b12e2cf6d2d1f7e74",
+        "sha512": "ca4b2b94274f61f2e7aca1bdf7874157ccc8125466c7c83b9619d075f34e13d2327fe5762b03c93c0a1ba89e21c75925b0d9b2c81ed30eb56f03a4fd42e4eb42"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
+      "downloads": [
+        "https://github.com/Black-Moss/Thaumaturge-Tweaks/releases/download/v2.2.0-NeoForge-1.21.1/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar"
+      ],
+      "fileSize": 128818,
+      "hashes": {
+        "sha1": "f0d26962798fd92714a258adbca819e74bc12836",
+        "sha512": "12f0eec052a1cb4e26c603f636b72caab41c9b7d3809a53f6528568e3e76121e86bd206d0c2fb09df6299aa6a939240f6902a0fa8790b629eeb66d8828909f83"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/as_jei_fix-neoforge-1.21.1-1.0.3.jar",
+      "downloads": [
+        "https://github.com/hydrogenfluoride233/Astral-Sorcery-JEI-Fix/releases/download/v1.0.3/as_jei_fix-neoforge-1.21.1-1.0.3.jar"
+      ],
+      "fileSize": 166116,
+      "hashes": {
+        "sha1": "68c9d08654d67a0c4ab2d2b54221c1f3e6f38175",
+        "sha512": "c096436f6182e54f92d14f0014728cf2a0abbd4526893dbf9e5c43c20ff08ab17c099058f673cd3ab8671e29527bc009f7f51e71fcb34072f44f17c4a2408a27"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/AstralSorceryKJS-2101.1.1-NeoForge.jar",
+      "downloads": [
+        "https://github.com/NadienDevMC/KubeJS-Astral-Sorcery/releases/download/v2101.1.1-build.10/AstralSorceryKJS-2101.1.1-NeoForge.jar"
+      ],
+      "fileSize": 361174,
+      "hashes": {
+        "sha1": "c260469b70eeb9a4b32e3438513061e677a29666",
+        "sha512": "0cc891c18ada9817a8f73c20b9096f7af8393de9971f7c21d7528e3e0f138dd94a0d57aa50efc201c302dea75b8e96a4e82abe7054c83b8d72b8515360343d98"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/srtg-1.0.2+1.21.1-neoforge.jar",
+      "downloads": [
+        "https://github.com/sprezmods/sprezs-realistic-terrain-generator/releases/download/srtg%2F1.0.2%2B1.21.1/srtg-1.0.2%2B1.21.1-neoforge.jar"
+      ],
+      "fileSize": 18210877,
+      "hashes": {
+        "sha1": "16a08a10fef5dd10589aae22279792e64ee9ba41",
+        "sha512": "a838ba65f8fc0b69cb9e50af6f80fdc8cab28deb6b038c75932defa5019d9915ebf232c2498b8f52f13dbce207a6e4cc686c7479e31bfb252adafccbcc033142"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/create-easy-schematics-1.0.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-easy-schematics-1.0.0.jar"
+      ],
+      "fileSize": 616533,
+      "hashes": {
+        "sha1": "2b0cf7791a605915de5a6cdbc4a056dccccdd364",
+        "sha512": "a0b00ff4427466310e5b0b24fae2470332db7510d6a2c0d3bbc179ea4bdb02f78fc881d1faab53b45eedfcd7a279676798df738dbfca9eefa93b81b7395d5c0f"
+      },
+      "side": "CLIENT"
+    },
+    {
+      "path": "mods/create_engines-2.9.2-1.21.1.jar",
+      "downloads": [
+        "https://github.com/R-unic/create-engines/releases/download/v2.9.2/create_engines-2.9.2-1.21.1.jar"
+      ],
+      "fileSize": 4910871,
+      "hashes": {
+        "sha1": "f492121b5a5e2c962d9af2a7994150f0ded2f858",
+        "sha512": "fb5ef8577daa8eed187747c21569ad1caa8cdff06fba52354dbf33312c8490a93e7b71e226aca4886c556f50bede62ad4295442089e2ab1fabf75c7c68fd3b82"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/tryitout-neoforge-0.3.0-beta.jar",
+      "downloads": [
+        "https://edge.forgecdn.net/files/10341/184/tryitout-neoforge-0.3.0-beta.jar"
+      ],
+      "fileSize": 583908,
+      "hashes": {
+        "sha1": "613d14415c285745ba5e50e836ed3bf46e789cc6",
+        "sha512": "94ebe7255789e32dd9b3b5512a6c09dfdb7e02806c1b9f4ef84dd16e14726de3b5b502dc6be7d3699a1a8bce1b35e860cb8897be776014947f5aea9c61afd044"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/yammo-1.0.6.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/yammo-1.0.6.jar"
+      ],
+      "fileSize": 44539,
+      "hashes": {
+        "sha1": "27e48e9b5b9c523dd5cb0ebae6afb780e37789ba",
+        "sha512": "91ecb8f7878f9d79f24c21ce58ac2ab5bf14e6df2a2eeff141fa171dddc14d071319d1ef7662e458678d469297efec40b3fde78a8f1d2dbc6ceb37f81918f0b3"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/treephysics-neoforge-1.21.1-2.4.jar",
+      "downloads": [
+        "https://cdn.modrinth.com/data/AlVH5pr8/versions/nRQrvQIW/treephysics-neoforge-1.21.1-2.4.jar"
+      ],
+      "fileSize": 450891,
+      "hashes": {
+        "sha1": "3f7f2c9058876865aa5c7d8d0bb7467df3d94499",
+        "sha512": "5afefda3cc910f02b099b32360bc742f12ef3816c14e264671c8077bf67159c5239f66b0aadf2c9e53b916390a9b8baf791aa76668ce416513257f50a9a43479"
+      },
+      "side": "BOTH"
+    },
+    {
+      "path": "mods/reggadium-neoforge-1.21.1-1.3-beta.jar",
+      "downloads": [
+        "https://github.com/Reggarfgod/Reggadium/releases/download/v1.3-beta/reggadium-neoforge-1.21.1-1.3-beta.jar"
+      ],
+      "fileSize": 1221330,
+      "hashes": {
+        "sha1": "6b23acdce499f7a10a268d318bd137350158f9c1",
+        "sha512": "edb427bc05aefb84d27918cb350c27b26b6eb4a05158d51b93fcc9c54e3adacedf5b25c8b759b78ad2a23445edd14ce7b7bdc7b051cd6a02801ce8129d1ecf51"
+      },
+      "side": "CLIENT"
+    },
+    {
+      "path": "mods/createlightworks-neoforge-1.21.1-1.3.0.jar",
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createlightworks-neoforge-1.21.1-1.3.0.jar"
+      ],
+      "fileSize": 777290,
+      "hashes": {
+        "sha1": "0e0d196a15759468c2be1982efbd2663f7c3bf57",
+        "sha512": "471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916"
+      },
+      "side": "BOTH"
+    }
+  ],
+  "embedded": {
+    "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49",
+    "mods/mineaero_core-0.1.3.jar": "cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be",
+    "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar": "a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f",
+    "mods/tailcraft-0.1.0-neoforge.1.21.1.jar": "c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28"
+  },
+  "modrinth_split": [
+    "mods/aeronautical_explorations-1.0.3-neoforge-1.21.1.jar",
+    "mods/as_jei_fix-neoforge-1.21.1-1.0.3.jar",
+    "mods/AstralSorcery-2.0.3.59.jar",
+    "mods/AstralSorceryKJS-2101.1.1-NeoForge.jar",
+    "mods/CA_Ship_Front_Decorations_1.21.1(v.1.2).jar",
+    "mods/casters_gauntlet-1.21.1-1.3.0.jar",
+    "mods/cbcaeronauticsmissiles-0.2.1.jar",
+    "mods/Cca-2.3.jar",
+    "mods/createsky-0.1.2.jar",
+    "mods/FarmersStructures-1.0.6-1.21.1_neoforge.jar",
+    "mods/sta-0.7.1.jar",
+    "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
+    "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
+    "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
+    "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar",
+    "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
+    "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
+    "mods/thaumicbases-3.6.023.5-1.21.1.jar",
+    "mods/tryitout-neoforge-0.3.0-beta.jar",
+    "mods/VanillaBackportXNET-1.21-v2.0.jar",
+    "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
+  ],
+  "modrinth_overrides": [
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special_vertical.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/supplies.json",
+    "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/vault/ominous/special_book.json",
+    "config/openloader/packs/minea-modrinth-fixes/pack.mcmeta",
+    "config/tmrv_plugins.json5"
+  ],
+  "modrinth_override_removals": [
+    "config/thaumaturge-common.toml"
+  ]
+}

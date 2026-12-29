@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics Create: Geology recipe fixes"
+  },
+  "filter": {
+    "block": [
+      {"namespace": "create", "path": "^recipe/crushing/ochrum\\.json\\.json$"},
+      {"namespace": "tfmg", "path": "^recipe/(blasting/lead_ingot_blasting|vat_machine_recipe/(aluminum|etched_circuit_board|sulfuric_acid))\\.json$"}
+    ]
+  }
+}

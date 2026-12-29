@@ -1,0 +1,338 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Mineaeronatics data-pack fixes (recipes, advancements, map trades, Curios slots/tags, IDAS/Dye Depot/optional-track, stray mod-data and CBC Going Ballistic mapping fixes)"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "aerocables",
+        "path": "^recipe/ae_cable\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_coal_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_copper_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_diamond_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_emerald_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_gold_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_iron_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_lapis_ore\\.json$"
+      },
+      {
+        "namespace": "aether_ores",
+        "path": "^recipe/crushing/holystone_redstone_ore\\.json$"
+      },
+      {
+        "namespace": "arcon",
+        "path": "^loot_table/blocks/rangefinder\\.json$"
+      },
+      {
+        "namespace": "beyonddimensions",
+        "path": "^loot_table/blocks/ars_source_pathway\\.json$"
+      },
+      {
+        "namespace": "beyonddimensions",
+        "path": "^loot_table/blocks/mana_pool_pathway\\.json$"
+      },
+      {
+        "namespace": "bigtires",
+        "path": "^recipe/motorcycle_wheel_mount\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/rocket_pod_breech_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/rocket_pod_rail_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/cutting/twin_autocannon_barrel_cast_mould\\.json$"
+      },
+      {
+        "namespace": "cbc_at",
+        "path": "^recipe/munition/rocket/rocket_fuzing\\.json$"
+      },
+      {
+        "namespace": "cbc_going_ballistic",
+        "path": "^cbc_going_ballistic/item_projectiles/cbc_enhanced_shells\\.json$"
+      },
+      {
+        "namespace": "cbc_going_ballistic",
+        "path": "^cbc_going_ballistic/propellant_items/cbc_enhanced_shells\\.json$"
+      },
+      {
+        "namespace": "cmpackagecouriers",
+        "path": "^recipe/deploying/jar_plane\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/mixing/dough_block\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/sandpaper_polishing/polished_rose_quartz_block\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_copper_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_gold_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_iron_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/crushed_raw_zinc_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/galosphere/crushed_raw_silver_pile\\.json$"
+      },
+      {
+        "namespace": "create_compressed",
+        "path": "^recipe/splashing/wheat_flour_pile\\.json$"
+      },
+      {
+        "namespace": "create_continuum",
+        "path": "^loot_table/blocks/pale_oak_window_pane\\.json$"
+      },
+      {
+        "namespace": "create_continuum",
+        "path": "^recipe/creaking_heart_crushing_recipe\\.json$"
+      },
+      {
+        "namespace": "create_continuum",
+        "path": "^recipe/ghast_tear_splashing_recipe\\.json$"
+      },
+      {
+        "namespace": "create_creative_assembly",
+        "path": "^recipe/creative_thruster\\.json$"
+      },
+      {
+        "namespace": "create_creative_assembly",
+        "path": "^recipe/creative_vector_thruster\\.json$"
+      },
+      {
+        "namespace": "createengenieering",
+        "path": "^curios/slots/clipboardslot\\.json$"
+      },
+      {
+        "namespace": "createengenieering",
+        "path": "^curios/tags/item/suit\\.json$"
+      },
+      {
+        "namespace": "createtreadmill",
+        "path": "^loot_table/blocks/treadmill\\.json$"
+      },
+      {
+        "namespace": "createtreadmill",
+        "path": "^recipe/maid_motor\\.json$"
+      },
+      {
+        "namespace": "dndecor",
+        "path": "^loot_table/blocks/(?:(?:solid_)?(?:amber|aqua|beige|coral|forest|ginger|indigo|maroon|mint|navy|olive|rose|slate|tan|teal|verdant)_.*)\\.json$"
+      },
+      {
+        "namespace": "dragonsteel",
+        "path": "^recipe/star_alloy_block\\.json$"
+      },
+      {
+        "namespace": "dragonsteel",
+        "path": "^recipe/star_alloy_block_to_ingot\\.json$"
+      },
+      {
+        "namespace": "dungeons_arise",
+        "path": "^advancement/find_fishing_hut\\.json$"
+      },
+      {
+        "namespace": "dungeons_arise",
+        "path": "^advancement/find_thornborn_towers\\.json$"
+      },
+      {
+        "namespace": "dungeonsdelight",
+        "path": "^recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/framed_glass\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/framed_glass_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/glass_shard\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/shingles\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/blue/stool\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/framed_glass\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/framed_glass_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/glass_shard\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/shingles\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/magenta/stool\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum_cluster\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/corundum_pane\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/crystal_lamp\\.json$"
+      },
+      {
+        "namespace": "garnished",
+        "path": "^recipe/dye_blowing/quark/purple/waxed_corundum\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^integrated_structure_spawners/archmages_tower\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^integrated_structure_spawners/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower_library\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/archmages_tower/archmages_tower_treasure\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel_library\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/dread_citadel/dread_citadel_throne\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/enchantingtower/enchantingtower_basic_ars\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/enchantingtower/enchantingtower_top_ars\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/haunted_manor/if_haunted_manor\\.json$"
+      },
+      {
+        "namespace": "idas",
+        "path": "^loot_table/chests/labyrinth/if_labyrinth_tomb\\.json$"
+      },
+      {
+        "namespace": "integrated_api",
+        "path": "^integrated_structure_map_trades/idas_maps\\.json$"
+      },
+      {
+        "namespace": "justenoughbreeding",
+        "path": "^recipe/transformation/netherexp/false_carcass\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^advancement/give_quest_trader_trade\\.json$"
+      },
+      {
+        "namespace": "minecraft",
+        "path": "^advancement/wander_add_map\\.json$"
+      },
+      {
+        "namespace": "moretraffic",
+        "path": "^recipe/light\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^advancement/nether/soul_sand_valley/big_brain_time\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/cooking/iron_nugget_from_iron_scrap\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/cooking/iron_nugget_from_iron_scrap_blasting\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/igneous_reeds_orange_dye\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/stonecutting/from_pale_soul_slate/indented\\.json$"
+      },
+      {
+        "namespace": "netherexp",
+        "path": "^recipe/warphopper_fur_paper\\.json$"
+      },
+      {
+        "namespace": "railways",
+        "path": "^loot_table/blocks/track_(?:byg|tfc|natures_spirit|biomesoplenty|twilightforest|blue_skies|create_dd|hexcasting)_.*\\.json$"
+      }
+    ]
+  }
+}

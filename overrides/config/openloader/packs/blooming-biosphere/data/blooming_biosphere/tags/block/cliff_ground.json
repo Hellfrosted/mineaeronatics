@@ -1,0 +1,22 @@
+{
+    "replace": false,
+    "values": [
+     
+        {"id":"#dirt","required": false},
+        {"id":"packed_mud","required": false},
+        {"id":"minecraft:stone","required": false},
+        "coarse_dirt",
+        "mud"
+  
+  
+      
+  
+  
+  
+    
+  
+  
+      
+    ]
+  }
+  

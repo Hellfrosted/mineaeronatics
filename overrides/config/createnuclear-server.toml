@@ -1,0 +1,4 @@
+[rods]
+	uranium_rod_lifetime_ticks = 5000
+	graphite_rod_lifetime_ticks = 5000
+	"Thorium rod lifetime (in ticks)" = 5000

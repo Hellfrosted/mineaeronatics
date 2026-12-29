@@ -1,0 +1,21 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "supported_formats": {
+      "min_inclusive": 48,
+      "max_inclusive": 9999
+    },
+    "description": "§7[v1.1.6] §aImproved Overworld Biomes!"
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "1.20.4",
+        "formats": {
+          "max_inclusive": 9999,
+          "min_inclusive": 61
+        }
+      }
+    ]
+  }
+}

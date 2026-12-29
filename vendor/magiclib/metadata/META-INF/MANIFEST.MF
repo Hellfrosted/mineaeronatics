@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+MixinConfigs: magiclib-core-bootstrap.mixins.json, magiclib-minecraft-ap
+ i.mixins.json, 
+

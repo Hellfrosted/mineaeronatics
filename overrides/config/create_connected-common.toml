@@ -1,0 +1,16 @@
+[features]
+	empty_fan_catalyst = false
+	redstone_link_wildcard = false
+	copycat_slab = false
+	copycat_block = false
+	copycat_fence_gate = false
+	copycat_stairs = false
+	copycat_vertical_step = false
+	copycat_wall = false
+	six_way_gearbox = false
+	copycat_beam = false
+	copycat_board = false
+	copycat_fence = false
+
+[feature_categories]
+	copycats = false
