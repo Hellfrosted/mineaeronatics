@@ -331,6 +331,10 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "ferrite-core": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "flerovium": {
       "side": "CLIENT",
       "update_strategy": "NONE"
@@ -1816,6 +1820,10 @@
       "update_strategy": "NONE"
     },
     "online-emotes": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "put-a-plug-in-it": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

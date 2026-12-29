@@ -2983,6 +2983,43 @@
       ]
     },
     {
+      "pakku_id": "OjzxYEpDswy1pCws",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "ferrite-core"
+      },
+      "name": {
+        "modrinth": "FerriteCore"
+      },
+      "id": {
+        "modrinth": "uXXizFIs"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "ferritecore-7.0.3-neoforge.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+          "id": "x7kQWVju",
+          "parent_id": "uXXizFIs",
+          "hashes": {
+            "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+            "sha1": "9563692efb708b6b568df27a01ec52f6311928ef"
+          },
+          "required_dependencies": [],
+          "size": 121559,
+          "date_published": "2026-01-25T12:59:45.271417Z"
+        }
+      ]
+    },
+    {
       "pakku_id": "t8nxVXvmYHOeWkCM",
       "type": "MOD",
       "side": "CLIENT",
@@ -17884,6 +17921,44 @@
           ],
           "size": 1016691,
           "date_published": "2025-03-09T00:20:41.066789Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "wmeMb1soRmQSUGNl",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "put-a-plug-in-it"
+      },
+      "name": {
+        "modrinth": "Put A Plug In it! (PAPI)"
+      },
+      "id": {
+        "modrinth": "xedaBnSm"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "papi-neoforge-1.21.1-1.4.0.jar",
+          "mc_versions": [
+            "1.21",
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/xedaBnSm/versions/catqAAae/papi-neoforge-1.21.1-1.4.0.jar",
+          "id": "catqAAae",
+          "parent_id": "xedaBnSm",
+          "hashes": {
+            "sha512": "9e0e37131b11681c450a8f3875ed0151333bf2d3d3c3fea9fa2820020cac97cdb80ddee9b80129a74d0e0dce2dc58749bb245289eaeb04d8e92074e84cfeb0a3",
+            "sha1": "99013a2fb7ac68237bb949cd16282cf8d039c193"
+          },
+          "required_dependencies": [],
+          "size": 193560,
+          "date_published": "2026-12-14T19:06:29.879554Z"
         }
       ]
     },

@@ -79,6 +79,7 @@ Performance,,Model Gap Fix,modelfix,QdG47OkI,modrinth,X2U8ceG9,BOTH,yes,in-pack,
 Performance,,Mods Optimizer,mods-optimizer,hlVtb1H0,modrinth,YsuxMxVa,BOTH,yes,in-pack,row 588; receipt in candidate-trials.md
 Performance,,Optimized Block Entities [OBE],obe,AtOSAunf,modrinth,7Wtbivew,BOTH,yes,in-pack,row 600; receipt in candidate-trials.md
 Performance,,Packet Fixer,packet-fixer,c7m1mi73,modrinth,2C41Q8WX,BOTH,yes,in-pack,pack dependency/core pin (not a candidate row)
+Performance,,Put A Plug In it! (PAPI),put-a-plug-in-it,xedaBnSm,modrinth,catqAAae,BOTH,yes,in-pack,row 603; receipt in candidate-trials.md
 Performance,,Random Optimization,random-optimization,Mjoo9rPv,modrinth,q7ekDWvQ,BOTH,yes,in-pack,row 605; receipt in candidate-trials.md
 Performance,,Redirected,redirected,hhnR8xqU,modrinth,BBhXDhmh,BOTH,yes,in-pack,row 606; receipt in candidate-trials.md
 Performance,,Reggadium,reggadium,,github,GH v1.3-beta,CLIENT,yes,in-pack,direct add 2026-12-18 (CLIENT-only trial); external pin; GitHub v1.3-beta official build accepted 2026-12-21 (CF 9401116 differed by CRLF in mixins json)
@@ -249,6 +250,7 @@ Content,,Exposure,exposure,,,tjX0GpFW,BOTH,yes,in-pack,row 317
 Content,,Extreme Sound Muffler,extreme sound muffler,5IIKsxiL,modrinth,KM1ZKFXI,BOTH,yes,in-pack,row 193; receipt in candidate-trials.md
 Content,,Farmer's Delight,farmers-delight,,,XTVZDOol,BOTH,yes,in-pack,row 318
 Content,,Farmer's Pizzeria,farmers-pizzeria,L4BVXQ8I,modrinth,gBsjDqcT,BOTH,yes,in-pack,row 557; receipt in candidate-trials.md
+Content,,Ferrite Core,ferrite-core,,,x7kQWVju,BOTH,yes,in-pack,row 325
 Content,,flerovium,flerovium,,,fCSfXd4K,CLIENT,yes,in-pack,row 175
 Content,,Forcemaster (RPG Series Plus),forcemaster-rpg-class,K3yHebFL,modrinth,6Kq3jVnt,BOTH,yes,in-pack,row 562; receipt in candidate-trials.md
 Content,,Forgified Fabric API,forgified-fabric-api,,,C4eskNuR,BOTH,yes,in-pack,row 327
