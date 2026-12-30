@@ -2,26 +2,26 @@
   "external_refs": [
     {
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/alltheleaks-1.1.16-1.21.1-neoforge.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/alltheleaks-2.0.0-1.21.1-neoforge.jar"
       ],
-      "fileSize": 573753,
+      "fileSize": 757150,
       "hashes": {
-        "sha1": "216772b6278e0d99208517a9207721318903f1e5",
-        "sha512": "75e89a56bf0d6f2a61e83ceb31d5ebf40d3d7f7b9be342074fadf5c9b5de62d4b50c4c47801baec6598ff8384435e5eee8e72b5361eb8d6c996d5b39b086faa9"
+        "sha1": "1f4b2a957a63b04791c238734a6bdaa714d79251",
+        "sha512": "e8c6def2354d2f26a60050323cf762d1c184c52fd417ccaf24b2bea5bbae65093ae300cebcb34bf8577cfa9f5c249a4e52f4e1af9cbb0dddcff67bf4ce8ed616"
       },
-      "path": "mods/alltheleaks-1.1.16-1.21.1-neoforge.jar",
+      "path": "mods/alltheleaks-2.0.0-1.21.1-neoforge.jar",
       "side": "BOTH"
     },
     {
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create_more_envelopes-10.0.0-neoforge-1.21.1.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/create_more_envelopes-6.0.0-neoforge-1.21.1.jar"
       ],
-      "fileSize": 172851,
+      "fileSize": 301618,
       "hashes": {
-        "sha1": "b7c0c5cb654e7df8b6d5c0eb692e5df100ff03df",
-        "sha512": "6c808a6834cc38931145d20f9c2bfd9c8fb083a477e1b126e1e7052185f100c8deac6cc9a76bf11a1ed5967a32dc02eabe57ff0eb5aa69b50f29635fd612621b"
+        "sha1": "ced142ed0b83bb2d283943c41749abb45d338c1e",
+        "sha512": "379b7d12695c6e73a601e48ecd7b77f8488ea515d72ca7d0f2739c2a7af094843ac13190d346092cbfa6462a7d457d0211bacc14f4d6d116a397785c38f01c1a"
       },
-      "path": "mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar",
+      "path": "mods/create_more_envelopes-6.0.0-neoforge-1.21.1.jar",
       "side": "BOTH"
     },
     {
@@ -85,14 +85,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/create-odometer-neoforge-1.21.1-1.2.0.jar",
+      "path": "mods/create-odometer-neoforge-1.21.1-1.3.0.jar",
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-odometer-neoforge-1.21.1-1.2.0.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/create-odometer-neoforge-1.21.1-1.3.0.jar"
       ],
-      "fileSize": 121952,
+      "fileSize": 156799,
       "hashes": {
-        "sha1": "be0e3158470d636dc7f36f049d3ddaeb2630189c",
-        "sha512": "5df36464abd0da54c9d0ad87354a50cd6bda50f8b539348ad024f24b082789237a4d68ec996d8a2df6aa38e7a79ba8e51af628143c3a718afc23b04a9220f863"
+        "sha1": "2011ed1362384f0eabf5b5e489fa70ec2f50b2f1",
+        "sha512": "4aac1b97e59c3a0c7186a63cd4bbf23bc8273c60d1cebb619d21002baa9b184de03069bb4bc8730c28fe1a543149f8b666dc98a755b50b972c53e895e492b88f"
       },
       "side": "BOTH"
     },
@@ -133,26 +133,26 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar",
+      "path": "mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.3.jar",
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.3.jar"
       ],
-      "fileSize": 25872399,
+      "fileSize": 25898602,
       "hashes": {
-        "sha1": "c33398469b217acb36cd140045078c533526833a",
-        "sha512": "fb241753cc222abb1575b000af387e0436784a9ec4b0c12d9f17216bb1ce756e5010f888b4b0a3a7590956e58bd10e1d9c5825bfeb24b5b6b4a16899bf1dc72f"
+        "sha1": "907266fcb2eb9e18d43989d93fff1a3b881b40b0",
+        "sha512": "e6350e48fd365ccdefa47cf1d0c3a85749af3521bc7f15aad15d2cb3bf5bf73d544b81d523291145ef7149593631dab9671fd5a3aa0b1ab0aa05b09e6a078cb7"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/Create_Step_Up-1.21.1-0.3.4.jar",
+      "path": "mods/Create_Step_Up-1.21.1-0.4.0.jar",
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Create_Step_Up-1.21.1-0.3.4.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/Create_Step_Up-1.21.1-0.4.0.jar"
       ],
-      "fileSize": 1756393,
+      "fileSize": 1966451,
       "hashes": {
-        "sha1": "40348ab387dd3dceb83466f7ff7fdb72a04f6695",
-        "sha512": "d1c5eb5c5619db58ef2d35128209d7c3ed25b4a4c7d279909e76f47398ad2360b7b5f54dab3b207b014fe31ccedc9d87aff3acac0efca9ba586c8e7cedd2e832"
+        "sha1": "4c98e378aaad8eb9697337e8d97f2f103a201bba",
+        "sha512": "a5fd6ba51e86806cec6702fddb61140271a5dcdf68d44f298ddf7a57037ace9a1def00a8a35642afd24f97bc2ed75986258160f1974ef76ada3d850863bb24b5"
       },
       "side": "BOTH"
     },
@@ -709,14 +709,14 @@
       "side": "CLIENT"
     },
     {
-      "path": "mods/createlightworks-neoforge-1.21.1-1.3.0.jar",
+      "path": "mods/createlightworks-neoforge-1.21.1-1.3.1.jar",
       "downloads": [
-        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createlightworks-neoforge-1.21.1-1.3.0.jar"
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/createlightworks-neoforge-1.21.1-1.3.1.jar"
       ],
-      "fileSize": 777290,
+      "fileSize": 784276,
       "hashes": {
-        "sha1": "0e0d196a15759468c2be1982efbd2663f7c3bf57",
-        "sha512": "471f59efbada3d091cffb4ccde2b9343b02e5d7b189efeda52fcac20015fc87aba5d5546213b9a5af68e15ee81f720dd074d1617373113ba8864c8dbf1055916"
+        "sha1": "77c923addbf66639db54fa81cb4f381eaae5f45e",
+        "sha512": "cdeba159df1c641e2cb9e349f30e4da3f185f998ae060df4f246b327e80b88d4b2f49b9bef158cd4dce90fee00af00b1b1e8fdaf4adf05afc22e0e0a0dbcbd40"
       },
       "side": "BOTH"
     }

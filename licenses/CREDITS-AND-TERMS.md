@@ -94,12 +94,13 @@ preserved and the applicable license text ships in this directory:
 
 ### Other required credits and notices
 
-- **Create: Lightworks 1.3.0** by GoldskinMC: Required Notice: Copyright (c) 2026 GoldskinMC.
+- **Create: Lightworks 1.3.1** by GoldskinMC: Required Notice: Copyright (c) 2026 GoldskinMC.
   PolyForm Shield 1.0.0 with explicit permission (Additional Permission 1) to use unmodified
   copies and distribute them as part of public or private modpacks and on servers; bundles
-  nested Sable Companion 1.4.2. Mirrored byte-identically on 2026-12-21 in the owner-authorized
-  allowed-host release `Hellfrosted/mineaeronatics-pin-mirror` tag `pins-2026-12-21` with the
-  Required Notice and full license text (`LICENSE_lightworks` embedded and attached; see
+  nested Sable Companion 1.4.2. Mirrored byte-identically in the owner-authorized allowed-host
+  release `Hellfrosted/mineaeronatics-pin-mirror` (initial tag `pins-2026-12-21`, updated
+  1.3.1 pin in tag `pins-2026-12-30`) with the Required Notice and full license text
+  (`LICENSE_lightworks` embedded and attached; see
   [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)). Keep unmodified and retain this notice.
 - **Create and Create Aeronautics** (Create Team / Creators of Create; Simulated Project / Create
   Aeronautics team): code MIT, assets All Rights Reserved. Referenced unmodified; no
@@ -159,12 +160,15 @@ preserved and the applicable license text ships in this directory:
   Simulated Team (bundled in Create Aeronautics; code MIT, assets ARR); Create: Cosmonautics
   26.12.310 by webyep-art and M_W_K (GPL v3); and local `mineaero-core` 0.1.3
   (LGPL-3.0-or-later).
-- **Permitted-license CurseForge mirror (2026-12-21):** 28 permissive-license external pins
-  (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and PolyForm Shield with
-  modpack permission) are mirrored byte-identically in `Hellfrosted/mineaeronatics-pin-mirror`
-  tag `pins-2026-12-21`. The release ships per-file attribution, license texts, embedded license
-  files and copyleft source offers (`NOTICES.md`, `SOURCE-OFFER.md`); provenance is recorded in
-  [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
+- **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
+  external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
+  PolyForm Shield with modpack permission) are mirrored byte-identically in
+  `Hellfrosted/mineaeronatics-pin-mirror`; the initial release is tag `pins-2026-12-21`, and
+  release tag `pins-2026-12-30` carries six updated permitted-license pins (Create: Step Up
+  0.4.0, SkyLands Reimagined 0.9.6.3, AllTheLeaks 2.0.0, Create: Odometer 1.3.0, Create:
+  Lightworks 1.3.1, Create: More Envelopes 6.0.0 / internal 10.0.0). Each release ships per-file
+  attribution, license texts, embedded license files and copyleft source offers (`NOTICES.md`,
+  `SOURCE-OFFER.md`); provenance is recorded in [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
 - **Embedded override JARs:** `mineaero_core-0.1.3.jar` (local source, LGPL-3.0-or-later;
   [LGPL-3.0.txt](LGPL-3.0.txt)); `alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` (MIT,
   Copyright (c) 2022 Space Walker; [Alternate-Current-MIT.txt](Alternate-Current-MIT.txt));
