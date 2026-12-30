@@ -550,14 +550,16 @@ either. Asset hashes: NOTICE SHA-256
 
 Owner decision 2026-12-21: mirror the permissive-license CurseForge CDN pins to a public
 allowed-host mirror with exact bytes and notice/source compliance; split All-Rights-Reserved or
-unknown-terms pins out of the Modrinth-target pack (no publisher contact). Published release:
-`https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/tag/pins-2026-12-21` (repo
-`Hellfrosted/mineaeronatics-pin-mirror`, PUBLIC), with `README.md`, `NOTICES.md`,
-`SOURCE-OFFER.md`, `SHA256SUMS`, `SHA512SUMS`, the standard license texts and every embedded
-license/notice file listed below. Each mirrored URL was downloaded without credentials and
-verified for size, SHA-1, SHA-512 and SHA-256 against the prior CurseForge pin; no byte changed
-and `path`, `side`, `fileSize`, SHA-1 and SHA-512 in `export-pins.json` are identical to the
-CurseForge pin. The pinned mirror URLs are recorded in
+unknown-terms pins out of the Modrinth-target pack (no publisher contact). Published releases
+(repo `Hellfrosted/mineaeronatics-pin-mirror`, PUBLIC):
+`https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/tag/pins-2026-12-21` with
+`README.md`, `NOTICES.md`, `SOURCE-OFFER.md`, `SHA256SUMS`, `SHA512SUMS`, the standard license
+texts and every embedded license/notice file listed below, and update release
+`https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/tag/pins-2026-12-30` for the
+six updated pins marked `pins-2026-12-30` below (the earlier release is preserved unchanged).
+Each mirrored URL was downloaded without credentials and verified for size, SHA-1, SHA-512 and
+SHA-256 against the CurseForge file; no byte changed, and `path`, `side`, `fileSize`, SHA-1 and
+SHA-512 in `export-pins.json` match the mirrored JAR. The pinned mirror URLs are recorded in
 `pakku/full-source/export-pins.json`.
 
 - `mods/aerowarptics-1.4.0.jar` — 3,941,786 bytes, SHA-512 `cb21c517…f599bd99db3d`; license
@@ -565,13 +567,15 @@ CurseForge pin. The pinned mirror URLs are recorded in
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/aerowarptics-1.4.0.jar`
   (was `https://edge.forgecdn.net/files/9953/657/aerowarptics-1.4.0.jar`); source/upstream
   https://github.com/ICEconchy/Aerowarptics.
-- `mods/alltheleaks-1.1.16-1.21.1-neoforge.jar` — 573,753 bytes, SHA-512
-  `75e89a56…5b39b086faa9`; license MIT; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/alltheleaks-1.1.16-1.21.1-neoforge.jar`
-  (was `https://edge.forgecdn.net/files/9498/307/alltheleaks-1.1.16-1.21.1-neoforge.jar`);
-  source/upstream https://github.com/pietro-lopes/AllTheLeaks; MixinSquared 0.3.3
-  (`META-INF/jarjar/mixinsquared-neoforge-0.3.3.jar`) — MIT, Copyright (c) 2023-present Bawnorton
-  and 2022-present LlamaLad7.
+- `mods/alltheleaks-2.0.0-1.21.1-neoforge.jar` — 757,150 bytes, SHA-512 `e8c6def2…7bf4ce8ed616`; license MIT; mirrored in update release `pins-2026-12-30` at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/alltheleaks-2.0.0-1.21.1-neoforge.jar`
+  (updated from `mods/alltheleaks-1.1.16-1.21.1-neoforge.jar`; original CurseForge file
+  `https://edge.forgecdn.net/files/9498/307/alltheleaks-1.1.16-1.21.1-neoforge.jar`);
+  source/upstream https://github.com/pietro-lopes/AllTheLeaks; nested HeapLeaks 1.4.1
+  (`META-INF/jarjar/dev.uncandango.heapleaks.heapleaks-1.4.1.jar`, same MIT project, no
+  separate license file) and MixinSquared 0.3.9
+  (`META-INF/jarjar/mixinsquared-neoforge-0.3.9.jar`) — MIT, Copyright (c) 2023-present
+  Bawnorton and 2022-present LlamaLad7.
 - `mods/boids-1.21.1-NeoForge-2.0.1.jar` — 72,170 bytes, SHA-512 `33f9a103…a16b01dc667d`;
   license MIT; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/boids-1.21.1-NeoForge-2.0.1.jar`
@@ -598,32 +602,35 @@ CurseForge pin. The pinned mirror URLs are recorded in
   1.0.0-alpha5/3.12.0 imageio modules (unmodified nested JARs
   `META-INF/jarjar/common-image-3.12.0.jar`, `common-io`, `common-lang`, `imageio-core`,
   `imageio-metadata`, `imageio-webp`) — Apache-2.0.
-- `mods/create-odometer-neoforge-1.21.1-1.2.0.jar` — 121,952 bytes, SHA-512
-  `5df36464…b04a9220f863`; license MIT; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-odometer-neoforge-1.21.1-1.2.0.jar`
-  (was `https://edge.forgecdn.net/files/9140/856/create-odometer-neoforge-1.21.1-1.2.0.jar`);
-  source/upstream https://github.com/diggydwarff/create-odometer.
-- `mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar` — 172,851 bytes, SHA-512
-  `6c808a68…635fd612621b`; license MIT License; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`
-  (was `https://edge.forgecdn.net/files/9208/985/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`);
-  upstream
+- `mods/create-odometer-neoforge-1.21.1-1.3.0.jar` — 156,799 bytes, SHA-512 `4aac1b97…e895e492b88f`; license MIT; mirrored in update release
+  `pins-2026-12-30` at `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/create-odometer-neoforge-1.21.1-1.3.0.jar`
+  (updated from `mods/create-odometer-neoforge-1.21.1-1.2.0.jar`; original CurseForge file
+  `https://edge.forgecdn.net/files/9140/856/create-odometer-neoforge-1.21.1-1.2.0.jar`);
+  source/upstream https://github.com/diggydwarff/create-odometer; embedded license file
+  attached as `create-odometer-neoforge-1.21.1-1.3.0-LICENSE.txt`.
+- `mods/create_more_envelopes-6.0.0-neoforge-1.21.1.jar` — 301,618 bytes, SHA-512 `379b7d12…785c38f01c1a`; license MIT License; mirrored in update release
+  `pins-2026-12-30` at `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/create_more_envelopes-6.0.0-neoforge-1.21.1.jar`
+  (updated from `mods/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`; original CurseForge file
+  `https://edge.forgecdn.net/files/9208/985/create_more_envelopes-10.0.0-neoforge-1.21.1.jar`);
+  file name is 6.0.0 while `mods.toml` declares version 10.0.0 (the earlier file named 10.0.0
+  declared 9.0.0); upstream
   https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-more-envelopes.
-- `mods/Create_Step_Up-1.21.1-0.3.4.jar` — 1,756,393 bytes, SHA-512
-  `d1c5eb5c…8e7cedd2e832`; license MIT; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/Create_Step_Up-1.21.1-0.3.4.jar`
-  (was `https://edge.forgecdn.net/files/10115/132/Create_Step_Up-1.21.1-0.3.4.jar`); upstream
+- `mods/Create_Step_Up-1.21.1-0.4.0.jar` — 1,966,451 bytes, SHA-512 `a5fd6ba5…850863bb24b5`; license MIT; mirrored in update release
+  `pins-2026-12-30` at `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/Create_Step_Up-1.21.1-0.4.0.jar`
+  (updated from `mods/Create_Step_Up-1.21.1-0.3.4.jar`; original CurseForge file
+  `https://edge.forgecdn.net/files/10115/132/Create_Step_Up-1.21.1-0.3.4.jar`); upstream
   https://www.curseforge.com/minecraft/mc-mods/create-step-up; embedded license file attached as
-  `Create_Step_Up-1.21.1-0.3.4-LICENSE.txt`.
-- `mods/createlightworks-neoforge-1.21.1-1.3.0.jar` — 777,290 bytes, SHA-512
-  `471f59ef…c8dbf1055916`; license PolyForm-Shield-1.0.0 (+ Required Notice; additional
-  permission 1 allows unmodified distribution in modpacks); mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createlightworks-neoforge-1.21.1-1.3.0.jar`
-  (was `https://edge.forgecdn.net/files/10255/271/createlightworks-neoforge-1.21.1-1.3.0.jar`);
-  source/upstream https://github.com/Goldsk1n/CreateLightworks; embedded license file attached as
-  `createlightworks-neoforge-1.21.1-1.3.0-LICENSE_lightworks.txt`; Sable Companion Common
-  1.21.1-1.4.2 (`META-INF/jarjar/sable-companion-common-1.21.1-1.4.2.jar`) — Sable PolyForm
-  Shield 1.0.0 (Copyright RyanHCode; see Sable-PolyForm-Shield-1.0.0.txt).
+  `Create_Step_Up-1.21.1-0.4.0-LICENSE.txt`.
+- `mods/createlightworks-neoforge-1.21.1-1.3.1.jar` — 784,276 bytes, SHA-512 `cdeba159…0e0a0dbcbd40`; license PolyForm-Shield-1.0.0 (+ Required
+  Notice; additional permission 1 allows unmodified distribution in modpacks); mirrored in
+  update release `pins-2026-12-30` at `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/createlightworks-neoforge-1.21.1-1.3.1.jar`
+  (updated from `mods/createlightworks-neoforge-1.21.1-1.3.0.jar`; original CurseForge file
+  `https://edge.forgecdn.net/files/10255/271/createlightworks-neoforge-1.21.1-1.3.0.jar`);
+  source/upstream https://github.com/Goldsk1n/CreateLightworks; embedded license file attached
+  as `createlightworks-neoforge-1.21.1-1.3.1-LICENSE_lightworks.txt` (identical text to 1.3.0);
+  Sable Companion Common 1.21.1-1.4.2
+  (`META-INF/jarjar/sable-companion-common-1.21.1-1.4.2.jar`) — Sable PolyForm Shield 1.0.0
+  (Copyright RyanHCode; see Sable-PolyForm-Shield-1.0.0.txt).
 - `mods/createpropellers-0.4.0.jar` — 620,382 bytes, SHA-512 `c4960c51…426430408a8c`; license
   MIT; mirrored at
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/createpropellers-0.4.0.jar`
@@ -680,10 +687,10 @@ CurseForge pin. The pinned mirror URLs are recorded in
   `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/shtreimel-neoforge-1.21.1-0.7.0.jar`
   (was `https://edge.forgecdn.net/files/9350/960/shtreimel-neoforge-1.21.1-0.7.0.jar`); upstream
   https://www.curseforge.com/minecraft/mc-mods/shtreimel-sable-server-utility.
-- `mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar` — 25,872,399 bytes, SHA-512
-  `fb241753…6899bf1dc72f`; license MIT License; mirrored at
-  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar`
-  (was
+- `mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.3.jar` — 25,898,602 bytes, SHA-512 `e6350e48…b09e6a078cb7`; license MIT License; mirrored in update
+  release `pins-2026-12-30` at
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.3.jar`
+  (updated from `mods/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar`; original CurseForge file
   `https://edge.forgecdn.net/files/10218/974/SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.1.jar`);
   source/upstream https://github.com/MacatMovie/SkyLands-Reimagined.
 - `mods/solcarrot-1.21.1-1.16.6.jar` — 105,355 bytes, SHA-512 `41a98cbc…62f41f7289b3`;
@@ -706,13 +713,16 @@ CurseForge pin. The pinned mirror URLs are recorded in
   https://github.com/Judiraal/yamo.
 
 Nested third-party components inside these unmodified JARs and their notices: MixinSquared 0.3.3
-(MIT; AllTheLeaks, KubeJS Tweaks); Sable Companion Common 1.21.1-1.6.0 (MIT; Create: Gunsmithing
-Aeronautics Combat) and 1.21.1-1.4.2 (Sable PolyForm Shield 1.0.0; Create: Lightworks, Required
-Notice `Copyright (c) 2026 GoldskinMC`); Apache Commons Imaging 3.12.0 modules (Apache-2.0;
-Create: Easy Schematics). Copyleft written source offers (Ruminate GPL-3.0-only, Spice of Life
-LGPL-2.1, ObserverLib LGPL-3.0, YAMO LGPL-3.0) are recorded per item in the release
-`SOURCE-OFFER.md` and point at the public upstream repositories. Create: Lightworks 1.3.0 is
-PolyForm Shield 1.0.0 with the upstream Required Notice and Additional Permission 1 (unmodified
+(MIT; KubeJS Tweaks) and 0.3.9 (MIT; AllTheLeaks, Copyright (c) 2023-present Bawnorton and
+2022-present LlamaLad7); HeapLeaks 1.4.1 (author's embedded helper library in AllTheLeaks, same
+MIT project, no separate license file); Sable Companion Common 1.21.1-1.6.0 (MIT; Create:
+Gunsmithing Aeronautics Combat) and 1.21.1-1.4.2 (Sable PolyForm Shield 1.0.0; Create: Lightworks,
+Required Notice `Copyright (c) 2026 GoldskinMC`); Apache Commons Imaging 3.12.0 modules
+(Apache-2.0; Create: Easy Schematics). Copyleft written source offers (Ruminate GPL-3.0-only,
+Spice of Life LGPL-2.1, ObserverLib LGPL-3.0, YAMO LGPL-3.0) are recorded per item in the
+`pins-2026-12-21` release `SOURCE-OFFER.md` and point at the public upstream repositories. The
+`pins-2026-12-30` release contains no copyleft binaries. Create: Lightworks 1.3.1 is PolyForm
+Shield 1.0.0 with the upstream Required Notice and Additional Permission 1 (unmodified
 distribution inside public/private modpacks and on servers); it is mirrored unchanged with the
 notice and full license text. AeroWarptics 1.4.0 is CC-BY-NC-SA-4.0 (attribution, non-commercial,
 share-alike on adaptations).
