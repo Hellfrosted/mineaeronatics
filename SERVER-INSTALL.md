@@ -185,8 +185,8 @@ Replace the contents of `user_jvm_args.txt` (created by the installer) with:
 ```
 
 `-Xms` and `-Xmx` are kept equal to avoid resize stalls; a server this size with ~580 mods needs
-roughly 8 GB of heap (6 GB runs out of memory during datapack load) and targets 10–15 players on
-a small Create base. `-Dspark.useOsTmpDir=true` keeps spark's temporary files in the OS temp
+roughly 8 GB of heap (6 GB runs out of memory during datapack load). `-Dspark.useOsTmpDir=true`
+keeps spark's temporary files in the OS temp
 directory because spark reads that switch only from the JVM system property, not from
 `config/spark/config.json`.
 

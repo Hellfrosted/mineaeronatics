@@ -94,7 +94,7 @@ pause
 
 USER_JVM_ARGS = """# JVM arguments for the dedicated server.
 # A modded server needs roughly 8 GB at ~650 mods (6 GB OOMs during datapack load, verified
-# 2026-12-13); the pack targets 10-15 players on a small Create base.
+# 2026-12-13).
 # -Xms and -Xmx should match to avoid resize stalls.
 -Xms8G
 -Xmx8G
