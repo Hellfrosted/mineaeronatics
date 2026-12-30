@@ -495,11 +495,12 @@ its prior filename.
   `configured-neoforge-1.21.1-2.6.3-signed.jar`):
   `https://github.com/MrCrayfish/Configured/releases/download/v1.21.1-2.6.3/configured-neoforge-1.21.1-2.6.3-signed.jar`
   (was `https://edge.forgecdn.net/files/7276/577/configured-neoforge-1.21.1-2.6.3.jar`).
-- `mods/framework-neoforge-1.21.1-0.13.11.jar` — 387,334 bytes, SHA-512
-  `bcc662c5…9f27551`; official MrCrayfish/Framework GitHub release asset (tag
-  `v1.21.1-0.13.11`, asset `framework-neoforge-1.21.1-0.13.11-signed.jar`):
-  `https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.11/framework-neoforge-1.21.1-0.13.11-signed.jar`
-  (was `https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar`).
+- `mods/framework-neoforge-1.21.1-0.13.20.jar` — 462,403 bytes, SHA-512
+  `0ecfd93f…686e41c`; official MrCrayfish/Framework GitHub release asset (tag
+  `v1.21.1-0.13.20`, asset `framework-neoforge-1.21.1-0.13.20-signed.jar`):
+  `https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.20/framework-neoforge-1.21.1-0.13.20-signed.jar`
+  (updated from 0.13.11; the earlier pin was
+  `https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar`).
 - `mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar` — 92,722 bytes, SHA-512
   `0bfae464…8e9a4b8b318`; official zlainsama/CosmeticArmorReworked GitHub release asset (tag
   `1.21.1-v1-neoforge`):
@@ -806,16 +807,16 @@ publisher was contacted.
   builds) (embedded LICENSE: "All rights reserved"; summary forbids distributing builds).
 - `mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar` — Apache-2.0 (allowed-host pin mirror
   `pins-2026-12-21`); split because it hard-requires `thaumaturge`.
-- `mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Additions, GitHub
-  Black-Moss release `v1.2.5-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
-- `mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Tweaks, GitHub
-  Black-Moss release `v2.2.0-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
+- `mods/thaumaturgeadditions-1.3.0-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Additions, GitHub
+  Black-Moss release `v1.3.0-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
+- `mods/thaumaturgetweaks-2.3.0-NeoForge-1.21.1.jar` — LGPL-3.0 (Thaumaturge Tweaks, GitHub
+  Black-Moss release `v2.3.0-NeoForge-1.21.1`); split because it hard-requires `thaumaturge`.
 - `mods/thaumaturge_tinkerer-1.21.1-0.5.jar` — All Rights Reserved + CC-BY-NC-3.0 legacy portions
   (mods.toml LGPL label mismatch) (mods.toml says LGPL v3 but embedded META-INF/LICENSE says All
   Rights Reserved + CC-BY-NC 3.0).
 - `mods/thaumic_aeronautics-1.21.1-1.1.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/thaumicbases-3.6.023.5-1.21.1.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
-- `mods/tryitout-neoforge-0.3.0-beta.jar` — MPL-2.0 but no available corresponding source
+- `mods/tryitout-neoforge-0.3.1-beta.jar` — MPL-2.0 but no available corresponding source
   (source obligation not satisfiable) (mods.toml license MPL-2.0; issueTrackerURL
   github.com/Horizzon9/tryitout returns 404; no public source repo found).
 - `mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar` — All Rights Reserved (mods.toml
