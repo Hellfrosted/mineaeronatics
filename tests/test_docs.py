@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVING = (
     "README.md",
     "SERVER-INSTALL.md",
+    "BUILDING.md",
     "defaultconfigs/README.md",
     "side-overrides/README.md",
     "mineaero-core/README.md",
@@ -19,20 +20,9 @@ LIVING = (
     "vendor/magiclib/README.md",
     "vendor/tailcraft/README.md",
 )
-# Tracked files added by the clean-clone build-tooling change (BUILDING.md,
-# pakku/stage-public-inputs.py, vendor JARs). Links to them are tolerated only
-# while they are absent so this tree stays green before that change lands;
-# once present they are validated like any other target.
-PENDING_BUILD_MERGE = frozenset(
-    {
-        "BUILDING.md",
-        "pakku/stage-public-inputs.py",
-        "tests/test_stage_public_inputs.py",
-        "vendor/magiclib/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar",
-        "vendor/tailcraft/README.md",
-        "vendor/tailcraft/tailcraft-0.1.0-neoforge.1.21.1.jar",
-    }
-)
+# The clean-clone build-tooling change has landed: BUILDING.md and every
+# tracked build input are present, so no link target is tolerated while absent.
+PENDING_BUILD_MERGE: frozenset[str] = frozenset()
 # The committed URL list: every heading anchor and explicit id in living docs.
 # A rename must add an <a id="old"> alias on the new heading, never just change this dict.
 PINNED = {
@@ -42,6 +32,17 @@ PINNED = {
         "playtest-with-the-github-pre-release",
         "repository-and-checks",
         "requirements",
+    ],
+    "BUILDING.md": [
+        "build-the-pair",
+        "building-mineaeronatics-from-a-clean-clone",
+        "checks-and-troubleshooting",
+        "license",
+        "modrinth-channel-projection-optional",
+        "reproducibility",
+        "requirements",
+        "runnable-server-zip-boot-tests-only-not-a-release-asset",
+        "what-pakkustage-public-inputspy-does",
     ],
     "SERVER-INSTALL.md": [
         "accept-the-minecraft-eula",
