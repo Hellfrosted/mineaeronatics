@@ -22,9 +22,9 @@ root README/LICENSE).
   `C2meGenDumperMixin` targets that class by name and HEAD-cancels `dumpClass` and `dumpDot`,
   keeping compilation active; `GenDumper.<clinit>` still clears the old cache directory once.
 - **NTGL datapack listing cache:** NTGL 3.2.0 `ConfigUtils.getConfigMap` calls
-  `ResourceManager.listResources` once per registry entry (upstream issue
-  Jetug/NukaTeamGunLib#22; pinned release has no fix). `NtglConfigUtilsMixin` HEAD-returns from
-  private static `getJsonResources` using `ListingCache`: list all `.json` files under a
+  `ResourceManager.listResources` once per registry entry (upstream issue Jetug/NukaTeamGunLib#22;
+  pinned release has no fix). `NtglConfigUtilsMixin` HEAD-returns from private static
+  `getJsonResources` using `ListingCache`: list all `.json` files under a
   `(ResourceManager, path)` once per resource reload (weak owner key), then apply the original
   `path.endsWith(id.getPath() + ".json")` suffix filter locally. Results and fallback order match
   the original; cache entries disappear with the reload's `ResourceManager`.

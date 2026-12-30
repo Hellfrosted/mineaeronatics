@@ -3,17 +3,17 @@
 # Mineaeronatics
 
 Mineaeronatics is a Minecraft 1.21.1 / NeoForge modpack built around Create, Create: Aeronautics
-and an exploration and logistics layer (roughly 580 mods). Build airships, factories and supply
+and an exploration and logistics layer (about 600 mods). Build airships, factories and supply
 routes, then explore a world shaped by modded terrain and structures.
 
-**Pre-release / playtest status.** This repository and its GitHub pre-release builds are a
-playtest preview. Mineaeronatics is not published on CurseForge or Modrinth yet, and pre-releases
-change between builds — back up worlds you care about and expect mod/config changes.
+Mineaeronatics is a pre-release playtest preview. It is not published on CurseForge or Modrinth
+yet, and pre-releases change between builds. Back up worlds you care about and expect mod and
+config changes.
 
 ## Requirements
 
-* **Minecraft 1.21.1 with NeoForge.** The release `client.mrpack` and `server.mrpack` pin the
-  exact NeoForge version in `dependencies`.
+* **Minecraft 1.21.1 with NeoForge.** The release MRPACKs pin the exact NeoForge version in
+  `dependencies`. The current release targets NeoForge 21.1.269.
 * **Java 21 or Java 25.** Both are supported for client and dedicated server.
 * **Client heap: 16 GB.** Set `-Xms16G -Xmx16G` in the instance's JVM arguments; 14 GB stalls
   during EMI/TMRV recipe reload.
@@ -35,37 +35,40 @@ change between builds — back up worlds you care about and expect mod/config ch
   rehost the shader ZIP.
 * **World generation:** [Blooming Biosphere](https://modrinth.com/datapack/blooming-biosphere)
   1.1.6 (CC-BY-NC-SA-4.0, by limesplatus) ships unmodified as an OpenLoader datapack and shapes
-  the overworld noise settings; no Lithosphere or other third-party terrain-noise data is copied
+  the overworld noise settings. No Lithosphere or other third-party terrain-noise data is copied
   into the pack.
 
 ## Playtest with the GitHub pre-release
 
-1. Download `client.mrpack`, `server.mrpack` and `SHA256SUMS` from the
-   [latest pre-release](https://github.com/Hellfrosted/mineaeronatics/releases), then verify the
-   downloads from the folder that contains them:
+The [latest pre-release](https://github.com/Hellfrosted/mineaeronatics/releases) ships
+`mineaeronatics-<version>-client.mrpack`, `mineaeronatics-<version>-server.mrpack` and
+`SHA256SUMS`.
+
+1. Download all three, then verify them from the folder that contains the downloads:
 
    ```sh
    sha256sum -c SHA256SUMS
    ```
 
-2. **Client:** import `client.mrpack` into a fresh instance in Prism Launcher (Add Instance →
-   Import) or Modrinth App, set the instance to 16 GB heap, add `-XX:-UseBASE64Intrinsics` to its
-   JVM arguments before first launch, and verify `UseBASE64Intrinsics = false` as above.
-3. **Server:** server admins follow [SERVER-INSTALL.md](SERVER-INSTALL.md) — official NeoForge
-   installer, the release `server.mrpack` as a hash-checked reference list, and the pack's
-   `overrides/`. No bundled server archive or ZIP is published.
+2. **Client:** import `mineaeronatics-<version>-client.mrpack` into a fresh instance in Prism
+   Launcher (Add Instance → Import) or Modrinth App, set the instance to 16 GB heap, add
+   `-XX:-UseBASE64Intrinsics` to its JVM arguments before first launch, and verify
+   `UseBASE64Intrinsics = false` as above.
+3. **Server:** server admins follow [SERVER-INSTALL.md](SERVER-INSTALL.md). It uses the official
+   NeoForge installer and the release `mineaeronatics-<version>-server.mrpack` (saved as
+   `server.mrpack`) as a hash-checked reference list, plus the pack's `overrides/`. No bundled
+   server archive or ZIP is published.
 4. **Report issues** at [GitHub Issues](https://github.com/Hellfrosted/mineaeronatics/issues) with
    the pre-release tag, `logs/latest.log` (and `crash-reports/` if present), and what you did.
-   Playtest feedback is the point of this pre-release.
 
 ## Repository and checks
 
 Pack source and build inputs: `pakku/full-source/` (manifest, lock, export pins, override
-checksums) · tracked configuration references: `overrides/`, `defaultconfigs/`, `side-overrides/`,
-`modrinth-overrides/` · bundled or patched mods and their sources: `overrides/mods/`, `vendor/`,
-`mineaero-core/` · licenses and notices: `licenses/`.
+checksums). Tracked configuration references: `overrides/`, `defaultconfigs/`,
+`side-overrides/`, `modrinth-overrides/`. Bundled or patched mods and their sources:
+`overrides/mods/`, `vendor/`, `mineaero-core/`. Licenses and notices: `licenses/`.
 
-Checks (Python 3.11+, Ruff 0.17.5 installed for the interpreter):
+Checks need Python 3.11+ and Ruff 0.17.5 installed for the interpreter:
 
 ```sh
 python3 tools/validate-pack.py
@@ -73,24 +76,25 @@ python3 tools/check.py --self-test
 python3 tools/check.py
 ```
 
-`tools/validate-pack.py` validates the tracked export pins and override checksums,
-`tools/audit-pakku.py` reports drift from the pinned lock and external-pin policy
-(`--inventory` lists all pins offline; `tools/audit-versions.py` is its version-selection
-library), and `tools/check.py` runs Ruff, both validations and the unit tests.
-`tools/build-server-zip.py` builds a bootable dedicated-server ZIP from a `server.mrpack` for
-local boot tests only (never a release asset), and `tools/build-pakku.sh` builds the
-`client.mrpack`/`server.mrpack` pair.
+* `tools/validate-pack.py` validates the tracked export pins and override checksums.
+* `tools/audit-pakku.py` reports drift from the pinned lock and external-pin policy;
+  `--inventory` lists all pins offline, and `tools/audit-versions.py` is its version-selection
+  library.
+* `tools/check.py` runs Ruff, the pack validations and the unit tests.
+* `tools/build-pakku.sh` builds the `client.mrpack`/`server.mrpack` pair.
+* `tools/build-server-zip.py` builds a bootable dedicated-server ZIP from a `server.mrpack` for
+  local boot tests only; it is never a release asset.
 
-**Build the pack from a clean clone:** [BUILDING.md](BUILDING.md) — stage the reviewed inputs
+**Build the pack from a clean clone:** see [BUILDING.md](BUILDING.md). Stage the reviewed inputs
 from tracked files (`python3 pakku/stage-public-inputs.py NEW_WITNESS`), then run
 `bash tools/build-pakku.sh NEW_WITNESS /path/to/pakku-1.5.0.jar NEW_OUTPUT`. Only the official
-Pakku 1.5.0 JAR
-(SHA-256 `4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`) must be downloaded
+Pakku 1.5.0 JAR (SHA-256
+`4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`) has to be downloaded
 separately; no private staging directory is needed.
 
 ## License and credits
 
 Pack source and configuration are licensed under [LGPL-3.0-or-later](LICENSE). Third-party mods
-and copied or adapted data retain their own licenses and terms: credits are in
+and copied or adapted data retain their own licenses and terms. Credits are in
 [licenses/CREDITS-AND-TERMS.md](licenses/CREDITS-AND-TERMS.md), per-file provenance and notices in
 [licenses/OVERRIDE-NOTICES.md](licenses/OVERRIDE-NOTICES.md), and license texts in `licenses/`.
