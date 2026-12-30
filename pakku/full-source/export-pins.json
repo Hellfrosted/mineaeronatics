@@ -373,14 +373,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/framework-neoforge-1.21.1-0.13.11.jar",
+      "path": "mods/framework-neoforge-1.21.1-0.13.20.jar",
       "downloads": [
-        "https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.11/framework-neoforge-1.21.1-0.13.11-signed.jar"
+        "https://github.com/MrCrayfish/Framework/releases/download/v1.21.1-0.13.20/framework-neoforge-1.21.1-0.13.20-signed.jar"
       ],
-      "fileSize": 387334,
+      "fileSize": 462403,
       "hashes": {
-        "sha1": "e46eb138fbb13a12f37154fb4ec407d64b326475",
-        "sha512": "bcc662c5588d0bd898f0878913b6d94d13e8fe7d58b54ae4fa15cf584a6ed5a4d202533f71f7ca40affcbd221da3d29d8b3af06329ae84faf75c68da99f27551"
+        "sha1": "6f5745d418efbac8c61f4f498a05d3aa50f01f4c",
+        "sha512": "0ecfd93f4e5cc71ea49fa18849521ed2e06f59da39473262cc58c935f8b9ae42b05ca53d0bcc9d24d79cfe1dbb608fa293e86d34ff9ff043fba0c1bcc686e41c"
       },
       "side": "BOTH"
     },
@@ -541,14 +541,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
+      "path": "mods/thaumaturgeadditions-1.3.0-NeoForge-1.21.1.jar",
       "downloads": [
-        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.2.5-NeoForge-1.21.1/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar"
+        "https://github.com/Black-Moss/Thaumaturge-Additions/releases/download/v1.3.0-NeoForge-1.21.1/thaumaturgeadditions-1.3.0-NeoForge-1.21.1.jar"
       ],
-      "fileSize": 270650,
+      "fileSize": 311276,
       "hashes": {
-        "sha1": "3a8e5cc85f9fe7f69281304f3856634efeb6f5ff",
-        "sha512": "245add01708adb5869034a6c466bdc1031a138d85903b0ee92c589cd0bae1f5636cb23a5604f30945f220f8a96f8efa6a2cf967b805087bdfd5e9f497f7b2c44"
+        "sha1": "f327b2052f1a48606b99d632b81145b227f1c846",
+        "sha512": "868eab54787db13130b50df2326603179318fc026a3a6bb52a1e3e6258762224b16bb286cc0af202d7eae119e43457dbb65b83f5ddd926c5019e9b1c2009f5a7"
       },
       "side": "BOTH"
     },
@@ -589,14 +589,14 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
+      "path": "mods/thaumaturgetweaks-2.3.0-NeoForge-1.21.1.jar",
       "downloads": [
-        "https://github.com/Black-Moss/Thaumaturge-Tweaks/releases/download/v2.2.0-NeoForge-1.21.1/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar"
+        "https://github.com/Black-Moss/Thaumaturge-Tweaks/releases/download/v2.3.0-NeoForge-1.21.1/thaumaturgetweaks-2.3.0-NeoForge-1.21.1.jar"
       ],
-      "fileSize": 128818,
+      "fileSize": 140864,
       "hashes": {
-        "sha1": "f0d26962798fd92714a258adbca819e74bc12836",
-        "sha512": "12f0eec052a1cb4e26c603f636b72caab41c9b7d3809a53f6528568e3e76121e86bd206d0c2fb09df6299aa6a939240f6902a0fa8790b629eeb66d8828909f83"
+        "sha1": "2927f25b744ad84accc4f559703c7ffc35ef32cf",
+        "sha512": "df4b55f1c4f0bbb5dd4ff92b7e8353fbbc176141ca4fe5053fe3012e1e52c34ec4220c99b2968a54188c57b62b15dcc8b2b29bf7c36940e84d9b058112a1fb71"
       },
       "side": "BOTH"
     },
@@ -649,26 +649,26 @@
       "side": "CLIENT"
     },
     {
-      "path": "mods/create_engines-2.9.2-1.21.1.jar",
+      "path": "mods/create_engines-2.10.0-1.21.1.jar",
       "downloads": [
-        "https://github.com/R-unic/create-engines/releases/download/v2.9.2/create_engines-2.9.2-1.21.1.jar"
+        "https://github.com/R-unic/create-engines/releases/download/v2.10.0/create_engines-2.10.0-1.21.1.jar"
       ],
-      "fileSize": 4910871,
+      "fileSize": 4983179,
       "hashes": {
-        "sha1": "f492121b5a5e2c962d9af2a7994150f0ded2f858",
-        "sha512": "fb5ef8577daa8eed187747c21569ad1caa8cdff06fba52354dbf33312c8490a93e7b71e226aca4886c556f50bede62ad4295442089e2ab1fabf75c7c68fd3b82"
+        "sha1": "c7817d212aa74f624f2572c54ecd95f8a9b8096a",
+        "sha512": "8093d341246f967e6a2f34a35f8945589b9896e4852b0c7fe0a106d3fdf24e26ef7906b6b71ff48945a4644d6aad76976e872f4d55a46ace47f6e40d92f731bb"
       },
       "side": "BOTH"
     },
     {
-      "path": "mods/tryitout-neoforge-0.3.0-beta.jar",
+      "path": "mods/tryitout-neoforge-0.3.1-beta.jar",
       "downloads": [
-        "https://edge.forgecdn.net/files/10341/184/tryitout-neoforge-0.3.0-beta.jar"
+        "https://edge.forgecdn.net/files/10559/55/tryitout-neoforge-0.3.1-beta.jar"
       ],
-      "fileSize": 583908,
+      "fileSize": 687176,
       "hashes": {
-        "sha1": "613d14415c285745ba5e50e836ed3bf46e789cc6",
-        "sha512": "94ebe7255789e32dd9b3b5512a6c09dfdb7e02806c1b9f4ef84dd16e14726de3b5b502dc6be7d3699a1a8bce1b35e860cb8897be776014947f5aea9c61afd044"
+        "sha1": "6c510072cc647993223d38e0caf3c4ff0d76d4d9",
+        "sha512": "dd2eeadc0a1e2cf5104c84344ea4d27788af4007e180091d15c0d0b476872b49e1178fcf40b584da18cf4f030f9ee8ee32102cf3363cfeb3cd43822102ac467c"
       },
       "side": "BOTH"
     },
@@ -741,12 +741,12 @@
     "mods/sta-0.7.1.jar",
     "mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar",
     "mods/thaumaturge_tinkerer-1.21.1-0.5.jar",
-    "mods/thaumaturgeadditions-1.2.5-NeoForge-1.21.1.jar",
+    "mods/thaumaturgeadditions-1.3.0-NeoForge-1.21.1.jar",
     "mods/ThaumaturgeOptimization-1.21.1-NeoForge-1.6.1.jar",
-    "mods/thaumaturgetweaks-2.2.0-NeoForge-1.21.1.jar",
+    "mods/thaumaturgetweaks-2.3.0-NeoForge-1.21.1.jar",
     "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
     "mods/thaumicbases-3.6.023.5-1.21.1.jar",
-    "mods/tryitout-neoforge-0.3.0-beta.jar",
+    "mods/tryitout-neoforge-0.3.1-beta.jar",
     "mods/VanillaBackportXNET-1.21-v2.0.jar",
     "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
   ],

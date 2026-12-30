@@ -3863,7 +3863,7 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "collective-1.21.1-9.10.jar",
+          "file_name": "collective-1.21.1-9.11.jar",
           "mc_versions": [
             "1.21",
             "1.21.1"
@@ -3875,16 +3875,16 @@
             "quilt"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/wGL9qjma/collective-1.21.1-9.10.jar",
-          "id": "wGL9qjma",
+          "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/vGwZDl8E/collective-1.21.1-9.11.jar",
+          "id": "vGwZDl8E",
           "parent_id": "e0M1UDsY",
           "hashes": {
-            "sha512": "cb82890677a4c43e744df9f9141920a00ee42554da4a7c9278906ae638120802f41d844f0801726d7eb262c84edb32bf3f4e1bf44b89e35bbf8ab04396285e48",
-            "sha1": "a5e93a4d5a85503034b2c08a5ebd27c7202428bd"
+            "sha512": "c4204d459899eac3c13f4694a7c88c5a166238a870407e6d4c32dd54a289e3de1de386e8d3a0eb2a13cfa5a2296f20ee2d68ebb85035dbd36f7611d9ef7dcf09",
+            "sha1": "cdac13ec2086bb827b70b23edd87f9f97c5225d3"
           },
           "required_dependencies": [],
-          "size": 1836031,
-          "date_published": "2026-12-29T21:03:28.096255Z"
+          "size": 1837827,
+          "date_published": "2026-12-29T22:53:55.085304Z"
         }
       ]
     },
@@ -8669,11 +8669,10 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "durabilitytooltip-1.2.0-neoforge-mc1.21.jar",
+          "file_name": "durabilitytooltip-1.3.0.1-neoforge-mc1.21.jar",
           "mc_versions": [
             "1.21",
             "1.21.1",
-            "1.21.10",
             "1.21.2",
             "1.21.3",
             "1.21.4",
@@ -8681,24 +8680,25 @@
             "1.21.6",
             "1.21.7",
             "1.21.8",
-            "1.21.9"
+            "1.21.9",
+            "1.21.10"
           ],
           "loaders": [
             "neoforge"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/smUP7V3r/versions/lVrBx0o4/durabilitytooltip-1.2.0-neoforge-mc1.21.jar",
-          "id": "lVrBx0o4",
+          "url": "https://cdn.modrinth.com/data/smUP7V3r/versions/Cg4uxA59/durabilitytooltip-1.3.0.1-neoforge-mc1.21.jar",
+          "id": "Cg4uxA59",
           "parent_id": "smUP7V3r",
           "hashes": {
-            "sha512": "ef1bad72b1e089bada8af1c7d7d3aba89419deb74046499378e1e99c96dcf0523f14e6a0c963634ae241418713f8b7bb7a1199792344faf5f5c5a63a5236f35e",
-            "sha1": "27015a66698570f06e5fa164433e4d80e7506ac7"
+            "sha512": "8876f502055215976f8ce2c54ca272de34e5b2202cb794cb8af7376cabf9555cfcc3f2ab207ce9b1cb1c34d63ba59f27db6ec458501a7ec5cb1dbd1aae110732",
+            "sha1": "6421d17df9663b6645891f50cbd1ada52dd98a3a"
           },
           "required_dependencies": [
             "LN9BxssP"
           ],
-          "size": 20821,
-          "date_published": "2026-09-07T13:55:42.166372Z"
+          "size": 45088,
+          "date_published": "2026-12-29T04:56:32.547737Z"
         }
       ]
     },
@@ -11242,42 +11242,42 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "FreshAnimations_v1.11.2_1.20+.zip",
+          "file_name": "FreshAnimations_v1.11.3_1.20+.zip",
           "mc_versions": [
             "1.20",
-            "1.20.1",
-            "1.20.2",
-            "1.20.3",
-            "1.20.4",
-            "1.20.5",
-            "1.20.6",
-            "1.21",
-            "1.21.1",
-            "1.21.10",
             "1.21.11",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
+            "1.21.10",
+            "1.21.9",
             "1.21.8",
-            "1.21.9"
+            "1.21.7",
+            "1.21.6",
+            "1.21.5",
+            "1.21.4",
+            "1.21.3",
+            "1.21.2",
+            "1.21.1",
+            "1.21",
+            "1.20.6",
+            "1.20.5",
+            "1.20.4",
+            "1.20.3",
+            "1.20.2",
+            "1.20.1"
           ],
           "loaders": [
             "minecraft"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/HC1XRKGD/FreshAnimations_v1.11.2_1.20+.zip",
-          "id": "HC1XRKGD",
+          "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/Mhvuk1Hn/FreshAnimations_v1.11.3_1.20+.zip",
+          "id": "Mhvuk1Hn",
           "parent_id": "50dA9Sha",
           "hashes": {
-            "sha512": "e64c2fc73d2c61f6814d1223ac2a2bb1dda7ed55edb75efef23449475140a42ef2a490c4789f42e022eca96ffa6b50b63de70a2858fc7b257421b36aab5c10b3",
-            "sha1": "c0f564f3b9c12762923015eefad53edbdbbd3d96"
+            "sha512": "caf0f158dca509c5182156e2dfa8e959e302548062942982e1a4ba8b0f4813c3553c91ffcc8eda4dd2169db67ddc053a04237aeb1c4265de3fe0a3ca0d5fa23a",
+            "sha1": "93b351858ff374e187f9e87dce88fbd2ea69e865"
           },
           "required_dependencies": [],
-          "size": 742790,
-          "date_published": "2026-11-01T11:29:00.920509Z"
+          "size": 743111,
+          "date_published": "2026-12-24T11:31:42.003068Z"
         }
       ]
     },
@@ -19340,32 +19340,25 @@
       "files": [
         {
           "type": "modrinth",
-          "file_name": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+          "file_name": "papyrus-1.1.0-neoforge-mc1.21.jar",
           "mc_versions": [
             "1.21",
-            "1.21.1",
-            "1.21.2",
-            "1.21.3",
-            "1.21.4",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
-            "1.21.8"
+            "1.21.1"
           ],
           "loaders": [
             "neoforge"
           ],
           "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/qKL9jM75/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
-          "id": "qKL9jM75",
+          "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/FPHrjOgD/papyrus-1.1.0-neoforge-mc1.21.jar",
+          "id": "FPHrjOgD",
           "parent_id": "LN9BxssP",
           "hashes": {
-            "sha512": "768d8ca178c5e653986f5131b7aeb7fa57ce7d32c16ed399ced01b273565a2b640130c55c7092747efeff40dbb0348876b18b415f59b0d16dd2c7f32f1798ce2",
-            "sha1": "07452242e389975e8a88b97066f4bae6a4ebe574"
+            "sha512": "74e7872acac974e058875b20f119f1e884067429ee5b2b1fa205afc3c5d9774079ede41c3fb39dad946f69ffd75aee2641b4421c10162397a691671208bde40d",
+            "sha1": "a779402c0bb3b0cc09cec320b01b10a8fc475550"
           },
           "required_dependencies": [],
-          "size": 207514,
-          "date_published": "2024-07-19T22:10:58.579994Z"
+          "size": 1187194,
+          "date_published": "2026-12-29T02:31:47.715827Z"
         }
       ]
     },
