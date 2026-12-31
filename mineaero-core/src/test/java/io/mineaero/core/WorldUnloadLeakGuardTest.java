@@ -5,11 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashMap;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class WorldUnloadLeakGuardTest {
     static final class DummyHolder {
         static Object server = new Object();
+        static final Map<String, Object> CACHE = new HashMap<>();
         Object instanceValue = new Object();
     }
 
@@ -42,7 +45,17 @@ class WorldUnloadLeakGuardTest {
     }
 
     @Test
+    void clearsNonEmptyStaticMapAndIgnoresEmpty() {
+        DummyHolder.CACHE.put("level", new Object());
+        WorldUnloadLeakGuard.Target target =
+                new WorldUnloadLeakGuard.Target("dummy", DummyHolder.class.getName(), "CACHE", "test cache");
+        assertTrue(WorldUnloadLeakGuard.clear(target));
+        assertTrue(DummyHolder.CACHE.isEmpty());
+        assertFalse(WorldUnloadLeakGuard.clear(target));
+    }
+
+    @Test
     void targetListCoversApprovedRoots() {
-        assertEquals(4, WorldUnloadLeakGuard.targets().size());
+        assertEquals(11, WorldUnloadLeakGuard.targets().size());
     }
 }

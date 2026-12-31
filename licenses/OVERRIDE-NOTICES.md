@@ -26,8 +26,8 @@ staging paths from older history are not part of this repository.
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
 - **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
-  `2be7bdb21e521f5cb0115a5685c458e6cef6912757a7fbd4d347361f50dcad7d`, SHA-512
-  `cc39dcc7ba8b430b9354e581bfaaea748766e7ea2bf3c5aa21c38b3503f20e71ffa251a35efed18dbd6e3f63555bee20d76b959c296aee1e6e7c3d3a88b23bd0`;
+  `edf81db4a16a3affe9a881c9d447133b99fd4b15b46e0c5d2fc87bd6e5c4f37c`, SHA-512
+  `f3c525159957bdfe791754c6bf274904c02cfa15d63c434453feb9a76c729a72d7635a7767394e0b18e5edcb3e0140afb0f3199bb88edc277a073be9a4552891`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
   of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
@@ -35,8 +35,9 @@ staging paths from older history are not part of this repository.
   starts by distance from origin, suppresses C2ME debug DFC dumps while keeping compilation
   active, caches NTGL 3.2.0 datapack listings per resource reload, and sets
   `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property),
-  and clears stale static server/world references on server stop (aeroclaims, Open Parties and
-  Claims, Neruina; fail-soft reflection, no-op when a target class or field is absent).
+  and clears stale static server/world references and ServerLevel-keyed maps on server stop
+  (aeroclaims, Open Parties and Claims, Neruina, aeronauticsdiscovery, Cosmonautics,
+  Thaumaturge Optimization; fail-soft reflection, no-op when a target class or field is absent).
   The LGPLv3 text (`LGPL-3.0.txt`) is packaged alongside it in `mineaeronatics-licenses/` in both
   MRPACKs, and the corresponding source is the repository's `mineaero-core/` module.
 - **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256

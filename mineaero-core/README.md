@@ -34,9 +34,14 @@ root README/LICENSE).
   listens on `ServerStoppingEvent`/`ServerStoppedEvent` at `EventPriority.LOWEST` and nulls
   the stale static fields in `aeroclaims` (`RegisteredSublevelManager.server`,
   `UnregisteredSublevelManager.server`), Open Parties and Claims
-  (`CommonEvents.lastServerStarted`) and Neruina (`PersitanceHandler.level`) via fail-soft
-  reflection. Missing mods or renamed fields are ignored silently; errors are logged, never
-  thrown; no mixin into third-party classes is used.
+  (`CommonEvents.lastServerStarted`) and Neruina (`PersitanceHandler.level`), and clears
+  static `ServerLevel`-keyed maps that accumulate one entry per played world:
+  `aeronauticsdiscovery` (`BridgeSubLevelObserver.INSTANCES`,
+  `PinSubLevelObserver.INSTANCES`, `BuoyancyStabilizationManager.INSTANCES`,
+  `SubLevelImpactManager.INSTANCES`, `FlyoverSubLevelObserver.pendingSplitFlyoverRoot`),
+  Cosmonautics (`SkyDataHandler.HANDLERS`) and Thaumaturge Optimization
+  (`RelayNearCache.CACHE`), all via fail-soft reflection. Missing mods or renamed fields are
+  ignored silently; errors are logged, never thrown; no mixin into third-party classes is used.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
   1.10.124 uses the OS temp directory on client and server JVMs (spark reads only the system
   property, not config JSON). All other behavior is unchanged.
@@ -48,6 +53,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (17,488 bytes):
-SHA-256 `2be7bdb21e521f5cb0115a5685c458e6cef6912757a7fbd4d347361f50dcad7d`,
-SHA-512 `cc39dcc7ba8b430b9354e581bfaaea748766e7ea2bf3c5aa21c38b3503f20e71ffa251a35efed18dbd6e3f63555bee20d76b959c296aee1e6e7c3d3a88b23bd0`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (18,387 bytes):
+SHA-256 `edf81db4a16a3affe9a881c9d447133b99fd4b15b46e0c5d2fc87bd6e5c4f37c`,
+SHA-512 `f3c525159957bdfe791754c6bf274904c02cfa15d63c434453feb9a76c729a72d7635a7767394e0b18e5edcb3e0140afb0f3199bb88edc277a073be9a4552891`.

@@ -2,7 +2,9 @@ package io.mineaero.core;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -46,7 +48,42 @@ public final class WorldUnloadLeakGuard {
                     "neruina",
                     "com.bawnorton.neruina.handler.PersitanceHandler",
                     "level",
-                    "Neruina persistence level"));
+                    "Neruina persistence level"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.bridge.BridgeSubLevelObserver",
+                    "INSTANCES",
+                    "aeronauticsdiscovery bridge sublevel observers"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.pin.PinSubLevelObserver",
+                    "INSTANCES",
+                    "aeronauticsdiscovery pin sublevel observers"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.physics.BuoyancyStabilizationManager",
+                    "INSTANCES",
+                    "aeronauticsdiscovery buoyancy stabilizers"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.physics.SubLevelImpactManager",
+                    "INSTANCES",
+                    "aeronauticsdiscovery impact managers"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.event.FlyoverSubLevelObserver",
+                    "pendingSplitFlyoverRoot",
+                    "aeronauticsdiscovery pending flyover roots"),
+            new Target(
+                    "rocketnautics",
+                    "dev.devce.rocketnautics.SkyDataHandler",
+                    "HANDLERS",
+                    "Cosmonautics sky data handlers"),
+            new Target(
+                    "thaumaturgeoptimization",
+                    "com.anderlyer.thaumaturgeoptimization.util.RelayNearCache",
+                    "CACHE",
+                    "Thaumaturge Optimization relay near cache"));
 
     private WorldUnloadLeakGuard() {
     }
@@ -113,26 +150,53 @@ public final class WorldUnloadLeakGuard {
             if (value == null) {
                 return false;
             }
-            field.set(null, null);
-            try {
-                infoSink.accept("Cleared world-unload leak reference " + target.className() + "."
-                        + target.fieldName() + " (" + target.what() + "; was "
-                        + value.getClass().getSimpleName() + ")");
-            } catch (RuntimeException ignored) {
-                // Logging must never break cleanup.
+            if (value instanceof Map<?, ?> map) {
+                if (map.isEmpty()) {
+                    return false;
+                }
+                int entries = map.size();
+                map.clear();
+                info("Cleared world-unload leak map " + target.className() + "." + target.fieldName()
+                        + " (" + target.what() + "; " + entries + " entries)");
+                return true;
             }
+            if (value instanceof Collection<?> collection) {
+                if (collection.isEmpty()) {
+                    return false;
+                }
+                int entries = collection.size();
+                collection.clear();
+                info("Cleared world-unload leak collection " + target.className() + "."
+                        + target.fieldName() + " (" + target.what() + "; " + entries + " entries)");
+                return true;
+            }
+            field.set(null, null);
+            info("Cleared world-unload leak reference " + target.className() + "." + target.fieldName()
+                    + " (" + target.what() + "; was " + value.getClass().getSimpleName() + ")");
             return true;
         } catch (ClassNotFoundException | NoSuchFieldException | LinkageError e) {
             // Mod absent or field renamed in a newer version: fail-soft, nothing to do.
             return false;
         } catch (ReflectiveOperationException | RuntimeException e) {
-            try {
-                warnSink.accept("Could not clear world-unload leak reference " + target.className() + "."
-                        + target.fieldName() + ": " + e);
-            } catch (RuntimeException ignored) {
-                // Logging must never break cleanup.
-            }
+            warn("Could not clear world-unload leak reference " + target.className() + "."
+                    + target.fieldName() + ": " + e);
             return false;
+        }
+    }
+
+    private static void info(String message) {
+        try {
+            infoSink.accept(message);
+        } catch (RuntimeException ignored) {
+            // Logging must never break cleanup.
+        }
+    }
+
+    private static void warn(String message) {
+        try {
+            warnSink.accept(message);
+        } catch (RuntimeException ignored) {
+            // Logging must never break cleanup.
         }
     }
 
