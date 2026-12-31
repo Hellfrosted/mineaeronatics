@@ -760,8 +760,10 @@ share-alike on adaptations).
   Coldobird/swiftboot GitHub release asset (tag `0.5.40`, asset
   `swiftboot-0.5.40+neoforge.1.21.1.jar`):
   `https://github.com/Coldobird/swiftboot/releases/download/0.5.40/swiftboot-0.5.40%2Bneoforge.1.21.1.jar`.
-  License LGPL-3.0-only; client-side only; the upstream README permits modpack inclusion.
-  Pinned unmodified as an external reference (not rehosted or mirrored).
+  License LGPL-3.0-only; the upstream README permits modpack inclusion. Pinned unmodified as
+  an external reference (not rehosted or mirrored) for both client and dedicated server
+  (`export-pins.json` side BOTH); dedicated-server startup was verified with NeoForge 21.1.269
+  (Java 21/25 tests in the server-boot audit).
 - `overrides/config/randomoptimization-common.toml` — compatibility override derived from
   Random Optimization 1.8.0 by Colinxu (LGPL-3.0; Modrinth `random-optimization`). Sets the
   mod's own `lazy_dfu=false` option so its `ClientMainMixin` is not applied; SwiftBoot 0.5.40
