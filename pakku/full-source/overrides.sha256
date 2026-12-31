@@ -19,7 +19,7 @@ a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrid
 934781f1444bb596a9e66b41b01fc487fccf08f836d4d112467fb0395d5db7b5  .pakku/overrides/config/randomoptimization-common.toml
 d8d8a786df6b7761c153b6d491c421e3e8afc74247821e845c26f578de69ad6b  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/ambush/loot_table/chests/illager_cannon_loot.json
 485421f7f1502f077c6e4aabd189d49533e4b4323c0247766015eb3e68e905c3  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/rocketnautics/recipe/splashing/crushed_raw_titanium.json
-bae8d971a153e4842bd12a05c3e29b452c9108e27cdcb71724a53d8f301ffc3a  .pakku/overrides/config/servercore/config.yml
+c3c1071060626dc729d8c04d5e346ad5a2d404743fa70df9e0ba4338ab9f88a9  .pakku/overrides/config/servercore/config.yml
 b652ce75a0649d891aaa8351fb212801b8a15b701545760187032dfac24c00b9  .pakku/overrides/config/servercore/optimizations.yml
 bcc5589cd4dd478095e620e15772b06484df1b3329c1a17995e93a5feb8234b0  .pakku/overrides/config/spark/config.json
 dce99f55b2bba74bd4a5dca33943ce0a8f4361818ba35498f8df24f9f8be06b4  .pakku/overrides/mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar
