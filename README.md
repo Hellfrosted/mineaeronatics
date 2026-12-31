@@ -84,29 +84,28 @@ checksums). Tracked configuration references: `overrides/`, `defaultconfigs/`,
 `side-overrides/`, `modrinth-overrides/`. Bundled or patched mods and their sources:
 `overrides/mods/`, `vendor/`, `mineaero-core/`. Licenses and notices: `licenses/`.
 
-Checks need Python 3.11+ and Ruff 0.17.5 installed for the interpreter:
+Checks need LuaJIT 2.1+ (with `libz.so.1` and `libcrypto` available for LuaJIT FFI) and
+standard `find`, `realpath`, `curl` and `sha256sum` utilities:
 
 ```sh
-python3 tools/validate-pack.py
-python3 tools/check.py --self-test
-python3 tools/check.py
+luajit tools/packtools.lua validate-pack
+luajit tools/packtools.lua check --self-test
+luajit tools/packtools.lua check
 ```
 
-* `tools/validate-pack.py` validates the tracked export pins and override checksums.
-* `tools/audit-pakku.py` reports drift from the pinned lock and external-pin policy;
-  `--inventory` lists all pins offline, and `tools/audit-versions.py` is its version-selection
-  library.
-* `tools/check.py` runs Ruff, the pack validations and the unit tests.
-* `tools/build-pakku.sh` builds the `client.mrpack`/`server.mrpack` pair.
-* `tools/build-server-zip.py` builds a bootable dedicated-server ZIP from a `server.mrpack` for
-  local boot tests only; it is never a release asset.
-* `tools/perf-gate.py` extracts report-only performance receipts (boot timings, SwiftBoot
-  patch warnings, mixin failures and log hygiene counters) from captured client/server logs.
-* `tools/generate-dye-depot-assets.py` regenerates the tracked OpenLoader Dye Depot
-  colour-variant resource pack from the pinned mod JARs; generated output is committed.
+* `tools/packtools.lua` is the consolidated LuaJIT tool (shared helpers live in `tools/packlib.lua`): `validate-pack` validates the tracked
+  export pins and override checksums; `audit-pakku` reports drift from the pinned lock and
+  external-pin policy (`--inventory` lists all pins offline); `build-server-zip` builds a bootable
+  dedicated-server ZIP from a `server.mrpack` for local boot tests only (never a release asset);
+  `perf-gate` extracts report-only performance receipts (boot timings, SwiftBoot patch warnings,
+  mixin failures and log hygiene counters) from captured client/server logs; `stage-public-inputs`
+  and `project-exports` stage and project the Pakku pair; `magiclib-repack` and
+  `magiclib-source-bundle` reproduce the MagicLib repack and corresponding-source archive; and
+  `check` runs the Lua syntax checks, pack validations and the Lua unit tests.
+* `tools/build-pakku.sh` builds the `client.mrpack`/`server.mrpack` pair through `tools/packtools.lua`.
 
 **Build the pack from a clean clone:** see [BUILDING.md](BUILDING.md). Stage the reviewed inputs
-from tracked files (`python3 pakku/stage-public-inputs.py NEW_WITNESS`), then run
+from tracked files (`luajit tools/packtools.lua stage-public-inputs NEW_WITNESS`), then run
 `bash tools/build-pakku.sh NEW_WITNESS /path/to/pakku-1.5.0.jar NEW_OUTPUT`. Only the official
 Pakku 1.5.0 JAR (SHA-256
 `4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201`) has to be downloaded

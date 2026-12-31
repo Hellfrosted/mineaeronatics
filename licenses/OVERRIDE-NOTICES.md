@@ -76,9 +76,9 @@ staging paths from older history are not part of this repository.
   [MagicLib-LGPL-3.0.txt](MagicLib-LGPL-3.0.txt) and [MixinExtras-MIT.txt](MixinExtras-MIT.txt).
   Per the owner's 2026-12-21 decision the embedded-JAR route is approved with a tracked repack
   recipe and corresponding-source bundle route: [vendor/magiclib/](../vendor/magiclib/README.md)
-  holds `repack.py` (reproduces this exact JAR byte-for-byte from the pinned publisher file,
+  holds `../tools/packtools.lua` and `../tools/packlib.lua` (reproduce this exact JAR byte-for-byte from the pinned publisher file,
   verifying its SHA-512 and output hashes), the three tracked `metadata/META-INF/` files, and
-  `build_source_bundle.py`. The repacked JAR is also tracked at
+  `magiclib-source-bundle` subcommand. The repacked JAR is also tracked at
   `vendor/magiclib/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` for clean-clone builds. The
   corresponding source is the upstream source at commit
   `e3415015670294479745f7ae9cc319ba4ddefe2a` (immutable archive SHA-256
@@ -286,7 +286,8 @@ staging paths from older history are not part of this repository.
   owner decision 2026-12-31: keep Dye Depot 2.1.3 and patch the 224 missing colour-variant block
   assets for the 16 Dye Depot colours (`maroon`, `rose`, `coral`, `indigo`, `navy`, `slate`,
   `olive`, `amber`, `beige`, `teal`, `mint`, `aqua`, `verdant`, `forest`, `ginger`, `tan`).
-  Generated from the pinned reference JARs by `tools/generate-dye-depot-assets.py`: blockstates,
+  Generated from the pinned reference JARs (one-off generation before the LuaJIT tooling
+  migration; generated output is tracked): blockstates,
   block models and item models are copied from each mod's vanilla-colour templates with the colour
   name substituted; PNG textures are tinted from the pinned white-colour templates with the
   `DDDyes` colour values; TFMG concrete textures are copied from Dye Depot's own
@@ -352,7 +353,7 @@ staging paths from older history are not part of this repository.
   and the datapack is not redistributed as an original work; license text
   [CC-BY-NC-SA-4.0.txt](CC-BY-NC-SA-4.0.txt) is packaged in `mineaeronatics-licenses/`. Files
   are preserved byte-identically (Git normalizes JSON line endings;
-  [validate-pack.py](../tools/validate-pack.py) accepts LF/CRLF normalization). The local
+  `luajit tools/packtools.lua validate-pack` accepts LF/CRLF normalization). The local
   `zz-blooming-biosphere-lithosphere-compat` merge pack (locally authored `pack.mcmeta` plus a
   merged `data/minecraft/worldgen/noise_settings/overworld.json` that substituted Lithosphere
   1.9 ARR `noise`/`noise_router`/`spawn_target` values into BB's file) was removed on 2026-12-21;
@@ -766,16 +767,6 @@ share-alike on adaptations).
 
 ### Official GitHub release pins accepted (2026-12-21)
 
-- `mods/reggadium-neoforge-1.21.1-1.3-beta.jar` (Reggadium, CLIENT, LGPL-3.0): moved from
-  `https://edge.forgecdn.net/files/9401/116/reggadium-neoforge-1.21.1-1.3-beta.jar` to the
-  official GitHub release
-  `https://github.com/Reggarfgod/Reggadium/releases/download/v1.3-beta/reggadium-neoforge-1.21.1-1.3-beta.jar`
-  (tag `v1.3-beta`). New exact bytes: 1,221,330 bytes (was 1,221,335), SHA-1
-  `6b23acdce499f7a10a268d318bd137350158f9c1`, SHA-512
-  `edb427bc05aefb84d27918cb350c27b26b6eb4a05158d51b93fcc9c54e3adacedf5b25c8b759b78ad2a23445edd14ce7b7bdc7b051cd6a02801ce8129d1ecf51`,
-  SHA-256 `20488844c2c97eb48c5c8fa02dcef66095c145f48428583b6816d49716feecf7`; the 5-byte
-  difference from CurseForge 9401116 is LF vs CRLF in `reggadium.neoforge.mixins.json` (same
-  version 1.3-beta). Pinned in `pakku/full-source/export-pins.json` with this GitHub release URL.
 - `mods/planetary_expansion-1.0.5.jar` (Cosmonautics: Planetary Expansion, BOTH, GPL-3.0-or-later):
   renamed from `mods/planetary_expansion-1.0.5.2.jar` and moved from
   `https://edge.forgecdn.net/files/10320/650/planetary_expansion-1.0.5.2.jar` to the official
@@ -814,7 +805,7 @@ share-alike on adaptations).
   `modrinth_overrides` (game-relative paths whose tracked content lives in
   `modrinth-overrides/`, mirrored in the build inputs at `.pakku/modrinth-overrides/` and
   checksummed in `overrides.sha256`) and `modrinth_override_removals` (base override paths
-  omitted from the projected pair). `pakku/project-exports.py --modrinth-target` overlays the
+  omitted from the projected pair). `luajit tools/packtools.lua project-exports --modrinth-target` overlays the
   tracked files and applies the removals to both projected MRPACKs only; the default full pair
   keeps every shared override and the full mod set, so its content/behaviour is unchanged.
 - **Projected-only OpenLoader pack**
@@ -848,7 +839,7 @@ add-ons that declare hard required dependencies on split mods (`astralsorcery` o
 preserving the minimal transitive loadability closure: 4 are GitHub-pinned and 1 is in the
 allowed-host pin mirror (not CF-only). All 21 are omitted only from the `--modrinth-target`
 projection; the default build keeps every pin unchanged. The mechanism is defined by
-`pakku/full-source/export-pins.json` `modrinth_split` and `pakku/project-exports.py`; no
+`pakku/full-source/export-pins.json` `modrinth_split` and `tools/packtools.lua project-exports`; no
 publisher was contacted.
 
 - `mods/AstralSorcery-2.0.3.59.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
