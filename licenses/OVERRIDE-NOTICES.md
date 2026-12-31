@@ -867,3 +867,21 @@ publisher was contacted.
   github.com/Horizzon9/tryitout returns 404; no public source repo found).
 - `mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar` — All Rights Reserved (mods.toml
   `license="All Rights Reserved"`).
+
+
+## ComputerCraft CEE Addon external pin (2026-12-31)
+
+- `mods/computercraft_cee_addon-1.1.0c8b619a.jar` — 3,647,752 bytes, SHA-512
+  `9a1a45168dd1242d0850343be2b92b9099f46fccd6225a93cc27ee63d2a1ba81c61d4bbb01af6976943c06c56b435265624412633c0799f2b65003cb44484ecf`,
+  SHA-1 `b1b5c47ec89972fe5ba164b82e50e7062f13f6d3`, SHA-256
+  `ed5acdc543a1e9ef1d3ad83a29c9e00cdde6d2bfcdf81ca248d2d10d3f8c6daf`; ComputerCraft CEE Addon 1.1.0 by
+  newclear. Code MIT; assets All Rights Reserved, with the embedded licence explicitly
+  allowing the unaltered mod JAR to be included in a modpack. Unmodified external pin
+  (`side: BOTH`) hosted on the allowed-host mirror release `pins-2026-12-31`:
+  `https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-31/computercraft_cee_addon-1.1.0c8b619a.jar`.
+  No upstream Modrinth/GitHub project page was found on 2026-12-31; the build was supplied
+  unmodified by the pack owner. Bundled nested Sable Companion Common 1.21.1-1.6.0 is MIT
+  (Copyright (c) 2026 RyanHCode). The embedded `LICENSE` and `META-INF/LICENSES/MPL-2.0.txt`
+  are attached to the mirror release alongside the JAR; credits (Create Electro Energetics by
+  george_vi, CC: Tweaked by dan200 and SquidDev, Create: Aeronautics, Create, CCX idea) are
+  recorded in the JAR metadata and mirror NOTICES/SOURCE-OFFER.
