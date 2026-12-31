@@ -25,16 +25,18 @@ staging paths from older history are not part of this repository.
   `[1.21,1.21.2)`; classes, mixins, resources and other metadata are byte-identical. The JAR has
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
-- **mineaero-core** — `mods/mineaero_core-0.1.3.jar` (SHA-256
-  `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`, SHA-512
-  `cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`;
+- **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
+  `2be7bdb21e521f5cb0115a5685c458e6cef6912757a7fbd4d347361f50dcad7d`, SHA-512
+  `cc39dcc7ba8b430b9354e581bfaaea748766e7ea2bf3c5aa21c38b3503f20e71ffa251a35efed18dbd6e3f63555bee20d76b959c296aee1e6e7c3d3a88b23bd0`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
-  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.3).
+  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
   2026-12-18 decision, and the JAR has no separate license-named entry. It gates structure
   starts by distance from origin, suppresses C2ME debug DFC dumps while keeping compilation
   active, caches NTGL 3.2.0 datapack listings per resource reload, and sets
-  `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property).
+  `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property),
+  and clears stale static server/world references on server stop (aeroclaims, Open Parties and
+  Claims, Neruina; fail-soft reflection, no-op when a target class or field is absent).
   The LGPLv3 text (`LGPL-3.0.txt`) is packaged alongside it in `mineaeronatics-licenses/` in both
   MRPACKs, and the corresponding source is the repository's `mineaero-core/` module.
 - **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256

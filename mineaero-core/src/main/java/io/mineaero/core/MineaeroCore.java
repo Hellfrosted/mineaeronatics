@@ -17,7 +17,9 @@ public final class MineaeroCore {
         // before spark's FMLClientSetupEvent / ServerAboutToStartEvent platform init, so
         // setting it here ships the OS-temp behavior to client and server JVMs alike.
         System.setProperty("spark.useOsTmpDir", "true");
+        WorldUnloadLeakGuard.install(LOGGER::info, LOGGER::warn);
         container.registerConfig(ModConfig.Type.COMMON, MineaeroConfig.SPEC);
-        LOGGER.info("Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold)");
+        LOGGER.info(
+                "Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold, world-unload leak guard)");
     }
 }

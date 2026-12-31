@@ -28,6 +28,15 @@ root README/LICENSE).
   `(ResourceManager, path)` once per resource reload (weak owner key), then apply the original
   `path.endsWith(id.getPath() + ".json")` suffix filter locally. Results and fallback order match
   the original; cache entries disappear with the reload's `ResourceManager`.
+- **World-unload leak guard:** some BOTH-side mods leave static references to the
+  integrated server/world after a world stops, keeping the whole server graph (all dimensions,
+  chunk caches and players) alive after quitting to the title screen. `WorldUnloadLeakGuard`
+  listens on `ServerStoppingEvent`/`ServerStoppedEvent` at `EventPriority.LOWEST` and nulls
+  the stale static fields in `aeroclaims` (`RegisteredSublevelManager.server`,
+  `UnregisteredSublevelManager.server`), Open Parties and Claims
+  (`CommonEvents.lastServerStarted`) and Neruina (`PersitanceHandler.level`) via fail-soft
+  reflection. Missing mods or renamed fields are ignored silently; errors are logged, never
+  thrown; no mixin into third-party classes is used.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
   1.10.124 uses the OS temp directory on client and server JVMs (spark reads only the system
   property, not config JSON). All other behavior is unchanged.
@@ -37,8 +46,8 @@ root README/LICENSE).
 Wired into the embedded pins like the patched Alternate Current jar: `export-pins.json` embedded
 sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack config shipped at
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
-cover `DistanceGradient` and `ListingCache`.
+cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.3.jar` (12,998 bytes):
-SHA-256 `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`,
-SHA-512 `cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (17,488 bytes):
+SHA-256 `2be7bdb21e521f5cb0115a5685c458e6cef6912757a7fbd4d347361f50dcad7d`,
+SHA-512 `cc39dcc7ba8b430b9354e581bfaaea748766e7ea2bf3c5aa21c38b3503f20e71ffa251a35efed18dbd6e3f63555bee20d76b959c296aee1e6e7c3d3a88b23bd0`.
