@@ -6,8 +6,9 @@
 # chunk-tick-distance-affects-random-ticks) removed 2026-12-14 — absent from the
 # pinned 1.21.1 jar (servercore 1.5.19), they were dead config.
 # 2026-12-31: dynamic view/simulation bounds aligned with SERVER-INSTALL.md
-# server.properties (view-distance=8, simulation-distance=6); dynamic adjustment
-# can lower them under load and recovers only up to those configured values.
+# server.properties (view-distance=12, simulation-distance=8); dynamic
+# adjustment can lower them under load and recovers only up to those
+# configured values.
 
 # Most miscellaneous feature toggles.
 features:
@@ -42,8 +43,8 @@ dynamic:
   default-values:
     MOBCAP_PERCENTAGE: 100
     CHUNK_TICK_DISTANCE: 10
-    VIEW_DISTANCE: 8
-    SIMULATION_DISTANCE: 6
+    VIEW_DISTANCE: 12
+    SIMULATION_DISTANCE: 8
 
   # The settings that will be decreased when the server is overloaded, in the specified order.
   # You can remove settings from the list that you don't want to be dynamically adjusted.
@@ -77,13 +78,13 @@ dynamic:
       interval: 15
 
     - setting: 'SIMULATION_DISTANCE'
-      max: 6
+      max: 8
       min: 2
       increment: 1
       interval: 15
 
     - setting: 'VIEW_DISTANCE'
-      max: 8
+      max: 12
       min: 5
       increment: 1
       interval: 150
