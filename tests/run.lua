@@ -489,5 +489,54 @@ test("docs links, tools and commands match the Lua CLI", function()
   end
 end)
 
+
+test("dye depot asset pack covers all 224 colour blockstates", function()
+  local pack = ROOT .. "/side-overrides/client/config/openloader/packs/minea-dye-depot-assets"
+  local meta = decode(lib.read_file(pack .. "/pack.mcmeta"))
+  eq(meta.pack.pack_format, 34)
+  local colors = {
+    "maroon", "rose", "coral", "indigo", "navy", "slate", "olive", "amber",
+    "beige", "teal", "mint", "aqua", "verdant", "forest", "ginger", "tan",
+  }
+  local tfmg = {
+    "concrete", "concrete_slab", "concrete_stairs", "concrete_wall",
+    "rebar_concrete", "rebar_concrete_slab", "rebar_concrete_stairs",
+    "rebar_concrete_wall", "liquid_concrete",
+  }
+  local expected = {}
+  local count = 0
+  for _, color in ipairs(colors) do
+    for _, family in ipairs(tfmg) do
+      count = count + 1
+      local name = family == "liquid_concrete" and ("liquid_" .. color .. "_concrete.json") or (color .. "_" .. family .. ".json")
+      expected[name] = true
+    end
+    for _, family in ipairs({ "nixie_board", "large_nixie_tube", "shipping_container", "sail", "balloon" }) do
+      count = count + 1
+      expected[color .. "_" .. family .. ".json"] = true
+    end
+  end
+  local states = {}
+  local files = lib.list_files(pack)
+  truthy(#files >= 1000, "expected >=1000 pack files, got " .. tostring(#files))
+  for _, rel in ipairs(files) do
+    local name = rel:match("([^/]+)$")
+    if rel:find("blockstates/", 1, true) and name:match("%.json$") then states[name] = true end
+    if name:match("%.json$") then
+      decode(lib.read_file(pack .. "/" .. rel))
+    elseif name:match("%.png$") then
+      local data = lib.read_file(pack .. "/" .. rel)
+      truthy(data:sub(1, 8) == "\137PNG\r\n\26\n", "bad PNG header " .. rel)
+    end
+  end
+  local state_count = 0
+  for name in pairs(states) do
+    state_count = state_count + 1
+    truthy(expected[name], "unexpected blockstate " .. name)
+  end
+  eq(state_count, 224, "blockstate count")
+  eq(state_count, count, "expected count")
+end)
+
 print(string.format("\n%d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

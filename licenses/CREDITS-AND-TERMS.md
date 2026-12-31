@@ -116,6 +116,17 @@ preserved and the applicable license text ships in this directory:
   unmodified platform references; confirm non-commercial/attribution terms for the chosen
   channel.
 
+- **Dye Depot colour-variant resource pack** (generated assets, 2026-12-31): derived from the
+  pinned assets of Create: TFMG Community Edition 1.3.3a by DrMangoTea, Pepa and Luna (assets
+  ARR), Create: Bits 'n' Bobs 2.3.5 by Cake, Kipti, NormalGuy, Astral and Spydnel (MIT), Create
+  Deco 2.2.0 by Kayla, Talrey, Ordana and Cassian (All Rights Reserved), Create Deep Seas 3.4.8
+  (`create_high_seas`) by Maxenonyme (All Rights Reserved), Aeronautics: Joy of Creation 1.2.1 by
+  Multyfora, Hollow egg and Wheeler-Shigley (GPL-3.0), Create 6.0.10 sail canvas texture by the
+  Create Team (assets ARR) and Dye Depot 2.1.3 colour values and concrete textures by Yapetto,
+  Ninni and possible_triangle (ARR; see the Dye Depot credit above). Blockstates/models/item
+  models copy pinned vanilla-colour templates with colour names substituted; textures are tinted
+  from pinned white templates using the Dye Depot palette. Full provenance is in
+  [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md); no upstream code is bundled.
 ### Other required credits and notices
 
 - **Create: Lightworks 1.3.1** by GoldskinMC: Required Notice: Copyright (c) 2026 GoldskinMC.
@@ -284,7 +295,10 @@ Full provenance, hashes and modifications are in
 > Garnished, CreateTreadmill, Aero Cables, Big Tires, Just Enough Breeding,
 > Create: Engineering and Aeromancy Additions authors for copied recipe data
 > under
-> their respective GPL/LGPL/MIT/CC licenses; and the embedded-JAR authors
+> their respective GPL/LGPL/MIT/CC licenses; TFMG Community Edition, Bits 'n'
+> Bobs, Create Deco, Create Deep Seas, Joy of Creation, Create and Dye Depot
+> authors for the generated Dye Depot colour-variant assets derived from their
+> pinned files under their terms; and the embedded-JAR authors
 > mineaero-core (LGPL-3.0-or-later), Space Walker / Alternate Current (MIT),
 > Hendrix-Shen and Plusls / MagicLib (LGPL-3.0 repack with corresponding-source
 > offer) and RefinedChicken / Tailscale / Josiah Raymond / Tailcraft
