@@ -241,10 +241,10 @@ prevent-proxy-connections=false
 pvp=true
 server-ip=
 server-port=25565
-simulation-distance=6
+simulation-distance=8
 spawn-protection=16
 sync-chunk-writes=true
-view-distance=8
+view-distance=12
 white-list=true
 ```
 
@@ -416,9 +416,9 @@ prove gameplay, terrain, client joins or performance.
 The release pair (`mineaeronatics-<version>-client.mrpack`,
 `mineaeronatics-<version>-server.mrpack`) comes from clean-clone builds of this repository. See
 [BUILDING.md](BUILDING.md) for the staging and build steps
-(`python3 pakku/stage-public-inputs.py NEW_WITNESS`, then
+(`luajit tools/packtools.lua stage-public-inputs NEW_WITNESS`, then
 `bash tools/build-pakku.sh NEW_WITNESS /path/to/pakku-1.5.0.jar NEW_OUTPUT`). The build writes
 the archives only; this manual guide is the supported server install path. `--modrinth-target`
 also applies the Modrinth-channel projection defined in `pakku/full-source/export-pins.json`.
-[`tools/build-server-zip.py`](tools/build-server-zip.py) builds a bootable dedicated-server ZIP
+[`tools/packtools.lua`](tools/packtools.lua) builds a bootable dedicated-server ZIP
 for local boot tests only; it is not a release asset.

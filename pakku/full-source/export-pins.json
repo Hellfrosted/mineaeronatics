@@ -719,6 +719,18 @@
       },
       "path": "mods/swiftboot-0.5.40+neoforge.1.21.1.jar",
       "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-31/computercraft_cee_addon-1.1.0c8b619a.jar"
+      ],
+      "fileSize": 3647752,
+      "hashes": {
+        "sha1": "b1b5c47ec89972fe5ba164b82e50e7062f13f6d3",
+        "sha512": "9a1a45168dd1242d0850343be2b92b9099f46fccd6225a93cc27ee63d2a1ba81c61d4bbb01af6976943c06c56b435265624412633c0799f2b65003cb44484ecf"
+      },
+      "path": "mods/computercraft_cee_addon-1.1.0c8b619a.jar",
+      "side": "BOTH"
     }
   ],
   "embedded": {

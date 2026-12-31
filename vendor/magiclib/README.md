@@ -26,7 +26,7 @@ byte-identical:
 ## Reproduce the embedded JAR
 
 ```sh
-python3 vendor/magiclib/repack.py \
+luajit tools/packtools.lua magiclib-repack \
   /path/to/publisher/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar \
   /tmp/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar
 ```
@@ -37,7 +37,7 @@ output SHA-256/SHA-512, and refuses to overwrite an existing output.
 
 To let a clean clone build the pack without downloading the publisher file, the repacked output
 is also tracked at `vendor/magiclib/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` with the
-hashes above. `pakku/stage-public-inputs.py` copies it into `.pakku/overrides/mods/` and verifies
+hashes above. `luajit tools/packtools.lua stage-public-inputs` copies it into `.pakku/overrides/mods/` and verifies
 it against `pakku/full-source/overrides.sha256`.
 
 ## Corresponding source (LGPL-3.0)
@@ -49,10 +49,10 @@ preserved as [MixinExtras-MIT.txt](../../licenses/MixinExtras-MIT.txt)). The rep
 modified library, so recipients must be able to obtain its corresponding source: the upstream
 source at commit `e3415015670294479745f7ae9cc319ba4ddefe2a` plus the local modification files.
 
-`build_source_bundle.py` builds that complete corresponding-source archive:
+`magiclib-source-bundle` builds that complete corresponding-source archive:
 
 ```sh
-python3 vendor/magiclib/build_source_bundle.py /tmp/MagicLib-0.8.882-corresponding-source.zip
+luajit tools/packtools.lua magiclib-source-bundle /tmp/MagicLib-0.8.882-corresponding-source.zip
 ```
 
 It downloads
@@ -60,7 +60,7 @@ It downloads
 (573,505 bytes, SHA-256
 `4405ab75645e0713c32372ed8a0524c74e97725aac3b50772a097475d817b5c9`), verifies that hash,
 and writes a deterministic ZIP containing `upstream/` (source tree at that commit), `local/`
-(`repack.py`, this README, the three `metadata/` files, `build_source_bundle.py`), the
+(`tools/packtools.lua`, `tools/packlib.lua`, this README, the three `metadata/` files), the
 LGPL/MixinExtras license texts, the corresponding-source notice and `SOURCE-MANIFEST.txt`. The
 same source is available publicly at the upstream URL above, and
 [MagicLib-CORRESPONDING-SOURCE.md](../../licenses/MagicLib-CORRESPONDING-SOURCE.md) carries the
