@@ -2,7 +2,7 @@
 
 `vendor/tailcraft/tailcraft-0.1.0-neoforge.1.21.1.jar` is the prebuilt embedded override JAR.
 It ships at `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` in both pack MRPACKs and is staged into
-`.pakku/overrides/mods/` by `pakku/stage-public-inputs.py`.
+`.pakku/overrides/mods/` by `luajit tools/packtools.lua stage-public-inputs`.
 
 - File: 35,753,193 bytes; SHA-256
   `a31f399f136c56ae4512e17983b8dedea5db829829a63f782ce52e46d2ff6f4c`; SHA-512
@@ -26,6 +26,6 @@ It ships at `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` in both pack MRPACKs and 
 
 The source build comes from the public Tailcraft repository at the commit above and is not
 produced from files tracked here. The prebuilt binary is tracked so a clean clone can build the
-pack without first building Tailcraft. `pakku/stage-public-inputs.py` verifies its SHA-256
+pack without first building Tailcraft. `luajit tools/packtools.lua stage-public-inputs` verifies its SHA-256
 against `pakku/full-source/overrides.sha256` before staging it. Do not silently replace it with a
 different build.

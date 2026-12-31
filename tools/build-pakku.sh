@@ -5,7 +5,8 @@ if [[ $# != 3 && $# != 4 ]] || [[ ${4:-} != '' && ${4:-} != --modrinth-target ]]
   echo 'usage: build-pakku.sh STAGED_INPUTS PAKKU_JAR NEW_OUTPUT [--modrinth-target]' >&2
   exit 2
 fi
-candidate=$(cd -- "$(dirname -- "$0")/../pakku" && pwd)
+tool_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+candidate=$(cd -- "$tool_dir/../pakku" && pwd)
 staged=$(realpath -e -- "$1")
 jar=$(realpath -e -- "$2")
 output=$3
@@ -17,7 +18,7 @@ if [[ -e "$output" || -L "$output" ]]; then
 fi
 # Pakku 1.5.0 is the pinned build tool.
 printf '%s  %s\n' 4fdbd8423698b59d19d71195dcde1b65da6432b6d67ea38fc74aefd9062aa201 "$jar" | sha256sum --check
-python3 "$(dirname -- "$0")/validate-pack.py"
+luajit "$tool_dir/packtools.lua" validate-pack
 scratch=$(mktemp -d -- "$(dirname -- "$output")/.pakku-build.XXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 bash "$candidate/stage-private-inputs.sh" "$staged" "$scratch/source"
@@ -30,9 +31,9 @@ if [[ ${#native[@]} != 1 ]]; then
   exit 1
 fi
 if [[ ${4:-} == --modrinth-target ]]; then
-  python3 "$candidate/project-exports.py" "$scratch/source" "${native[0]}" "$scratch/pair" --modrinth-target
+  luajit "$tool_dir/packtools.lua" project-exports "$scratch/source" "${native[0]}" "$scratch/pair" --modrinth-target
 else
-  python3 "$candidate/project-exports.py" "$scratch/source" "${native[0]}" "$scratch/pair"
+  luajit "$tool_dir/packtools.lua" project-exports "$scratch/source" "${native[0]}" "$scratch/pair"
 fi
 mv -T --no-clobber -- "$scratch/pair" "$output"
 if [[ -d "$scratch/pair" ]]; then

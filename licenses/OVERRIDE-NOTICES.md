@@ -76,9 +76,9 @@ staging paths from older history are not part of this repository.
   [MagicLib-LGPL-3.0.txt](MagicLib-LGPL-3.0.txt) and [MixinExtras-MIT.txt](MixinExtras-MIT.txt).
   Per the owner's 2026-12-21 decision the embedded-JAR route is approved with a tracked repack
   recipe and corresponding-source bundle route: [vendor/magiclib/](../vendor/magiclib/README.md)
-  holds `repack.py` (reproduces this exact JAR byte-for-byte from the pinned publisher file,
+  holds `../tools/packtools.lua` and `../tools/packlib.lua` (reproduce this exact JAR byte-for-byte from the pinned publisher file,
   verifying its SHA-512 and output hashes), the three tracked `metadata/META-INF/` files, and
-  `build_source_bundle.py`. The repacked JAR is also tracked at
+  `magiclib-source-bundle` subcommand. The repacked JAR is also tracked at
   `vendor/magiclib/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` for clean-clone builds. The
   corresponding source is the upstream source at commit
   `e3415015670294479745f7ae9cc319ba4ddefe2a` (immutable archive SHA-256
@@ -331,7 +331,7 @@ staging paths from older history are not part of this repository.
   and the datapack is not redistributed as an original work; license text
   [CC-BY-NC-SA-4.0.txt](CC-BY-NC-SA-4.0.txt) is packaged in `mineaeronatics-licenses/`. Files
   are preserved byte-identically (Git normalizes JSON line endings;
-  [validate-pack.py](../tools/validate-pack.py) accepts LF/CRLF normalization). The local
+  `luajit tools/packtools.lua validate-pack` accepts LF/CRLF normalization). The local
   `zz-blooming-biosphere-lithosphere-compat` merge pack (locally authored `pack.mcmeta` plus a
   merged `data/minecraft/worldgen/noise_settings/overworld.json` that substituted Lithosphere
   1.9 ARR `noise`/`noise_router`/`spawn_target` values into BB's file) was removed on 2026-12-21;
@@ -793,7 +793,7 @@ share-alike on adaptations).
   `modrinth_overrides` (game-relative paths whose tracked content lives in
   `modrinth-overrides/`, mirrored in the build inputs at `.pakku/modrinth-overrides/` and
   checksummed in `overrides.sha256`) and `modrinth_override_removals` (base override paths
-  omitted from the projected pair). `pakku/project-exports.py --modrinth-target` overlays the
+  omitted from the projected pair). `luajit tools/packtools.lua project-exports --modrinth-target` overlays the
   tracked files and applies the removals to both projected MRPACKs only; the default full pair
   keeps every shared override and the full mod set, so its content/behaviour is unchanged.
 - **Projected-only OpenLoader pack**
@@ -827,7 +827,7 @@ add-ons that declare hard required dependencies on split mods (`astralsorcery` o
 preserving the minimal transitive loadability closure: 4 are GitHub-pinned and 1 is in the
 allowed-host pin mirror (not CF-only). All 21 are omitted only from the `--modrinth-target`
 projection; the default build keeps every pin unchanged. The mechanism is defined by
-`pakku/full-source/export-pins.json` `modrinth_split` and `pakku/project-exports.py`; no
+`pakku/full-source/export-pins.json` `modrinth_split` and `tools/packtools.lua project-exports`; no
 publisher was contacted.
 
 - `mods/AstralSorcery-2.0.3.59.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
