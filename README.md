@@ -102,6 +102,8 @@ python3 tools/check.py
   local boot tests only; it is never a release asset.
 * `tools/perf-gate.py` extracts report-only performance receipts (boot timings, SwiftBoot
   patch warnings, mixin failures and log hygiene counters) from captured client/server logs.
+* `tools/generate-dye-depot-assets.py` regenerates the tracked OpenLoader Dye Depot
+  colour-variant resource pack from the pinned mod JARs; generated output is committed.
 
 **Build the pack from a clean clone:** see [BUILDING.md](BUILDING.md). Stage the reviewed inputs
 from tracked files (`python3 pakku/stage-public-inputs.py NEW_WITNESS`), then run

@@ -83,6 +83,7 @@ TOOLS = frozenset(
         "build-pakku.sh",
         "build-server-zip.py",
         "check.py",
+        "generate-dye-depot-assets.py",
         "perf-gate.py",
         "validate-pack.py",
     }
