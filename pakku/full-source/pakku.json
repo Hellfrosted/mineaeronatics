@@ -2059,10 +2059,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "veil-bonk": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "villagerstradingplus": {
       "side": "BOTH",
       "update_strategy": "NONE"
