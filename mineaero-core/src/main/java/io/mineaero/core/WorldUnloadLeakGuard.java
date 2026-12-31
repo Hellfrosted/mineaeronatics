@@ -92,7 +92,42 @@ public final class WorldUnloadLeakGuard {
                     "me.corvino.aeronauticsdiscovery.scheduler.TaskScheduler",
                     "INSTANCE",
                     "server",
-                    "aeronauticsdiscovery task scheduler server"));
+                    "aeronauticsdiscovery task scheduler server"),
+            new Target(
+                    "chunksmith",
+                    "com.kishku7.chunksmith.lod.HorizonGuard",
+                    "server",
+                    "Chunksmith horizon guard server"),
+            new Target(
+                    "chunksmith",
+                    "com.kishku7.chunksmith.lod.CsLodDhSupport",
+                    "server",
+                    "Chunksmith LOD Distant Horizons server"),
+            new Target(
+                    "chunksmith",
+                    "com.kishku7.chunksmith.worldenter.WorldEnterPregen",
+                    "server",
+                    "Chunksmith world-enter pregen server"),
+            new Target(
+                    "chunksmith",
+                    "com.kishku7.chunksmith.lod.net.CsLodServerNet",
+                    "server",
+                    "Chunksmith LOD network server"),
+            new Target(
+                    "exposure",
+                    "io.github.mortuusars.exposure.ExposureServer",
+                    "vault",
+                    "Exposure server vault"),
+            new Target(
+                    "exposure",
+                    "io.github.mortuusars.exposure.ExposureServer",
+                    "frameHistory",
+                    "Exposure frame history"),
+            new Target(
+                    "easymobfarm",
+                    "de.markusbordihn.easymobfarm.loot.LootManager",
+                    "fakePlayer",
+                    "Easy Mob Farm fake player"));
 
     private WorldUnloadLeakGuard() {
     }
@@ -129,7 +164,159 @@ public final class WorldUnloadLeakGuard {
                 cleared++;
             }
         }
+        if (clearEventBusListener("com.kishku7.chunksmith.ChunksmithNeoForge", "chunky", "bossBars")) {
+            cleared++;
+        }
+        cleared += clearVoicechatChannelListeners();
         return cleared;
+    }
+
+    /**
+     * Finds objects registered directly on the NeoForge event bus (EventBus.listeners keys) whose
+     * class matches and clears the named instance fields (nulls or clears Maps/Collections).
+     */
+    static boolean clearEventBusListener(String className, String... fieldNames) {
+        try {
+            Object bus = NeoForge.EVENT_BUS;
+            java.lang.reflect.Field listenersField = null;
+            for (Class<?> c = bus.getClass(); c != null && listenersField == null; c = c.getSuperclass()) {
+                try {
+                    listenersField = c.getDeclaredField("listeners");
+                } catch (NoSuchFieldException ignored) {
+                    // keep walking
+                }
+            }
+            if (listenersField == null) {
+                return false;
+            }
+            listenersField.setAccessible(true);
+            Object map = listenersField.get(bus);
+            if (!(map instanceof Map<?, ?> listeners)) {
+                return false;
+            }
+            boolean changed = false;
+            for (Object key : new java.util.ArrayList<>(listeners.keySet())) {
+                if (key == null || !key.getClass().getName().equals(className)) {
+                    continue;
+                }
+                for (String fieldName : fieldNames) {
+                    if (clearInstanceField(key, fieldName)) {
+                        changed = true;
+                    }
+                }
+            }
+            return changed;
+        } catch (Exception e) {
+            warn("Could not scan event-bus listeners for " + className + ": " + e);
+            return false;
+        }
+    }
+
+    static boolean clearInstanceField(Object owner, String fieldName) {
+        try {
+            java.lang.reflect.Field field = null;
+            for (Class<?> c = owner.getClass(); c != null && field == null; c = c.getSuperclass()) {
+                try {
+                    field = c.getDeclaredField(fieldName);
+                } catch (NoSuchFieldException ignored) {
+                    // keep walking
+                }
+            }
+            if (field == null || java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                return false;
+            }
+            field.setAccessible(true);
+            Object value = field.get(owner);
+            if (value instanceof Map<?, ?> map) {
+                if (map.isEmpty()) {
+                    return false;
+                }
+                int size = map.size();
+                map.clear();
+                info("Cleared world-unload leak map " + owner.getClass().getName() + "." + fieldName
+                        + " (" + size + " entries)");
+                return true;
+            }
+            if (value instanceof Collection<?> col) {
+                if (col.isEmpty()) {
+                    return false;
+                }
+                int size = col.size();
+                col.clear();
+                info("Cleared world-unload leak collection " + owner.getClass().getName() + "."
+                        + fieldName + " (" + size + " entries)");
+                return true;
+            }
+            if (value == null) {
+                return false;
+            }
+            field.set(owner, null);
+            info("Cleared world-unload leak reference " + owner.getClass().getName() + "." + fieldName
+                    + " (was " + value.getClass().getSimpleName() + ")");
+            return true;
+        } catch (Exception e) {
+            warn("Could not clear listener field " + owner.getClass().getName() + "." + fieldName
+                    + ": " + e);
+            return false;
+        }
+    }
+
+    /**
+     * Simple Voice Chat keeps a static CommonCompatibilityManager.INSTANCE -> netManager ->
+     * Channel objects whose serverListener points at the per-server PlayerStateManager and its
+     * voicechat Server (which holds the MinecraftServer). Clear the channel server listeners so
+     * the stopped server is released; voicechat re-registers them on the next server start.
+     */
+    static int clearVoicechatChannelListeners() {
+        try {
+            Class<?> compat = loadClass("de.maxhenkel.voicechat.intercompatibility.CommonCompatibilityManager");
+            java.lang.reflect.Field instanceField = compat.getDeclaredField("INSTANCE");
+            instanceField.setAccessible(true);
+            Object manager = instanceField.get(null);
+            if (manager == null) {
+                return 0;
+            }
+            Object netManager = null;
+            for (Class<?> c = manager.getClass(); c != null && netManager == null; c = c.getSuperclass()) {
+                try {
+                    java.lang.reflect.Field f = c.getDeclaredField("netManager");
+                    f.setAccessible(true);
+                    netManager = f.get(manager);
+                } catch (NoSuchFieldException ignored) {
+                    // keep walking
+                }
+            }
+            if (netManager == null) {
+                return 0;
+            }
+            Class<?> channelClass = loadClass("de.maxhenkel.voicechat.net.Channel");
+            java.lang.reflect.Field listenerField = channelClass.getDeclaredField("serverListener");
+            listenerField.setAccessible(true);
+            int cleared = 0;
+            for (Class<?> c = netManager.getClass(); c != null; c = c.getSuperclass()) {
+                for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                    if (java.lang.reflect.Modifier.isStatic(f.getModifiers())
+                            || !channelClass.isAssignableFrom(f.getType())) {
+                        continue;
+                    }
+                    f.setAccessible(true);
+                    Object channel = f.get(netManager);
+                    if (channel != null && listenerField.get(channel) != null) {
+                        listenerField.set(channel, null);
+                        cleared++;
+                    }
+                }
+            }
+            if (cleared > 0) {
+                info("Cleared " + cleared + " voicechat channel server listeners (VoiceChat server reference)");
+            }
+            return cleared;
+        } catch (ClassNotFoundException | NoSuchFieldException | LinkageError e) {
+            return 0;
+        } catch (Exception e) {
+            warn("Could not clear voicechat channel listeners: " + e);
+            return 0;
+        }
     }
 
     /** Loads a mod class from the game layer, falling back to the context class loader. */

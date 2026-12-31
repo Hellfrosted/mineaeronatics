@@ -26,8 +26,8 @@ staging paths from older history are not part of this repository.
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
 - **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
-  `634d55977b3f82f23610544e0c4fa2f921ee93cf742da070ad7d01e303e453b6`, SHA-512
-  `dd08356306e1f6aa0589216e8e221ea23ad2b7b912228c01168059b4e39af081c53aae89afa43b495cb7ee966b0118a1b80d344c735920b2f4e9e61f161f8f38`;
+  `63ecef92c9d4a1767d19af8925a9758cba5588e6597f599b583966b45cbe3235`, SHA-512
+  `0b5ee776d10aaf4bad115972a129a1ff07de1d298fa8efe79660e1c0e6c479a29567bc81810ba2d6bd2075d6d57a77d3168e233c820130198d23dea3770db2da`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
   of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
@@ -37,7 +37,8 @@ staging paths from older history are not part of this repository.
   `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property),
   and clears stale static server/world references and ServerLevel-keyed maps on server stop
   (aeroclaims, Open Parties and Claims, Neruina, aeronauticsdiscovery, Cosmonautics,
-  Thaumaturge Optimization; fail-soft reflection, no-op when a target class or field is absent).
+  Thaumaturge Optimization, chunksmith, Exposure, Easy Mob Farm, Simple Voice Chat; fail-soft
+  reflection, no-op when a target class or field is absent).
   The LGPLv3 text (`LGPL-3.0.txt`) is packaged alongside it in `mineaeronatics-licenses/` in both
   MRPACKs, and the corresponding source is the repository's `mineaero-core/` module.
 - **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256

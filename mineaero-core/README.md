@@ -40,9 +40,13 @@ root README/LICENSE).
   `PinSubLevelObserver.INSTANCES`, `BuoyancyStabilizationManager.INSTANCES`,
   `SubLevelImpactManager.INSTANCES`, `FlyoverSubLevelObserver.pendingSplitFlyoverRoot`) and the
   `TaskScheduler` singleton (`server` field), plus Cosmonautics
-  (`SkyDataHandler.HANDLERS`) and Thaumaturge Optimization (`RelayNearCache.CACHE`), all via
-  fail-soft reflection. Missing mods or renamed fields are
-  ignored silently; errors are logged, never thrown; no mixin into third-party classes is used.
+  (`SkyDataHandler.HANDLERS`) and Thaumaturge Optimization (`RelayNearCache.CACHE`);
+  chunksmith (`HorizonGuard.server`, `CsLodDhSupport.server`, `WorldEnterPregen.server`,
+  `CsLodServerNet.server`, and the event-bus listener `ChunksmithNeoForge.chunky`/`bossBars`);
+  Exposure (`ExposureServer.vault`/`frameHistory`); Easy Mob Farm (`LootManager.fakePlayer`);
+  and Simple Voice Chat channel `serverListener`s; all via fail-soft reflection. Missing mods
+  or renamed fields are ignored silently; errors are logged, never thrown; no mixin into
+  third-party classes is used.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
   1.10.124 uses the OS temp directory on client and server JVMs (spark reads only the system
   property, not config JSON). All other behavior is unchanged.
@@ -54,6 +58,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (18,739 bytes):
-SHA-256 `634d55977b3f82f23610544e0c4fa2f921ee93cf742da070ad7d01e303e453b6`,
-SHA-512 `dd08356306e1f6aa0589216e8e221ea23ad2b7b912228c01168059b4e39af081c53aae89afa43b495cb7ee966b0118a1b80d344c735920b2f4e9e61f161f8f38`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (21,163 bytes):
+SHA-256 `63ecef92c9d4a1767d19af8925a9758cba5588e6597f599b583966b45cbe3235`,
+SHA-512 `0b5ee776d10aaf4bad115972a129a1ff07de1d298fa8efe79660e1c0e6c479a29567bc81810ba2d6bd2075d6d57a77d3168e233c820130198d23dea3770db2da`.
