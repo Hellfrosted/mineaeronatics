@@ -400,7 +400,7 @@ public final class WorldUnloadLeakGuard {
     }
 
     /** Loads a mod class from the game layer, falling back to the context class loader. */
-    private static Class<?> loadClass(String name) throws ClassNotFoundException {
+    static Class<?> loadClass(String name) throws ClassNotFoundException {
         ClassLoader own = WorldUnloadLeakGuard.class.getClassLoader();
         try {
             return Class.forName(name, false, own);
@@ -429,8 +429,15 @@ public final class WorldUnloadLeakGuard {
                     return false;
                 }
             }
-            Field field = type.getDeclaredField(target.fieldName());
-            if (Modifier.isStatic(field.getModifiers()) != (target.holderField() == null)) {
+            Field field = null;
+            for (Class<?> c = type; c != null && field == null; c = c.getSuperclass()) {
+                try {
+                    field = c.getDeclaredField(target.fieldName());
+                } catch (NoSuchFieldException ignored) {
+                    // keep walking
+                }
+            }
+            if (field == null || Modifier.isStatic(field.getModifiers()) != (target.holderField() == null)) {
                 return false;
             }
             field.setAccessible(true);

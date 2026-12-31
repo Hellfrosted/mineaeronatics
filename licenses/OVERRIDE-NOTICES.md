@@ -26,8 +26,8 @@ staging paths from older history are not part of this repository.
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
 - **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
-  `702bc1ef7b07f52ae74f9ba2e22ed90b240c602864175d55e59f97f023fd3182`, SHA-512
-  `25ba2c609feb140ba75d894e4136bc676c95f3bd7c95b2f2b80f44c98a63828f62bdf738d666dcf9c383d9fa4f1a3f7af6f24265e27840b863cd6bfcfc70ed20`;
+  `635ba23a424dfc8021f1d95940aac1f9dc7fb93d26d87d5921741b6f33c1568f`, SHA-512
+  `046625e50638343dd7a41f9f36ddd0f1f40b472d347a693743d8959730d3d01c9189c6366db9d31a4729c0c20b8c83b95a27a185c787550f6ce8c0acdabe0198`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
   of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
@@ -38,7 +38,9 @@ staging paths from older history are not part of this repository.
   and clears stale static server/world references and ServerLevel-keyed maps on server stop
   (aeroclaims, Open Parties and Claims, Neruina, aeronauticsdiscovery, Cosmonautics,
   Thaumaturge Optimization, chunksmith, Exposure, Easy Mob Farm, Simple Voice Chat,
-  Forgified Fabric API; fail-soft reflection, no-op when a target class or field is absent).
+  Forgified Fabric API; fail-soft reflection, no-op when a target class or field is absent). A
+  client-only companion clears heap-proven ClientLevel/LocalPlayer static caches on logout/client
+  unload (Dist.CLIENT only).
   The LGPLv3 text (`LGPL-3.0.txt`) is packaged alongside it in `mineaeronatics-licenses/` in both
   MRPACKs, and the corresponding source is the repository's `mineaero-core/` module.
 - **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256
