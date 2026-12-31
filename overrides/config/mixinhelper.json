@@ -4,5 +4,8 @@
     "mixins": [
       "com.judiraal.yammo.mixin.minecraft.DataFixersMixin"
     ]
+  },
+  "audit": {
+    "enabled": false
   }
 }
