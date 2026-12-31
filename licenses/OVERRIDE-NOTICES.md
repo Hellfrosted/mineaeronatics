@@ -751,6 +751,24 @@ share-alike on adaptations).
   SHA-256 `ca8edf2f7677405cd279f8a072d38931a9d8699b167f85464a86076f557a0df2`. Pinned in
   `pakku/full-source/export-pins.json` with this GitHub release URL.
 
+## SwiftBoot integration (2026-12-31)
+
+- `mods/swiftboot-0.5.40+neoforge.1.21.1.jar` — 665,576 bytes, SHA-512
+  `844ec63114ffa2bfea4ad8e70f1063c47730d4e3b16f934aff60d2ea2bc485cf90d318b27eb3d57a65dd752956fb910d54a633f258035aa0fe7981301264e171`,
+  SHA-1 `852d9505e21b013e91473b0d27aa607af224376a`, SHA-256
+  `6f78b89bc83903c8cfac69d51b811cb379b12f503a6f92233b0ce7401743f659`; official
+  Coldobird/swiftboot GitHub release asset (tag `0.5.40`, asset
+  `swiftboot-0.5.40+neoforge.1.21.1.jar`):
+  `https://github.com/Coldobird/swiftboot/releases/download/0.5.40/swiftboot-0.5.40%2Bneoforge.1.21.1.jar`.
+  License LGPL-3.0-only; client-side only; the upstream README permits modpack inclusion.
+  Pinned unmodified as an external reference (not rehosted or mirrored).
+- `overrides/config/randomoptimization-common.toml` — compatibility override derived from
+  Random Optimization 1.8.0 by Colinxu (LGPL-3.0; Modrinth `random-optimization`). Sets the
+  mod's own `lazy_dfu=false` option so its `ClientMainMixin` is not applied; SwiftBoot 0.5.40
+  performs the DataFixers async optimization instead. Random Optimization's other features
+  stay enabled. The file uses the mod config spec's five keys, comments and defaults except
+  `lazy_dfu=false`.
+
 ## Modrinth-channel split-closure overrides (2026-12-22)
 
 - **Channel-only override mechanism:** `pakku/full-source/export-pins.json` adds

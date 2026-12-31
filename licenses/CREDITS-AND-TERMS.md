@@ -158,8 +158,9 @@ preserved and the applicable license text ships in this directory:
   TysonTheEmber (GPL-3.0); KubeJS 2101.7.2 by latvian.dev (LGPL-3.0 schema); Epic Fight 21.18.0 by
   Yesman, Gui, Asan, Wayfarer, Fori and Ellet (code GPL-3.0, assets ARR); Create Offroad 1.3.3 by
   Simulated Team (bundled in Create Aeronautics; code MIT, assets ARR); Create: Cosmonautics
-  26.12.310 by webyep-art and M_W_K (GPL v3); and local `mineaero-core` 0.1.3
-  (LGPL-3.0-or-later).
+  26.12.310 by webyep-art and M_W_K (GPL v3); Random Optimization 1.8.0 by Colinxu (LGPL-3.0;
+  config override); SwiftBoot 0.5.40 by Coldobird (LGPL-3.0-only; unmodified external
+  reference); and local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).
 - **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
   external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
   PolyForm Shield with modpack permission) are mirrored byte-identically in

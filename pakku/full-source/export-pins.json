@@ -719,6 +719,18 @@
         "sha512": "cdeba159df1c641e2cb9e349f30e4da3f185f998ae060df4f246b327e80b88d4b2f49b9bef158cd4dce90fee00af00b1b1e8fdaf4adf05afc22e0e0a0dbcbd40"
       },
       "side": "BOTH"
+    },
+    {
+      "downloads": [
+        "https://github.com/Coldobird/swiftboot/releases/download/0.5.40/swiftboot-0.5.40%2Bneoforge.1.21.1.jar"
+      ],
+      "fileSize": 665576,
+      "hashes": {
+        "sha1": "852d9505e21b013e91473b0d27aa607af224376a",
+        "sha512": "844ec63114ffa2bfea4ad8e70f1063c47730d4e3b16f934aff60d2ea2bc485cf90d318b27eb3d57a65dd752956fb910d54a633f258035aa0fe7981301264e171"
+      },
+      "path": "mods/swiftboot-0.5.40+neoforge.1.21.1.jar",
+      "side": "CLIENT"
     }
   ],
   "embedded": {
