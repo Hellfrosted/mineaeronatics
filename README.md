@@ -84,6 +84,8 @@ python3 tools/check.py
 * `tools/build-pakku.sh` builds the `client.mrpack`/`server.mrpack` pair.
 * `tools/build-server-zip.py` builds a bootable dedicated-server ZIP from a `server.mrpack` for
   local boot tests only; it is never a release asset.
+* `tools/perf-gate.py` extracts report-only performance receipts (boot timings, SwiftBoot
+  patch warnings, mixin failures and log hygiene counters) from captured client/server logs.
 
 **Build the pack from a clean clone:** see [BUILDING.md](BUILDING.md). Stage the reviewed inputs
 from tracked files (`python3 pakku/stage-public-inputs.py NEW_WITNESS`), then run
