@@ -12,7 +12,8 @@ To install a release or run a dedicated server, use
 
 - **Java 21 or Java 25** to run Pakku (`java -version`). Pakku 1.5.0 is tested with Java 25;
   the pack itself supports both Java 21 and Java 25.
-- **Python 3.11+** for the staging, validation and projection scripts.
+- **LuaJIT 2.1+** with `libz.so.1` and `libcrypto` available for LuaJIT FFI, plus standard
+  `find`, `realpath`, `curl` and `sha256sum` utilities.
 - **Pakku 1.5.0** JAR. It is not committed here; download the official release asset and verify
   its SHA-256:
 
@@ -32,8 +33,8 @@ To install a release or run a dedicated server, use
 Run from the repository root. Both output paths must be new directories.
 
 ```sh
-python3 tools/validate-pack.py
-python3 pakku/stage-public-inputs.py /tmp/mineaeronatics-witness
+luajit tools/packtools.lua validate-pack
+luajit tools/packtools.lua stage-public-inputs /tmp/mineaeronatics-witness
 bash tools/build-pakku.sh \
   /tmp/mineaeronatics-witness /path/to/pakku-1.5.0.jar /tmp/mineaeronatics-pair
 ```
@@ -47,15 +48,16 @@ The result is two archives:
 Release builds publish these as `mineaeronatics-<version>-client.mrpack` and
 `mineaeronatics-<version>-server.mrpack` with `SHA256SUMS`.
 
-`tools/build-pakku.sh` re-runs `tools/validate-pack.py`, stages the reviewed inputs from the
-witness through `pakku/stage-private-inputs.sh`, runs `java -jar PAKKU_JAR export --no-server`
-in a scratch directory, and projects the native export with `pakku/project-exports.py`. It never
-writes into the repository and cleans its scratch directory on exit.
+`tools/build-pakku.sh` re-runs `luajit tools/packtools.lua validate-pack`, stages the reviewed
+inputs from the witness through `pakku/stage-private-inputs.sh`, runs
+`java -jar PAKKU_JAR export --no-server` in a scratch directory, and projects the native export
+with `luajit tools/packtools.lua project-exports`. It never writes into the repository and cleans
+its scratch directory on exit.
 
-### What `pakku/stage-public-inputs.py` does
+### What `stage-public-inputs` does
 
 `tools/build-pakku.sh` expects a witness directory containing the reviewed `.pakku/...` inputs.
-`pakku/stage-public-inputs.py` creates that witness from tracked files only:
+`luajit tools/packtools.lua stage-public-inputs` creates that witness from tracked files only:
 
 - It maps every one of the 626 entries in `overrides.sha256` to its tracked source and errors if
   any entry has no source or any tracked override is missing from the checksum list.
@@ -92,7 +94,7 @@ copied into the build scratch directory by `pakku/stage-private-inputs.sh`.
 
 ### Reproducibility
 
-`pakku/project-exports.py` writes both MRPACKs deterministically (sorted entries, fixed ZIP
+`luajit tools/packtools.lua project-exports` writes both MRPACKs deterministically (sorted entries, fixed ZIP
 metadata) from the pinned inputs. With the same tracked files and the same Pakku 1.5.0 JAR, the
 build produces byte-identical `client.mrpack` and `server.mrpack`:
 
@@ -119,11 +121,11 @@ pair only.
 
 ## Runnable server ZIP (boot tests only, not a release asset)
 
-[`tools/build-server-zip.py`](tools/build-server-zip.py) builds a bootable dedicated-server ZIP
-from the projected `server.mrpack` for local boot tests:
+[`tools/packtools.lua`](tools/packtools.lua) builds a bootable dedicated-server ZIP from the
+projected `server.mrpack` for local boot tests:
 
 ```sh
-python3 tools/build-server-zip.py \
+luajit tools/packtools.lua build-server-zip \
   --source /tmp/mineaeronatics-pair/server.mrpack \
   --output /tmp/mineaeronatics-server.zip \
   --java /path/to/java21/bin/java
@@ -135,9 +137,9 @@ accepts no EULA.
 
 ## Checks and troubleshooting
 
-- `python3 tools/check.py` runs the repository fence (Ruff, export pins and override checksums,
-  pakku metadata inventory, unit tests).
-- `python3 tools/perf-gate.py --client-log CLIENT_LOG --server-log SERVER_LOG --output
+- `luajit tools/packtools.lua check` runs the repository fence (Lua syntax checks, export pins
+  and override checksums, pakku metadata inventory, Lua unit tests).
+- `luajit tools/packtools.lua perf-gate --client-log CLIENT_LOG --server-log SERVER_LOG --output
   receipt.json` extracts a report-only performance receipt from captured logs (server `Done`
   and ModernFix timings, client ModernFix `Game took`, SwiftBoot `Skipped a patch of` /
   `Could not patch` warnings, mixin failures and log hygiene counters). It never starts a JVM.

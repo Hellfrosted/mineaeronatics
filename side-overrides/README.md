@@ -7,6 +7,6 @@ one:
    `side-overrides/server/`.
 2. Mirror it to the matching `.pakku/` build input.
 3. Update its line in [pakku/full-source/overrides.sha256](../pakku/full-source/overrides.sha256).
-4. Verify with [validate-pack.py](../tools/validate-pack.py).
+4. Verify with `luajit tools/packtools.lua validate-pack`.
 
 Shared defaults live in [defaultconfigs](../defaultconfigs/README.md).

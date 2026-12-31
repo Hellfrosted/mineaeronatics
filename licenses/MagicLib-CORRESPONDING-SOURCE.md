@@ -19,7 +19,7 @@ General Public License v3.0 (the pinned JAR declares `LGPL-3`; Modrinth labels i
 
 ## Local modifications
 
-The repack is reproducible with `vendor/magiclib/repack.py` and the tracked files in
+The repack is reproducible with `luajit tools/packtools.lua magiclib-repack` and the tracked files in
 `vendor/magiclib/metadata/`. It makes three entry removals and three metadata replacements:
 
 - removes `magiclib-malilib-extra.mixins.json`,
@@ -47,10 +47,10 @@ The complete corresponding source for this modified JAR is:
    (573,505 bytes, SHA-256
    `4405ab75645e0713c32372ed8a0524c74e97725aac3b50772a097475d817b5c9`); and
 2. the local modification files under `vendor/magiclib/` in the Mineaeronatics repository:
-   `repack.py`, `build_source_bundle.py`, `README.md` and
+   `tools/packtools.lua`, `tools/packlib.lua`, `README.md` and
    `metadata/META-INF/{MANIFEST.MF,mods.toml,neoforge.mods.toml}`.
 
-`python3 vendor/magiclib/build_source_bundle.py OUTPUT.zip` fetches the pinned upstream archive,
+`luajit tools/packtools.lua magiclib-source-bundle OUTPUT.zip` fetches the pinned upstream archive,
 verifies its SHA-256 and writes a single deterministic ZIP containing the complete upstream
 source tree, the local modification files, the license texts and this notice.
 
