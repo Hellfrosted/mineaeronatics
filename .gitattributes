@@ -33,5 +33,5 @@ gradlew text eol=lf
 *.woff binary
 *.woff2 binary
 
-# Byte-exact JAR metadata fixture: vendor/magiclib/repack.py requires these CRLF bytes.
+# Byte-exact JAR metadata fixture: the MagicLib repack metadata requires these CRLF bytes.
 vendor/magiclib/metadata/META-INF/MANIFEST.MF -text

@@ -5,7 +5,7 @@ Partial NeoForge defaults containing only changed keys, applied on both sides. T
 1. Update the tracked reference here.
 2. Mirror it to the matching `.pakku/overrides/defaultconfigs/` build input.
 3. Update its line in [pakku/full-source/overrides.sha256](../pakku/full-source/overrides.sha256).
-4. Run [validate-pack.py](../tools/validate-pack.py).
+4. Run `luajit tools/packtools.lua validate-pack`.
 
 Use side-specific overrides only for intentional differences: see
 [side-overrides](../side-overrides/README.md) and the
