@@ -45,6 +45,30 @@ references, is non-commercial, and does not mirror or bundle these JARs in a pub
 Moonlight's Modrinth project label and the pinned JAR's embedded Supplementaries Team License
 differ; the JAR's embedded license terms are the ones recorded here.
 
+### Fresh Animations resource packs and Entity Model/Texture Features
+
+- **Fresh Animations 1.11.3** (`FreshAnimations_v1.11.3_1.20+.zip`, Modrinth project `50dA9Sha`, version `Mhvuk1Hn`), **Fresh Animations: Extensions 1.10.3**
+  (`FA+All_Extensions-v1.10.3.zip`, Modrinth project `YAVTU8mK`, version `ZEbc9x74`) and
+  **Fresh Animations: Player Extension 1.1** (`FA+Player-v1.1.zip`, Modrinth project `TAIMVZCL`,
+  version `Wj7NeGjP`) by FreshLX. Modrinth labels Fresh Animations
+  `LicenseRef-See-Terms-of-Use-in-Description`, and Extensions and Player Extension
+  `LicenseRef-All-Rights-Reserved`; the zips embed `FAterms&conditions.txt`, copied as
+  [Fresh-Animations-TERMS.txt](Fresh-Animations-TERMS.txt). FreshLX is the creator and copyright
+  owner. The terms allow including the pack in a mod pack or server, require credit (name and a
+  link to an official CurseForge, Modrinth or Planet Minecraft page) when assets are used, and
+  prohibit redistributing the resource pack, porting it to Bedrock or including unedited assets
+  in another resource pack. The pack references all three zips unmodified through Modrinth's
+  existing system only (no rehosting or edits) and credits FreshLX here. They are installed as
+  optional client resource packs and are **not enabled by default** in
+  `side-overrides/client/options.txt`; enable them in the in-game Resource Packs screen if
+  wanted (the three packs require EMF and ETF below).
+- **[EMF] Entity Model Features 3.3.17** (`entity_model_features-3.3.17-1.21-neoforge.jar`,
+  Modrinth project `4I1XuqiY`, version `u8G9bycc`) and **[ETF] Entity Texture Features 7.2.11**
+  (`entity_texture_features-7.2.11-1.21-neoforge.jar`, Modrinth project `BVzZfTc1`, version
+  `B3V6gc0V`) by Traben. Both are LGPL-3.0 (Modrinth labels `LGPL-3.0-only`; license text
+  [LGPL-3.0.txt](LGPL-3.0.txt)), referenced unmodified through Modrinth as client mods. EMF
+  requires ETF; both support the Fresh Animations packs above and other resource packs.
+
 ### tr7zw Protective License projects
 
 `skinlayers3d-neoforge-1.12.0-mc1.21.1.jar` (3D Skin Layers 1.12.0) by tr7zw and
@@ -241,7 +265,10 @@ Full provenance, hashes and modifications are in
 > official files, non-commercial); tr7zw and contributors (3D Skin Layers,
 > Entity Culling under the tr7zw Protective License; non-commercial, credited);
 > limesplatus (Blooming Biosphere, CC-BY-NC-SA-4.0; attribution,
-> non-commercial, share-alike); ThatJadenXgamer / ThatMaidenJaden (Jaden's
+> non-commercial, share-alike); FreshLX (Fresh Animations, Extensions and Player
+> Extension, credited unmodified Modrinth references, optional and off by default);
+> Traben (Entity Model Features, Entity Texture Features, LGPL-3.0);
+> ThatJadenXgamer / ThatMaidenJaden (Jaden's
 > Nether Expansion, CC-BY-NC-ND-4.0); Grend / Mat0u5 (Prism, Legendary
 > Tooltips, CC-BY-NC-ND-4.0); playsi_ / mrlemonhog (Aeronautics Camera Sync,
 > CC-BY-ND-4.0); Snownee (Jade, CC-BY-NC-SA-4.0); Vazkii and contributors
