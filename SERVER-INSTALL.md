@@ -241,10 +241,10 @@ prevent-proxy-connections=false
 pvp=true
 server-ip=
 server-port=25565
-simulation-distance=6
+simulation-distance=8
 spawn-protection=16
 sync-chunk-writes=true
-view-distance=8
+view-distance=12
 white-list=true
 ```
 
