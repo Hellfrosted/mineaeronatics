@@ -735,7 +735,7 @@
   ],
   "embedded": {
     "mods/alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar": "7733097eb34cfddd5935e84072e8cb7455e43fd3508aa0f32fd51f19cedc1f3cd9da05ecb65180b5c255b5b17015d0d1a8a27a25c186e96834fcceb147d85b49",
-    "mods/mineaero_core-0.1.4.jar": "0b5ee776d10aaf4bad115972a129a1ff07de1d298fa8efe79660e1c0e6c479a29567bc81810ba2d6bd2075d6d57a77d3168e233c820130198d23dea3770db2da",
+    "mods/mineaero_core-0.1.4.jar": "25ba2c609feb140ba75d894e4136bc676c95f3bd7c95b2f2b80f44c98a63828f62bdf738d666dcf9c383d9fa4f1a3f7af6f24265e27840b863cd6bfcfc70ed20",
     "mods/MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar": "a6fba0e6e71984e7a405155c9dcd5581b66af7c7e82590f3dfa26ecdccddb05f54d665a1184f2b65c3528dda1e89e3fb1395c09f9dc78e882c22004a091e841f",
     "mods/tailcraft-0.1.0-neoforge.1.21.1.jar": "c6bbd8cced42d335244e2237fab81bbc3fad0d3fabbc3f0b97df52472fc28205afe22537745686eea82427a2d36b247b67df4436934e3ef55f101502a45e9e28"
   },

@@ -168,6 +168,7 @@ public final class WorldUnloadLeakGuard {
             cleared++;
         }
         cleared += clearVoicechatChannelListeners();
+        cleared += clearFabricNetworkingLocalReceivers();
         return cleared;
     }
 
@@ -209,6 +210,85 @@ public final class WorldUnloadLeakGuard {
         } catch (Exception e) {
             warn("Could not scan event-bus listeners for " + className + ": " + e);
             return false;
+        }
+    }
+
+
+    /**
+     * Forgified Fabric API (fabric-networking-api) stores per-listener receivers in
+     * NeoPayloadHandler.localReceivers keyed by ICommonPacketListener. Some mods never remove
+     * their local receiver on disconnect, so the player's ServerGamePacketListenerImpl (and via
+     * its server field the whole integrated server graph) stays pinned from the static
+     * PLAY_REGISTRY/CONFIGURATION_REGISTRY. Clear only the local receiver maps; global payload
+     * registrations stay intact and local receivers are re-registered on the next connection.
+     */
+    static int clearFabricNetworkingLocalReceivers() {
+        try {
+            Class<?> common = loadClass("org.sinytra.fabric.networking_api.NeoCommonNetworking");
+            int clearedEntries = 0;
+            int clearedHandlers = 0;
+            for (String registryFieldName : new String[]{"PLAY_REGISTRY", "CONFIGURATION_REGISTRY"}) {
+                java.lang.reflect.Field registryField;
+                try {
+                    registryField = common.getDeclaredField(registryFieldName);
+                } catch (NoSuchFieldException e) {
+                    continue;
+                }
+                registryField.setAccessible(true);
+                Object registry = registryField.get(null);
+                if (registry == null) {
+                    continue;
+                }
+                java.lang.reflect.Field payloadsField = null;
+                for (Class<?> c = registry.getClass(); c != null && payloadsField == null; c = c.getSuperclass()) {
+                    try {
+                        payloadsField = c.getDeclaredField("registeredPayloads");
+                    } catch (NoSuchFieldException ignored) {
+                        // keep walking
+                    }
+                }
+                if (payloadsField == null) {
+                    continue;
+                }
+                payloadsField.setAccessible(true);
+                Object payloads = payloadsField.get(registry);
+                if (!(payloads instanceof Map<?, ?> handlerMap)) {
+                    continue;
+                }
+                for (Object handler : new java.util.ArrayList<>(handlerMap.values())) {
+                    if (handler == null) {
+                        continue;
+                    }
+                    java.lang.reflect.Field localField = null;
+                    for (Class<?> c = handler.getClass(); c != null && localField == null; c = c.getSuperclass()) {
+                        try {
+                            localField = c.getDeclaredField("localReceivers");
+                        } catch (NoSuchFieldException ignored) {
+                            // keep walking
+                        }
+                    }
+                    if (localField == null) {
+                        continue;
+                    }
+                    localField.setAccessible(true);
+                    Object local = localField.get(handler);
+                    if (local instanceof Map<?, ?> localMap && !localMap.isEmpty()) {
+                        clearedEntries += localMap.size();
+                        localMap.clear();
+                        clearedHandlers++;
+                    }
+                }
+            }
+            if (clearedEntries > 0) {
+                info("Cleared " + clearedEntries + " Fabric networking localReceivers entries across "
+                        + clearedHandlers + " payload handlers (player packet listener reference)");
+            }
+            return clearedEntries > 0 ? 1 : 0;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return 0;
+        } catch (Exception e) {
+            warn("Could not clear Fabric networking local receivers: " + e);
+            return 0;
         }
     }
 

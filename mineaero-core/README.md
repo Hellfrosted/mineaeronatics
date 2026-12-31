@@ -44,7 +44,10 @@ root README/LICENSE).
   chunksmith (`HorizonGuard.server`, `CsLodDhSupport.server`, `WorldEnterPregen.server`,
   `CsLodServerNet.server`, and the event-bus listener `ChunksmithNeoForge.chunky`/`bossBars`);
   Exposure (`ExposureServer.vault`/`frameHistory`); Easy Mob Farm (`LootManager.fakePlayer`);
-  and Simple Voice Chat channel `serverListener`s; all via fail-soft reflection. Missing mods
+  Simple Voice Chat channel `serverListener`s; and Forgified Fabric API
+  `NeoCommonNetworking` payload-handler `localReceivers` maps (which pin both
+  ServerGamePacketListenerImpl and ClientPacketListener, and with them the world);
+  all via fail-soft reflection. Missing mods
   or renamed fields are ignored silently; errors are logged, never thrown; no mixin into
   third-party classes is used.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
@@ -58,6 +61,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (21,163 bytes):
-SHA-256 `63ecef92c9d4a1767d19af8925a9758cba5588e6597f599b583966b45cbe3235`,
-SHA-512 `0b5ee776d10aaf4bad115972a129a1ff07de1d298fa8efe79660e1c0e6c479a29567bc81810ba2d6bd2075d6d57a77d3168e233c820130198d23dea3770db2da`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (22,138 bytes):
+SHA-256 `702bc1ef7b07f52ae74f9ba2e22ed90b240c602864175d55e59f97f023fd3182`,
+SHA-512 `25ba2c609feb140ba75d894e4136bc676c95f3bd7c95b2f2b80f44c98a63828f62bdf738d666dcf9c383d9fa4f1a3f7af6f24265e27840b863cd6bfcfc70ed20`.
