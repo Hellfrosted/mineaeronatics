@@ -16,6 +16,11 @@ class WorldUnloadLeakGuardTest {
         Object instanceValue = new Object();
     }
 
+    static final class DummySingleton {
+        static final DummySingleton INSTANCE = new DummySingleton();
+        Object server = new Object();
+    }
+
     @Test
     void clearsNonNullStaticFieldOnce() {
         DummyHolder.server = new Object();
@@ -55,7 +60,17 @@ class WorldUnloadLeakGuardTest {
     }
 
     @Test
+    void clearsInstanceFieldOnStaticSingletonHolder() {
+        DummySingleton.INSTANCE.server = new Object();
+        WorldUnloadLeakGuard.Target target = new WorldUnloadLeakGuard.Target(
+                "dummy", DummySingleton.class.getName(), "INSTANCE", "server", "test singleton server");
+        assertTrue(WorldUnloadLeakGuard.clear(target));
+        assertNull(DummySingleton.INSTANCE.server);
+        assertFalse(WorldUnloadLeakGuard.clear(target));
+    }
+
+    @Test
     void targetListCoversApprovedRoots() {
-        assertEquals(11, WorldUnloadLeakGuard.targets().size());
+        assertEquals(12, WorldUnloadLeakGuard.targets().size());
     }
 }

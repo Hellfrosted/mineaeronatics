@@ -24,8 +24,11 @@ public final class WorldUnloadLeakGuard {
     private static volatile Consumer<String> infoSink = message -> {};
     private static volatile Consumer<String> warnSink = message -> {};
 
-    /** One static field to null when a world stops. */
-    record Target(String modId, String className, String fieldName, String what) {
+    /** One field to clear when a world stops (static, or instance on a static singleton holder). */
+    record Target(String modId, String className, String holderField, String fieldName, String what) {
+        Target(String modId, String className, String fieldName, String what) {
+            this(modId, className, null, fieldName, what);
+        }
     }
 
     static final List<Target> TARGETS = List.of(
@@ -83,7 +86,13 @@ public final class WorldUnloadLeakGuard {
                     "thaumaturgeoptimization",
                     "com.anderlyer.thaumaturgeoptimization.util.RelayNearCache",
                     "CACHE",
-                    "Thaumaturge Optimization relay near cache"));
+                    "Thaumaturge Optimization relay near cache"),
+            new Target(
+                    "aeronauticsdiscovery",
+                    "me.corvino.aeronauticsdiscovery.scheduler.TaskScheduler",
+                    "INSTANCE",
+                    "server",
+                    "aeronauticsdiscovery task scheduler server"));
 
     private WorldUnloadLeakGuard() {
     }
@@ -141,12 +150,24 @@ public final class WorldUnloadLeakGuard {
     static boolean clear(Target target) {
         try {
             Class<?> type = loadClass(target.className());
+            Object owner = null;
+            if (target.holderField() != null) {
+                Field holder = type.getDeclaredField(target.holderField());
+                if (!Modifier.isStatic(holder.getModifiers())) {
+                    return false;
+                }
+                holder.setAccessible(true);
+                owner = holder.get(null);
+                if (owner == null) {
+                    return false;
+                }
+            }
             Field field = type.getDeclaredField(target.fieldName());
-            if (!Modifier.isStatic(field.getModifiers())) {
+            if (Modifier.isStatic(field.getModifiers()) != (target.holderField() == null)) {
                 return false;
             }
             field.setAccessible(true);
-            Object value = field.get(null);
+            Object value = field.get(owner);
             if (value == null) {
                 return false;
             }
@@ -170,7 +191,7 @@ public final class WorldUnloadLeakGuard {
                         + target.fieldName() + " (" + target.what() + "; " + entries + " entries)");
                 return true;
             }
-            field.set(null, null);
+            field.set(owner, null);
             info("Cleared world-unload leak reference " + target.className() + "." + target.fieldName()
                     + " (" + target.what() + "; was " + value.getClass().getSimpleName() + ")");
             return true;

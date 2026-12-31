@@ -26,8 +26,8 @@ staging paths from older history are not part of this repository.
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
 - **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
-  `edf81db4a16a3affe9a881c9d447133b99fd4b15b46e0c5d2fc87bd6e5c4f37c`, SHA-512
-  `f3c525159957bdfe791754c6bf274904c02cfa15d63c434453feb9a76c729a72d7635a7767394e0b18e5edcb3e0140afb0f3199bb88edc277a073be9a4552891`;
+  `634d55977b3f82f23610544e0c4fa2f921ee93cf742da070ad7d01e303e453b6`, SHA-512
+  `dd08356306e1f6aa0589216e8e221ea23ad2b7b912228c01168059b4e39af081c53aae89afa43b495cb7ee966b0118a1b80d344c735920b2f4e9e61f161f8f38`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
   of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's

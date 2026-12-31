@@ -38,9 +38,10 @@ root README/LICENSE).
   static `ServerLevel`-keyed maps that accumulate one entry per played world:
   `aeronauticsdiscovery` (`BridgeSubLevelObserver.INSTANCES`,
   `PinSubLevelObserver.INSTANCES`, `BuoyancyStabilizationManager.INSTANCES`,
-  `SubLevelImpactManager.INSTANCES`, `FlyoverSubLevelObserver.pendingSplitFlyoverRoot`),
-  Cosmonautics (`SkyDataHandler.HANDLERS`) and Thaumaturge Optimization
-  (`RelayNearCache.CACHE`), all via fail-soft reflection. Missing mods or renamed fields are
+  `SubLevelImpactManager.INSTANCES`, `FlyoverSubLevelObserver.pendingSplitFlyoverRoot`) and the
+  `TaskScheduler` singleton (`server` field), plus Cosmonautics
+  (`SkyDataHandler.HANDLERS`) and Thaumaturge Optimization (`RelayNearCache.CACHE`), all via
+  fail-soft reflection. Missing mods or renamed fields are
   ignored silently; errors are logged, never thrown; no mixin into third-party classes is used.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
   1.10.124 uses the OS temp directory on client and server JVMs (spark reads only the system
@@ -53,6 +54,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (18,387 bytes):
-SHA-256 `edf81db4a16a3affe9a881c9d447133b99fd4b15b46e0c5d2fc87bd6e5c4f37c`,
-SHA-512 `f3c525159957bdfe791754c6bf274904c02cfa15d63c434453feb9a76c729a72d7635a7767394e0b18e5edcb3e0140afb0f3199bb88edc277a073be9a4552891`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (18,739 bytes):
+SHA-256 `634d55977b3f82f23610544e0c4fa2f921ee93cf742da070ad7d01e303e453b6`,
+SHA-512 `dd08356306e1f6aa0589216e8e221ea23ad2b7b912228c01168059b4e39af081c53aae89afa43b495cb7ee966b0118a1b80d344c735920b2f4e9e61f161f8f38`.
