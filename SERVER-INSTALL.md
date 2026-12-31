@@ -24,12 +24,18 @@ ZIP.
   setup, and about 2–3 GB of free disk space (about 1.3 GB of mods, 180 MB of NeoForge libraries,
   then the world).
 * **Enough memory for the JVM.** The server is configured for an 8 GB heap (`-Xms8G -Xmx8G`) and
-  runs on the default G1 collector of Java 21 or Java 25. With this many mods the Java process
-  itself uses about 9.5–10.6 GB of resident memory (measured on the validated build), so the host
-  needs at least 12 GB of RAM and 16 GB is recommended; leave RAM for the operating system and
-  non-heap memory. 6 GB of heap is not viable for long play (no headroom, repeated stalls with a
-  real client, and out-of-memory during datapack load). Do not try to run it on an 8 GB total
-  machine.
+  runs on the default G1 collector of Java 21 or Java 25. On Java 25, add
+  `-XX:+UseCompactObjectHeaders` to `user_jvm_args.txt` (JEP 519; it shrinks object headers and
+  lowered measured live heap by 7.6% / RSS by ~175 MB in the validated A/B; remove it on Java
+  21, which has no compact headers). With this many mods the Java process itself uses about
+  9.5–10.6 GB of resident memory (measured on the validated build; about 12.0 GB with the
+  optional 10 GB Java 25 profile below), so the host needs at least 12 GB of RAM and 16 GB is
+  recommended; leave RAM for the operating system and non-heap memory. 6 GB of heap is not
+  viable for long play (no headroom, repeated stalls with a real client, and out-of-memory
+  during datapack load). On a host with at least 16 GB RAM, Java 25 servers can instead use the
+  validated higher-headroom profile `-Xms10G -Xmx10G -XX:G1HeapRegionSize=4M
+  -XX:+UseCompactObjectHeaders` (lower idle heap pressure and fewer young pauses, at the cost
+  of about 12 GB RSS). Do not try to run it on an 8 GB total machine.
 * **The matching client pack** from the same pre-release for players to connect with.
 * Linux/macOS commands are shown in `sh` form. On Windows, use `run.bat` instead of `run.sh`,
   and WSL or a comparable shell for the download snippet.
@@ -186,10 +192,12 @@ Replace the contents of `user_jvm_args.txt` (created by the installer) with:
 ```text
 -Xms8G
 -Xmx8G
+-XX:+UseCompactObjectHeaders
 -XX:-UseBASE64Intrinsics
 -Dspark.useOsTmpDir=true
 ```
 
+`-XX:+UseCompactObjectHeaders` requires **Java 25**; remove that line if the server runs Java 21.
 Keep `-Xms` and `-Xmx` equal to avoid resize stalls; this server needs roughly 8 GB of heap.
 6 GB of heap is not viable for long play: in a 25-minute single-client run the 6 GB heap stayed
 at 56–94% used and the server stalled repeatedly, and 6 GB has run out of memory during
