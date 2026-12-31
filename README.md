@@ -47,6 +47,12 @@ config changes.
   1.1.6 (CC-BY-NC-SA-4.0, by limesplatus) ships unmodified as an OpenLoader datapack and shapes
   the overworld noise settings. No Lithosphere or other third-party terrain-noise data is copied
   into the pack.
+* **Fresh Animations resource packs are optional and off by default.** The client pack installs
+  Fresh Animations 1.11.3, Fresh Animations: Extensions 1.10.3 and Fresh Animations: Player
+  Extension 1.1 as unmodified Modrinth references under `resourcepacks/`, with EMF 3.3.17 and
+  ETF 7.2.11 included to run them. `options.txt` does not enable them; enable them in the
+  in-game Resource Packs screen if wanted. Terms and credits are in
+  [licenses/CREDITS-AND-TERMS.md](licenses/CREDITS-AND-TERMS.md).
 
 ## Playtest with the GitHub pre-release
 
