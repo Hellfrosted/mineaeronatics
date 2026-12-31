@@ -185,7 +185,7 @@ preserved and the applicable license text ships in this directory:
   26.12.310 by webyep-art and M_W_K (GPL v3); Random Optimization 1.8.0 by Colinxu (LGPL-3.0;
   config override); SSRD 2.1.3 by Ranold (All Rights Reserved; local three-key config
   override); SwiftBoot 0.5.40 by Coldobird (LGPL-3.0-only; unmodified external
-  reference, client and dedicated server); and local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).
+  reference, client and dedicated server); and local `mineaero-core` 0.1.4 (LGPL-3.0-or-later).
 - **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
   external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
   PolyForm Shield with modpack permission) are mirrored byte-identically in
@@ -195,7 +195,7 @@ preserved and the applicable license text ships in this directory:
   Lightworks 1.3.1, Create: More Envelopes 6.0.0 / internal 10.0.0). Each release ships per-file
   attribution, license texts, embedded license files and copyleft source offers (`NOTICES.md`,
   `SOURCE-OFFER.md`); provenance is recorded in [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
-- **Embedded override JARs:** `mineaero_core-0.1.3.jar` (local source, LGPL-3.0-or-later;
+- **Embedded override JARs:** `mineaero_core-0.1.4.jar` (local source, LGPL-3.0-or-later;
   [LGPL-3.0.txt](LGPL-3.0.txt)); `alternate_current-mc1.21.1-1.9.0-mineaeronatics.jar` (MIT,
   Copyright (c) 2022 Space Walker; [Alternate-Current-MIT.txt](Alternate-Current-MIT.txt));
   `MagicLib-mc1.21.1-neoforge-0.8.882-stable.jar` (LGPL-3.0 repack by Hendrix-Shen, Plusls;

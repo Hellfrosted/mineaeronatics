@@ -1,6 +1,8 @@
 package io.mineaero.core;
 
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
@@ -17,7 +19,12 @@ public final class MineaeroCore {
         // before spark's FMLClientSetupEvent / ServerAboutToStartEvent platform init, so
         // setting it here ships the OS-temp behavior to client and server JVMs alike.
         System.setProperty("spark.useOsTmpDir", "true");
+        WorldUnloadLeakGuard.install(LOGGER::info, LOGGER::warn);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            ClientWorldLeakGuard.install(LOGGER::info, LOGGER::warn);
+        }
         container.registerConfig(ModConfig.Type.COMMON, MineaeroConfig.SPEC);
-        LOGGER.info("Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold)");
+        LOGGER.info(
+                "Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold, world-unload leak guard)");
     }
 }

@@ -25,16 +25,23 @@ staging paths from older history are not part of this repository.
   `[1.21,1.21.2)`; classes, mixins, resources and other metadata are byte-identical. The JAR has
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
-- **mineaero-core** — `mods/mineaero_core-0.1.3.jar` (SHA-256
-  `224f70be09c8923ddfa4699dbcf70e81b9d7aed52f60758a33fc2afccec14281`, SHA-512
-  `cdcb1e3f386e85d91785f3c140adc695abb11eb30f11e05106953334735ba921b256a1788aacc717fa1a7cc2203c4ca704e2aec693127ee71c43bb666a7378be`;
+- **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
+  `8236983c06d69a2f193cecc95a5ceceadbc530d6cbec05281b9c4857a31fad7e`, SHA-512
+  `8579c17b90f64666abfd39ecc1a3d9813a205d1fd11190ee9a19f02d56d88489e2ea62c56df90115abf2fe05693b55bd9d556a10e250a5ea2d5438a3f2be1185`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
-  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.3).
+  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
   2026-12-18 decision, and the JAR has no separate license-named entry. It gates structure
   starts by distance from origin, suppresses C2ME debug DFC dumps while keeping compilation
   active, caches NTGL 3.2.0 datapack listings per resource reload, and sets
-  `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property).
+  `spark.useOsTmpDir=true` during construction (spark 1.10.124 reads only the system property),
+  and clears stale static server/world references and ServerLevel-keyed maps on server stop
+  (aeroclaims, Open Parties and Claims, Neruina, aeronauticsdiscovery, Cosmonautics,
+  Thaumaturge Optimization, chunksmith, Exposure, Easy Mob Farm, Simple Voice Chat,
+  Forgified Fabric API, Reggadium, StreamsReflowing; fail-soft reflection, no-op when a target
+  class or field is absent). A
+  client-only companion clears heap-proven ClientLevel/LocalPlayer static caches on logout/client
+  unload (Dist.CLIENT only).
   The LGPLv3 text (`LGPL-3.0.txt`) is packaged alongside it in `mineaeronatics-licenses/` in both
   MRPACKs, and the corresponding source is the repository's `mineaero-core/` module.
 - **Tailcraft** — `mods/tailcraft-0.1.0-neoforge.1.21.1.jar` (SHA-256
