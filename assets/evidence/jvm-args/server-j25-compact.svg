@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="26" font-family="sans-serif" font-size="16" font-weight="700" fill="#111">Dedicated server Java 25 A/B: G1 ± -XX:+UseCompactObjectHeaders (fresh world, matched JVM flags)</text>
+<rect x="20" y="34" width="14" height="12" fill="#888"/><text x="38" y="45" font-family="sans-serif" font-size="12" fill="#333">baseline</text>
+<rect x="150" y="34" width="14" height="12" fill="#2b7bba"/><text x="168" y="45" font-family="sans-serif" font-size="12" fill="#333">-XX:+UseCompactObjectHeaders</text>
+<text x="20" y="80" font-family="sans-serif" font-size="11.5" fill="#222">8G G1 default: live heap after full GC (MiB)</text>
+<rect x="330" y="68" width="90" height="10" fill="#888"/>
+<text x="425" y="77" font-family="sans-serif" font-size="10.5" fill="#333">2641.2</text>
+<rect x="330" y="82" width="83" height="10" fill="#2b7bba"/>
+<text x="418" y="91" font-family="sans-serif" font-size="10.5" fill="#333">2414.3 (−8.6%)</text>
+<text x="20" y="135" font-family="sans-serif" font-size="11.5" fill="#222">8G G1 default: RSS mean (MiB)</text>
+<rect x="330" y="123" width="343" height="10" fill="#888"/>
+<text x="678" y="132" font-family="sans-serif" font-size="10.5" fill="#333">9975.4</text>
+<rect x="330" y="137" width="346" height="10" fill="#2b7bba"/>
+<text x="681" y="146" font-family="sans-serif" font-size="10.5" fill="#333">10058.5 (+0.8%)</text>
+<text x="20" y="190" font-family="sans-serif" font-size="11.5" fill="#222">10G G1 r4: live heap after full GC (MiB)</text>
+<rect x="330" y="178" width="90" height="10" fill="#888"/>
+<text x="425" y="187" font-family="sans-serif" font-size="10.5" fill="#333">2619.7</text>
+<rect x="330" y="192" width="83" height="10" fill="#2b7bba"/>
+<text x="418" y="201" font-family="sans-serif" font-size="10.5" fill="#333">2420.4 (−7.6%)</text>
+<text x="20" y="245" font-family="sans-serif" font-size="11.5" fill="#222">10G G1 r4: RSS mean (MiB)</text>
+<rect x="330" y="233" width="418" height="10" fill="#888"/>
+<text x="753" y="242" font-family="sans-serif" font-size="10.5" fill="#333">12161.2</text>
+<rect x="330" y="247" width="412" height="10" fill="#2b7bba"/>
+<text x="747" y="256" font-family="sans-serif" font-size="10.5" fill="#333">11986.2 (−1.4%)</text>
+<text x="20" y="300" font-family="sans-serif" font-size="11.5" fill="#222">BlockState bytes / instance (same 4,246,293 count)</text>
+<rect x="330" y="288" width="3" height="10" fill="#888"/>
+<text x="338" y="297" font-family="sans-serif" font-size="10.5" fill="#333">112</text>
+<rect x="330" y="302" width="3" height="10" fill="#2b7bba"/>
+<text x="338" y="311" font-family="sans-serif" font-size="10.5" fill="#333">104 (−8 B)</text>
+<text x="20" y="355" font-family="sans-serif" font-size="11.5" fill="#222">HashMap$Node bytes / instance</text>
+<rect x="330" y="343" width="1" height="10" fill="#888"/>
+<text x="336" y="352" font-family="sans-serif" font-size="10.5" fill="#333">32</text>
+<rect x="330" y="357" width="0" height="10" fill="#2b7bba"/>
+<text x="335" y="366" font-family="sans-serif" font-size="10.5" fill="#333">24 (−8 B)</text>
+</svg>

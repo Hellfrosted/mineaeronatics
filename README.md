@@ -18,15 +18,22 @@ config changes.
   bytecode-verification skip and metaspace tuning rely on Java 21 HotSpot internals; on Java 25
   those two accelerations are skipped and the rest of SwiftBoot works normally.
 * **Client memory: 16 GB heap on a machine with at least 24 GB RAM.** Set `-Xms16G -Xmx16G` in
-  the instance's JVM arguments. The validated 16 GB configuration also uses
-  `-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`: 14 GB stalls during EMI/TMRV
+  the instance's JVM arguments. The validated 16 GB ZGC configuration is version-specific:
+  * **Java 25:** `-Xms16G -Xmx16G -XX:+UseZGC -XX:+UseCompactObjectHeaders -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`
+  * **Java 21:** `-Xms16G -Xmx16G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`
+
+  Add `-XX:-UseBASE64Intrinsics` as well (next bullet). JVM arguments must be on one line per
+  option in the launcher's JVM arguments field; the two lines above are shown separately for
+  readability. On Java 25, ZGC is generational-only (do not add `-XX:+ZGenerational`; it is
+  ignored with a warning) and `-XX:+UseCompactObjectHeaders` (JEP 519) shrinks object headers
+  and lowers live heap use; it is not available on Java 21. On Java 21, ZGC is
+  non-generational unless `-XX:+ZGenerational` is set (JEP 439). 14 GB stalls during EMI/TMRV
   recipe reload, and 8 GB is not viable for normal play. `-XX:+UseZGC` disables compressed oops
   and `-XX:+AlwaysPreTouch` touches the whole heap at launch, so the game process needs roughly
   18–20 GB of free RAM; do not try a 16 GB heap on a 16 GB total machine. If you prefer Java's
   default G1 collector, keep `-Xms16G -Xmx16G` without the ZGC flags (G1 keeps compressed oops
   and uses less physical memory, but its pauses are longer and that combination has not been
-  validated for this pack). Java 25's ZGC is generational-only; do not add
-  `-XX:+ZGenerational`.
+  validated for this pack); on Java 25 you can add `-XX:+UseCompactObjectHeaders` to G1 too.
 * **CVE-2026-114938 mitigation:** add `-XX:-UseBASE64Intrinsics` to the client instance's JVM
   arguments before the first launch (Java 21 and Java 25 OpenJDK HotSpot), or use a vendor-fixed
   Java build. Verify it took effect and check again after any Java upgrade:
@@ -67,9 +74,10 @@ The [latest pre-release](https://github.com/Hellfrosted/mineaeronatics/releases)
    ```
 
 2. **Client:** import `mineaeronatics-<version>-client.mrpack` into a fresh instance in Prism
-   Launcher (Add Instance → Import) or Modrinth App, set the instance to 16 GB heap, add
-   `-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication -XX:-UseBASE64Intrinsics` to its
-   JVM arguments before first launch, and verify `UseBASE64Intrinsics = false` as above.
+   Launcher (Add Instance → Import) or Modrinth App, set the instance to 16 GB heap, add the
+   Java 25 or Java 21 ZGC argument line from the requirements above plus `-XX:-UseBASE64Intrinsics`
+   to its JVM arguments before first launch, and verify `UseBASE64Intrinsics = false` and the
+   ZGC/compact-header flags as above.
 3. **Server:** server admins follow [SERVER-INSTALL.md](SERVER-INSTALL.md). It uses the official
    NeoForge installer and the release `mineaeronatics-<version>-server.mrpack` (saved as
    `server.mrpack`) as a hash-checked reference list, plus the pack's `overrides/`. No bundled
