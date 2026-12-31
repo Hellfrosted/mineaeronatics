@@ -20640,45 +20640,6 @@
       ]
     },
     {
-      "pakku_id": "ufnp6JwpVpXGcVAU",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "vista_tv"
-      },
-      "name": {
-        "modrinth": "vista"
-      },
-      "id": {
-        "modrinth": "zuARv1N7"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "vista-1.21.1-7.1.7-neoforge.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/zuARv1N7/versions/sPeTUJhD/vista-1.21.1-7.1.7-neoforge.jar",
-          "id": "sPeTUJhD",
-          "parent_id": "zuARv1N7",
-          "hashes": {
-            "sha512": "995c54976511620626a243a3e11d626605288dc02de8bafd8d5c89c5bc9f2d59876fbd588f6f0daea7de15ecbbca1fde3c63931904e7df80ddb0841c81710f46",
-            "sha1": "bd0cee192317aae518f72c49d4d718ff0c0b120b"
-          },
-          "required_dependencies": [
-            "twkfQtEc"
-          ],
-          "size": 6032496,
-          "date_published": "2026-12-27T23:39:35.013177Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "9N14SN2sZe6I5pE5",
       "type": "MOD",
       "side": "BOTH",

@@ -2067,10 +2067,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "vista_tv": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "vs-hose-connectors": {
       "side": "BOTH",
       "update_strategy": "NONE"
