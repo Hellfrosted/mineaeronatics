@@ -767,6 +767,19 @@ share-alike on adaptations).
 
 ### Official GitHub release pins accepted (2026-12-21)
 
+- `mods/reggadium-neoforge-1.21.1-1.3-beta.jar` (Reggadium, CLIENT, LGPL-3.0): moved from
+  `https://edge.forgecdn.net/files/9401/116/reggadium-neoforge-1.21.1-1.3-beta.jar` to the
+  official GitHub release
+  `https://github.com/Reggarfgod/Reggadium/releases/download/v1.3-beta/reggadium-neoforge-1.21.1-1.3-beta.jar`
+  (tag `v1.3-beta`). New exact bytes: 1,221,330 bytes (was 1,221,335), SHA-1
+  `6b23acdce499f7a10a268d318bd137350158f9c1`, SHA-512
+  `edb427bc05aefb84d27918cb350c27b26b6eb4a05158d51b93fcc9c54e3adacedf5b25c8b759b78ad2a23445edd14ce7b7bdc7b051cd6a02801ce8129d1ecf51`,
+  SHA-256 `20488844c2c97eb48c5c8fa02dcef66095c145f48428583b6816d49716feecf7`; the 5-byte
+  difference from CurseForge 9401116 is LF vs CRLF in `reggadium.neoforge.mixins.json` (same
+  version 1.3-beta). Pinned in `pakku/full-source/export-pins.json` with this GitHub release URL.
+  Restored 2026-12-31 after a stable-world client A/B (present vs absent) showed higher average
+  and median FPS with Reggadium present (+17.8% avg / +19.9% p50; 1% lows unchanged); see
+  `assets/evidence/reggadium-ab/README.md`.
 - `mods/planetary_expansion-1.0.5.jar` (Cosmonautics: Planetary Expansion, BOTH, GPL-3.0-or-later):
   renamed from `mods/planetary_expansion-1.0.5.2.jar` and moved from
   `https://edge.forgecdn.net/files/10320/650/planetary_expansion-1.0.5.2.jar` to the official
