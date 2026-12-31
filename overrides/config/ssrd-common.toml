@@ -1,0 +1,3 @@
+physicsRenderDistance = 12
+minPhysicsRenderDistance = 4
+maxPhysicsRenderDistance = 32
