@@ -196,7 +196,10 @@ preserved and the applicable license text ships in this directory:
   26.12.310 by webyep-art and M_W_K (GPL v3); Random Optimization 1.8.0 by Colinxu (LGPL-3.0;
   config override); SSRD 2.1.3 by Ranold (All Rights Reserved; local three-key config
   override); SwiftBoot 0.5.40 by Coldobird (LGPL-3.0-only; unmodified external
-  reference, client and dedicated server); and local `mineaero-core` 0.1.4 (LGPL-3.0-or-later).
+  reference, client and dedicated server); ComputerCraft CEE Addon 1.1.0 by newclear
+  (code MIT; assets All Rights Reserved with explicit permission to include the unaltered
+  JAR in a modpack; unmodified external pin with bundled Sable Companion MIT); and local
+  `mineaero-core` 0.1.4 (LGPL-3.0-or-later).
 - **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
   external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
   PolyForm Shield with modpack permission) are mirrored byte-identically in
