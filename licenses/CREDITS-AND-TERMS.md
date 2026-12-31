@@ -36,7 +36,7 @@ outside the platform system.
 ### Moonlight Lib and the Supplementaries family
 
 `moonlight` (Moonlight Lib 1.21.1-3.9.12), `supplementaries` (Supplementaries 1.21.1-4.1.10),
-`amendments` (1.21-2.3.8), `fastpaintings` (1.21-1.3.2), `vista` (1.21.1-7.1.7), `dummmmmmy`
+`amendments` (1.21-2.3.8), `fastpaintings` (1.21-1.3.2), `dummmmmmy`
 (1.21-2.1.2), `labels` (Storage Labels 1.21-2.1.1) and `everycomp` (Every Compat 1.21-2.11.66) by
 MehVahdJukaar, Plantkillable and contributors. These JARs embed the Supplementaries Team License
 v1.6, v1.5 or v1.1, which prohibit public redistribution and commercial use and require
