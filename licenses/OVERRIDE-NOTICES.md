@@ -108,6 +108,15 @@ staging paths from older history are not part of this repository.
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
   is preserved as [ServerCore-MIT.txt](ServerCore-MIT.txt), packaged alongside the config in
   `mineaeronatics-licenses/`.
+- **SSRD configuration** (`config/ssrd-common.toml`) — locally authored three-key override for
+  Separate Sable Render Distance 2.1.3 by Ranold (Modrinth `fJ183v3D`, version `tcD1DJlf`,
+  `SSRD-2.1.3-1.21.1.jar`; `META-INF/neoforge.mods.toml` declares `All Rights Reserved`; kept
+  as an unmodified reference, not rehosted). The file sets only `physicsRenderDistance = 12`,
+  `minPhysicsRenderDistance = 4` and `maxPhysicsRenderDistance = 32` (pinned mod defaults are
+  128, 16 and 4096). No upstream comments or copied text remain; the config spec fills all
+  other defaults at runtime. The values bound the Sable sub-level render, tracking and
+  block-entity ranges to the default 12-chunk view distance instead of 128 chunks / 2048
+  blocks.
 - **Recipe-fixes pack** (`overrides/openloader/minea-recipe-fixes/`, 102 files; 82 `pack.mcmeta`
   filter entries) — copied/adapted mod data (recipes, advancements, tags, Curios slots/tags,
   loot tables), including Bountiful Fares/IDA/advancement fixes, Create: Engineering Curios

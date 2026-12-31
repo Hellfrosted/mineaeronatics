@@ -159,7 +159,8 @@ preserved and the applicable license text ships in this directory:
   Yesman, Gui, Asan, Wayfarer, Fori and Ellet (code GPL-3.0, assets ARR); Create Offroad 1.3.3 by
   Simulated Team (bundled in Create Aeronautics; code MIT, assets ARR); Create: Cosmonautics
   26.12.310 by webyep-art and M_W_K (GPL v3); Random Optimization 1.8.0 by Colinxu (LGPL-3.0;
-  config override); SwiftBoot 0.5.40 by Coldobird (LGPL-3.0-only; unmodified external
+  config override); SSRD 2.1.3 by Ranold (All Rights Reserved; local three-key config
+  override); SwiftBoot 0.5.40 by Coldobird (LGPL-3.0-only; unmodified external
   reference, client and dedicated server); and local `mineaero-core` 0.1.3 (LGPL-3.0-or-later).
 - **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
   external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
