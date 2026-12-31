@@ -14,9 +14,19 @@ config changes.
 
 * **Minecraft 1.21.1 with NeoForge.** The release MRPACKs pin the exact NeoForge version in
   `dependencies`. The current release targets NeoForge 21.1.269.
-* **Java 21 or Java 25.** Both are supported for client and dedicated server.
-* **Client heap: 16 GB.** Set `-Xms16G -Xmx16G` in the instance's JVM arguments; 14 GB stalls
-  during EMI/TMRV recipe reload.
+* **Java 21 or Java 25.** Both are supported for client and dedicated server. SwiftBoot's
+  bytecode-verification skip and metaspace tuning rely on Java 21 HotSpot internals; on Java 25
+  those two accelerations are skipped and the rest of SwiftBoot works normally.
+* **Client memory: 16 GB heap on a machine with at least 24 GB RAM.** Set `-Xms16G -Xmx16G` in
+  the instance's JVM arguments. The validated 16 GB configuration also uses
+  `-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`: 14 GB stalls during EMI/TMRV
+  recipe reload, and 8 GB is not viable for normal play. `-XX:+UseZGC` disables compressed oops
+  and `-XX:+AlwaysPreTouch` touches the whole heap at launch, so the game process needs roughly
+  18–20 GB of free RAM; do not try a 16 GB heap on a 16 GB total machine. If you prefer Java's
+  default G1 collector, keep `-Xms16G -Xmx16G` without the ZGC flags (G1 keeps compressed oops
+  and uses less physical memory, but its pauses are longer and that combination has not been
+  validated for this pack). Java 25's ZGC is generational-only; do not add
+  `-XX:+ZGenerational`.
 * **CVE-2026-114938 mitigation:** add `-XX:-UseBASE64Intrinsics` to the client instance's JVM
   arguments before the first launch (Java 21 and Java 25 OpenJDK HotSpot), or use a vendor-fixed
   Java build. Verify it took effect and check again after any Java upgrade:
@@ -52,8 +62,8 @@ The [latest pre-release](https://github.com/Hellfrosted/mineaeronatics/releases)
 
 2. **Client:** import `mineaeronatics-<version>-client.mrpack` into a fresh instance in Prism
    Launcher (Add Instance → Import) or Modrinth App, set the instance to 16 GB heap, add
-   `-XX:-UseBASE64Intrinsics` to its JVM arguments before first launch, and verify
-   `UseBASE64Intrinsics = false` as above.
+   `-XX:+UseZGC -XX:+AlwaysPreTouch -XX:+UseStringDeduplication -XX:-UseBASE64Intrinsics` to its
+   JVM arguments before first launch, and verify `UseBASE64Intrinsics = false` as above.
 3. **Server:** server admins follow [SERVER-INSTALL.md](SERVER-INSTALL.md). It uses the official
    NeoForge installer and the release `mineaeronatics-<version>-server.mrpack` (saved as
    `server.mrpack`) as a hash-checked reference list, plus the pack's `overrides/`. No bundled
