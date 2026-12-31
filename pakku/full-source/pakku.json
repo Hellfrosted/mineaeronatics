@@ -415,6 +415,10 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
+    "configurable": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
     "connected-glass": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1560,6 +1564,10 @@
       "update_strategy": "NONE"
     },
     "natures-compass": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "neruina": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
