@@ -730,7 +730,7 @@
         "sha512": "844ec63114ffa2bfea4ad8e70f1063c47730d4e3b16f934aff60d2ea2bc485cf90d318b27eb3d57a65dd752956fb910d54a633f258035aa0fe7981301264e171"
       },
       "path": "mods/swiftboot-0.5.40+neoforge.1.21.1.jar",
-      "side": "CLIENT"
+      "side": "BOTH"
     }
   ],
   "embedded": {
