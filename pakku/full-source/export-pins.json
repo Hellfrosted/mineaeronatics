@@ -697,18 +697,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/reggadium-neoforge-1.21.1-1.3-beta.jar",
-      "downloads": [
-        "https://github.com/Reggarfgod/Reggadium/releases/download/v1.3-beta/reggadium-neoforge-1.21.1-1.3-beta.jar"
-      ],
-      "fileSize": 1221330,
-      "hashes": {
-        "sha1": "6b23acdce499f7a10a268d318bd137350158f9c1",
-        "sha512": "edb427bc05aefb84d27918cb350c27b26b6eb4a05158d51b93fcc9c54e3adacedf5b25c8b759b78ad2a23445edd14ce7b7bdc7b051cd6a02801ce8129d1ecf51"
-      },
-      "side": "CLIENT"
-    },
-    {
       "path": "mods/createlightworks-neoforge-1.21.1-1.3.1.jar",
       "downloads": [
         "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-30/createlightworks-neoforge-1.21.1-1.3.1.jar"
