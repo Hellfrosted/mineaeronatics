@@ -83,6 +83,7 @@ TOOLS = frozenset(
         "build-pakku.sh",
         "build-server-zip.py",
         "check.py",
+        "perf-gate.py",
         "validate-pack.py",
     }
 )

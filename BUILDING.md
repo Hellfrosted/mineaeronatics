@@ -137,6 +137,12 @@ accepts no EULA.
 
 - `python3 tools/check.py` runs the repository fence (Ruff, export pins and override checksums,
   pakku metadata inventory, unit tests).
+- `python3 tools/perf-gate.py --client-log CLIENT_LOG --server-log SERVER_LOG --output
+  receipt.json` extracts a report-only performance receipt from captured logs (server `Done`
+  and ModernFix timings, client ModernFix `Game took`, SwiftBoot `Skipped a patch of` /
+  `Could not patch` warnings, mixin failures and log hygiene counters). It never starts a JVM.
+  Pass `--fail-on-issues` or `--max-server-done-seconds` / `--max-client-game-seconds` only
+  when a release owner sets an explicit gate.
 - `stage-public-inputs: no tracked source for overrides.sha256 entries: ...` means a reviewed
   input was added or renamed without its tracked source (for embedded JARs, a file under
   `vendor/*/<jar name>`).
