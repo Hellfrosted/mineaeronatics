@@ -71,6 +71,6 @@ class WorldUnloadLeakGuardTest {
 
     @Test
     void targetListCoversApprovedRoots() {
-        assertEquals(19, WorldUnloadLeakGuard.targets().size());
+        assertEquals(21, WorldUnloadLeakGuard.targets().size());
     }
 }

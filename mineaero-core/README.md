@@ -61,6 +61,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (26,735 bytes):
-SHA-256 `635ba23a424dfc8021f1d95940aac1f9dc7fb93d26d87d5921741b6f33c1568f`,
-SHA-512 `046625e50638343dd7a41f9f36ddd0f1f40b472d347a693743d8959730d3d01c9189c6366db9d31a4729c0c20b8c83b95a27a185c787550f6ce8c0acdabe0198`.
+`vendor/mineaero-core/mineaero_core-0.1.4.jar` (28,240 bytes):
+SHA-256 `8236983c06d69a2f193cecc95a5ceceadbc530d6cbec05281b9c4857a31fad7e`,
+SHA-512 `8579c17b90f64666abfd39ecc1a3d9813a205d1fd11190ee9a19f02d56d88489e2ea62c56df90115abf2fe05693b55bd9d556a10e250a5ea2d5438a3f2be1185`.

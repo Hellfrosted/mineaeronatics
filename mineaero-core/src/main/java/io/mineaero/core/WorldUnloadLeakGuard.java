@@ -127,7 +127,17 @@ public final class WorldUnloadLeakGuard {
                     "easymobfarm",
                     "de.markusbordihn.easymobfarm.loot.LootManager",
                     "fakePlayer",
-                    "Easy Mob Farm fake player"));
+                    "Easy Mob Farm fake player"),
+            new Target(
+                    "reggadium",
+                    "com.reggarf.mods.reggadium.memory.ReggadiumMemoryManager",
+                    "FAKE_PLAYER_ADVANCEMENTS",
+                    "Reggadium memory manager fake player advancements"),
+            new Target(
+                    "streamsreflowing",
+                    "dev.streamsreflowing.worldgen.SeeAiNoticeConstant_004",
+                    "seeAiNotice1",
+                    "Streams Reflowing worldgen player cache"));
 
     private WorldUnloadLeakGuard() {
     }
@@ -429,8 +439,9 @@ public final class WorldUnloadLeakGuard {
                     return false;
                 }
             }
+            Class<?> fieldOwner = owner != null ? owner.getClass() : type;
             Field field = null;
-            for (Class<?> c = type; c != null && field == null; c = c.getSuperclass()) {
+            for (Class<?> c = fieldOwner; c != null && field == null; c = c.getSuperclass()) {
                 try {
                     field = c.getDeclaredField(target.fieldName());
                 } catch (NoSuchFieldException ignored) {

@@ -57,7 +57,16 @@ final class ClientWorldLeakGuard {
                     "GECKO_PLAYER_FIRST_PERSON", "player", "mowziesmobs first-person player"),
             new WorldUnloadLeakGuard.Target(
                     "irons_spellbooks", "io.redspace.ironsspellbooks.render.animation.IronsAdjustmentModifier",
-                    "INSTANCE", "transformFunction", "irons spellbooks animation transform")
+                    "INSTANCE", "transformFunction", "irons spellbooks animation transform"),
+            new WorldUnloadLeakGuard.Target(
+                    "irons_spellbooks", "io.redspace.ironsspellbooks.render.animation.IronsAdjustmentModifier",
+                    "INSTANCE", "anim", "irons spellbooks animation player layer"),
+            new WorldUnloadLeakGuard.Target(
+                    "railways", "com.railwayteam.railways.content.conductor.ConductorPossessionController",
+                    "cameraStorage", "railways conductor camera storage"),
+            new WorldUnloadLeakGuard.Target(
+                    "sable", "dev.ryanhcode.sable.sublevel.render.SubLevelRenderer",
+                    "dispatcher", "sable sublevel render dispatcher")
     );
 
     private static final String[] DSURROUND_HOLDERS = {
@@ -103,10 +112,80 @@ final class ClientWorldLeakGuard {
             }
         }
         cleared += clearDynamicSurroundings();
+        cleared += clearMinecraftRenderContext();
         cleared += WorldUnloadLeakGuard.clearFabricNetworkingLocalReceivers();
         if (cleared > 0) {
             this.info.accept("Client world-unload cleanup (" + where + ") cleared " + cleared + " references");
         }
+    }
+
+
+    /**
+     * Fabric API's WorldRenderContextImpl is held by Minecraft.levelRenderer.context and keeps
+     * its mutable ClientLevel world field set after the last world render. Clear the world on
+     * the render context (and any non-final ClientLevel fields on Minecraft/LevelRenderer) so
+     * the client world is not pinned by the renderer after quitting to title.
+     */
+    private int clearMinecraftRenderContext() {
+        int cleared = 0;
+        try {
+            Class<?> mcClass = WorldUnloadLeakGuard.loadClass("net.minecraft.client.Minecraft");
+            Field instanceField = mcClass.getDeclaredField("instance");
+            instanceField.setAccessible(true);
+            Object mc = instanceField.get(null);
+            if (mc == null) {
+                return 0;
+            }
+            Object levelRenderer = null;
+            try {
+                levelRenderer = getField(mc, "levelRenderer");
+            } catch (Exception ignored) {
+                // scan below
+            }
+            List<Object> holders = new java.util.ArrayList<>();
+            holders.add(mc);
+            if (levelRenderer != null) {
+                holders.add(levelRenderer);
+            }
+            Class<?> ctxClass = null;
+            try {
+                ctxClass = WorldUnloadLeakGuard.loadClass(
+                        "net.fabricmc.fabric.impl.client.rendering.WorldRenderContextImpl");
+            } catch (Exception ignored) {
+                // optional
+            }
+            for (Object holder : holders) {
+                for (Class<?> c = holder.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+                    for (Field f : c.getDeclaredFields()) {
+                        if (Modifier.isStatic(f.getModifiers())) {
+                            continue;
+                        }
+                        f.setAccessible(true);
+                        Object value = f.get(holder);
+                        if (value == null) {
+                            continue;
+                        }
+                        if (ctxClass != null && ctxClass.isInstance(value)) {
+                            if (WorldUnloadLeakGuard.clearInstanceField(value, "world")) {
+                                cleared++;
+                            }
+                        } else if (value.getClass().getName().equals("net.minecraft.client.multiplayer.ClientLevel")) {
+                            if (!Modifier.isFinal(f.getModifiers())) {
+                                f.set(holder, null);
+                                this.info.accept("Cleared client world-unload leak reference "
+                                        + holder.getClass().getName() + "." + f.getName() + " (was ClientLevel)");
+                                cleared++;
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (ClassNotFoundException | NoSuchFieldException | LinkageError e) {
+            // optional
+        } catch (Exception e) {
+            this.warn.accept("Could not clear Minecraft render context world: " + e);
+        }
+        return cleared;
     }
 
     private int clearDynamicSurroundings() {
