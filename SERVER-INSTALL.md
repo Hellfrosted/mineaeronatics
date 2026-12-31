@@ -23,10 +23,13 @@ ZIP.
 * **A fresh, empty server directory** on a machine with a stable internet connection during
   setup, and about 2–3 GB of free disk space (about 1.3 GB of mods, 180 MB of NeoForge libraries,
   then the world).
-* **Enough memory for the JVM.** The server is configured for an 8 GB heap (`-Xms8G -Xmx8G`); a
-  server with this many mods needs about 8 GB of heap. 6 GB is not viable for long play (it runs
-  out of memory during datapack load). Leave additional RAM for the operating system and
-  non-heap memory; do not try to run it on an 8 GB total machine.
+* **Enough memory for the JVM.** The server is configured for an 8 GB heap (`-Xms8G -Xmx8G`) and
+  runs on the default G1 collector of Java 21 or Java 25. With this many mods the Java process
+  itself uses about 9.5–10.6 GB of resident memory (measured on the validated build), so the host
+  needs at least 12 GB of RAM and 16 GB is recommended; leave RAM for the operating system and
+  non-heap memory. 6 GB of heap is not viable for long play (no headroom, repeated stalls with a
+  real client, and out-of-memory during datapack load). Do not try to run it on an 8 GB total
+  machine.
 * **The matching client pack** from the same pre-release for players to connect with.
 * Linux/macOS commands are shown in `sh` form. On Windows, use `run.bat` instead of `run.sh`,
   and WSL or a comparable shell for the download snippet.
@@ -187,10 +190,15 @@ Replace the contents of `user_jvm_args.txt` (created by the installer) with:
 -Dspark.useOsTmpDir=true
 ```
 
-Keep `-Xms` and `-Xmx` equal to avoid resize stalls; this server needs roughly 8 GB of heap
-(6 GB runs out of memory during datapack load). `-Dspark.useOsTmpDir=true` keeps spark's
-temporary files in the OS temp directory because spark reads that switch only from the JVM
-system property, not from `config/spark/config.json`.
+Keep `-Xms` and `-Xmx` equal to avoid resize stalls; this server needs roughly 8 GB of heap.
+6 GB of heap is not viable for long play: in a 25-minute single-client run the 6 GB heap stayed
+at 56–94% used and the server stalled repeatedly, and 6 GB has run out of memory during
+datapack load. Java 21 and Java 25 both default to the G1 collector with compressed oops, which
+is the validated server configuration; do not add `-XX:+UseZGC` here because ZGC disables
+compressed oops on both versions and raises memory use at the same heap size.
+`-Dspark.useOsTmpDir=true` keeps spark's temporary files in the OS temp directory because
+spark reads that switch only from the JVM system property, not from
+`config/spark/config.json`.
 
 `-XX:-UseBASE64Intrinsics` is the interim mitigation for CVE-2026-114938 on OpenJDK HotSpot
 (Java 21 and Java 25). A vendor-fixed Java build does not need it, but keeping it is harmless.
@@ -204,6 +212,12 @@ The output must contain `UseBASE64Intrinsics = false` (for example
 `bool UseBASE64Intrinsics = false {product} {command line}`). If it says `true`, fix
 `user_jvm_args.txt` and check again before starting the server; check again after any Java
 upgrade.
+
+To diagnose pauses or memory growth, add
+`-Xlog:gc:file=logs/gc.log:time,uptime,level,tags` to `user_jvm_args.txt` (low overhead; remove
+it again if you do not want GC log files), run `jcmd <pid> GC.heap_info` as the same OS user as
+the server process, or run `spark health --memory` in the server console when spark is
+installed.
 
 ### server.properties
 
