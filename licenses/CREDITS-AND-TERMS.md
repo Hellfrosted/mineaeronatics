@@ -117,8 +117,9 @@ preserved and the applicable license text ships in this directory:
 - **Create: Connected 1.3.4** by hlysine: AGPL-3.0; the minimized feature config override ships
   with the AGPL notice and license text in
   [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt). The former 16 adapted
-  dye-depot catalyst loot tables and their source offer were removed on 2026-12-28 after Dye
-  Depot 2.1.3 was added.
+  dye-depot catalyst loot tables and their source offer were removed on 2026-12-28 when Dye
+  Depot 2.1.3 was added; Dye Depot 2.1.3 was removed from the pack on 2026-12-31 and those
+  conditional loot-table copies are not restored.
 - **Create: Sound of Steam 0.9.2.2** by FinchyMcFinch and Deanosaur75: referenced unmodified. The
   former particle-texture alias pack was deleted on 2026-12-28; no copied assets remain.
 - **Sable 2.0.7** by RyanHCode (credits Ocelot, Eriksonn, Cyvack, Bee, Kyan, Cake, Rhyguy1):
@@ -127,9 +128,6 @@ preserved and the applicable license text ships in this directory:
   the generated Sable config overrides are empty files and the `sable:bouncy` additions ship as
   a locally authored KubeJS tag delta (owner-confirmed permission for tracked copied/adapted
   data, 2026-12-29).
-- **Dye Depot 2.1.3** by Yapetto, Ninni and possible_triangle (Modrinth `dl88rsIq`): Modrinth
-  labels the project `LicenseRef-All-Rights-Reserved`; `META-INF/neoforge.mods.toml` says
-  `CC0-1.0` while the embedded `LICENSE_Dye Depot` states `The ARR License (ARR) Copyright (c) 2024 Ninni`; treated as All Rights Reserved, referenced unmodified (not rehosted).
 - **The Aether 1.5.10** (assets ARR, code LGPL-3.0), **Sodium**, **Lithosphere 1.9** (All Rights
   Reserved), **Iron's Lib** / **Iron's Spells 'n Spellbooks** (ARR), **Create: Tournament** (ARR),
   **Create: Offroad: Narrow Roads** (ARR), and the other All-Rights-Reserved and custom-labeled

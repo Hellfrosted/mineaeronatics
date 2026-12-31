@@ -8743,43 +8743,6 @@
       ]
     },
     {
-      "pakku_id": "K1G52xmiRkdUy0Hg",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "dye-depot"
-      },
-      "name": {
-        "modrinth": "Dye Depot"
-      },
-      "id": {
-        "modrinth": "dl88rsIq"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "dye-depot-1.21.1-neoforge-2.1.3.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/dl88rsIq/versions/CLaWmYU6/dye-depot-1.21.1-neoforge-2.1.3.jar",
-          "id": "CLaWmYU6",
-          "parent_id": "dl88rsIq",
-          "hashes": {
-            "sha512": "94e04613e5b46fd57cc977d2ed646a834d6f69b137ab5ea6ae301c1b55956f5c430d207ba11857fae32fda09e605eec477f32ad7b86759dbd64c6080f2b25c5f",
-            "sha1": "30ba518ebe5bc7285ad269ca24d27b3f305bc357"
-          },
-          "required_dependencies": [],
-          "size": 1624537,
-          "date_published": "2026-11-27T14:47:15.722584Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "QyYEeZ4oiWKpN8T3",
       "type": "MOD",
       "side": "BOTH",

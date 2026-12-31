@@ -97,12 +97,13 @@ staging paths from older history are not part of this repository.
   `mineaeronatics-licenses/`. The config override was originally the generated default with
   comments from `CCommon$Comments.class`; it is now reduced to the 13 local non-default feature
   switches only (12 `[features]` booleans and `[feature_categories] copycats`, all `false`; no
-  upstream comments remain). Owner decision 2026-12-28 added Dye Depot 2.1.3 and deleted the
-  former 16 conditional `dye_depot_*_fan_dyeing_catalyst` loot-table copies
-  (`overrides/config/openloader/packs/minea-connected/`) and their
-  `Create-Connected-SOURCE-OFFER.md`: pinned Create: Connected registers those catalyst blocks
-  and loot tables normally when Dye Depot is installed. Only the local boolean config values
-  remain; no upstream code or copied data ships in this override.
+  upstream comments remain). Dye Depot 2.1.3 was added on 2026-12-28 (deleting the former 16
+  conditional `dye_depot_*_fan_dyeing_catalyst` loot-table copies under
+  `overrides/config/openloader/packs/minea-connected/` and their
+  `Create-Connected-SOURCE-OFFER.md`) because pinned Create: Connected registers those catalyst
+  blocks and loot tables normally when Dye Depot is installed; Dye Depot 2.1.3 was removed on
+  2026-12-31 and those copies are not restored. Only the local boolean config values remain; no
+  upstream code or copied data ships in this override.
 - **ServerCore configuration** (`servercore/`) — comments also found in the pinned ServerCore
   1.5.19 binary, which labels itself MIT; the upstream
   [MIT notice](https://github.com/Wesley1808/ServerCore/blob/5ffab9c18b5da9992a732db67dd362259e5acf91/licenses/MIT.md)
@@ -262,19 +263,6 @@ staging paths from older history are not part of this repository.
   `epic-fight-21.18.0-mc1.21.1-neoforge.jar` (`ClientConfig` schema), with
   `[ingame] enable_cosmetics = false` to skip the offline `https://epic-fight.com` cosmetics
   request. Metadata declares Code GPL-3.0, Assets All Rights Reserved.
-- **Dye Depot 2.1.3 pin** — `dye-depot-1.21.1-neoforge-2.1.3.jar` (Modrinth project `dl88rsIq`,
-  version `CLaWmYU6`, 1,624,537 bytes, SHA-1 `30ba518ebe5bc7285ad269ca24d27b3f305bc357`, SHA-512
-  `94e04613e5b46fd57cc977d2ed646a834d6f69b137ab5ea6ae301c1b55956f5c430d207ba11857fae32fda09e605eec477f32ad7b86759dbd64c6080f2b25c5f`)
-  by authors Yapetto, Ninni and possible_triangle. Modrinth labels the project
-  `LicenseRef-All-Rights-Reserved`; `META-INF/neoforge.mods.toml` declares `CC0-1.0` while the
-  embedded `LICENSE_Dye Depot` states `The ARR License (ARR) Copyright (c) 2024 Ninni`; treated as
-  All Rights Reserved (unmodified Modrinth reference, not rehosted). Added 2026-12-28 to restore
-  Create: Connected's dye-depot catalyst blocks/loot tables natively. Dye Depot's `DyeColor`
-  enum extension makes `Create Aeronautics: Dyeable Components` 1.0.4 throw a client-side NPE
-  in `DyeableComponentsClient.onInit` (its colour map covers only the 16 vanilla colours;
-  [Fusion-Flux/Aeronautics-Dyeable-Components#5](https://github.com/Fusion-Flux/Aeronautics-Dyeable-Components/issues/5)
-  is open and 1.0.4 is the latest 1.21.1 release), so that addon was removed on 2026-12-28
-  when Dye Depot was added.
 - **Generated configuration and defaults** — 35 files under `overrides/config/` (19 top-level
   plus `adaptive_performance_tweaks/` 6, `sable_beyond/` 5, `servercore/` 2, `almostunified/` 1,
   `chunksmith/` 1, `spark/` 1) contain values and/or comments from pinned mod binaries; special

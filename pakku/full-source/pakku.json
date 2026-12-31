@@ -879,10 +879,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "dye-depot": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "dynamic-village": {
       "side": "BOTH",
       "update_strategy": "NONE"
