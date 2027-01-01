@@ -661,18 +661,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/tryitout-neoforge-0.3.1-beta.jar",
-      "downloads": [
-        "https://edge.forgecdn.net/files/10559/55/tryitout-neoforge-0.3.1-beta.jar"
-      ],
-      "fileSize": 687176,
-      "hashes": {
-        "sha1": "6c510072cc647993223d38e0caf3c4ff0d76d4d9",
-        "sha512": "dd2eeadc0a1e2cf5104c84344ea4d27788af4007e180091d15c0d0b476872b49e1178fcf40b584da18cf4f030f9ee8ee32102cf3363cfeb3cd43822102ac467c"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/yammo-1.0.6.jar",
       "downloads": [
         "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/yammo-1.0.6.jar"
@@ -770,7 +758,6 @@
     "mods/thaumaturgetweaks-2.3.0-NeoForge-1.21.1.jar",
     "mods/thaumic_aeronautics-1.21.1-1.1.0.jar",
     "mods/thaumicbases-3.6.023.5-1.21.1.jar",
-    "mods/tryitout-neoforge-0.3.1-beta.jar",
     "mods/VanillaBackportXNET-1.21-v2.0.jar",
     "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar"
   ],
