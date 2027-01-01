@@ -777,9 +777,10 @@ share-alike on adaptations).
   SHA-256 `20488844c2c97eb48c5c8fa02dcef66095c145f48428583b6816d49716feecf7`; the 5-byte
   difference from CurseForge 9401116 is LF vs CRLF in `reggadium.neoforge.mixins.json` (same
   version 1.3-beta). Pinned in `pakku/full-source/export-pins.json` with this GitHub release URL.
-  Restored 2026-12-31 after a stable-world client A/B (present vs absent) showed higher average
-  and median FPS with Reggadium present (+17.8% avg / +19.9% p50; 1% lows unchanged); see
-  `assets/evidence/reggadium-ab/README.md`.
+  Restored 2026-12-31 after stable-world client A/B (present vs absent); a counterbalanced
+  A/B/B/A repeat confirmed higher median FPS (+14.9% p50, all pairwise comparisons positive) and
+  ~19% lower allocation rate with Reggadium present, while average FPS was order-dominated/neutral
+  (+3.2%) and 1% lows were mildly better/neutral; see `assets/evidence/reggadium-ab/README.md`.
 - `mods/planetary_expansion-1.0.5.jar` (Cosmonautics: Planetary Expansion, BOTH, GPL-3.0-or-later):
   renamed from `mods/planetary_expansion-1.0.5.2.jar` and moved from
   `https://edge.forgecdn.net/files/10320/650/planetary_expansion-1.0.5.2.jar` to the official
