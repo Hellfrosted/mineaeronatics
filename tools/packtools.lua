@@ -882,10 +882,10 @@ prevent-proxy-connections=false
 pvp=true
 server-ip=
 server-port=25565
-simulation-distance=6
+simulation-distance=8
 spawn-protection=16
 sync-chunk-writes=true
-view-distance=8
+view-distance=12
 white-list=true
 ]]
 local START_SH = [[#!/usr/bin/env sh
@@ -935,7 +935,7 @@ end
 
 local function fetch(url, path, algorithm, digest)
   local tmp = path .. ".part"
-  local command = "curl -fsSL --retry 3 -A " .. shell_quote("Mineaeronatics server-zip builder")
+  local command = "curl -g -fsSL --retry 3 -A " .. shell_quote("Mineaeronatics server-zip builder")
     .. " -o " .. shell_quote(tmp) .. " -- " .. shell_quote(url)
   local code = lib.run_status(command)
   if code ~= 0 then
@@ -1039,7 +1039,7 @@ local function build_server_zip(args)
       lib.mkdir_p(lib.dirname(target))
       local cached = cache .. "/" .. name:gsub("/", "_")
       fetch(download_url(entry), cached, "sha512", entry.hashes.sha512)
-      local size = tonumber(lib.run_capture("stat -c %s -- " .. shell_quote(cached)):gsub("%s+", ""))
+      local size = tonumber((lib.run_capture("stat -c %s -- " .. shell_quote(cached)):gsub("%s+", "")))
       if size ~= entry.fileSize then error("size mismatch for " .. name) end
       local mv = lib.run_status("mv -f -- " .. shell_quote(cached) .. " " .. shell_quote(target))
       if mv ~= 0 then error("could not stage " .. name) end
