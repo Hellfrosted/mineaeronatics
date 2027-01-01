@@ -338,7 +338,11 @@ staging paths from older history are not part of this repository.
   BOTH-side mod ids, no upstream text) so tracked overrides and build inputs stay in sync.
   `side-overrides/client/options.txt`, `config/immediatelyfast.json`,
   `config/epicfight-client.toml` and `config/rocketnautics-client.toml` are client-side
-  references and are not part of a server install.
+  references and are not part of a server install. `config/immediatelyfast.json` is the
+  generated default with `experimental_screen_batching` set to `false` (local perf change
+  2026-12-31: stable-world A/B true vs false showed no gain from the experimental batching,
+  in-world 67.0 vs 70.0 FPS / p50 81.0 vs 90.0, GUI scene 13.5 vs 14.5 HUD FPS; kept jar's
+  stable optimizations enabled, disabled only the experimental batching).
 
 ## Datapacks
 

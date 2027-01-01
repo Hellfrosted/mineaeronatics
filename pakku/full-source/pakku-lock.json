@@ -8819,43 +8819,6 @@
       ]
     },
     {
-      "pakku_id": "vr2YQRYm6KFVdgqo",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "dynamicsurroundingsfabric"
-      },
-      "name": {
-        "modrinth": "Dynamic Surroundings"
-      },
-      "id": {
-        "modrinth": "H7fshfpD"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "dynamicsurroundings-neoforge-1.21.1-0.4.9.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/H7fshfpD/versions/zNd5ltFs/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar",
-          "id": "zNd5ltFs",
-          "parent_id": "H7fshfpD",
-          "hashes": {
-            "sha512": "9a593580644f4a39809f541089cb20b145eef04f0f290a6dbf466c39ff7dca310bb8be0f33275b51a432751273351d7fad99a63a6b8238f7f7a0908b21eadc8b",
-            "sha1": "4749b3b71788d1fed79964a73a2244da39263189"
-          },
-          "required_dependencies": [],
-          "size": 15731430,
-          "date_published": "2026-11-03T22:36:24.077047Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "yDH65Rzhb3aZ3FIh",
       "type": "MOD",
       "side": "BOTH",
