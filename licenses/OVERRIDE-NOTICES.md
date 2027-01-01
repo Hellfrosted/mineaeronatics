@@ -193,10 +193,14 @@ staging paths from older history are not part of this repository.
   Bee, Kyan, Cake, Rhyguy1) declares PolyForm Shield License 1.0.0, preserved as
   [Sable-PolyForm-Shield-1.0.0.txt](Sable-PolyForm-Shield-1.0.0.txt). `sable-common.toml` is
   empty (default-only; no copied PolyForm config text). `sable-server.toml` is a two-key local
-  override (`sub_level_substeps_per_tick = 1`, `sub_level_storage_pruning = false`; no copied
+  override (`sub_level_substeps_per_tick = 1`, `sub_level_storage_pruning = true`; no copied
   upstream comments) set from the 2027-01-01 stable-world server A/B: halving physics substeps
   cut `Rapier3D#step` ~23-30%, `ServerSubLevelContainer#tick` ~17-24%, and 196-pig tick med/p95
   from 9.8/13.3 to 8.4/11.6 ms; idle median unchanged; accuracy tradeoff (Sable default is 2).
+  `sub_level_storage_pruning = true` is enabled per owner decision 2027-01-01 after a
+  counterbalanced F→T→T→F server test: pruning deleted 4 empty `.slvlr` files (16 KiB) at
+  flush/stop with no tick/GC/IO difference; kept on for storage hygiene (prune only runs at
+  flush/stop; 128-entry cache eviction not exercised by the 4-file rig).
 - **KubeJS tag deltas** (`overrides/kubejs/server_scripts/mineaeronatics_tags.js`) — locally
   authored `ServerEvents.tags` add/remove script replacing `minea-tag-fixes`, the Tombstone tag
   pack, the Sable tag override and the `create:wrench_pickup` JSON override on 2026-12-28. The
@@ -326,7 +330,7 @@ staging paths from older history are not part of this repository.
   override files: no non-default values and no copied comments remain, and the mods regenerate
   their full defaults at runtime. `sable-server.toml` (PolyForm Shield) now carries only the
   two locally authored keys noted above (`sub_level_substeps_per_tick = 1`,
-  `sub_level_storage_pruning = false`). `structurify.json` (Structurify 2.0.43) is
+  `sub_level_storage_pruning = true`). `structurify.json` (Structurify 2.0.43) is
   the generated default with only the two local non-default `general` keys
   `enable_global_spacing_and_separation_modifier = true` and
   `global_spacing_and_separation_modifier = 2.0` (replaces the removed Sparse Structures

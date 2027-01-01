@@ -46,3 +46,24 @@ Notes:
   - restore generated `server.properties` defaults to `view-distance=12` / `simulation-distance=8`
     (matching SERVER-INSTALL and the pre-#97 builder; Lua port had reverted to 8/6).
   Verified by building the pre.9 server archive end-to-end (561 server mods, 1,441.2 MB).
+
+
+## Remaining server performance mods (pre.11 stable-world A/B pairs, 2027-01-01)
+
+Same method (prebuilt pen world restored fresh, 196 pigs, 30s idle/pigs spark profiles, 30s
+JFR window via spark, plus `jcmd GC.run`/`GC.heap_info` + VmRSS snapshots at idle and pigs;
+alternating order). All valid arms rc=0, 0 ERROR, 2 startup `Can't keep up`.
+
+| Suspect | Order | Boot s | Idle tick med/p95 ms | Pigs tick med/p95 ms | Heap idle/pigs MB | RSS idle/pigs MB | Verdict |
+|---|---|---:|---|---|---|---|---|
+| **FerriteCore** 7.0.3 | absent→present | **FAIL** / 173.1 | — / 10.1/20.0 | — / 8.3/12.4 | — / 2927/2783 | — / 10476/10631 | **KEEP (required for boot)** — removing jar fails registry init with unbound block/block-entity keys; present boots/tick normal |
+| **Krypton** 0.2.28.1 | present→absent | 180.6/179.6 | 11.3/20.3 vs 11.2/21.4 | 7.9/11.0 vs 7.8/11.6 | 2936/2784 vs 2929/2785 | 10445/10481 vs 10453/10520 | **KEEP** — no measurable singleplayer/no-traffic delta; network stack optimization needs player traffic |
+| **AI Improvements** 0.5.3 | present→absent | 179.3/180.9 | 10.2/17.8 vs 10.4/21.3 | 8.5/11.8 vs 8.2/12.2 | 2931/2785 vs 2929/2783 | 10447/10478 vs 10420/10476 | **KEEP** — idle p95/active idle better present (−11% active ms), pig median noise; no harm |
+| **Redirected** 2.0.1 | absent→present | 179.3/179.2 | 10.9/18.7 vs 11.1/23.8 | 8.7/11.4 vs 8.5/11.8 | 2923/2783 vs 2941/2782 | 10449/10535 vs 10497/10526 | **KEEP** — neutral in stable world, no harm; redirect optimizations target specific mods |
+| **RandomOptimization** 1.8.0 | present→absent | 178.3/180.1 | 12.5/20.0 vs 11.9/20.8 | 8.1/11.5 vs 8.2/10.7 | 2925/2787 vs **2807/2662** | 10401/10488 vs 10508/10541 | **KEEP** — removes ~118–125 MB live heap absent, but present provides structure-locate/pack-lookup optimizations and lazy_dfu=false is pinned; RSS equal; no tick benefit in stable world |
+
+Not covered by this stable prebuilt-world matrix (no player/chunk-gen/network/worldgen/UI path):
+Krypton/Krypton FNP network effects, Chunksmith pregen/LOD, Structurify/SGI/structure layout worldgen,
+FastWorkbench/FastFurnace/FastSuite recipe load, NERB/Clumps/Online Emotes/TabTPS/Packet Fixer/AsyncLogger
+UI/content/logging, Observable profiling, Mods Optimizer discovery; C2ME value is also load-time. No
+changes proposed for these without targeted workloads.
