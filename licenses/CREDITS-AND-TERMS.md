@@ -169,15 +169,15 @@ preserved and the applicable license text ships in this directory:
   Reserved), **Iron's Lib** / **Iron's Spells 'n Spellbooks** (ARR), **Create: Tournament** (ARR),
   **Create: Offroad: Narrow Roads** (ARR), and the other All-Rights-Reserved and custom-labeled
   projects in the pack lock: kept as unmodified platform references; not rehosted or added to
-  another channel without permission. The 2026-12-21 CurseForge-pin audit split 16 of these
+  another channel without permission. The 2026-12-21 CurseForge-pin audit split 15 of these
   ARR/restricted/unknown-terms external pins (`createsky`, `cbcaeronauticsmissiles`,
   `CA_Ship_Front_Decorations`, `Cca`, `aeronautical_explorations`, `thaumic_aeronautics`,
   `thaumaturge`, `casters_gauntlet`, `thaumaturge_tinkerer`, `thaumicbases`, `visual_keybinder`,
-  `VanillaBackportXNET`, `FarmersStructures`, `AstralSorcery`, `sta`, `tryitout`) out of the
+  `VanillaBackportXNET`, `FarmersStructures`, `AstralSorcery`, `sta`) out of the
   allowed-host mirror; they stay unchanged on `edge.forgecdn.net`. The owner-approved 2026-12-22
   closure added the 5 kept add-ons that hard-require split mods (`kubejsastralsorcery` /
   `AstralSorceryKJS`, `as_jei_fix`; `thaumaturgeoptimization`, `thaumaturgeadditions`,
-  `thaumaturgetweaks`), making 21 `modrinth_split` pins omitted only from the Modrinth-target
+  `thaumaturgetweaks`), making 20 `modrinth_split` pins omitted only from the Modrinth-target
   projection (`--modrinth-target`); the default build keeps all of them (see
   [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md)).
 - **Better Biome Blend 1.21.1-1.4.1**: JAR metadata LGPL with embedded LGPLv3 text; Modrinth

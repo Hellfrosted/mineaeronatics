@@ -897,9 +897,6 @@ publisher was contacted.
   Rights Reserved + CC-BY-NC 3.0).
 - `mods/thaumic_aeronautics-1.21.1-1.1.0.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
 - `mods/thaumicbases-3.6.023.5-1.21.1.jar` — All Rights Reserved (mods.toml `license="All Rights Reserved"`).
-- `mods/tryitout-neoforge-0.3.1-beta.jar` — MPL-2.0 but no available corresponding source
-  (source obligation not satisfiable) (mods.toml license MPL-2.0; issueTrackerURL
-  github.com/Horizzon9/tryitout returns 404; no public source repo found).
 - `mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar` — All Rights Reserved (mods.toml
   `license="All Rights Reserved"`).
 
