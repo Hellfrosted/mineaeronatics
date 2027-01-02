@@ -22,3 +22,7 @@ global_density_scale = 1.0
 underground_multiplier = 0.7
 #Structure set IDs treated as underground for the multiplier. Globs are not supported; exact IDs. Vanilla examples: minecraft:mineshafts, minecraft:ancient_cities.
 underground_structure_sets = ["minecraft:mineshafts", "minecraft:ancient_cities", "minecraft:trial_chambers", "terralith:underground", "terralith:underground_dungeon", "bettermineshafts:mineshafts", "repurposed_structures:mineshafts_overworld", "repurposed_structures:mineshafts_nether", "repurposed_structures:mineshafts_end", "repurposed_structures:mineshafts_ocean"]
+#Client-only: canonicalize/dedupe EMI recipe/index stacks to cut ItemEmiStack retention. Runtime kill-switch; false restores stock EMI behavior.
+emi_stack_dedupe_enabled = true
+#Log canonical-stack and tag-cache hit/miss counters after each EMI reload.
+emi_stack_dedupe_log_metrics = true

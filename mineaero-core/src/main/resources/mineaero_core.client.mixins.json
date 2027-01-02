@@ -1,0 +1,40 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "io.mineaero.core.mixin.client",
+  "plugin": "io.mineaero.core.mixin.EmiMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EmiBannerDuplicateRecipeMixin",
+    "EmiCeramicMassDyeingRecipeMixin",
+    "EmiCookingRecipeMixin",
+    "EmiFermentationRecipeMixin",
+    "EmiFuelRecipeMixin",
+    "EmiHiddenMixin",
+    "EmiIngredientMixin",
+    "EmiPlayerInventoryAccessorMixin",
+    "EmiPlayerInventoryMixin",
+    "EmiRecipesManagerMixin",
+    "EmiReloadManagerClearMixin",
+    "EmiReloadManagerWorkerMixin",
+    "EmiShapedRecipeMixin",
+    "EmiShapelessRecipeMixin",
+    "EmiStackAccessorMixin",
+    "EmiStackFactoryMixin",
+    "EmiStackListMixin",
+    "EmiStackMixin",
+    "EmiTagsMixin",
+    "EmiWorldInteractionRecipeMixin",
+    "FluidEmiStackSerializerMixin",
+    "ItemEmiStackCtorMixin",
+    "ItemEmiStackSerializerMixin",
+    "JemiStackSerializerMixin",
+    "ListEmiIngredientAccessorMixin",
+    "TMRVStackSerializerMixin",
+    "TagEmiIngredientAccessorMixin",
+    "VanillaPluginMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
