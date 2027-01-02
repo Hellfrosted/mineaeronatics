@@ -3,8 +3,10 @@
 Date: 2027-01-02. Pack base: `main` at `563a350e` (589 client / 542 server refs,
 EMI 1.1.24 + TMRV 0.9.4 + EMI add-ons + REMI, Aether chain removed).
 
-Status: candidate build + singleplayer A/B/B/A + dedicated-server boot evidence complete;
-multiplayer headless client join was blocked by host contention (see Multiplayer section).
+Status: candidate build + singleplayer A/B/B/A + dedicated-server boot + JEI config-lever
+A/B + Garnished plugin audit + multiplayer headless client join verification complete.
+Multiplayer result is a **blocker**: JEI loads but the client is kicked `Timed out` during
+JEI's synchronous startup (see Multiplayer section).
 
 ## Scope
 
@@ -96,53 +98,143 @@ to EMI favourites); this is a documented coverage loss.
 ## Build verification
 
 - `luajit tools/packtools.lua check --self-test && luajit tools/packtools.lua check`:
-  pending final evidence.
+  16 passed, 0 failed; `luajit tools/packtools.lua validate-pack`: export pins and override
+  checksums valid (re-run after this evidence update; no pack manifest/override changes).
 - Pair export via `tools/build-pakku.sh` (Pakku 1.5.0): client 585 files / server 537 files
   (from 589 / 542).
 
 ## Multiplayer (dedicated server on own port 25601)
 
 Dedicated server built from the candidate `server.mrpack` (537 files + 4 embedded overrides,
-NeoForge 21.1.269, Java 21, `-Xms6G -Xmx6G`, own dedicated-server dir,
-port 25601, online-mode=false, prebuilt w90 world restored fresh, view 6 / simulation 4,
-`max-tick-time=-1` after an earlier watchdog crash under host load). Server logs:
-the local jei-stack logs (`BMP2-server.log`, `BMP3-server.log`).
+NeoForge 21.1.269, Java 21, own dedicated-server dir, port 25601, online-mode=false,
+prebuilt w90 world restored fresh, view 6 / simulation 4, `max-tick-time=-1`), headless Xvfb
+client launched with `--quickPlayMultiplayer 127.0.0.1:25601`.
 
-- **Server boots cleanly with the JEI stack**: `Done (104.0s)` (BMP3, low host load) and
-  `Done (202.3s)` / `Done (187.5s)` (BMP/BMP2, host load average 30-75). JEI 19.76.1.484,
-  MezzConfig 0.7.6, JERS 1.0.3, JER 1.6.0.66, JEP 4.0.5, as_jei_fix 1.0.3,
-  sophisticated_jei_index 1.2.5, crafting-station-jei-edition-updated 2.2.1 and
-  create-aeronautics-covers 1.0.1 all load on the dedicated server; `Easy Mob Farm` reports
-  `Just Enough Items mod with id 'jei' loaded: true`. No JEI/JEIOptimizer/JEED/JERS
-  server-side error or classpath failure; JEIOptimizer and JEED are client-only and correctly
-  absent from the server manifest. Only pre-existing warnings: Mods Optimizer `Found no valid
-  modId` for `highlight-neoforge-1.21-3.0.0.jar` and
-  `createlightworks-neoforge-1.21.1-1.3.1.jar` (same in both arms) and a mixin warning for
-  `com.refinedmods.refinedstorage.integration.jei.IngredientTracker` (Refined Storage optional
-  JEI integration; benign).
-- **Headless quickPlayMultiplayer client join was not completed in this run window**: the
-  host was running other agents' heavy JVMs (load average 30-75, 8-12 GB JVMs, 4.6 GB swap
-  used). In BMP the client took 17.5 min to reach `ConnectScreen` and the server (5 GB heap,
-  watchdog on) had already crashed at 02:04:06; in BMP2 the 3 GB server OOM'd at 02:24:45
-  while the client was still loading resources; in BMP3 (6 GB server, watchdog off) the server
-  booted in 104 s and stayed up with no crash, but the client was still in resource reload
-  when the 24 min command timeout killed the run. No JEI-related client or server error was
-  logged in any arm; the connection failures were `Connection refused` after server
-  OOM/watchdog exit or timeout kills, not JEI failures. Multiplayer client join + in-game JEI
-  recipe sync remains to be verified on a quiet host.
+### Dedicated-server result (BMP10, quiet host)
+
+- **Server boots cleanly with the JEI stack**: `Done (100.15s)` (BMP10; BMP9 102.5s,
+  BMP7 104.8s, BMP3 104.0s). JEI 19.76.1.484, MezzConfig 0.7.6, JERS 1.0.3, JER 1.6.0.66,
+  JEP 4.0.5, as_jei_fix 1.0.3, sophisticated_jei_index 1.2.5,
+  crafting-station-jei-edition-updated 2.2.1, create-aeronautics-covers 1.0.1 and Garnished
+  2.1.9.2 all load on the dedicated server; `Easy Mob Farm` reports
+  `Just Enough Items mod with id 'jei' loaded: true`. **No JEI/JEIOptimizer/JEED/JERS
+  server-side error or classloading failure** (JEIOptimizer and JEED are client-only and
+  correctly absent from the server manifest). Only pre-existing warnings: Mods Optimizer
+  `Found no valid modId` for `highlight-neoforge-1.21-3.0.0.jar` and
+  `createlightworks-neoforge-1.21.1-1.3.1.jar`, a mixin warning for
+  `com.refinedmods.refinedstorage.integration.jei.IngredientTracker`, and the usual
+  pre-existing attachment/loot-table warnings.
+- **Clean stop**: `stop` sent on stdin; server logged `Stopping server` / `Saving worlds` /
+  `ThreadedAnvilChunkStorage ... All chunks are saved` (23 clean-stop lines) and exited
+  `rc=0` (BMP10 and BMP9). Port 25601 closed after stop.
+
+### Multiplayer client join: JEI loads but is kicked `Timed out` during startup (blocker)
+
+Harness-only adjustments needed to get the headless MP client as far as login on this
+23 GiB host (all scratch client/server-local, **not** pack changes): reduced initial heaps
+(client `-Xms3G -Xmx6G`, server `-Xms2G -Xmx4G`; 8 GB Xms + AlwaysPreTouch thrashed swap),
+scratch `client/options.txt` `menuBackgroundBlurriness:0` + `renderDistance:8` +
+`maxFps:120` (software-GL blur on ConnectScreen stalls frames), and
+`server.properties white-list=false` (the restored w90 server.properties had
+`white-list=true`, which rejected `PackTest` with `You are not white-listed on this server!`
+in BMP7). PacketFixer `timeout=600` was tried in BMP10 (default 120); it did not prevent the
+kick, so PacketFixer's keepalive mixin is not effective on this NeoForge build.
+
+Measured MP runs (all on the candidate JEI client, same server.mrpack):
+
+| Run | Result |
+|---|---|
+| BMP4/BMP5/BMP6 | Client stalled in resource reload/atlas + ConnectScreen under host swap thrash (load 30-70); no connection attempt. Same stall hit the EMI+TMRV arm on this host. |
+| BMP7 | Client reached `Connecting to 127.0.0.1, 25601` at 10:11:38; server rejected `PackTest`: `You are not white-listed on this server!` (white-list=true). |
+| BMP8 | Client connected 10:34:27, entered configuration, then `Client disconnected with reason: Timed out` after 5 min (host memory pressure; 8 GB client + 5 GB server). |
+| BMP9 | Client joined (`PackTest joined the game` 11:02:19), JEI loaded in multiplayer (`ElementSearch built — 33348 infos × 7 prefixes in 15039 ms`; `Starting JEI took 1.211 minutes`), but server logged `PackTest lost connection: Timed out` at 11:03:02 — 43 s after join and 34 s into JEI's synchronous startup. Client logged `Stopping JEI` at 11:03:49. |
+| BMP10 | Client joined at 273.7 s (`PackTest joined the game` 11:31:56), JEI loaded (`ElementSearch built — 33348 infos × 7 prefixes in 14555 ms`; `Starting JEI took 1.337 minutes`), but server logged `PackTest lost connection: Timed out` at 11:32:34 — 38 s after join while JEI was still starting on the render thread. Client logged `Stopping JEI` at 11:33:29. Client measured post-kick: histogram 3.764 GiB (82,304,021 inst), post-hist heap 3926 MiB, RSS 10.49 GB, HWM 11.32 GB — **not** a settled in-game value (world unloaded + JEI stopped before measurement). |
+
+**Cause / impact**: JEI 19.76.1.484 starts synchronously on the client render thread on
+`RecipesUpdatedEvent`; on this 38k-recipe pack that takes 55-80 s (`Starting JEI took
+1.211-1.337 min` in MP; 55.1-76.0 s in SP). Vanilla `ServerCommonPacketListenerImpl`
+keepalive disconnects a client that cannot answer within ~15 s (observed kick 38-43 s after
+join, during JEI startup). The client therefore cannot stay connected long enough for JEI to
+finish and enter the world; no in-game multiplayer recipe/plugin sync, search, bookmark or
+crafting smoke could be completed (the KubeJS JEI probe never ran: JEI runtime became
+available only as the client was being disconnected). The same KubeJS probe passed all
+checks in singleplayer (E1/R1b/D1 above: 193 recipe types/categories, 23,694 crafting
+recipes, 32,400 item stacks, search, bookmark, crafting layout/catalysts, recipe-transfer
+listeners). Server-side JEI is clean and stops cleanly, so the blocker is the client's
+blocking startup vs server keepalive, not a server classloading error.
+
+Cross-check: the main/EMI+TMRV stack on the same host (EMI reload runs on a background
+`ReloadWorker`) completed a dedicated-server MP join in the other agent's optMP run
+(`PackTest joined the game` 11:20:57 and stayed connected), so this is a JEI-candidate
+multiplayer blocker rather than a host/network failure.
+
+**Multiplayer verdict**: JEI candidate **fails multiplayer join** on this pack as configured
+(client kicked `Timed out` during synchronous JEI startup). Fixing it would require a
+non-blocking/async JEI startup or a server keepalive extension (not available in the
+candidate; PacketFixer timeout did not take effect). Do not ship this JEI stack for
+multiplayer without that fix.
 
 ## JEI config tuning levers (defaults from generated `config/jei/client/default/jei-client.ini`)
 
-- `[search] tooltipSearchMode = ENABLED` (default): JEI builds tooltip search strings for all
-  33,350 ingredients at filter build; this is the dominant single-threaded prefix (`$`) and
-  the main reason `ElementSearch` takes ~14-16 s. Setting it to `REQUIRE_PREFIX` (search
-  tooltips with `$`) or `DISABLED` should cut filter build time and index memory; not shipped
-  here because it was not measured before the run window closed (candidate lever, low risk).
-- `modNameSearchMode = REQUIRE_PREFIX`, `tagSearchMode = REQUIRE_PREFIX`,
+### Measured A/B/C: `[search] tooltipSearchMode` (ENABLED default vs REQUIRE_PREFIX vs DISABLED)
+
+Same headless w90 singleplayer harness, JEI candidate client, 8 GB Aikar G1 + 4M, settled
+200 s after join. Clean arms have no smoke probe; smoke arms ran the KubeJS JEI probe (its
+one-shot lookups allocate ~20-35 MiB of ItemStacks/maps, so only clean arms are used for
+memory comparisons).
+
+| Arm | `tooltipSearchMode` | Probe | Joined s | Viewer ready s (JEI startup) | `ElementSearch built` | Histogram live | Post-hist heap | RSS |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| B2 | ENABLED (default) | clean | 421.2 | 500.0 (+78.8 s, 1.267 min) | 15,914 ms | 4.357 GiB | 4746 MiB | 14.61 GB |
+| R1 | REQUIRE_PREFIX | clean | 380.5 | 457.8 (+77.3 s, 1.170 min) | 12,924 ms | 4.363 GiB | 4746 MiB | 15.17 GB |
+| D1c | DISABLED | clean | 381.4 | 442.8 (+61.4 s, 55.13 s) | 761 ms | 4.330 GiB | 4673 MiB | 14.96 GB |
+| E1 | ENABLED (default) | smoke | 375.5 | 453.9 (+78.4 s, 1.232 min) | 13,920 ms | 4.374 GiB* | 4762 MiB* | 15.14 GB |
+| R1b | REQUIRE_PREFIX | smoke | 385.3 | 457.2 (+71.9 s, 1.167 min) | 13,565 ms | 4.391 GiB* | 4758 MiB* | 15.08 GB |
+| D1 | DISABLED | smoke | 375.3 | 442.1 (+66.8 s, 59.74 s) | 677 ms | 4.373 GiB* | 4712 MiB* | 15.01 GB |
+
+\* Probe arm: histogram includes the probe's transient allocations; compare clean arms only.
+`mezz.jei` histogram total is unchanged across all arms (26.8 MiB; 1,232,577-1,232,822
+instances); Lucene storage objects are tiny (693-1,064 instances) and `[B` bytes are within
++1.8 MiB (no measurable index-memory reduction).
+
+Search/recipe smoke (KubeJS `ClientEvents.tick` probe calling the JEI 19.76 API; same client
+pack, 193 recipe types / 193 categories / 32,400 item stacks / 38,588 client recipes):
+
+| Smoke query | ENABLED (E1) | REQUIRE_PREFIX (R1b) | DISABLED (D1) |
+|---|---:|---:|---:|
+| `when in main hand` (unprefixed tooltip text) | 423 | 0 | 0 |
+| `$when` (tooltip prefix) | 3,098 | 3,098 | 0 |
+| `diamond` (name) | 145 | 140 | 140 |
+| `@create` (mod-name prefix) | 7,981 | 7,981 | 7,981 |
+| `#c:ingots` (tag prefix) | 0 | 0 | 0 |
+| empty filter (all visible) | 31,971 | 31,971 | 31,971 |
+| bookmark add/contains/remove | pass | pass | pass |
+| crafting layout / catalysts / transfer listeners | present / 8 / 1 | present / 8 / 1 | present / 8 / 1 |
+
+- **`REQUIRE_PREFIX` is not a lever: it has the same build cost and memory as `ENABLED` but
+  reduces coverage.** JEI 19.76.1.484 `ElementSearch.createSearchable` only skips building a
+  prefix storage when mode is `DISABLED`; `REQUIRE_PREFIX` still builds the full `$` tooltip
+  index (R1/R1b `ElementSearch` 12.9-13.6 s, histogram 4.363 GiB vs 4.357 GiB, `mezz.jei`
+  identical), but `CombinedSearchables` only includes `ENABLED` searchables, so unprefixed
+  tooltip-text search stops working (`when in main hand`: 423 -> 0) while `$when` still works.
+  Strictly worse than `ENABLED`; do not ship.
+- **`DISABLED` skips the tooltip index build** (the dominant single-threaded `$` prefix):
+  `ElementSearch` 15.9 s -> 0.68-0.76 s, JEI startup 1.267 min -> 55.1 s (viewer ready
+  ~15-17 s earlier), clean histogram -27.7 MiB (-0.64%), post-hist heap -73 MiB (4746 -> 4673
+  MiB); RSS is within software-GL noise (14.96 vs 14.61 GB). It removes tooltip search
+  completely (`$when` 3,098 -> 0 and unprefixed tooltip text 423 -> 0); names, mod-prefix,
+  recipes, bookmarks and crafting are unchanged. **Not shipped**: ~15 s startup and <1% heap
+  do not justify losing tooltip search; document as an opt-in low-memory lever only.
+- **JEIOptimizer interaction**: with `DISABLED`, JEIOptimizer's parallel prefix build finishes
+  the remaining 6 prefixes in 0.68-0.76 s, confirming that ~14-16 s of the default
+  `ElementSearch` time is the single-threaded `$` tooltip prefix generation (which
+  JEIOptimizer intentionally keeps on the calling thread). At default `ENABLED` it still adds
+  no measurable win (see verdict below).
+- Other defaults: `modNameSearchMode = REQUIRE_PREFIX`, `tagSearchMode = REQUIRE_PREFIX`,
   `colorSearchMode/resourceLocationSearchMode/creativeTabSearchMode = DISABLED`,
   `searchAdvancedTooltips = false`, `searchModIds = true`, `searchModAliases = true`,
   `searchShortModNames = false`, `searchIngredientAliases = true`,
-  `searchCompletionEnabled = false` — further index levers if search coverage can be reduced.
+  `searchCompletionEnabled = false`.
 - `config/jeioptimizer-client.toml`: `filter.mode = PARALLEL_FULL` (default),
   `worker_count = 0` (auto = cores-2, 8 workers observed on this 10-core host),
   `plugins.parallel_phases = []` (recommended off; author saw theurgy/ars_nouveau/
@@ -151,6 +243,66 @@ the local jei-stack logs (`BMP2-server.log`, `BMP3-server.log`).
   `recipes.skip_redundant_menu_updates = true` (transparent; default).
 - MezzConfig `mezz_config/client/default/settings.ini` has `fileWatcher.enabled = true`
   (default; config hot-reload watcher, negligible).
+
+## Garnished `garnished:jei_plugin` duplicate recipe-type UID audit
+
+Exact log (JEI candidate, every singleplayer/multiplayer arm; caught by JEI's `PluginCaller`):
+
+```
+[me.je.li.lo.PluginCaller/]: Caught an error from mod plugin:
+  class net.dakotapride.garnished.registry.JEI.GarnishedJEI garnished:jei_plugin
+java.lang.IllegalArgumentException: Tried to register a recipe type
+  "RecipeType[uid=garnished:freezing, recipeClass=class net.minecraft.world.item.crafting.RecipeHolder]"
+  but there is already one registered with the same UID:
+  RecipeType[uid=garnished:freezing, recipeClass=class net.minecraft.world.item.crafting.RecipeHolder]
+  at mezz.jei.library.load.registration.RecipeCategoryRegistration.addRecipeCategories(RecipeCategoryRegistration.java:38)
+  at net.dakotapride.garnished.registry.JEI.GarnishedJEI.registerCategories(GarnishedJEI.java:159)
+```
+
+Cause (decompiled `garnished-2.1.9.2+1.21.1-neoforged.jar`, CFR):
+
+- `GarnishedJEI.loadCategories(IRecipeCategoryRegistration)` builds the 17 fan categories
+  (`garnished:freezing` + 16 `<colour>_dye_blowing`) and calls
+  `registration.addRecipeCategories(localCategories...)` itself (line 131), then copies them
+  into `this.categories`.
+- `GarnishedJEI.registerCategories(...)` then calls `this.loadCategories(registration)` **and
+  calls `registration.addRecipeCategories(this.categories...)` a second time** (line 159).
+  JEI 19.76.1.484 `RecipeCategoryRegistration.addRecipeCategories` rejects the first
+  duplicate UID (`garnished:freezing`), so the second call throws. The first batch was already
+  added and JEI's `PluginCaller` catches per-plugin exceptions without rollback.
+- The bug is in Garnished, not JEI: decompiling the 1.21.1 NeoForge releases `2.1.8`,
+  `2.1.9`, `2.1.9.1` and `2.1.9.2` (latest Modrinth release, `EKUHxs6i`, 2026-07-28) shows
+  the same double `addRecipeCategories` call in all four. There is no newer 1.21.1 NeoForge
+  build to update to, and neither JEI nor Garnished exposes a config/plugin toggle to skip the
+  second call; a code patch to Garnished would be a modified rehost (out of scope for this
+  unmodified platform-reference candidate).
+- Same failure in the main/EMI+TMRV arm (A2): TMRV's `RecipeManager.addRecipeCategories`
+  (`RecipeManager.java:668` -> `Category.setPlugin`, line 1198) throws
+  `IllegalStateException` from the same second call, logged as
+  `[toomanyrecipeviewers/]: [garnished:jei_plugin] registerCategories threw exception after 83ms`,
+  and TMRV still logs `[garnished:jei_plugin] Loaded in 316ms`. It is therefore pre-existing
+  in `main`, not a JEI-candidate regression.
+
+Impact (measured with the KubeJS JEI API probe, E1/R1b/D1):
+
+- 17 Garnished JEI categories **are registered** (`categories count=193 garnished=17`,
+  `garnished:freezing` + all 16 dye-blowing UIDs present) and their catalysts are registered
+  (`garnishedFreezingCatalysts catalysts=1`; `recipe-category-sort-order.ini` lists
+  `garnished:freezing`). `Registering recipes: garnished:jei_plugin` runs without error.
+- However, **Garnished fan recipes are absent from JEI**: `createRecipeLookup` returns
+  `jeiRecipes=0` for `garnished:freezing` and `garnished:red_dye_blowing` while the vanilla
+  client `RecipeManager` holds `35` and `42` recipes respectively (`create:crushing` control
+  returns 386, so the lookup API works). JEI hides categories with no visible recipes, so
+  players effectively lose the Garnished freezing/dye-blowing recipe pages; the rest of the
+  pack (crafting 23,694, smelting 484, 193 recipe types) is unaffected. The error line is
+  benign noise in the log, but the missing Garnished pages are a real coverage gap in the JEI
+  candidate; the main/EMI+TMRV arm logs the same double-registration failure from the same
+  plugin (TMRV throws `IllegalStateException` in `Category.setPlugin`), so the bug is
+  pre-existing rather than JEI-candidate-specific (recipe presence in the TMRV arm was not
+  re-measured in this run).
+- No safe config/version fix is available in this pack; documented as a known Garnished
+  upstream bug (`GarnishedJEI.registerCategories`/`loadCategories` double registration,
+  present 2.1.8-2.1.9.2).
 
 ## JEIOptimizer and similar optimization mods — verdicts
 
@@ -163,10 +315,12 @@ the local jei-stack logs (`BMP2-server.log`, `BMP3-server.log`).
   13940-15914 ms`). **Measured benefit: none that we could confirm** — the sequential bare-JEI
   arm C took 14.46 s for the whole `Registering Runtime: jei:neoforge_gui` phase vs 14.98 s
   (B1) / 17.12 s (B2) with JEIOptimizer, because the `$` tooltip prefix stays on the calling
-  thread; live-heap counts are identical to bare JEI (no caching). It is safe and small, but
-  adds no measurable memory or join-time win on this pack as configured. Include only as a
-  harmless join-time experiment; do not claim a benefit. ARR: referenced unmodified from
-  Modrinth CDN, not rehosted/mirrored.
+  thread; live-heap counts are identical to bare JEI (no caching). The config-lever A/B
+  confirms this: with `tooltipSearchMode = DISABLED` the remaining 6 prefixes build in
+  0.68-0.76 s, while default `ENABLED` takes 12.9-15.9 s because of the `$` tooltip prefix.
+  It is safe and small, but adds no measurable memory or join-time win on this pack as
+  configured. Include only as a harmless join-time experiment; do not claim a benefit. ARR:
+  referenced unmodified from Modrinth CDN, not rehosted/mirrored.
 - **JEI Trim Hider 1.1.0 (Modrinth `mgJmej0q`, ARR)**: rejected — ARR; hides decorative trim
   recipes (coverage reduction, not a parity replacement).
 - **Distraction Free Recipes 2.0.0 (`LicenseRef-Tonis-MMC-License`)**: rejected — UI auto-hide
@@ -187,11 +341,19 @@ join), and a clean dedicated-server boot. It is **not a decisive memory win** (b
 ~0.12 GiB; the JEI add-ons consume ~63 MiB of that) and it costs EMI-only coverage:
 `emi-create-schematics` (Create clipboard schematic -> EMI favourites; no JEI equivalent found),
 Extra Mod Integrations recipe categories, REMI stack grouping/creative-tab/tag-page features,
-and the `garnished:jei_plugin` duplicate-UID error drops Garnished JEI categories/recipes.
-JEIOptimizer does not add a measurable win on this pack. Recommendation: keep EMI+TMRV if
-feature parity is the priority; take this JEI candidate only if the ~1.5% live-heap and
-startup-time gains outweigh the lost integrations, and verify the multiplayer client join on a
-quiet host before release.
+and the `garnished:jei_plugin` duplicate-UID error (a Garnished 2.1.8-2.1.9.2 plugin bug,
+present in the main/EMI+TMRV arm too) leaves its 17 JEI categories/catalysts registered but
+its Garnished fan recipes absent from JEI (see the Garnished audit below). JEIOptimizer does
+not add a measurable win on this pack, and the measured `tooltipSearchMode` levers are not
+shipped (`REQUIRE_PREFIX` is same-cost/less-coverage; `DISABLED` trades tooltip search for
+~15 s startup and <1% heap). **Multiplayer blocker**: on a dedicated server the client
+joins and JEI loads, but JEI's 55-80 s synchronous render-thread startup exceeds the server
+keepalive window and the client is kicked `Timed out` 38-43 s after join (BMP9/BMP10), so
+multiplayer gameplay/recipe sync cannot complete; EMI+TMRV reloads off-thread and stayed
+connected on the same host. Recommendation: **do not take the JEI candidate as-is** — keep
+EMI+TMRV (feature parity and multiplayer work); only reconsider JEI if a non-blocking/async
+startup (or server keepalive fix) lands and the ~1.5% singleplayer live-heap/startup gain is
+still judged worth the lost EMI integrations.
 
 ## Benchmark method
 
@@ -205,7 +367,13 @@ run/candidate-intake/.runtime.lock -- ...` (shared
 runtime lock + 11 GiB gate). Measurements: `jcmd GC.class_histogram` total live bytes/instances,
 `GC.heap_info` after the histogram, process RSS/HWM, GC log, and JEI/EMI log timings.
 Singleplayer arms settle 200 s after join before measuring (same point as the earlier
-`emi-options` C arm); the viewer-ready timestamp is recorded separately.
+`emi-options` C arm); the viewer-ready timestamp is recorded separately. Config-lever arms
+patch the generated `config/jei/client/default/jei-client.ini` before launch
+(`tooltipSearchMode = REQUIRE_PREFIX|DISABLED`); smoke arms load a harness-only KubeJS client
+script (`client_scripts/jei_smoke.js`, not shipped) that runs once after JEI runtime + player
+are ready and logs `[JEI-SMOKE]` API checks (ingredients, recipe types/categories, crafting/
+smelting/mod recipe lookups, server sync, filter searches, bookmark add/remove, crafting
+layout/catalysts, recipe-transfer listeners).
 
 ## Singleplayer results (A/B/B/A)
 
@@ -224,6 +392,14 @@ ModelResourceLocation 107.0 vs 17.6 MiB, extra `[I`/`[B`/`Object[]` arrays). The
 difference (1.10 GiB) is entirely that transient join-time state; JEI/optimizer class counts
 are identical between B1 and B2 (NormalizedTypedItemStack 404,645, MatchBuckets 305,322,
 ListElementInfo 33,351).
+
+### Config-lever results (clean memory arms; see config section for probe arms)
+
+| Arm | `tooltipSearchMode` | Joined s | Viewer ready s | JEI startup | `ElementSearch` | Histogram live | Post-hist heap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| B2 | ENABLED (default) | 421.2 | 500.0 (+78.8 s) | 1.267 min | 15,914 ms | 4.357 GiB | 4746 MiB |
+| R1 | REQUIRE_PREFIX | 380.5 | 457.8 (+77.3 s) | 1.170 min | 12,924 ms | 4.363 GiB | 4746 MiB |
+| D1c | DISABLED | 381.4 | 442.8 (+61.4 s) | 55.13 s | 761 ms | 4.330 GiB | 4673 MiB |
 
 ### Singleplayer findings
 
@@ -245,10 +421,8 @@ ListElementInfo 33,351).
   (JEI default `tooltipSearchMode = ENABLED`), which JEIOptimizer deliberately keeps on the
   calling thread (it fires `ItemTooltipEvent`), so the parallel prefixes do not move the wall
   time on this pack. JEIOptimizer adds no live-heap saving either (no caching; mixin-only).
-- JEI plugin errors/warnings in the candidate: `garnished:jei_plugin` throws
-  `IllegalArgumentException: Tried to register a recipe type "RecipeType[uid=garnished:freezing...]"
-  but there is already one registered with the same UID` during `Registering categories`
-  (caught by JEI; Garnished JEI categories/recipes from that plugin are missing); loconautics
+- JEI plugin errors/warnings in the candidate: `garnished:jei_plugin` throws a duplicate
+  recipe-type UID error during `Registering categories` (see Garnished audit below); loconautics
   mixes target missing old JEI classes (`RecipeTransferButton`, `IngredientGrid` warnings only);
   Mods Optimizer reports `Found no valid modId` for `highlight-neoforge-1.21-3.0.0.jar` and
   `createlightworks-neoforge-1.21.1-1.3.1.jar` (same in both arms).
