@@ -50,6 +50,28 @@ root README/LICENSE).
   all via fail-soft reflection. Missing mods
   or renamed fields are ignored silently; errors are logged, never thrown; no mixin into
   third-party classes is used.
+- **Client-only EMI stack dedupe / tag-list cache (0.1.5):** EMI 1.1.24 allocates ~10.9M
+  `ItemEmiStack` objects per reload and retains ~2.65M of them (~121 MiB) because recipe
+  ingredients, `EmiTags.getValues` tag member lists and `EmiRecipes.Manager` index keys each
+  build fresh stacks. `mineaero_core.client.mixins.json` (client mixins only; never applied on
+  the dedicated server) canonicalizes default `ItemEmiStack`/`FluidEmiStack` instances by
+  `(item|fluid, componentChanges, amount)` into frozen shared instances, redirects
+  `EmiStack.of` allocations to that cache, caches `EmiTags.getValues`/`getRawValues` lists per
+  tag key, and uses canonical stacks for recipe index keys. Frozen stacks return fresh mutable
+  copies from `setAmount`/`setChance`/`setRemainder`/`comparison`; every in-place mutation site
+  that ignores the return value (`EmiShapedRecipe.setRemainders`, `EmiShapelessRecipe` list,
+  `VanillaPlugin` world/damaged-tool stacks, `EmiCookingRecipe`, `EmiFuelRecipe`,
+  `EmiWorldInteractionRecipe`, bountifulfares `EmiFermentationRecipe`/`EmiCeramicMassDyeingRecipe`,
+  `EmiHidden`, `EmiPlayerInventory`, serializers, `EmiBannerDuplicateRecipe`) detaches/copies
+  first so remainders, amounts, chances and comparisons are preserved. Kill-switch:
+  `emi_stack_dedupe_enabled` (default true) in `config/mineaero_core-common.toml` or
+  `-Dmineaero.emi.dedupe=false`; mixins are `required=false`/`defaultRequire=0` behind
+  `io.mineaero.core.mixin.EmiMixinPlugin` (resource-based presence check; common package,
+  loads no EMI classes) so a failure falls back to stock EMI.
+  `emi_stack_dedupe_log_metrics` (default true) logs `[EMI-DEDUPE]` hit/miss counters after
+  each reload; diagnostic `-Dmineaero.emi.census=true`/`-Dmineaero.emi.smoke=true` run the
+  stack census/smoke checks. `src/emiStub/java/` holds compile-only API stubs (excluded from
+  the JAR). Evidence: `assets/evidence/emi-stack-dedupe/README.md`.
 - **Spark temp directory:** `spark.useOsTmpDir=true` is set during mod construction so spark
   1.10.124 uses the OS temp directory on client and server JVMs (spark reads only the system
   property, not config JSON). All other behavior is unchanged.
@@ -61,6 +83,6 @@ sha512, `overrides.sha256` line, JAR vendored at `vendor/mineaero-core/`, pack c
 `overrides/config/mineaero_core-common.toml` with the expanded underground set list. Unit tests
 cover `DistanceGradient`, `ListingCache` and `WorldUnloadLeakGuard`.
 
-`vendor/mineaero-core/mineaero_core-0.1.4.jar` (28,240 bytes):
-SHA-256 `8236983c06d69a2f193cecc95a5ceceadbc530d6cbec05281b9c4857a31fad7e`,
-SHA-512 `8579c17b90f64666abfd39ecc1a3d9813a205d1fd11190ee9a19f02d56d88489e2ea62c56df90115abf2fe05693b55bd9d556a10e250a5ea2d5438a3f2be1185`.
+`vendor/mineaero-core/mineaero_core-0.1.5.jar` (87,650 bytes):
+SHA-256 `57bb98675b2c15360b0e2ae5daea4413b631e631152c053cd41f5b641ad55a62`,
+SHA-512 `fdb5d3901b2ff02a8b7dd7cdd2d6b49048bf74e3eb8e80ebc92759b0fee960b514df57cc42e4b3da1ea0be0015f530b4c6cc5d2212325175ef7838e5a865e7f7`.

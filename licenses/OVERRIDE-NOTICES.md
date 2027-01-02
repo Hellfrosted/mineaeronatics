@@ -25,11 +25,11 @@ staging paths from older history are not part of this repository.
   `[1.21,1.21.2)`; classes, mixins, resources and other metadata are byte-identical. The JAR has
   no license-named entry; the MIT notice is packaged alongside it in `mineaeronatics-licenses/`
   in both MRPACKs.
-- **mineaero-core** — `mods/mineaero_core-0.1.4.jar` (SHA-256
-  `8236983c06d69a2f193cecc95a5ceceadbc530d6cbec05281b9c4857a31fad7e`, SHA-512
-  `8579c17b90f64666abfd39ecc1a3d9813a205d1fd11190ee9a19f02d56d88489e2ea62c56df90115abf2fe05693b55bd9d556a10e250a5ea2d5438a3f2be1185`;
+- **mineaero-core** — `mods/mineaero_core-0.1.5.jar` (SHA-256
+  `57bb98675b2c15360b0e2ae5daea4413b631e631152c053cd41f5b641ad55a62`, SHA-512
+  `fdb5d3901b2ff02a8b7dd7cdd2d6b49048bf74e3eb8e80ebc92759b0fee960b514df57cc42e4b3da1ea0be0015f530b4c6cc5d2212325175ef7838e5a865e7f7`;
   behavior and pin in [mineaero-core/README.md](../mineaero-core/README.md)). Local source build
-  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.4).
+  of the repository's `mineaero-core/` module (NeoForge 21.1.266, Java 21, version 0.1.5).
   Module metadata declares LGPL-3.0-or-later, matching the root LICENSE per the owner's
   2026-12-18 decision, and the JAR has no separate license-named entry. It gates structure
   starts by distance from origin, suppresses C2ME debug DFC dumps while keeping compilation

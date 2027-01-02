@@ -4,7 +4,7 @@ license = "LGPL-3.0-or-later"
 
 [[mods]]
 modId = "mineaero_core"
-version = "0.1.4"
+version = "0.1.5"
 displayName = "Mineaero Core"
 authors = "Mineaero"
 description = '''
@@ -13,7 +13,9 @@ origin (surface gradient + underground dampening) so large structure-mod
 sets spread evenly instead of overwhelming spawn areas. Also suppresses
 C2ME density-function-compiler debug dumps while keeping compilation, and
 caches NTGL datapack directory listings per reload to avoid walking every
-resource pack once per registered item/entity type.
+resource pack once per registered item/entity type. On the client only, canonicalizes
+default EMI stacks and caches tag value lists to cut ItemEmiStack retention during
+recipe baking (runtime kill-switch in config; fail-open).
 '''
 
 [[dependencies.mineaero_core]]
@@ -32,3 +34,6 @@ side = "BOTH"
 
 [[mixins]]
 config = "mineaero_core.mixins.json"
+
+[[mixins]]
+config = "mineaero_core.client.mixins.json"

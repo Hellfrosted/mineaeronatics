@@ -13,6 +13,8 @@ public final class MineaeroConfig {
     public static final ModConfigSpec.DoubleValue UNDERGROUND_MULTIPLIER;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> UNDERGROUND_STRUCTURE_SETS;
     public static final ModConfigSpec.BooleanValue ENABLED;
+    public static final ModConfigSpec.BooleanValue EMI_STACK_DEDUPE_ENABLED;
+    public static final ModConfigSpec.BooleanValue EMI_STACK_DEDUPE_LOG_METRICS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -20,6 +22,14 @@ public final class MineaeroConfig {
         ENABLED = builder
                 .comment("Enable the structure distance gradient gate.")
                 .define("enabled", true);
+
+        EMI_STACK_DEDUPE_ENABLED = builder
+                .comment("Client-only: canonicalize/dedupe EMI recipe/index stacks to cut ItemEmiStack retention. Runtime kill-switch; false restores stock EMI behavior.")
+                .define("emi_stack_dedupe_enabled", true);
+
+        EMI_STACK_DEDUPE_LOG_METRICS = builder
+                .comment("Log canonical-stack and tag-cache hit/miss counters after each EMI reload.")
+                .define("emi_stack_dedupe_log_metrics", true);
 
         SURFACE_FLOOR = builder
                 .comment("Surface acceptance probability at/below ramp start (near spawn).")

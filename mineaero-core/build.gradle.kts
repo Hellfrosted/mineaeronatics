@@ -20,6 +20,15 @@ java {
     }
 }
 
+// Compile-only EMI API stubs (never packaged; see src/emiStub/java/README.md).
+sourceSets.main {
+    java.srcDir("src/emiStub/java")
+}
+
+tasks.jar {
+    exclude("dev/emi/**", "dev/nolij/**", "mezz/**", "net/hecco/**")
+}
+
 neoForge {
     version = neo_version
     parchment {

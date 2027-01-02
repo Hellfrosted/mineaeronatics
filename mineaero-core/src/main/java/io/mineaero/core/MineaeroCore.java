@@ -5,6 +5,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,7 +25,11 @@ public final class MineaeroCore {
             ClientWorldLeakGuard.install(LOGGER::info, LOGGER::warn);
         }
         container.registerConfig(ModConfig.Type.COMMON, MineaeroConfig.SPEC);
+        container.getEventBus().addListener((ModConfigEvent.Loading e) -> EmiDedupeConfig.refresh());
+        container.getEventBus().addListener((ModConfigEvent.Reloading e) -> EmiDedupeConfig.refresh());
+        EmiDedupeConfig.refresh();
         LOGGER.info(
-                "Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold, world-unload leak guard)");
+                "Mineaero Core loaded (spark.useOsTmpDir=true, structure distance gradient scaffold, world-unload leak guard, EMI stack dedupe toggle={})",
+                EmiDedupeConfig.enabled());
     }
 }
