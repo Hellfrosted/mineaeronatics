@@ -136,7 +136,7 @@ staging paths from older history are not part of this repository.
   Ars Nouveau `archmages_tower` spawner and Ars-dependent loot tables plus Beyond Dimensions'
   `ars_source_pathway` loot table now that Ars Nouveau is removed. Source namespaces and their
   declared JAR licenses as recorded at snapshot: `create` ("Read attached LICENSE.md"),
-  `delightfulcreators` (All Rights Reserved), `garnished` (MIT), `aether_ores` (Not specified),
+  `delightfulcreators` (All Rights Reserved), `garnished` (MIT),
   `create_compressed` (ARR), `create_continuum` (Not specified), `idas` (ARR), `netherexp`
   (CC BY-NC-ND 4.0), `cbc_at` (ARR), `cbc_going_ballistic` (ARR), `minecraft` (vanilla/other),
   `create_creative_assembly` (ARR), `createengenieering` (MIT), `dragonsteel` (ARR),

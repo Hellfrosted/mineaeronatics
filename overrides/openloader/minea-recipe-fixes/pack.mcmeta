@@ -10,38 +10,6 @@
         "path": "^recipe/ae_cable\\.json$"
       },
       {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_coal_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_copper_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_diamond_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_emerald_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_gold_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_iron_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_lapis_ore\\.json$"
-      },
-      {
-        "namespace": "aether_ores",
-        "path": "^recipe/crushing/holystone_redstone_ore\\.json$"
-      },
-      {
         "namespace": "arcon",
         "path": "^loot_table/blocks/rangefinder\\.json$"
       },
@@ -172,10 +140,6 @@
       {
         "namespace": "dungeons_arise",
         "path": "^advancement/find_thornborn_towers\\.json$"
-      },
-      {
-        "namespace": "dungeonsdelight",
-        "path": "^recipe/integration/aether/smoker/ae_cooked_marbled_meat_from_smoking\\.json$"
       },
       {
         "namespace": "garnished",

@@ -67,18 +67,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "aether": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aether-basic-ores": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "aether-emissivity": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "ai-improvements": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -812,10 +800,6 @@
       "update_strategy": "NONE"
     },
     "dawn-of-time": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "deep-aether": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -2132,10 +2116,6 @@
       "update_strategy": "NONE"
     },
     "zfastnoise": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "owo-lib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     }
