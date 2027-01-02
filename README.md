@@ -17,8 +17,25 @@ config changes.
 * **Java 21 or Java 25.** Both are supported for client and dedicated server. SwiftBoot's
   bytecode-verification skip and metaspace tuning rely on Java 21 HotSpot internals; on Java 25
   those two accelerations are skipped and the rest of SwiftBoot works normally.
-* **Client memory: 16 GB heap on a machine with at least 24 GB RAM.** Set `-Xms16G -Xmx16G` in
-  the instance's JVM arguments. The validated 16 GB ZGC configuration is version-specific:
+* **Client memory: 10 GB heap (Java 21 G1) is validated for singleplayer on 24 GB+ RAM hosts.**
+  The low-RAM recipe (tested on the 594-ref reduced pack, 10 GB heap, 1920x1080, shaders off):
+
+  ```sh
+  -Xms10G -Xmx10G -XX:+UseG1GC -XX:+UseStringDeduplication -XX:-UseBASE64Intrinsics
+  ```
+
+  Measured: post-GC live heap ~5.7 GiB / 10 GiB, 82–89 fps at the test scene, zero
+  `Can't keep up` in the 120 s play window, clean exit; join ~3.3 min and EMI reload ~65 s.
+  The process still commits ~14 GiB RSS / ~17.8 GiB private memory (Metaspace ~1 GB + native +
+  heap), so **24 GB+ RAM is comfortable; a 16 GB total host is marginal**. In Prism Launcher set
+  the instance Memory min/max boxes to 10240 MB and put only the remaining flags in JVM
+  arguments (do not repeat `-Xms`/`-Xmx` there). `flags.sh` Aikar's G1 flags were tested
+  A/B/B/A at 10 GB: no material FPS/low-percentile/live-heap/startup gain over the simple G1
+  recipe, while adding server-oriented side effects (`-XX:+DisableExplicitGC` makes explicit
+  `GC.run` a no-op, `-XX:+AlwaysPreTouch` touches the whole 10 GB at launch,
+  `-XX:+PerfDisableSharedMem`); use the simple G1 recipe above for 10 GB singleplayer.
+
+  The 16 GB ZGC configurations remain validated for players who want more headroom:
   * **Java 25:** `-Xms16G -Xmx16G -XX:+UseZGC -XX:+UseCompactObjectHeaders -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`
   * **Java 21:** `-Xms16G -Xmx16G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+UseStringDeduplication`
 
@@ -27,13 +44,12 @@ config changes.
   readability. On Java 25, ZGC is generational-only (do not add `-XX:+ZGenerational`; it is
   ignored with a warning) and `-XX:+UseCompactObjectHeaders` (JEP 519) shrinks object headers
   and lowers live heap use; it is not available on Java 21. On Java 21, ZGC is
-  non-generational unless `-XX:+ZGenerational` is set (JEP 439). 14 GB stalls during EMI/TMRV
-  recipe reload, and 8 GB is not viable for normal play. `-XX:+UseZGC` disables compressed oops
-  and `-XX:+AlwaysPreTouch` touches the whole heap at launch, so the game process needs roughly
-  18–20 GB of free RAM; do not try a 16 GB heap on a 16 GB total machine. If you prefer Java's
-  default G1 collector, keep `-Xms16G -Xmx16G` without the ZGC flags (G1 keeps compressed oops
-  and uses less physical memory, but its pauses are longer and that combination has not been
-  validated for this pack); on Java 25 you can add `-XX:+UseCompactObjectHeaders` to G1 too.
+  non-generational unless `-XX:+ZGenerational` is set (JEP 439). 14 GB ZGC stalls during
+  EMI/TMRV recipe reload, and 8 GB is not viable for normal play. `-XX:+UseZGC` disables
+  compressed oops and `-XX:+AlwaysPreTouch` touches the whole heap at launch, so a 16 GB ZGC
+  heap needs roughly 18–20 GB of free RAM; do not try a 16 GB heap on a 16 GB total machine.
+  G1 keeps compressed oops and uses less physical memory; on Java 25 you can add
+  `-XX:+UseCompactObjectHeaders` to G1 too.
 * **CVE-2026-114938 mitigation:** add `-XX:-UseBASE64Intrinsics` to the client instance's JVM
   arguments before the first launch (Java 21 and Java 25 OpenJDK HotSpot), or use a vendor-fixed
   Java build. Verify it took effect and check again after any Java upgrade:
@@ -74,10 +90,11 @@ The [latest pre-release](https://github.com/Hellfrosted/mineaeronatics/releases)
    ```
 
 2. **Client:** import `mineaeronatics-<version>-client.mrpack` into a fresh instance in Prism
-   Launcher (Add Instance → Import) or Modrinth App, set the instance to 16 GB heap, add the
-   Java 25 or Java 21 ZGC argument line from the requirements above plus `-XX:-UseBASE64Intrinsics`
-   to its JVM arguments before first launch, and verify `UseBASE64Intrinsics = false` and the
-   ZGC/compact-header flags as above.
+   Launcher (Add Instance → Import) or Modrinth App, set the instance memory to 10240 MB for the
+   validated 10 GB Java 21 G1 recipe (or 16 GB for the ZGC recipes) and add the remaining
+   argument line from the requirements above plus `-XX:-UseBASE64Intrinsics` to its JVM
+   arguments before first launch, and verify `UseBASE64Intrinsics = false` and the collector
+   flags as above.
 3. **Server:** server admins follow [SERVER-INSTALL.md](SERVER-INSTALL.md). It uses the official
    NeoForge installer and the release `mineaeronatics-<version>-server.mrpack` (saved as
    `server.mrpack`) as a hash-checked reference list, plus the pack's `overrides/`. No bundled

@@ -201,7 +201,7 @@ preserved and the applicable license text ships in this directory:
   JAR in a modpack; unmodified external pin with bundled Sable Companion MIT); and local
   `mineaero-core` 0.1.4 (LGPL-3.0-or-later).
 - **Permitted-license CurseForge mirror (2026-12-21, updated 2026-12-30):** 28 permissive-license
-  external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-2.1, LGPL-3.0 and
+  external pins (MIT, Apache-2.0, CC0-1.0, CC-BY-NC-SA-4.0, GPL-3.0, LGPL-3.0 and
   PolyForm Shield with modpack permission) are mirrored byte-identically in
   `Hellfrosted/mineaeronatics-pin-mirror`; the initial release is tag `pins-2026-12-21`, and
   release tag `pins-2026-12-30` carries six updated permitted-license pins (Create: Step Up
@@ -230,8 +230,6 @@ Full provenance, hashes and modifications are in
 
 - **Create: Cosmonautics 26.12.310** (`rocketnautics`; GPL-3.0-or-later; authors webyep-art,
   M_W_K): one copied recipe file; [GPL-3.0.txt](GPL-3.0.txt).
-- **MoreTraffic 0.2.7-beta** (JAR and repository LGPL-2.1; author Tomi65107; Modrinth project
-  label says GPL-2.0-only): one copied recipe file; [LGPL-2.1.txt](LGPL-2.1.txt).
 - **Curios 9.6.1** (LGPL-3.0-or-later; Copyright (C) 2018-2024 C4): one copied slot/tag file;
   [Curios-LICENSE.txt](Curios-LICENSE.txt), [LGPL-3.0.txt](LGPL-3.0.txt).
 - **Create 6.0.10** (code MIT, Copyright The Create Team / The Creators of Create; assets ARR):
@@ -291,7 +289,7 @@ Full provenance, hashes and modifications are in
 > GoldskinMC); the Create Team / Creators of Create and Simulated Project
 > (code MIT, assets All Rights Reserved); Multyfora and contributors (Joy of
 > Creation, GPL-3.0-or-later); hlysine (Create: Connected, AGPL-3.0 notice);
-> the Create: Cosmonautics, MoreTraffic, Curios, Create, Dawn of Time,
+> the Create: Cosmonautics, Curios, Create, Dawn of Time,
 > Garnished, CreateTreadmill, Aero Cables, Big Tires, Just Enough Breeding,
 > Create: Engineering and Aeromancy Additions authors for copied recipe data
 > under

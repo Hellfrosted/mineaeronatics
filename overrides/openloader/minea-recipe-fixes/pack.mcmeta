@@ -302,10 +302,6 @@
         "path": "^advancement/wander_add_map\\.json$"
       },
       {
-        "namespace": "moretraffic",
-        "path": "^recipe/light\\.json$"
-      },
-      {
         "namespace": "netherexp",
         "path": "^advancement/nether/soul_sand_valley/big_brain_time\\.json$"
       },

@@ -13,7 +13,7 @@ a67a7a9ad4b38e95d1ca169e419ae8d50ed52e9a355ca102e0b6fc45ce14da70  .pakku/overrid
 e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118  .pakku/overrides/mineaeronatics-licenses/LGPL-3.0.txt
 a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b  .pakku/overrides/mineaeronatics-licenses/MagicLib-LGPL-3.0.txt
 7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199  .pakku/overrides/mineaeronatics-licenses/MixinExtras-MIT.txt
-a77ad84aa6a6b94c34d0ea8fd82b4bd2d5b4bdc877b6f636deeccaa189eceb88  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
+0245bf488006efb1f15be0cb48138635ca61637b05f3eae54764059a78ec4c59  .pakku/overrides/mineaeronatics-licenses/OVERRIDE-NOTICES.md
 80ee7a573d585da44a6b993274071240470d2645922fff9f37910418b34fb836  .pakku/overrides/mineaeronatics-licenses/Sable-PolyForm-Shield-1.0.0.txt
 17993be6eb77792aaaab64f0b5b6c09835ef2d24f04dbb9bf0364d94f878d12e  .pakku/overrides/mineaeronatics-licenses/ServerCore-MIT.txt
 733b3ccfb4321e37c2485aeb6b864196235bd33e0e34f244c9c48d9456edc0da  .pakku/overrides/mineaeronatics-licenses/Tailcraft-BSD-3-Clause.txt
@@ -119,13 +119,12 @@ f4f75f6922adbfefa0cb2217d5c483376bb93ae9b63c5ddb0c89e977237c9f1d  .pakku/overrid
 1013388658dc39c6a5477f8928134c9915c133a02d20fc14ee0d6b82615af1b5  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/idas/loot_table/chests/labyrinth/if_labyrinth_tomb.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/justenoughbreeding/recipe/transformation/netherexp/false_carcass.json
 7d5d798be8d3affbfeec8a14141f036e5108205e939f9e2f9870304598669898  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/minecraft/recipe/dough.json
-c775315319242273c9d70cc6b01761f71ad861c97b0f68f96018cd0f80b2c453  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/moretraffic/recipe/light.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/cooking/iron_nugget_from_iron_scrap.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/cooking/iron_nugget_from_iron_scrap_blasting.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/igneous_reeds_orange_dye.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/stonecutting/from_pale_soul_slate/indented.json
 b1f313b7262e62a2acc3da929ca092655f337329eafb656838b4ae9d82a86784  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/data/netherexp/recipe/warphopper_fur_paper.json
-a7858e24a3a8c19361de9448f59abea1fbcb62f70ac84e1f4d598fadff007a04  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
+86c9274e2ce6ed1a98eba3edc21382df7cfb0385bdb8b7ce38e6fb0a09455dad  .pakku/overrides/config/openloader/packs/minea-recipe-fixes/pack.mcmeta
 7803cc943e5442e249e4c9281f80e206f9512e7d4e852a92771eb5e763962ab4  .pakku/overrides/config/mixinhelper.json
 e6235d9099ac04ddc672c7132922117afe39b6191e92e21f3d371e22b6873cbe  .pakku/overrides/config/mineaero_core-common.toml
 8236983c06d69a2f193cecc95a5ceceadbc530d6cbec05281b9c4857a31fad7e  .pakku/overrides/mods/mineaero_core-0.1.4.jar
@@ -608,7 +607,7 @@ d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744  .pakku/overrid
 38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-ND-4.0.txt
 8812f83442fd0eca14eb0208988e190fdcbfebec58fa5459d3218edfdfdc5a32  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-3.0.txt
 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd  .pakku/overrides/mineaeronatics-licenses/CC-BY-NC-SA-4.0.txt
-789bfbde9c2ee39e827298623389e6785f9420b8bee7a83bb5816c7b19530ecf  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
+9b2d3332968818e4b728daed161ff9f4b571e5cfbf2d658ca74aedcc04e31a41  .pakku/overrides/mineaeronatics-licenses/CREDITS-AND-TERMS.md
 fb8501560cf1d904f9ac9c59794039ab4d849b7fe958aba6fe81967b256e4400  .pakku/overrides/mineaeronatics-licenses/Fresh-Animations-TERMS.txt
 2382116a50f4779cd338bcb8d8ab50363f2f72805f0bf1d69d169dfc781f3724  .pakku/overrides/mineaeronatics-licenses/Create-LICENSE.md
 a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrides/mineaeronatics-licenses/CreateEngineering-MIT.txt
@@ -616,7 +615,6 @@ a33079f8ec112c0b48aea34c77876e74b7e4d7d96f4024ae0baed0b2016c5c66  .pakku/overrid
 951a45e06788cc01755e42838b801eee5229ce6cbd2405eee434cbed67c36844  .pakku/overrides/mineaeronatics-licenses/Curios-LICENSE.txt
 87d775c81587d0e97463ccfb9a3fba36f45d2d62bff843cfb3d97a5694f07ef9  .pakku/overrides/mineaeronatics-licenses/Garnished-MIT.txt
 79b970ecb7e1eebf41f91441b6a6f06c31376c3e22617ee24f4b78ae4dde303f  .pakku/overrides/mineaeronatics-licenses/JustEnoughBreeding-MIT.txt
-20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331  .pakku/overrides/mineaeronatics-licenses/LGPL-2.1.txt
 ac3d646e60bb83f718053394b69a1aea4ef40bb06aafb3e1ab53362682f7a7c3  .pakku/overrides/mineaeronatics-licenses/MagicLib-CORRESPONDING-SOURCE.md
 30cad91f73c3d315f1bbf473891d72c41917ad7e15095337860cb7721b7d2961  .pakku/overrides/mineaeronatics-licenses/Theurgy-MIT.txt
 6841782b4c30405f55b443812bdc1c58695a72b0985443a426effa7503d25a3a  .pakku/modrinth-overrides/config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special.json

@@ -84,46 +84,6 @@
       ]
     },
     {
-      "pakku_id": "ocqORbzLuQLGYGvM",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "accessories"
-      },
-      "name": {
-        "modrinth": "Accessories"
-      },
-      "id": {
-        "modrinth": "jtmvUHXj"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "accessories-neoforge-1.1.0-beta.54+1.21.1.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/jtmvUHXj/versions/dy9BbDEy/accessories-neoforge-1.1.0-beta.54+1.21.1.jar",
-          "id": "dy9BbDEy",
-          "parent_id": "jtmvUHXj",
-          "hashes": {
-            "sha512": "2ebf453d11892fc8b12520af3b154a49acd9b93fc10c9c9777dcb6afe3b93ad17b0ce019b35ba7935a2ecb306b7094f97fecf056bbcb4dbeeb8477a76cd93f2d",
-            "sha1": "0d0b07fa319a9f93c82873f9851ad35e100031f6"
-          },
-          "required_dependencies": [
-            "ccKDOlHs"
-          ],
-          "size": 1086553,
-          "date_published": "2026-10-16T22:31:01.782314Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "f2wLZDuJfbHpbV2Z",
       "type": "MOD",
       "side": "BOTH",
@@ -1792,43 +1752,6 @@
           ],
           "size": 143818,
           "date_published": "2026-10-04T13:34:02.663192Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "DX12i0yIMJHl954p",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "azurelib"
-      },
-      "name": {
-        "modrinth": "AzureLib"
-      },
-      "id": {
-        "modrinth": "7zlUOZvb"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "azurelib-neo-1.21.1-3.2.17.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/ZptEB9xT/azurelib-neo-1.21.1-3.2.17.jar",
-          "id": "ZptEB9xT",
-          "parent_id": "7zlUOZvb",
-          "hashes": {
-            "sha512": "f71ea7694d35b1fc6bc8cbbbe4a79e78374907d01335d714bd2b88446dda06cb4e51b46f149cc295e78221c66c8ed2a405f0b966629ef6a9a1a5774dec3b941b",
-            "sha1": "2347eee9bf45425a7d1329fe50392191fc21607a"
-          },
-          "required_dependencies": [],
-          "size": 1439669,
-          "date_published": "2026-12-28T04:09:29.100882Z"
         }
       ]
     },
@@ -4671,6 +4594,43 @@
           "required_dependencies": [],
           "size": 19123767,
           "date_published": "2026-04-21T22:20:03.579201Z"
+        }
+      ]
+    },
+    {
+      "pakku_id": "A6H6G86QGASWXB4H",
+      "type": "MOD",
+      "side": "BOTH",
+      "slug": {
+        "modrinth": "create-additional-logistics"
+      },
+      "name": {
+        "modrinth": "Create: Additional Logistics"
+      },
+      "id": {
+        "modrinth": "CZaz7aje"
+      },
+      "files": [
+        {
+          "type": "modrinth",
+          "file_name": "createadditionallogistics-1.21.1-1.4.5.jar",
+          "mc_versions": [
+            "1.21.1"
+          ],
+          "loaders": [
+            "neoforge"
+          ],
+          "release_type": "release",
+          "url": "https://cdn.modrinth.com/data/CZaz7aje/versions/soesZiME/createadditionallogistics-1.21.1-1.4.5.jar",
+          "id": "soesZiME",
+          "parent_id": "CZaz7aje",
+          "hashes": {
+            "sha512": "0223a647558844c2a8c02ce63c78abade83f63013dbd4e09a5edbdb6e05a16f2c504f7328a113e5dca088cc112dc59f102f08e839ed1ebc5d9ed40a83481cb8a",
+            "sha1": "6acf4d30516b6bf66928aa5d79d6bac6283de44e"
+          },
+          "required_dependencies": [],
+          "size": 953230,
+          "date_published": "2026-01-14T19:55:23.851190Z"
         }
       ]
     },
@@ -8070,45 +8030,6 @@
       ]
     },
     {
-      "pakku_id": "lB1QlsEduqNI1O44",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "dark-doppelganger"
-      },
-      "name": {
-        "modrinth": "Dark Doppelganger - Irons Spells And Spellbooks Addon"
-      },
-      "id": {
-        "modrinth": "2vzHL83v"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "darkdoppelganger-4.6.0-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/2vzHL83v/versions/zJRFfQvM/darkdoppelganger-4.6.0-1.21.1.jar",
-          "id": "zJRFfQvM",
-          "parent_id": "2vzHL83v",
-          "hashes": {
-            "sha512": "970cacc4fe4578ef90114986a971bf867114bfb0a692ade5e3d1959fbce045cc3ca25c1914c04c66f9eaa4601c6a14d3447410874f623df1953f257e4e695735",
-            "sha1": "5d263b031c4a81ccac48308257fe877bb626f053"
-          },
-          "required_dependencies": [
-            "s4OWxYQQ"
-          ],
-          "size": 4798195,
-          "date_published": "2026-11-18T01:47:16.450806Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "7hlysofsWl2AKUAP",
       "type": "MOD",
       "side": "BOTH",
@@ -8378,44 +8299,6 @@
           "required_dependencies": [],
           "size": 2373121,
           "date_published": "2026-12-29T00:05:08.855649Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "GHRwK2vPiiRgYx3Z",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "display-delight"
-      },
-      "name": {
-        "modrinth": "Display Delight"
-      },
-      "id": {
-        "modrinth": "yXepZhp8"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "displaydelight-1.7.0.jar",
-          "mc_versions": [
-            "1.21",
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/yXepZhp8/versions/xiS3GrrW/displaydelight-1.7.0.jar",
-          "id": "xiS3GrrW",
-          "parent_id": "yXepZhp8",
-          "hashes": {
-            "sha512": "6409537fe29b483998aff0f24920936ca72c2840f6d7ba887e0da9f303cd4f6a6c88917ea0874fc7180dca6f5beb74d5af5d54be9d383b7e7b12dd667178ffe3",
-            "sha1": "0d2040a348a1d42907561babff9ac983c466b825"
-          },
-          "required_dependencies": [],
-          "size": 1144367,
-          "date_published": "2026-06-13T17:02:48.919864Z"
         }
       ]
     },
@@ -15431,46 +15314,6 @@
       ]
     },
     {
-      "pakku_id": "qGSpSLoucAPfUrFe",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "moretraffic"
-      },
-      "name": {
-        "modrinth": "MoreTraffic"
-      },
-      "id": {
-        "modrinth": "ehd4WTU1"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "moretraffic-0.2.7-beta.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/ehd4WTU1/versions/Q7LwNzmY/moretraffic-0.2.7-beta.jar",
-          "id": "Q7LwNzmY",
-          "parent_id": "ehd4WTU1",
-          "hashes": {
-            "sha512": "cee8a37e478840b977ef5854a647affecc79ea809f8d37a1e51a38e8ac56110f6b743149f511bb2657dc203b89f5bc35efb49e6126c883d6967944a2f814a0b5",
-            "sha1": "3735bf769d370d9f8b0fcc540ada1eaaf9b0ac37"
-          },
-          "required_dependencies": [
-            "Y1PXWvWn",
-            "sbIsGaOV"
-          ],
-          "size": 756180,
-          "date_published": "2026-09-12T16:17:05.874746Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "VvRETJQmLGodyCwu",
       "type": "MOD",
       "side": "BOTH",
@@ -16226,45 +16069,6 @@
           "required_dependencies": [],
           "size": 2051671,
           "date_published": "2026-11-30T08:08:46.958197Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "4HD8dWjJwAZz1Zvw",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "or-lib"
-      },
-      "name": {
-        "modrinth": "OR-Lib"
-      },
-      "id": {
-        "modrinth": "2ij5JwkW"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "or_lib_mod-nf-1.0.1-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/2ij5JwkW/versions/iIsbGNHX/or_lib_mod-nf-1.0.1-1.21.1.jar",
-          "id": "iIsbGNHX",
-          "parent_id": "2ij5JwkW",
-          "hashes": {
-            "sha512": "5039905c623fd9c56ad6ace991f7c5539a17f6c4a104d6fe9b73084e2d5e15c59ef8ef0cf226c9c147e9bad0d652cd6f91c0ebf4c9059fd60be766581205c7e8",
-            "sha1": "20279ee44ec5795629bd29d88c7f2b051b7d341e"
-          },
-          "required_dependencies": [
-            "jtmvUHXj"
-          ],
-          "size": 45826,
-          "date_published": "2026-01-30T13:57:55.742057Z"
         }
       ]
     },
@@ -19675,47 +19479,6 @@
       ]
     },
     {
-      "pakku_id": "gpWtBweFfINMY7IZ",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "the-ancient-trinkets-index"
-      },
-      "name": {
-        "modrinth": "The Ancient Trinkets Index [More Magic Series]"
-      },
-      "id": {
-        "modrinth": "GAIa01Mz"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "tatimod-nf-1.0.0-1.21.1.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/GAIa01Mz/versions/x941Bok3/tatimod-nf-1.0.0-1.21.1.jar",
-          "id": "x941Bok3",
-          "parent_id": "GAIa01Mz",
-          "hashes": {
-            "sha512": "c61fe44a88c0a96a29ae8e3f480a73cee6b26c30c06f5845a16d1f218e07b82a1254eb0fedaee3c8e384b07aedc09885703d8b851688fe96c06c89d9bc371a8e",
-            "sha1": "855851f70dd2775c57c49b8e049dc0933bf434d1"
-          },
-          "required_dependencies": [
-            "AqaIIO6D",
-            "8ooWzSQP",
-            "2ij5JwkW"
-          ],
-          "size": 136359,
-          "date_published": "2026-01-30T14:04:53.334981Z"
-        }
-      ]
-    },
-    {
       "pakku_id": "gNjf7lwcFIaauYM9",
       "type": "MOD",
       "side": "BOTH",
@@ -20139,43 +19902,6 @@
           ],
           "size": 3553006,
           "date_published": "2026-08-15T20:24:47.131842Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "sL6YB2Dr2lJRB6jV",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "trafficcraft"
-      },
-      "name": {
-        "modrinth": "TrafficCraft"
-      },
-      "id": {
-        "modrinth": "Y1PXWvWn"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "trafficcraft-neoforge-1.21.1-beta-1.2.0+4.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "beta",
-          "url": "https://cdn.modrinth.com/data/Y1PXWvWn/versions/ddJimXLT/trafficcraft-neoforge-1.21.1-beta-1.2.0+4.jar",
-          "id": "ddJimXLT",
-          "parent_id": "Y1PXWvWn",
-          "hashes": {
-            "sha512": "fa548798c3623820b9df557ee7a58929977c569bdc25b54c30316bac7eba35a39cc1034a681e1d3f6f227ec6e881e9223c89111a29cde97b7890163720967b82",
-            "sha1": "ca030ff65d70aa66ea9e35f3dade9100a776e6c6"
-          },
-          "required_dependencies": [],
-          "size": 4854261,
-          "date_published": "2026-09-04T17:26:45.551259Z"
         }
       ]
     },
@@ -21657,43 +21383,6 @@
           "required_dependencies": [],
           "size": 39526,
           "date_published": "2026-07-08T12:14:54.754561Z"
-        }
-      ]
-    },
-    {
-      "pakku_id": "A6H6G86QGASWXB4H",
-      "type": "MOD",
-      "side": "BOTH",
-      "slug": {
-        "modrinth": "create-additional-logistics"
-      },
-      "name": {
-        "modrinth": "Create: Additional Logistics"
-      },
-      "id": {
-        "modrinth": "CZaz7aje"
-      },
-      "files": [
-        {
-          "type": "modrinth",
-          "file_name": "createadditionallogistics-1.21.1-1.4.5.jar",
-          "mc_versions": [
-            "1.21.1"
-          ],
-          "loaders": [
-            "neoforge"
-          ],
-          "release_type": "release",
-          "url": "https://cdn.modrinth.com/data/CZaz7aje/versions/soesZiME/createadditionallogistics-1.21.1-1.4.5.jar",
-          "id": "soesZiME",
-          "parent_id": "CZaz7aje",
-          "hashes": {
-            "sha512": "0223a647558844c2a8c02ce63c78abade83f63013dbd4e09a5edbdb6e05a16f2c504f7328a113e5dca088cc112dc59f102f08e839ed1ebc5d9ed40a83481cb8a",
-            "sha1": "6acf4d30516b6bf66928aa5d79d6bac6283de44e"
-          },
-          "required_dependencies": [],
-          "size": 953230,
-          "date_published": "2026-01-14T19:55:23.851190Z"
         }
       ]
     }

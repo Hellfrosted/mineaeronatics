@@ -11,10 +11,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "accessories": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "aces-spell-utils": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -180,10 +176,6 @@
       "update_strategy": "NONE"
     },
     "azimuth-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "azurelib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -815,10 +807,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "dark-doppelganger": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "data-anchor": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -844,10 +832,6 @@
       "update_strategy": "NONE"
     },
     "diegesis-api": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "display-delight": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1543,10 +1527,6 @@
       "side": "CLIENT",
       "update_strategy": "NONE"
     },
-    "moretraffic": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "mossylib": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -1620,14 +1600,6 @@
       "update_strategy": "NONE"
     },
     "open-parties-and-claims": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "or-lib": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "owo-lib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1971,10 +1943,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "the-ancient-trinkets-index": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
     "the-graveyard-fabric": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -2016,10 +1984,6 @@
       "update_strategy": "NONE"
     },
     "towns-and-towers": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "trafficcraft": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -2168,6 +2132,10 @@
       "update_strategy": "NONE"
     },
     "zfastnoise": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "owo-lib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     }

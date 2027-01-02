@@ -143,21 +143,20 @@ staging paths from older history are not part of this repository.
   `dungeons_arise` (ARR), `ambush` (Ambush License), `aerocables`/`bigtires`/`createtreadmill`
   (MIT), `bountifulfares` (ARR, modified), `cmpackagecouriers` (Lambda License), `curios`
   (LGPL-3.0-or-later), `dungeonsdelight` (AZURUNE License), `integrated_api` (ARR),
-  `justenoughbreeding` (MIT), `moretraffic` (LGPL-2.1), `rocketnautics` (GPL v3), plus the
+  `justenoughbreeding` (MIT), `rocketnautics` (GPL v3), plus the
   separately detailed `dawnoftimebuilder` namespace. These files come from the pinned source
   JARs. Attribution and notice files (2026-12-21): `Garnished-MIT.txt` (© 2025 DakotaPride),
   `CreateTreadmill-MIT.txt` (© 2025 gly091020), `AeroCables-MIT.txt` (© 2026 tom5454),
   `BigTires-MIT.txt` (© 2026 Ughdhdh), `JustEnoughBreeding-MIT.txt` (© 2026 Christofmeg),
   `CreateEngineering-MIT.txt` (AGenius; MIT label only, no published license file),
-  `AeroAdditions-MIT.txt` (SnackPirate; MIT label only, no project license file), `LGPL-2.1.txt`
-  (MoreTraffic; author Tomi65107; JAR/repository LGPL-2.1 vs Modrinth GPL-2.0-only label
-  recorded), `Curios-LICENSE.txt` (Copyright (C) 2018-2024 C4, LGPL-3.0-or-later),
+  `AeroAdditions-MIT.txt` (SnackPirate; MIT label only, no project license file),
+  `Curios-LICENSE.txt` (Copyright (C) 2018-2024 C4, LGPL-3.0-or-later),
   `Create-LICENSE.md` (code MIT, assets All Rights Reserved; Copyright The Create Team / The
   Creators of Create), `CC-BY-NC-SA-4.0.txt`, `CC-BY-NC-ND-4.0.txt` (Jaden's Nether Expansion;
   authors ThatJadenXgamer/ThatMaidenJaden and credited contributors), `CC-BY-NC-SA-3.0.txt`
   (Quark credit), `CC-BY-4.0.txt` + `Theurgy-MIT.txt` (Copyright 2022 klikli-dev). Create:
-  Cosmonautics (`rocketnautics` GPL-3.0-or-later, authors webyep-art and M_W_K) and MoreTraffic
-  attribution and source links sit beside the GPL/LGPL texts. All listed copied/adapted files
+  Cosmonautics (`rocketnautics` GPL-3.0-or-later, authors webyep-art and M_W_K) attribution
+  and source links sit beside the GPL/LGPL texts. All listed copied/adapted files
   are in the public pre-release with these attribution and notice files preserved.
 - **Dawn of Time 1.6.8 recipe templates** — 8 files under
   `overrides/openloader/minea-recipe-fixes/data/dawnoftimebuilder/recipe/`: locally authored
