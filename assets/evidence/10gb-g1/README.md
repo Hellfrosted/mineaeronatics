@@ -85,3 +85,27 @@ instantaneous F3 Mem peaked at 92% before GC; private commit reached 18.48 GiB, 
 remains the comfortable host target and 16 GB hosts are marginal. The 37 s catch-up matches the
 EMI/TMRV reload-burst behavior already seen on prebuilt worlds (max ~34 s in the flags ABBA),
 not a fresh-world-only leak. Drownings were automation walking into the ocean, not a pack fault.
+
+
+## Fresh-world GC/JVM study (2027-01-02, reduced pre.13 pack, seed 12345)
+
+GC logging enabled (`-Xlog:gc:file=gc.log`), creative flight exploration ~4 min, 10/8 GB G1 variants:
+
+| Arm | Live set | RSS / Private / PeakWS | Play GC STW | Evac failures | Play stalls | Notes |
+|---|---:|---|---:|---:|---|---|
+| Java 21, **10 GB Aikar G1** | 5.08 GiB hist / 5.74 GiB post-GC | 14.35 / 17.33 / 14.59 GiB | **1.15%** (105 young 2.43s + remark 0.33s; max 107ms) | **1** | **1 × 2.69s** | 235 natural young pauses 9.53s total; 1 full GC only via `jcmd`/quit; EMI catch-up ~43–47s; best 10 GB GC profile |
+| Java 25, 10 GB G1 + `UseCompactObjectHeaders` + StringDedup | **4.85 GiB** hist (−6.6% bytes) / 5.83 GiB post-GC | 14.98 / 18.78 / 15.00 GiB | 2.33% (129 young 4.98s + remark 0.61s; max 110ms) | **25** | 4 × 9.83s | Lower live set from compact headers, but much worse GC/evacuation and +1.45 GiB private; not a 16 GB win |
+| Java 21, **8 GB Aikar G1** (8M regions) | 5.29 GiB hist / 5.51 GiB post-GC | 12.36 / 16.66 / 12.60 GiB | 2.54% (529 young 6.22s; max 96ms) | 1 (humongous) | 5 × 34.7s (max 14.9s) | Heap hit 88%/8068M; 51.9s join/EMI stall; private still 16.66 GiB |
+| Java 21, **8 GB Aikar G1 + `G1HeapRegionSize=4M`** | 5.01 GiB hist / 5.14 GiB post-GC | **12.27 / 15.17 / 12.46 GiB** | 1.41% (273 young 3.45s; max 68.6ms) | 1 (humongous; heap peak 8187M) | 2 × 4.17s (max 2.15s) | Best 8 GB variant: −1.49 GiB private vs 8M, STW 2.54→1.41%, stalls 5/34.7s→2/4.17s; still 1 evac failure + 46s join/EMI non-GC stall; private 15.17 GiB leaves ~0.8 GiB on a true 16 GB host |
+
+Findings:
+- GC tuning matters: **Aikar G1 + 4M regions** is clearly the best 8 GB configuration; Java 25 compact
+  headers reduce live bytes 6.6% but worsen GC/evacuation/private memory.
+- The 37–52s join/EMI `Can't keep up` stalls are **not GC** (max GC pause 68–110ms); they span
+  EMI/worldgen recipe-reload catch-up and need content/reload reduction (EMI 136MB / 123MB
+  ItemEmiStack + 57k recipes + block/model registry), not just GC flags.
+- 10 GB Aikar G1 is safest for smoothness (24 GB+ host); 8 GB Aikar+4M fits RSS 12.27 GiB /
+  Private 15.17 GiB but still peaks heap 8187/8192M with 1 evac failure and 2 play stalls. To
+  run well on a true 16 GB host, combine 8 GB Aikar+4M with ~0.8–1.0 GiB live-heap cuts
+  (Batch 3A/3B below) so live set drops from 5.0 GiB toward ~4.0–4.2 GiB and heap never nears
+  8 GB during fresh-world generation.
