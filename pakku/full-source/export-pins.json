@@ -625,18 +625,6 @@
       "side": "BOTH"
     },
     {
-      "path": "mods/srtg-1.0.2+1.21.1-neoforge.jar",
-      "downloads": [
-        "https://github.com/sprezmods/sprezs-realistic-terrain-generator/releases/download/srtg%2F1.0.2%2B1.21.1/srtg-1.0.2%2B1.21.1-neoforge.jar"
-      ],
-      "fileSize": 18210877,
-      "hashes": {
-        "sha1": "16a08a10fef5dd10589aae22279792e64ee9ba41",
-        "sha512": "a838ba65f8fc0b69cb9e50af6f80fdc8cab28deb6b038c75932defa5019d9915ebf232c2498b8f52f13dbce207a6e4cc686c7479e31bfb252adafccbcc033142"
-      },
-      "side": "BOTH"
-    },
-    {
       "path": "mods/create-easy-schematics-1.0.0.jar",
       "downloads": [
         "https://github.com/Hellfrosted/mineaeronatics-pin-mirror/releases/download/pins-2026-12-21/create-easy-schematics-1.0.0.jar"
