@@ -109,3 +109,13 @@ Findings:
   run well on a true 16 GB host, combine 8 GB Aikar+4M with ~0.8–1.0 GiB live-heap cuts
   (Batch 3A/3B below) so live set drops from 5.0 GiB toward ~4.0–4.2 GiB and heap never nears
   8 GB during fresh-world generation.
+
+## Follow-up: Aether-chain removal and EMI options (2027-01-02)
+
+The Aether chain (`aether`, `deep-aether`, `aether-basic-ores`, `aether-emissivity`,
+`owo-lib`) was removed after this study, together with its copied recipe fixes and
+credit/notice entries; final refs are **589 client / 542 server**. oωo-lib is no longer
+needed once Aether is gone. A headless Xvfb quickPlay A/B on the same 8 GB Aikar+4M
+recipe measured 4.681 GiB live histogram before removal vs 4.413 GiB after (-0.268 GiB),
+and showed that removing the recipe viewer entirely saves only ~0.12 GiB while JEI swap
+is memory-neutral; keep EMI+TMRV. Details: [emi-options/README.md](../emi-options/README.md).

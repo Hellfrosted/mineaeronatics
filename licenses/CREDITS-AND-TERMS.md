@@ -165,8 +165,7 @@ preserved and the applicable license text ships in this directory:
 - **Dye Depot 2.1.3** by Yapetto, Ninni and possible_triangle (Modrinth `dl88rsIq`): Modrinth
   labels the project `LicenseRef-All-Rights-Reserved`; `META-INF/neoforge.mods.toml` says
   `CC0-1.0` while the embedded `LICENSE_Dye Depot` states `The ARR License (ARR) Copyright (c) 2024 Ninni`; treated as All Rights Reserved, referenced unmodified (not rehosted).
-- **The Aether 1.5.10** (assets ARR, code LGPL-3.0), **Sodium**, **Lithosphere 1.9** (All Rights
-  Reserved), **Iron's Lib** / **Iron's Spells 'n Spellbooks** (ARR), **Create: Tournament** (ARR),
+- **Sodium**, **Lithosphere 1.9** (All Rights Reserved), **Iron's Lib** / **Iron's Spells 'n Spellbooks** (ARR), **Create: Tournament** (ARR),
   **Create: Offroad: Narrow Roads** (ARR), and the other All-Rights-Reserved and custom-labeled
   projects in the pack lock: kept as unmodified platform references; not rehosted or added to
   another channel without permission. The 2026-12-21 CurseForge-pin audit split 15 of these

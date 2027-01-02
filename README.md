@@ -18,7 +18,7 @@ config changes.
   bytecode-verification skip and metaspace tuning rely on Java 21 HotSpot internals; on Java 25
   those two accelerations are skipped and the rest of SwiftBoot works normally.
 * **Client memory: 10 GB heap (Java 21 G1) is validated for singleplayer on 24 GB+ RAM hosts.**
-  The low-RAM recipe (tested on the 594-ref reduced pack, 10 GB heap, 1920x1080, shaders off):
+  The low-RAM recipe (tested on the 594-ref reduced pack (now 589 refs after the Aether-chain removal), 10 GB heap, 1920x1080, shaders off):
 
   ```sh
   -Xms10G -Xmx10G -XX:+UseG1GC -XX:+UseStringDeduplication -XX:-UseBASE64Intrinsics
