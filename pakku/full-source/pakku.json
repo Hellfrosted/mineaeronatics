@@ -899,26 +899,6 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
-    "emi": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-create-schematics": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-ores": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emi-recipe-sharing": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "emiffect": {
-      "side": "CLIENT",
-      "update_strategy": "NONE"
-    },
     "emojiful": {
       "side": "BOTH",
       "update_strategy": "NONE"
@@ -992,10 +972,6 @@
       "update_strategy": "NONE"
     },
     "exposure-polaroid": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "extra-mod-integrations": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1299,11 +1275,27 @@
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "jei": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "jeioptimizer": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "jinxedlib": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
+    "just-enough-effect-descriptions-jeed": {
+      "side": "CLIENT",
+      "update_strategy": "NONE"
+    },
     "just-enough-professions-jep": {
+      "side": "BOTH",
+      "update_strategy": "NONE"
+    },
+    "just-enough-recipe-sharing": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },
@@ -1676,10 +1668,6 @@
       "update_strategy": "NONE"
     },
     "refined-storage": {
-      "side": "BOTH",
-      "update_strategy": "NONE"
-    },
-    "reliable-emi": {
       "side": "BOTH",
       "update_strategy": "NONE"
     },

@@ -1,9 +1,8 @@
 {
-  "description": "Pack overrides for Mods Optimizer side database. TMRV registers its jei provider mod id in every jar (checked against the TMRV JAR); rows 363/364/617/665 hard-require jei on the dedicated server, so TMRV must not be disabled server-side. The BOTH-side overrides jeresources/mafglib/malilib/libipn/particle_core/rollingtones/emi_create_schematics/betterbiomeblend are content or libs the optimizer DB misclassifies as client-only (verified by full-pack boot 2026-12-13).",
+  "description": "Pack overrides for Mods Optimizer side database. JEI 19.76.1.484 is the recipe viewer on BOTH sides (jei-optimizer add-ons are client-only); the BOTH-side overrides jei/jeresources/mafglib/malilib/libipn/particle_core/rollingtones/betterbiomeblend/betterbiomereblend are content or libs the optimizer DB misclassifies as client-only (verified by full-pack boot 2026-12-13).",
   "server": [],
   "client": [],
   "both": [
-    "toomanyrecipeviewers",
     "jei",
     "betterbiomeblend",
     "betterbiomereblend",
@@ -12,7 +11,6 @@
     "mafglib",
     "malilib",
     "particle_core",
-    "rollingtones",
-    "emi_create_schematics"
+    "rollingtones"
   ]
 }

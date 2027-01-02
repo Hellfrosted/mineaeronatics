@@ -342,7 +342,7 @@ staging paths from older history are not part of this repository.
   MIT/LGPL/GPL/Quark/Create notices and attributions are in
   [CREDITS-AND-TERMS.md](CREDITS-AND-TERMS.md) and the corresponding license files. The
   `mods_optimizer/mods-database-override.json` is now a tracked local override
-  (`overrides/config/mods_optimizer/mods-database-override.json`; locally authored JSON with 11
+  (`overrides/config/mods_optimizer/mods-database-override.json`; locally authored JSON with 9
   BOTH-side mod ids, no upstream text) so tracked overrides and build inputs stay in sync.
   `side-overrides/client/options.txt`, `config/immediatelyfast.json`,
   `config/epicfight-client.toml` and `config/rocketnautics-client.toml` are client-side
@@ -403,38 +403,12 @@ staging paths from older history are not part of this repository.
   the tick past the watchdog. Only the tag reference is added; no upstream code or text is
   bundled. Upstream Tombstone 9.5.6 is the latest 1.21.1 NeoForge release (2026-12-28 check).
 
-- **TMRV / EXMI recipe-viewer workarounds** — `overrides/config/exmi/enable_config.json` is a
-  minimal local EXMI switch using the pinned Extra Mod Integrations 1.0.3 `ExMIEnableConfig`
-  schema (`enabledIntegrations` map, path `exmi/enable_config.json` under the game config
-  directory; `ExMIEnableConfig.checkIntegration` in the JAR's embedded
-  `extra-mod-integrations-core-neoforge-1.0.3+1.21.1.jar`, Modrinth `bpRHnWUb` version `bxgGyUjY`,
-  316,330 bytes, SHA-512
-  `9267359eefc56bdb1eca2992cba12363f54f974f27ca2031ecb0677ba4c3bcd1d563db94dd569bbdf085a8b890cd7aa681ae6f485859051565b6a2cf50adc4c8`;
-  metadata MIT). It sets `enabledIntegrations.farmersdelight = false`, the supported
-  per-integration switch documented in
-  [Kneelawk/extra-mod-integrations#71](https://github.com/Kneelawk/extra-mod-integrations/issues/71),
-  because Farmer's Delight 1.3.4 now ships its own native EMI plugin and EXMI's embedded
-  `extra-mod-integrations-farmers-delight` plugin registers the same
-  `farmersdelight:cooking`/`cutting`/`decomposition` categories (duplicate EMI categories and
-  recipes). No upstream text is copied; local configuration value only. Known trade-off: the 13
-  `jei.farmersdelight.info.*` info pages contributed by that EXMI integration are dropped.
-  `overrides/config/tmrv_plugins.json5` is the generated default plugin config of pinned
-  TooManyRecipeViewers 0.9.4 (`toomanyrecipeviewers-0.9.4-mc.21.1.jar`, CurseForge file 9600357,
-  1,843,232 bytes, SHA-512
-  `09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab`;
-  metadata OSL-3.0; path `config/tmrv_plugins.json5` from
-  `TooManyRecipeViewersMod.PLUGIN_CONFIG_FILE`) with one added `pluginPhaseOverrides` entry:
-  `"thaumaturge:jei_plugin": {"onRuntimeAvailable": "SKIP"}`. Keys, values and layout were
-  produced by the pinned JAR's own `TMRVPluginConfig.write` (`Zson`) serializer and re-read by
-  its parser; the serializer's `//` comment lines are omitted so the file is also valid plain
-  JSON, and only the listed override differs from the generated default. It silences the
-  Thaumaturge 1.1.0 `ThaumaturgeJEIPlugin.onRuntimeAvailable` -> `AspectJeiSync` mixin
-  `IllegalClassLoadError`. Known trade-off: `AspectJeiSync.onRuntimeAvailable` no longer runs at
-  runtime, so aspect-composition knowledge gating and stack page refresh are skipped. The
-  Modrinth-target projection ships a channel variant
-  (`modrinth-overrides/config/tmrv_plugins.json5`) with an empty `pluginPhaseOverrides` object
-  (generated-default layout) because Thaumaturge is split out there; the full pack keeps the
-  override above.
+- **Recipe-viewer swap (2027-01-02):** the TMRV / EXMI workarounds recorded in earlier revisions
+  (`overrides/config/exmi/enable_config.json` and `overrides/config/tmrv_plugins.json5`,
+  plus the Modrinth-target `modrinth-overrides/config/tmrv_plugins.json5` variant) were removed
+  together with TooManyRecipeViewers, Extra Mod Integrations and the EMI add-ons when the pack
+  moved from EMI + TMRV to Just Enough Items 19.76.1.484. No local EXMI/TMRV config files remain.
+  Evidence and trade-offs: [assets/evidence/jei-stack/README.md](../assets/evidence/jei-stack/README.md).
 
 ## CBC Going Ballistic and GeckoLib animation overrides (2026-12-20)
 
@@ -564,37 +538,18 @@ its prior filename.
 
 Remaining `edge.forgecdn.net` external pins after this change: see the follow-up sections below
 (28 permitted-license pins moved to the owner-authorized public mirror release, two official
-GitHub release pins accepted, TMRV 0.9.4 moved to its mirror; 16
+GitHub release pins accepted; 16
 All-Rights-Reserved/restricted/unknown-terms pins stay unchanged on `edge.forgecdn.net` and are
 in the 21-pin `modrinth_split` list together with 5 dependent add-ons, see the 2026-12-22
 split-closure section below).
 
-## External download pins: TMRV 0.9.4 allowed-host mirror (2026-12-21)
+## Removed external pin: TMRV 0.9.4 allowed-host mirror (2026-12-21)
 
-Owner decision 2026-12-21 authorized a public GitHub mirror release of the unmodified
-TooManyRecipeViewers Updated 0.9.4 JAR. It is published at
-`https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/tag/tmrv-0.9.4` (repo
-`Hellfrosted/tmrv-0.9.4-mirror`, PUBLIC), tag `tmrv-0.9.4`. The pin in
-[pakku/full-source/export-pins.json](../pakku/full-source/export-pins.json) now uses
-`https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/download/tmrv-0.9.4/toomanyrecipeviewers-0.9.4-mc.21.1.jar`;
-`path`, `side`, `fileSize` (1,843,232), SHA-1 `b0f5b0a8defeb63528f048c9071d1e8e628acdc0` and
-SHA-512 `09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab`
-are unchanged. The public URL was downloaded without credentials and hash-verified (SHA-256
-`3f21c92821e80c4a27ede1d33dba8d655b240cf7d981448a7c2d8173b61f2e02`, byte-identical to
-CurseForge file 9600357).
-
-Release assets and OSL-3.0 notice/source compliance (also copied into the repo `main` branch):
-unmodified JAR; `toomanyrecipeviewers-0.9.4+mc.21.1-sources.tar.gz` (`git archive` of tag
-`release/0.9.4` = commit `9b5610c960d47fb465cc26c158553e1c99da8821`, SHA-256
-`20958bb085083a5e61d56589fd47c6569ba90a1a1a601fc3663d72c255b2df03`);
-`TMRV-0.9.4-OSL-3.0-NOTICE.md` (written source offer + component notices: JEI 19.70.0.469 MIT,
-EMI 1.1.24+1.21.1 MIT, LibNolij 0.6.0-dev.2 OSL-3.0, ZSON 0.6.0-dev.4 OSL-3.0, MezzConfig 0.5.12
-MIT); `LICENSE-TMRV-OSL-3.0.txt`; `SHA256SUMS`; `SHA512SUMS`; `RELEASE-BODY.md` (repo README).
-The fork is not made or endorsed by the original authors and this mirror is not affiliated with
-either. Asset hashes: NOTICE SHA-256
-`599aac2e5c6e546df9cd3fe1c84554ef5538c409b137d259b969ad4121e6a5f7`; OSL-3.0 text SHA-256
-`be4741d827008446e5e8bf9ee42f9e57b57245b6aed260fbdaf00ffebe958fb7`; source archive SHA-512
-`6111eaf5403332f62cf9fce6660bb099bf85d56abbc97bb0263f47a4c9d3facda454c916306c75343687596cdef220ec36bbd7cdd6a9dba617a44afab37611db`.
+The TooManyRecipeViewers 0.9.4 external pin and its mirror reference
+(`Hellfrosted/tmrv-0.9.4-mirror` tag `tmrv-0.9.4`) were removed from
+[pakku/full-source/export-pins.json](../pakku/full-source/export-pins.json) on 2027-01-02 when the
+pack switched its recipe viewer to Just Enough Items 19.76.1.484. The mirror release itself is
+unchanged and remains available; the pack no longer references it.
 
 ## External download pins: permitted-license CurseForge mirror (2026-12-21)
 
@@ -848,9 +803,6 @@ share-alike on adaptations).
   `minecraft:providers/razor_tip` from `vault/ominous/special_book.json`) so the projected pack
   adds no unknown-loot-table validation warnings; every remaining table content matches the
   pinned mod source. Modified ARR copies of the pinned tables.
-- **Projected TMRV config variant** (`modrinth-overrides/config/tmrv_plugins.json5`) — generated
-  default layout with empty `pluginPhaseOverrides` (no `thaumaturge:jei_plugin` override) as
-  recorded in the TMRV / EXMI section above.
 - **Projected removal** (`modrinth_override_removals: ["config/thaumaturge-common.toml"]`) — the
   non-default `energizedNodeVisPerPoint = 7.5` config (mod default 6.0) stays in the full pack,
   where Thaumaturge is loaded; it is omitted only from the projected pair, where the mod is split

@@ -144,11 +144,28 @@ preserved and the applicable license text ships in this directory:
 - **Aeronautics: Joy of Creation 1.2.1** by Multyfora, Hollow egg, Wheeler-Shigley: JAR metadata
   GNU GPL v3.0, Modrinth GPL-3.0-or-later. Referenced unmodified; no copied data.
   [GPL-3.0.txt](GPL-3.0.txt).
-- **TooManyRecipeViewers 0.9.4** by Nolij (@xdMatthewbx) and the Craftoria team: OSL-3.0.
-  Third-party fork (TysonTheEmber) not endorsed by original authors. Unmodified allowed-host
-  mirror published 2026-12-21 at `Hellfrosted/tmrv-0.9.4-mirror` tag `tmrv-0.9.4` together with
-  the OSL-3.0 source archive (`release/0.9.4` = `9b5610c9…`), license text and written source
-  offer/component notices; see [OVERRIDE-NOTICES.md](OVERRIDE-NOTICES.md).
+- **Just Enough Items (JEI) 19.76.1.484** by mezz: MIT. Referenced unmodified through Modrinth
+  (project `u6dRKJwZ`, version `Eynzc0hl`, 7,104,181 bytes, SHA-512
+  `ba1534370217b888f4cec4381139029745ff99339fe8b0a787c10d9aa1544d178fa621766a26b01a4ea6503a249e1a3ae20275de5787aa107dff4ac007d9a9e8`;
+  mods.toml license MIT). Required dependency **MezzConfig 0.7.6** by mezz (MIT, Modrinth
+  `7tEfOcA7` version `SRjy4ICI`) is referenced unmodified through Modrinth as well.
+- **Just Enough Recipe Sharing (JERS) 1.21.1-1.0.3** by Ultramega: MIT. Referenced unmodified
+  through Modrinth (project `NBckKpmw`, version `92TSq8fW`, 69,246 bytes, SHA-512
+  `63f210fe26b163fbc2c425a487b74a5ffe8a323fa00be973e85b957e3666eb3dd21db01c4a4fb5396d0d16c9a432d4b41580eb59516bd6b9d6394ff84416764a`).
+- **Just Enough Effect Descriptions (JEED) 1.21-2.3.6** by MehVahdJukaar (credits MehVahdJukaar,
+  Plantkillable): Modrinth labels the project `LicenseRef-All-Rights-Reserved`, the JAR
+  `neoforge.mods.toml` says `GLP3`, and the embedded `LICENSE_Just Enough Effects Descriptions`
+  says `code: GLP3 / Assets: ARR`; recorded as code GPL-3.0 with ARR assets, referenced
+  unmodified through Modrinth (project `EO27GKs1`, version `v3C29Jz9`, 166,848 bytes, SHA-512
+  `1383d19086877abc5a7dc1d309f0f2d0a6ada8cfdaf4f8b64a5079c8a95fe690cf731ee04ff2c278a58b3b2ff844d04ee647849fc3fe14eb4444cd9d0c84358a`)
+  and not rehosted.
+- **JEIOptimizer 1.2.3-19.76** by Big_Energy: Modrinth labels the project
+  `LicenseRef-All-Rights-Reserved`, the JAR `neoforge.mods.toml` says `All Rights Reserved`, and
+  the public source repository `github.com/bigenergy/JEIOptimizer` carries no license file;
+  treated as All Rights Reserved, referenced unmodified through Modrinth (project `GRvMb5oF`,
+  version `EaulIFkA`, 26,844 bytes, SHA-512
+  `65dcfc0c5596ec01a52cbdc4277878f2adae3ba0a1b5cc65d0516abca0aed7f9f47b7172adcc12406cf776c9707ecebc318b8c676a4e3bbe97dadf46766fe8e4`)
+  and not rehosted or mirrored.
 - **Create: Connected 1.3.4** by hlysine: AGPL-3.0; the minimized feature config override ships
   with the AGPL notice and license text in
   [Create-Connected-AGPL-3.0.txt](Create-Connected-AGPL-3.0.txt). The former 16 adapted

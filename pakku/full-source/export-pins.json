@@ -37,18 +37,6 @@
       "side": "BOTH"
     },
     {
-      "downloads": [
-        "https://github.com/Hellfrosted/tmrv-0.9.4-mirror/releases/download/tmrv-0.9.4/toomanyrecipeviewers-0.9.4-mc.21.1.jar"
-      ],
-      "fileSize": 1843232,
-      "hashes": {
-        "sha1": "b0f5b0a8defeb63528f048c9071d1e8e628acdc0",
-        "sha512": "09995f9397e03020ab8dcff47a907c6841af336f9889a851d2d15d72f901715e1eefe67b5b26f6c18100e09fa82940e3fb665ba378d0e4f9efb36386d4aeb2ab"
-      },
-      "path": "mods/toomanyrecipeviewers-0.9.4-mc.21.1.jar",
-      "side": "BOTH"
-    },
-    {
       "path": "mods/KineticGrip-1.21.1-1.0.5.jar",
       "downloads": [
         "https://cdn.modrinth.com/data/6u6JD0DQ/versions/8cMJMOuM/KineticGrip-1.21.1-1.0.5.jar"
@@ -754,8 +742,7 @@
     "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/special_vertical.json",
     "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/supplies.json",
     "config/openloader/packs/minea-modrinth-fixes/data/minecraft/loot_table/chests/trial_chambers/vault/ominous/special_book.json",
-    "config/openloader/packs/minea-modrinth-fixes/pack.mcmeta",
-    "config/tmrv_plugins.json5"
+    "config/openloader/packs/minea-modrinth-fixes/pack.mcmeta"
   ],
   "modrinth_override_removals": [
     "config/thaumaturge-common.toml"
