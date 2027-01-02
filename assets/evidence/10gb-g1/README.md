@@ -57,3 +57,31 @@ histogram (max 34.3 s EMI phase), **zero during play windows**. Host RAM: RSS ~1
 ~17.8 GiB, PeakWS ~14.5 GiB → 24 GB+ comfortable, 16 GB marginal. Prism note: literal
 `-Xms/-Xmx` in JvmArgs triggers a warning dialog; set Prism memory boxes to 10240 MB and put
 remaining flags in JVM arguments.
+
+
+## Fresh-world 10 GB G1 test (2027-01-02, reduced pre.13 pack)
+
+New singleplayer world (`Fresh10GB`, seed 12345, normal survival, generated from scratch), Java 21
+G1 simple recipe (Prism memory boxes 10240 MB; JvmArgs `-XX:+UseG1GC -XX:+UseStringDeduplication
+-XX:-UseBASE64Intrinsics`), 1920x1080, shaders off. Valid run but **marginal / automation-limited**:
+the test character drowned twice after walking off the ocean spawn plateau (y=231), so active
+exploring was ~5m08s across three lives rather than one uninterrupted window.
+
+| Metric | Value |
+|---|---|
+| Launch→menu / click Create→joined / join→EMI | 84.9 s / 107.3 s / 61.4 s |
+| Active play FPS | **68–111** (median 92); p50 118–120, p98 23–39, p99.5 15–21 |
+| Chunks at end | server W 2488/750, client W 961/616; overworld 12 region files = 29.8 MiB |
+| Post-GC live heap | 4.97 GiB (49.7%) @2 min; **6.07 GiB (60.7%)** @end; histogram live 4.80 GiB |
+| Metaspace | ~974–979 MiB |
+| F3 instantaneous Mem% | 57% → 65% → 83% → 74% → **92% 9465/10240 MB** at end (pre-GC) |
+| RSS / Private / PeakWS | 13.88→13.97 GiB / **17.59→18.48 GiB** / 14.63 GiB |
+| `Can't keep up` | 2.34 s post-join; **36.96 s / 739 ticks** 2 s after EMI reload (worldgen/recipe-reload catch-up); 2.58 s during forced GC histogram |
+| Exit | clean WM_CLOSE rc=0 in 5.16 s; no OOM/FATAL/crash; 0 play stalls after catch-up |
+
+Verdict: **steady-state playable** (median 92 fps, 3.9 GiB post-GC headroom, no OOM, clean exit)
+but **fresh-world startup is marginal**: worldgen+EMI catch-up produced a 37 s stall and
+instantaneous F3 Mem peaked at 92% before GC; private commit reached 18.48 GiB, so 24 GB+ RAM
+remains the comfortable host target and 16 GB hosts are marginal. The 37 s catch-up matches the
+EMI/TMRV reload-burst behavior already seen on prebuilt worlds (max ~34 s in the flags ABBA),
+not a fresh-world-only leak. Drownings were automation walking into the ocean, not a pack fault.
