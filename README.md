@@ -26,8 +26,11 @@ config changes.
 
   Measured: post-GC live heap ~5.7 GiB / 10 GiB, 82–89 fps at the test scene, zero
   `Can't keep up` in the 120 s play window, clean exit; join ~3.3 min and EMI reload ~65 s.
-  The process still commits ~14 GiB RSS / ~17.8 GiB private memory (Metaspace ~1 GB + native +
-  heap), so **24 GB+ RAM is comfortable; a 16 GB total host is marginal**. In Prism Launcher set
+  The process still commits ~14 GiB RSS / ~17.8–18.5 GiB private memory (Metaspace ~1 GB +
+  native + heap), so **24 GB+ RAM is comfortable; a 16 GB total host is marginal**. A fresh
+  world adds worldgen/EMI reload burst: expect a ~37 s catch-up stall after the initial EMI
+  reload and instantaneous F3 Mem% up to ~92% before GC (post-GC live heap ~6.1 GiB / 10 GiB);
+  steady-state play was 68–111 fps (median 92) with no OOM and clean exit. In Prism Launcher set
   the instance Memory min/max boxes to 10240 MB and put only the remaining flags in JVM
   arguments (do not repeat `-Xms`/`-Xmx` there). `flags.sh` Aikar's G1 flags were tested
   A/B/B/A at 10 GB: no material FPS/low-percentile/live-heap/startup gain over the simple G1
